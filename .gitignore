@@ -1,0 +1,7 @@
+# Build trees and fetched third-party SDKs (see deps/fetch-deps.sh)
+/build/
+
+# Stand-ins for the unreleased BYTEmark sources (Zero Hour tracks Benchmark.dsp itself)
+/GeneralsMD/Code/Libraries/Source/Benchmark/*.c
+# Placeholder for the unreleased splash bitmap embedded by Generals' RTS.RC
+/Generals/Code/Main/Install_Final.bmp
