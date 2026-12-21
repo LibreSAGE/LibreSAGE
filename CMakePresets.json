@@ -1,0 +1,34 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+    "configurePresets": [
+        {
+            "name": "vc6",
+            "displayName": "VC6, Release",
+            "description": "Visual C++ 6.0 (docker/vc6/cmake-build.sh), the shipped configuration.",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        },
+        {
+            "name": "vc6-debug",
+            "displayName": "VC6, Debug",
+            "inherits": "vc6",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+        },
+        {
+            "name": "vc6-internal",
+            "displayName": "VC6, Internal",
+            "inherits": "vc6",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Internal" }
+        }
+    ],
+    "buildPresets": [
+        { "name": "vc6", "configurePreset": "vc6" },
+        { "name": "vc6-debug", "configurePreset": "vc6-debug" },
+        { "name": "vc6-internal", "configurePreset": "vc6-internal" }
+    ]
+}

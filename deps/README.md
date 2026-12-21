@@ -2,7 +2,9 @@
 
 These are replacements for the third-party code EA could not release (see the root `README.md`, "Dependencies").
 
-`fetch-deps.sh` clones pinned commits of TheSuperHackers' replacement repositories into `build/deps/`. It copies the files the `.dsp` projects compile into the in-tree folders that EA left as `.gitignore` placeholders. The VC6 build (`docker/vc6`) points `INCLUDE`/`LIB` at the rest.
+`pins.txt` lists TheSuperHackers' replacement repositories and the commit each one is pinned to. It is read by both builds:
+- msdev build: `fetch-deps.sh` clones the repositories into `build/deps/` and copies the files the `.dsp` projects compile into the in-tree folders that EA left as `.gitignore` placeholders. The VC6 build (`docker/vc6`) points `INCLUDE`/`LIB` at the rest.
+- CMake build: `cmake/deps.cmake` declares each repository with FetchContent, and `CMakeLists.txt` in this folder turns them into targets. The in-tree folders are not used.
 
 | Missing                         | Replacement                                                                                                                           |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
@@ -15,4 +17,4 @@ These are replacements for the third-party code EA could not release (see the ro
 | NVASM shader assembler          | `nvasm/nvasm.c`: D3DX8 assembler plus a small `#define`/`#ifdef` preprocessor                                                         |
 | SafeDisc `CdaPfn.h`             | `safedisc/` (`Common/SafeDisc/CdaPfn.h`, `SafeDisk/CdaPfn.h`): the markers expand to nothing                                          |
 | Platform SDK `dbghelp.h`/`.lib` | `dbghelp/dbghelp.h` (wraps VC6's `imagehlp.h`); `Dbghelp.lib` generated from VC6's `imagehlp.lib` by `docker/vc6/entrypoint.sh`       |
-| Generals' `Install_Final.bmp`   | `fetch-deps.sh` writes a 1×1 placeholder (the game loads the real one from the install folder)                                        |
+| Generals' `Install_Final.bmp`   | `splash/Install_Final.bmp`, a 1×1 placeholder (the game loads the real one from the install folder)                                   |

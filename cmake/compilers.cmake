@@ -1,0 +1,138 @@
+# Compiler detection and toolchain-wide settings. Included after config.cmake: the
+# code generation options are added to the rts_config target.
+
+message(STATUS "C++ compiler: ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}")
+
+# Visual C++ 6.0, the compiler the game shipped with.
+if(MSVC AND MSVC_VERSION LESS 1300)
+    set(IS_VS6_BUILD TRUE)
+else()
+    set(IS_VS6_BUILD FALSE)
+endif()
+
+# Code generation. A few original projects differ from the defaults; they say so with
+# these target properties:
+#   RTS_NO_EXCEPTIONS   built without C++ exception handling
+#   RTS_NO_AUTO_INLINE  Release inlines only functions declared inline (/Ob1, not /Ob2)
+#   RTS_VC6_BLENDED     VC6: no Pentium Pro tuning (/G6) and the single-threaded C runtime
+if(MSVC)
+    set(no_exceptions "$<BOOL:$<TARGET_PROPERTY:RTS_NO_EXCEPTIONS>>")
+    set(no_auto_inline "$<BOOL:$<TARGET_PROPERTY:RTS_NO_AUTO_INLINE>>")
+    set(blended "$<BOOL:$<TARGET_PROPERTY:RTS_VC6_BLENDED>>")
+    if(IS_VS6_BUILD)
+        set(exceptions_flag /GX)
+    else()
+        set(exceptions_flag /EHsc)
+    endif()
+    target_compile_options(rts_config INTERFACE
+        $<$<NOT:${no_exceptions}>:${exceptions_flag}>
+        $<$<AND:$<CONFIG:Release>,$<NOT:${no_auto_inline}>>:/Ob2>
+        $<$<AND:$<BOOL:${IS_VS6_BUILD}>,$<NOT:${blended}>>:/G6>
+    )
+    unset(no_exceptions)
+    unset(no_auto_inline)
+    unset(blended)
+    unset(exceptions_flag)
+endif()
+
+# The C runtime DLL (/MD, /MDd), as in the original projects.
+# RTS_VC6_BLENDED targets get no runtime flag, which is VC6's single-threaded /ML.
+set(CMAKE_MSVC_RUNTIME_LIBRARY
+    "$<$<NOT:$<BOOL:$<TARGET_PROPERTY:RTS_VC6_BLENDED>>>:MultiThreaded$<$<CONFIG:Debug>:Debug>DLL>")
+
+# Debug information for every configuration; it does not change the generated code.
+# VC6, as in the original projects:
+# - Debug and Internal: one PDB per target (/Zi), which the executable's PDB refers to.
+#   VC6 cannot write one PDB from parallel compiles, so the compiles of a target run one
+#   at a time (see rts_vc6_configure_targets).
+# - Release: only the executables' own code has debug information. It goes into the
+#   objects (/Z7), so the compiles can run in parallel; VC6's linker runs out of memory
+#   with the debug information of all libraries.
+if(IS_VS6_BUILD)
+    set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT
+        "$<IF:$<CONFIG:Release>,$<$<STREQUAL:$<TARGET_PROPERTY:TYPE>,EXECUTABLE>:Embedded>,ProgramDatabase>")
+else()
+    set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "ProgramDatabase")
+endif()
+
+if(IS_VS6_BUILD)
+    # Ninja finds the headers of a .rc file with cl /showIncludes, which VC6 does not know:
+    # its warning would end up in the dependencies, and every build would redo the
+    # resources and relink. VC6 builds skip the scan.
+    set(CMAKE_NINJA_CMCLDEPS_RC OFF)
+
+    # VC6's link.exe does not cope with parallel links (under Wine).
+    set_property(GLOBAL APPEND PROPERTY JOB_POOLS link=1)
+    set(CMAKE_JOB_POOL_LINK link)
+endif()
+
+# VC6's automatic precompiled headers (/YX) change the generated code, so VC6 builds use
+# them where the original project did. Every source gets its own PCH file: no clashes
+# between parallel compiles, and the same result whatever the build order. Covers the
+# sources of <target> and the interface sources of the targets it links.
+function(rts_target_vc6_auto_pch target)
+    if(NOT IS_VS6_BUILD)
+        return()
+    endif()
+    get_target_property(sources ${target} SOURCES)
+    get_target_property(links ${target} LINK_LIBRARIES)
+    foreach(link IN LISTS links)
+        if(TARGET ${link})
+            get_target_property(interface_sources ${link} INTERFACE_SOURCES)
+            if(interface_sources)
+                list(APPEND sources ${interface_sources})
+            endif()
+        endif()
+    endforeach()
+    get_target_property(binary_dir ${target} BINARY_DIR)
+    # VC6 does not create the directory of a /Fp file itself.
+    file(MAKE_DIRECTORY "${binary_dir}/CMakeFiles/${target}.dir/autopch")
+    foreach(file IN LISTS sources)
+        if(file MATCHES "\\.(c|cpp|cxx)$")
+            get_filename_component(name "${file}" NAME)
+            string(MD5 id "${file}")
+            string(SUBSTRING "${id}" 0 8 id)
+            set(pch "${binary_dir}/CMakeFiles/${target}.dir/autopch/${name}-${id}.pch")
+            set_property(SOURCE "${file}" TARGET_DIRECTORY ${target} APPEND PROPERTY
+                COMPILE_OPTIONS /YX "/Fp${pch}")
+        endif()
+    endforeach()
+endfunction()
+
+# VC6 code generation of a project that wrote browse information (/Fr): it changes how VC6
+# numbers its internal symbols, and so the order of some instructions. The .sbr files are
+# not used.
+function(rts_target_vc6_browse_info target)
+    if(NOT IS_VS6_BUILD)
+        return()
+    endif()
+    get_target_property(binary_dir ${target} BINARY_DIR)
+    set(dir "${binary_dir}/CMakeFiles/${target}.dir/sbr")
+    file(MAKE_DIRECTORY "${dir}")
+    target_compile_options(${target} PRIVATE "/Fr${dir}/")
+endfunction()
+
+# VC6 Debug and Internal builds: the compiles of each target share its PDB, which VC6 can
+# only write from one compile at a time, so each target gets a job pool of one. Targets
+# still build in parallel. Runs at the end of the top-level CMakeLists.txt, once all
+# targets exist.
+function(rts_vc6_configure_targets dir)
+    if(NOT IS_VS6_BUILD OR CMAKE_BUILD_TYPE STREQUAL "Release")
+        return()
+    endif()
+    get_property(targets DIRECTORY "${dir}" PROPERTY BUILDSYSTEM_TARGETS)
+    foreach(target IN LISTS targets)
+        get_target_property(type ${target} TYPE)
+        if(type MATCHES "^(STATIC_LIBRARY|OBJECT_LIBRARY|SHARED_LIBRARY|MODULE_LIBRARY|EXECUTABLE)$")
+            set_property(GLOBAL APPEND PROPERTY JOB_POOLS compile_${target}=1)
+            set_property(TARGET ${target} PROPERTY JOB_POOL_COMPILE compile_${target})
+        endif()
+    endforeach()
+    get_property(subdirs DIRECTORY "${dir}" PROPERTY SUBDIRECTORIES)
+    foreach(subdir IN LISTS subdirs)
+        rts_vc6_configure_targets("${subdir}")
+    endforeach()
+endfunction()
+
+cmake_language(DEFER DIRECTORY "${CMAKE_SOURCE_DIR}"
+    CALL rts_vc6_configure_targets "${CMAKE_SOURCE_DIR}")
