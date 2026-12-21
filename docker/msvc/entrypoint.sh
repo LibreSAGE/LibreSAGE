@@ -22,7 +22,7 @@ wineserver -p
 wine wineboot >/dev/null 2>&1
 # The PDB server for cl /Zi, started here: spawned by cl, it would inherit the output
 # pipe of the msvc-wine wrapper, which then never finishes.
-wine /build/tools/msvc/vc/tools/msvc/*/bin/Hostx64/x86/mspdbsrv.exe -start -spawn -shutdowntime -1 \
+wine /build/tools/msvc/vc/tools/msvc/*/bin/Hostx86/x86/mspdbsrv.exe -start -spawn -shutdowntime -1 \
   </dev/null >/dev/null 2>&1 &
 
 cd "$SRC"

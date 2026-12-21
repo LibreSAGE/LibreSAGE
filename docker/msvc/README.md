@@ -11,6 +11,7 @@ docker/msvc/build.sh msvc -- -k 0     # arguments after -- go to cmake --build
 The first `docker build` downloads about 4 GB and the image takes about 9 GB. `CMAKE_ARGS` passes extra configure arguments, for example `CMAKE_ARGS=-DRTS_BUILD_GENERALS=OFF`. As with VC6, `entrypoint.sh` clones the pinned dependencies with `deps/fetch-deps.sh --clone-only` and hands them to FetchContent.
 
 Unlike the VC6 image, CMake and Ninja are the native Linux programs. They call msvc-wine's wrapper scripts (`cl`, `link`, `rc`, ...), which run the Windows tools under Wine. A few things are needed for that:
+- The tools are the 32-bit ones (`Hostx86`). `#import` reads `BrowserEngine.dll`'s type library through Wine's `oleaut32`, which reports the vtable offsets for the pointer size of the reading process: the 64-bit `cl.exe` generated interfaces with a gap before every method.
 - `CMAKE_CROSSCOMPILING_EMULATOR=wine` runs the Windows programs the build itself uses (`shdpp.exe`, `nvasm`).
 - `lib.sh` archives through a response file. On a Linux host Ninja does not use one, and the command line of the engine libraries is longer than the 32K that Windows allows.
 - `mspdbsrv.exe`, which `cl /Zi` talks to, is started once before the build (and needs `winbind`). Started by `cl` itself, it inherits the output pipe of the wrapper script, which then never finishes.
@@ -33,4 +34,4 @@ EXE=build/msvc/GeneralsMD/Code/Run/RTS.exe RUNTIME=build/msvc/runtime \
   docker/vc6/replay-check.sh GeneralsMD <retail install> <replay dir>
 ```
 
-The game logic is not expected to stay in sync with the retail VC6 build yet: the floating-point code differs (SSE2 instead of x87, different math functions), and so does the iteration order of the hash maps.
+With the GeneralsReplays sets, every replay of both games goes out of sync at its first CRC (frame 110). The game logic is not expected to stay in sync with the retail VC6 build yet: the floating-point code differs (SSE2 instead of x87, different math functions), and so does the iteration order of the hash maps.
