@@ -101,3 +101,7 @@ generatedVersion.h
 *.ncb
 *.opt
 *.plg
+
+# The debug and profile libraries (not build output).
+!/Code/Libraries/Source/debug/
+!/Code/Libraries/Source/profile/

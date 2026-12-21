@@ -1,0 +1,32 @@
+# Browser dispatch COM interface; merged into the engine libraries like msdev did (Zero Hour), from EABrowserDispatch.dsp.
+add_library(z_eabrowserdispatch OBJECT)
+
+target_sources(z_eabrowserdispatch PRIVATE
+    BrowserDispatch.idl
+)
+
+target_compile_definitions(z_eabrowserdispatch PRIVATE
+    _LIB
+    _MBCS
+)
+
+target_link_libraries(z_eabrowserdispatch
+    PRIVATE
+        rts_config
+)
+
+# VC6 code generation as in the original project (automatic precompiled headers).
+rts_target_vc6_auto_pch(z_eabrowserdispatch)
+
+# MIDL generates the interface header and the GUIDs.
+set(midl_out ${CMAKE_CURRENT_BINARY_DIR}/include/EABrowserDispatch)
+add_custom_command(
+    OUTPUT ${midl_out}/BrowserDispatch.h ${midl_out}/BrowserDispatch_i.c ${midl_out}/BrowserDispatch.tlb
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${midl_out}
+    COMMAND midl /out ${midl_out} /tlb BrowserDispatch.tlb /h BrowserDispatch.h /iid BrowserDispatch_i.c
+            /mktyplib203 /win32 ${CMAKE_CURRENT_SOURCE_DIR}/BrowserDispatch.idl
+    MAIN_DEPENDENCY BrowserDispatch.idl
+    VERBATIM
+)
+target_sources(z_eabrowserdispatch PRIVATE ${midl_out}/BrowserDispatch_i.c ${midl_out}/BrowserDispatch.h)
+target_include_directories(z_eabrowserdispatch PUBLIC ${CMAKE_CURRENT_BINARY_DIR}/include)
