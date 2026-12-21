@@ -455,6 +455,22 @@ void RecorderClass::updatePlayback() {
 	}
 }
 
+// Number of replay CRCs compared against our own during this playback (-replayCheck).
+static UnsignedInt s_replayCheckCRCs = 0;
+
+void ReplayCheckExit(Int exitCode, const char *format, ...)
+{
+	char buffer[1024];
+	va_list args;
+	va_start(args, format);
+	_vsnprintf(buffer, sizeof(buffer) - 1, format, args);
+	va_end(args);
+	buffer[sizeof(buffer) - 1] = 0;
+	fprintf(stdout, "REPLAYCHECK: %s (%u CRCs compared)\n", buffer, s_replayCheckCRCs);
+	fflush(stdout);
+	ExitProcess(exitCode);
+}
+
 /**
  * Stop the currently running playback. This is probably due either to the user exiting out of the playback or
  * reaching the end of the playback file.
@@ -929,6 +945,7 @@ public:
 	void addCRC(UnsignedInt val);
 	UnsignedInt readCRC(void);
 
+	Int getQueueSize(void) const { return m_data.size(); }
 	UnsignedInt getLocalPlayer(void) { return m_localPlayer; }
 
 	void setSawCRCMismatch(void) { m_sawCRCMismatch = TRUE; }
@@ -1001,6 +1018,7 @@ void RecorderClass::handleCRCMessage(UnsignedInt newCRC, Int playerIndex, Bool f
 	if (samePlayer || (localPlayerIndex < 0))
 	{
 		UnsignedInt playbackCRC = m_crcInfo->readCRC();
+		++s_replayCheckCRCs;
 		//DEBUG_LOG(("RecorderClass::handleCRCMessage() - Comparing CRCs of %8.8X/%8.8X from %d\n", newCRC, playbackCRC, playerIndex));
 		if (TheGameLogic->getFrame() > 0 && newCRC != playbackCRC && !m_crcInfo->sawCRCMismatch())
 		{
@@ -1011,6 +1029,12 @@ void RecorderClass::handleCRCMessage(UnsignedInt newCRC, Int playerIndex, Bool f
 			// tail end of patch season, let's just disable the message, and hope the users believe the
 			// problem is fixed. -MDC 3/20/2003
 			//TheInGameUI->message("GUI:CRCMismatch");
+			if (TheGlobalData->m_replayCheck)
+			{
+				// our CRC was queued getQueueSize() + 1 frames ago
+				ReplayCheckExit(1, "MISMATCH at frame %d: replay CRC %8.8X, ours %8.8X",
+					TheGameLogic->getFrame() - m_crcInfo->getQueueSize() - 1, newCRC, playbackCRC);
+			}
 			DEBUG_CRASH(("Replay has gone out of sync!  All bets are off!\nOld:%8.8X New:%8.8X\nFrame:%d",
 				playbackCRC, newCRC, TheGameLogic->getFrame()));
 		}
@@ -1230,6 +1254,10 @@ void RecorderClass::readNextFrame() {
 	Int retcode = fread(&m_nextFrame, sizeof(m_nextFrame), 1, m_file);
 	if (retcode != 1) {
 		DEBUG_LOG(("RecorderClass::readNextFrame - fread failed on frame %d\n", TheGameLogic->getFrame()));
+		if (TheGlobalData->m_replayCheck)
+		{
+			ReplayCheckExit(0, "OK end of replay at frame %d", TheGameLogic->getFrame());
+		}
 		m_nextFrame = -1;
 		stopPlayback();
 	}

@@ -245,6 +245,13 @@ void GameLogic::closeWindows( void )
 // ------------------------------------------------------------------------------------------------
 void GameLogic::clearGameData( Bool showScoreScreen )
 {
+	// The match is over (the end-game timer of the victory scripts clears the game, where a
+	// normal game shows the score screen): the replay has been checked up to here.
+	if (TheGlobalData->m_replayCheck && isInGame())
+	{
+		ReplayCheckExit(0, "OK game over at frame %d", getFrame());
+	}
+
 	if( !isInGame() )
 	{
 		DEBUG_CRASH(("We tried to clear the game data when we weren't in a game"));

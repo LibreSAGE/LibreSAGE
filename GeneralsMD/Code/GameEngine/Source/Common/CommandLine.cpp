@@ -1055,6 +1055,25 @@ Int parseNoFPSLimit(char *args[], int num)
 	return 1;
 }
 
+//=============================================================================
+// -replayCheck <file.rep>: play back a replay (relative to the replay directory)
+// without user interaction, as fast as possible, and quit when it ends (exit code 0),
+// at the first CRC mismatch (exit code 1) or when it cannot be played (exit code 2).
+// Available in all build configurations, unlike -file.
+//=============================================================================
+Int parseReplayCheck(char *args[], int num)
+{
+	if (TheWritableGlobalData && num > 1)
+	{
+		TheWritableGlobalData->m_replayCheck = TRUE;
+		TheWritableGlobalData->m_initialFile = args[1];  // like -file, which only exists in debug builds
+		parseNoFPSLimit(args, num);
+		parseQuickStart(args, num);
+		TheWritableGlobalData->m_noDraw = 0xFFFFFFFF;	// only the first frame is drawn
+	}
+	return 2;
+}
+
 Int parseDumpAssetUsage(char *args[], int num)
 {
 	if (TheWritableGlobalData)
@@ -1145,6 +1164,7 @@ static CommandLineParam params[] =
 	{ "-mod", parseMod },
 	{ "-noshaders", parseNoShaders },
 	{ "-quickstart", parseQuickStart },
+	{ "-replayCheck", parseReplayCheck },
 
 #if (defined(_DEBUG) || defined(_INTERNAL))
 	{ "-noaudio", parseNoAudio },

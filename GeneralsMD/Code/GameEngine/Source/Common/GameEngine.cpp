@@ -712,7 +712,10 @@ void GameEngine::init( int argc, char *argv[] )
 	{
 		AsciiString fname = TheGlobalData->m_initialFile;
 		fname.toLower();
-		TheRecorder->playbackFile(fname);
+		if (!TheRecorder->playbackFile(fname) && TheGlobalData->m_replayCheck)
+		{
+			ReplayCheckExit(2, "ERROR cannot play back %s%s", TheRecorder->getReplayDir().str(), fname.str());
+		}
 	}
 }  // end init
 

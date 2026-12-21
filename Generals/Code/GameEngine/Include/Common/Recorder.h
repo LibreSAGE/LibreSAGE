@@ -53,6 +53,9 @@ enum RecorderModeType {
 
 class CRCInfo;
 
+/// -replayCheck: report the result on stdout and terminate the process with exitCode.
+void ReplayCheckExit(Int exitCode, const char *format, ...);
+
 class RecorderClass : public SubsystemInterface {
 public:
 	RecorderClass();																	///< Constructor.
