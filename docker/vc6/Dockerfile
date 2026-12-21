@@ -1,5 +1,6 @@
 # VC6 (Visual C++ 6.0 SP6) build environment running under Wine.
-# Builds the original EA RTS.dsw workspaces via "msdev.com /MAKE".
+# Builds the original EA RTS.dsw workspaces via "msdev.com /MAKE", or the CMake project
+# with the Windows builds of CMake and Ninja.
 FROM debian:12.10-slim
 
 ARG UID=1000
@@ -11,7 +12,7 @@ ARG MSVC600_COMMIT=001c4bafdcf2ef4b474d693acccd35a91e848f40
 # when the game itself runs (replay checks).
 RUN dpkg --add-architecture i386 \
     && apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates wget gpg git cabextract xvfb xauth \
+    && apt-get install -y --no-install-recommends ca-certificates wget gpg git cabextract unzip xvfb xauth \
     && mkdir -pm755 /etc/apt/keyrings \
     && wget -qO - https://dl.winehq.org/wine-builds/winehq.key | gpg --dearmor -o /etc/apt/keyrings/winehq-archive.key - \
     && wget -qNP /etc/apt/sources.list.d/ https://dl.winehq.org/wine-builds/debian/dists/bookworm/winehq-bookworm.sources \
@@ -30,6 +31,18 @@ RUN git init -q vs6 \
     && git -C vs6 fetch -q --depth 1 https://github.com/itsmattkc/MSVC600.git ${MSVC600_COMMIT} \
     && git -C vs6 checkout -q FETCH_HEAD \
     && rm -rf vs6/.git
+
+# CMake and Ninja for Windows, to drive VC6 from CMake.
+ARG CMAKE_VERSION=3.31.6
+ARG CMAKE_SHA256=d163cd3ab4959b0a53fa8988f2ddbd2e6c501658201e6a154386bad9dbe4f836
+ARG NINJA_VERSION=1.12.1
+ARG NINJA_SHA256=f550fec705b6d6ff58f2db3c374c2277a37691678d6aba463adcbb129108467a
+RUN wget -q -O cmake.zip "https://github.com/Kitware/CMake/releases/download/v${CMAKE_VERSION}/cmake-${CMAKE_VERSION}-windows-x86_64.zip" \
+    && echo "${CMAKE_SHA256}  cmake.zip" | sha256sum -c - \
+    && unzip -q cmake.zip && mv "cmake-${CMAKE_VERSION}-windows-x86_64" cmake && rm cmake.zip \
+    && wget -q -O ninja.zip "https://github.com/ninja-build/ninja/releases/download/v${NINJA_VERSION}/ninja-win.zip" \
+    && echo "${NINJA_SHA256}  ninja.zip" | sha256sum -c - \
+    && unzip -q ninja.zip ninja.exe && rm ninja.zip
 
 ENV WINEDEBUG=-all \
     WINEARCH=win64 \

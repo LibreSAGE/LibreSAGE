@@ -13,11 +13,37 @@ The arguments are the game (`GeneralsMD` or `Generals`) and the configuration (`
 
 `build.sh Generals Release -- bash` opens a shell inside the prepared environment.
 
-The build log is written to `build/vc6/<Game>-<Target>-<Config>.log`.
+The build log is written to `build/msdev/<Game>-<Target>-<Config>.log`.
+
+## CMake build
+
+The same image also builds the root `CMakeLists.txt` with VC6, through Windows CMake and Ninja under Wine:
+
+```sh
+docker/vc6/cmake-build.sh                  # preset vc6 (Release) -> build/vc6/GeneralsMD/Code/Run/RTS.exe
+docker/vc6/cmake-build.sh vc6-debug        # or vc6-internal
+docker/vc6/cmake-build.sh vc6 -- -k 0      # arguments after -- go to cmake --build
+```
+
+`CMAKE_ARGS` passes extra configure arguments, for example `CMAKE_ARGS=-DRTS_BUILD_GENERALS=OFF`. `cmake-entrypoint.sh` clones the pinned dependencies with `deps/fetch-deps.sh --clone-only` and hands them to CMake's FetchContent as `FETCHCONTENT_SOURCE_DIR_<NAME>`, so CMake itself needs no network. Unlike the msdev build, `INCLUDE`/`LIB` hold only VC6's own folders. Every other path comes from the CMake targets.
+
+The Release objects of both games match the msdev build's, compared section by section (without debug info and timestamps), with two kinds of exceptions:
+- **Libraries with a precompiled header** (GameEngine, debug, profile). They use CMake's `target_precompile_headers()`, which creates the PCH from a generated source and forces it into every file with `/FI`. msdev created it from the project's own source (`PreRTS.cpp`, `_pch.cpp`). This changes VC6's output for some files.
+- **Objects that VC6 does not build reproducibly** across build environments:
+  - `GhostObject.cpp` initializes a `Bool` from `0.0f`, and VC6 stores a byte of uninitialized compiler memory there.
+  - In `HeightMap.cpp`, `w3dexclusionlist.cpp`, and in Generals also `W3DAssetManager.cpp` and `W3DModelDraw.cpp`, the optimizer lays out an epilogue, exception-handling sections or stack slots differently.
+
+To get this parity, the CMake build replicates several msdev behaviours:
+- `/YX` automatic precompiled headers change VC6's code generation. `rts_target_vc6_auto_pch()` gives each source its own automatic PCH.
+- Browse information (`/Fr`, used by the Generals projects) changes it too, through VC6's internal symbol numbering. `rts_target_vc6_browse_info()` turns it on where the project had it.
+- msdev merged dependent static libraries into the engine libraries. CMake does this with `OBJECT` libraries. In Generals, Compression is not a dependency of the engine libraries, so it remains a library of its own.
+- msdev passed every library to the linker twice, first by name and then by path. The game relies on this: WWLib's `_purecall` must win over the CRT's. `GeneralsMD/Code/Main/CMakeLists.txt` keeps that order.
+- VC6's linker runs out of memory with debug information from every library. VC6 Release builds therefore keep `/Z7` debug information only in executables. This does not change the code.
 
 ## Image
 
 - Debian 12 with winehq-stable, Xvfb and cabextract.
+- Windows CMake and ninja-win, checked against SHA-256 hashes, for the CMake build.
 - VC6 SP6 (cl 12.00.8804) from [itsmattkc/MSVC600](https://github.com/itsmattkc/MSVC600), pinned by commit.
 - The MFC 4.2 runtime that `msdev.exe` needs, taken from Microsoft's VC6 redistributable and checked against a SHA-256 hash. The redistributable's `msvcrt.dll` is kept aside for the replay check.
 - 32-bit Mesa (llvmpipe), so that the game itself can run under Wine for the replay check.
@@ -26,7 +52,7 @@ The repository is bind-mounted at `/build/cnc`, and these scripts run from the m
 
 ## Dependencies
 
-`entrypoint.sh` runs `deps/fetch-deps.sh` and then points `INCLUDE`/`LIB` at the replacement SDKs, as EA's VC6 IDE did through its global directory settings. It also builds the stub libraries and tools that the projects link against or run (`mss32`, `binkw32`, `Dbghelp.lib` and `nvasm.exe`) into `build/vc6/stubs/`. [`deps/README.md`](../../deps/README.md) lists what replaces each missing SDK.
+`entrypoint.sh` runs `deps/fetch-deps.sh` and then points `INCLUDE`/`LIB` at the replacement SDKs, as EA's VC6 IDE did through its global directory settings. It also builds the stub libraries and tools that the projects link against or run (`mss32`, `binkw32`, `Dbghelp.lib` and `nvasm.exe`) into `build/msdev/stubs/`. [`deps/README.md`](../../deps/README.md) lists what replaces each missing SDK.
 
 ## Wine quirks
 
@@ -36,7 +62,7 @@ The repository is bind-mounted at `/build/cnc`, and these scripts run from the m
 
 ## Replay check
 
-`replay-check.sh` plays replays back with the built Release `RTS.exe` against a retail installation and checks that the game state stays in sync with the recording, CRC by CRC:
+`replay-check.sh` plays replays back with the built Release `RTS.exe` (`EXE=build/vc6/GeneralsMD/Code/Run/RTS.exe` selects the CMake build) against a retail installation and checks that the game state stays in sync with the recording, CRC by CRC:
 
 ```sh
 docker/vc6/replay-check.sh GeneralsMD "<Zero Hour install>" <replays>/GeneralsZH/1.04/Replays

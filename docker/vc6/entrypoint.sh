@@ -18,7 +18,7 @@ MSDEV_ARGS=${MSDEV_ARGS:-}
 SRC=/build/cnc
 DEPSRC="$SRC/deps"
 DEPS="$SRC/build/deps"
-STUBS="$SRC/build/vc6/stubs"
+STUBS="$SRC/build/msdev/stubs"
 CODE="$SRC/$GAME/Code"
 
 win() { echo "Z:${1//\//\\}"; }   # /a/b -> Z:\a\b
@@ -99,8 +99,8 @@ if [ $# -gt 0 ]; then
 fi
 
 # --- build ------------------------------------------------------------------------
-mkdir -p "$SRC/build/vc6"
-LOG="$SRC/build/vc6/$GAME-$TARGET-$CONFIG.log"
+mkdir -p "$SRC/build/msdev"
+LOG="$SRC/build/msdev/$GAME-$TARGET-$CONFIG.log"
 rm -f "$LOG"
 echo "entrypoint: msdev RTS.dsw /MAKE \"$TARGET - Win32 $CONFIG\" $MSDEV_ARGS"
 cd "$CODE"

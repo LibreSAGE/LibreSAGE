@@ -32,7 +32,7 @@ fi
 RUNDIR=/build/tmp/game
 rm -rf "$RUNDIR" && mkdir -p "$RUNDIR"
 for f in "$GAMEDATA"/*; do ln -s "$f" "$RUNDIR/"; done
-cp "$SRC/$GAME/Run/RTS.exe" "$RUNDIR/RTS.exe"
+cp "$SRC/${EXE:-$GAME/Run/RTS.exe}" "$RUNDIR/RTS.exe"
 
 # --- C runtime: Microsoft's msvcrt.dll instead of Wine's -------------------------------
 # Wine's msvcrt computes acos/asin/pow/fmod slightly differently from Microsoft's, and the
