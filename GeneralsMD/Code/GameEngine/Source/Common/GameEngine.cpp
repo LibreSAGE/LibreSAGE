@@ -649,7 +649,10 @@ void GameEngine::init( int argc, char *argv[] )
 			}
 			else if (fname.endsWithNoCase(".rep"))
 			{
-				TheRecorder->playbackFile(fname);
+				// Like a .map: no shell map and no intro movie (the logic would run the replay's
+				// frames before the game is set up). Playback starts at the end of init(), see below.
+				TheWritableGlobalData->m_shellMapOn = FALSE;
+				TheWritableGlobalData->m_playIntro = FALSE;
 			}
 		}
 
@@ -701,6 +704,16 @@ void GameEngine::init( int argc, char *argv[] )
 
 	TheSubsystemList->resetAll();
 	HideControlBar();
+
+	// Play back a replay given on the command line. This must come after resetAll():
+	// it resets TheRecorder, which would leave playback mode and record a new game
+	// from the replay's MSG_NEW_GAME instead of playing the replay.
+	if (TheGlobalData->m_initialFile.endsWithNoCase(".rep"))
+	{
+		AsciiString fname = TheGlobalData->m_initialFile;
+		fname.toLower();
+		TheRecorder->playbackFile(fname);
+	}
 }  // end init
 
 /** -----------------------------------------------------------------------------------------------
