@@ -927,11 +927,10 @@ AsciiString RecorderClass::getCurrentReplayFilename( void )
 class CRCInfo
 {
 public:
-	CRCInfo();
+	CRCInfo(UnsignedInt localPlayer, Bool isMultiplayer);
 	void addCRC(UnsignedInt val);
 	UnsignedInt readCRC(void);
 
-	void setLocalPlayer(UnsignedInt index) { m_localPlayer = index; }
 	UnsignedInt getLocalPlayer(void) { return m_localPlayer; }
 
 	void setSawCRCMismatch(void) { m_sawCRCMismatch = TRUE; }
@@ -945,20 +944,27 @@ protected:
 	UnsignedInt m_localPlayer;
 };
 
-CRCInfo::CRCInfo()
+// During playback our own CRCs (computed from the game state) are queued here, and compared
+// with the CRC messages read from the replay, which arrive a few frames later: in a network
+// game a CRC message is received some frames after it was sent, and the replay records it
+// on the frame it was received.
+CRCInfo::CRCInfo(UnsignedInt localPlayer, Bool isMultiplayer)
 {
-	m_localPlayer = ~0;
-	m_skippedOne = FALSE;
+	m_localPlayer = localPlayer;
+	m_skippedOne = !isMultiplayer;
 	m_sawCRCMismatch = FALSE;
 }
 
 void CRCInfo::addCRC(UnsignedInt val)
 {
-	//if (!m_skippedOne)
-	//{
-	//	m_skippedOne = TRUE;
-	//	return;
-	//}
+	// In a network game the first CRC message never makes it into the replay (the network is
+	// not set up yet on frame 0), so drop our first CRC too, or every comparison is off by one.
+	// Based on the fix by helmutbuhler in TheSuperHackers/GeneralsGameCode (#545, #594).
+	if (!m_skippedOne)
+	{
+		m_skippedOne = TRUE;
+		return;
+	}
 
 	m_data.push_back(val);
 	//DEBUG_LOG(("CRCInfo::addCRC() - crc %8.8X pushes list to %d entries (full=%d)\n", val, m_data.size(), !m_data.empty()));
@@ -1124,8 +1130,10 @@ Bool RecorderClass::playbackFile(AsciiString filename)
 	}
 #endif
 
-	m_crcInfo = NEW CRCInfo;
-	m_crcInfo->setLocalPlayer(header.localPlayerIndex);
+	// A slot with an IP address means the replay was recorded in a network game.
+	GameSlot *localSlot = (header.localPlayerIndex >= 0) ? m_gameInfo.getSlot(header.localPlayerIndex) : NULL;
+	Bool isMultiplayer = localSlot && localSlot->getIP() != 0;
+	m_crcInfo = NEW CRCInfo(header.localPlayerIndex, isMultiplayer);
 	REPLAY_CRC_INTERVAL = m_gameInfo.getCRCInterval();
 	DEBUG_LOG(("Player index is %d, replay CRC interval is %d\n", m_crcInfo->getLocalPlayer(), REPLAY_CRC_INTERVAL));
 
