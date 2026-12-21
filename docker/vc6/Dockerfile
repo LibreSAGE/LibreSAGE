@@ -7,6 +7,8 @@ ARG GID=1000
 # Portable VC6 SP6 install (https://github.com/itsmattkc/MSVC600), pinned by commit.
 ARG MSVC600_COMMIT=001c4bafdcf2ef4b474d693acccd35a91e848f40
 
+# winehq-stable plus software OpenGL (Mesa llvmpipe), which Wine's Direct3D 8 needs
+# when the game itself runs (replay checks).
 RUN dpkg --add-architecture i386 \
     && apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates wget gpg git cabextract xvfb xauth \
@@ -15,6 +17,7 @@ RUN dpkg --add-architecture i386 \
     && wget -qNP /etc/apt/sources.list.d/ https://dl.winehq.org/wine-builds/debian/dists/bookworm/winehq-bookworm.sources \
     && apt-get update \
     && apt-get install -y --no-install-recommends winehq-stable \
+       libgl1:i386 libglx-mesa0:i386 libgl1-mesa-dri:i386 \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 RUN groupadd -o -g ${GID} build && useradd -o -m -u ${UID} -g ${GID} build \
@@ -40,6 +43,8 @@ RUN mkdir -p /build/tmp/home && wineboot --init && wineserver -w
 
 # The VC6 IDE (msdev.exe) needs the MFC 4.2 runtime, which the portable VC6 package
 # lacks. Take it from Microsoft's VC6 redistributable (same file/hash as winetricks).
+# Its msvcrt.dll is kept aside for replay checks (replay-run.sh): Wine's own msvcrt math
+# (acos/asin/pow/fmod) differs in the last bits and makes replays go out of sync.
 ARG VC6REDIST_URL=https://download.microsoft.com/download/vc60pro/Update/2/W9XNT4/EN-US/VC6RedistSetup_deu.exe
 ARG VC6REDIST_SHA256=c2eb91d9c4448d50e46a32fecbcc3b418706d002beab9b5f4981de552098cee7
 RUN mkdir /build/tmp/redist && cd /build/tmp/redist \
@@ -47,6 +52,7 @@ RUN mkdir /build/tmp/redist && cd /build/tmp/redist \
     && echo "${VC6REDIST_SHA256}  redist.exe" | sha256sum -c - \
     && cabextract -q redist.exe && cabextract -q -d dlls vcredist.exe \
     && cp dlls/mfc42.dll dlls/mfc42u.dll dlls/msvcirt.dll "${WINEPREFIX}/drive_c/windows/syswow64/" \
+    && mkdir -p /build/tools/vc6redist && cp dlls/msvcrt.dll /build/tools/vc6redist/ \
     && cd / && rm -rf /build/tmp/redist
 
 ENV VS="Z:\\build\\tools\\vs6"
