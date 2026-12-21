@@ -1,0 +1,10 @@
+# Third-party replacements, pinned by commit. Read by fetch-deps.sh (msdev build)
+# and cmake/deps.cmake (CMake build).
+# name          repository                                            commit
+min-dx8-sdk     https://github.com/TheSuperHackers/min-dx8-sdk.git    7bddff8c01f5fb931c3cb73d4aa8e66d303d97bc
+stlport-4.5.3   https://github.com/TheSuperHackers/stlport-4.5.3.git  501824065f5b1eab77ca7f53ed3a227acf965eb1
+zlib-1.1.4      https://github.com/TheSuperHackers/zlib-1.1.4.git     ac753eee3990a2f592bd4807ff0b30ff572c2104
+lzhl-1.0        https://github.com/TheSuperHackers/lzhl-1.0.git       dfd96e2ca64adaddb35dd4ebadd6add7d5586783
+GamespySDK      https://github.com/TheSuperHackers/GamespySDK.git     b1b77d8f1f30d289b4b4910d305a377f706a0bf7
+miles-sdk-stub  https://github.com/TheSuperHackers/miles-sdk-stub.git 6e32700d7ba4b4713a03bf1f5ffc3b0ac8d17264
+bink-sdk-stub   https://github.com/TheSuperHackers/bink-sdk-stub.git  f661603abeb4edace21a8a89ddd23587b76f0fc6

@@ -3,7 +3,8 @@
 # from TheSuperHackers' replacement repositories, pinned by commit, and places them
 # where the original VC6 project files (*.dsp) expect them.
 #
-# Usage: fetch-deps.sh <repo-root>
+# Usage: fetch-deps.sh <repo-root> [--clone-only]
+#   --clone-only  only the clones in build/deps (what the CMake build uses)
 #
 # Layout produced:
 #   build/deps/<name>                                        pristine clones (shared by both games)
@@ -18,17 +19,6 @@ DEPS="$ROOT/build/deps"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 mkdir -p "$DEPS"
 
-# name  repository  commit
-PINS=(
-  "min-dx8-sdk    https://github.com/TheSuperHackers/min-dx8-sdk.git    7bddff8c01f5fb931c3cb73d4aa8e66d303d97bc"
-  "stlport-4.5.3  https://github.com/TheSuperHackers/stlport-4.5.3.git  501824065f5b1eab77ca7f53ed3a227acf965eb1"
-  "zlib-1.1.4     https://github.com/TheSuperHackers/zlib-1.1.4.git     ac753eee3990a2f592bd4807ff0b30ff572c2104"
-  "lzhl-1.0       https://github.com/TheSuperHackers/lzhl-1.0.git       dfd96e2ca64adaddb35dd4ebadd6add7d5586783"
-  "GamespySDK     https://github.com/TheSuperHackers/GamespySDK.git     b1b77d8f1f30d289b4b4910d305a377f706a0bf7"
-  "miles-sdk-stub https://github.com/TheSuperHackers/miles-sdk-stub.git 6e32700d7ba4b4713a03bf1f5ffc3b0ac8d17264"
-  "bink-sdk-stub  https://github.com/TheSuperHackers/bink-sdk-stub.git  f661603abeb4edace21a8a89ddd23587b76f0fc6"
-)
-
 fetch() {
   local name=$1 url=$2 sha=$3 dir="$DEPS/$1"
   if [ "$(git -C "$dir" rev-parse HEAD 2>/dev/null)" = "$sha" ]; then
@@ -41,10 +31,15 @@ fetch() {
   git -C "$dir" -c advice.detachedHead=false checkout -q FETCH_HEAD
 }
 
-for pin in "${PINS[@]}"; do
-  # shellcheck disable=SC2086
-  fetch $pin
-done
+# Pins (name, repository, commit) are shared with the CMake build.
+while read -r name url sha; do
+  case "$name" in ''|'#'*) continue ;; esac
+  fetch "$name" "$url" "$sha"
+done < "$HERE/pins.txt"
+
+if [ "${2:-}" = "--clone-only" ]; then
+  exit 0
+fi
 
 # Copy the files of $1 (without .git) into $2.
 sync_dir() {
@@ -85,11 +80,7 @@ done
 
 # Generals' RTS.RC embeds Install_Final.bmp (the splash screen), which was not released.
 # WinMain.cpp loads the splash from the install directory at run time, never from the
-# resource, so a 1x1 placeholder is enough for rc.exe.
-SPLASH="$ROOT/Generals/Code/Main/Install_Final.bmp"
-if [ ! -f "$SPLASH" ]; then
-  # BITMAPFILEHEADER + BITMAPINFOHEADER, 1x1 24bpp, one black pixel (row padded to 4 bytes)
-  printf 'BM\x3a\0\0\0\0\0\0\0\x36\0\0\0\x28\0\0\0\x01\0\0\0\x01\0\0\0\x01\0\x18\0\0\0\0\0\x04\0\0\0\x13\x0b\0\0\x13\x0b\0\0\0\0\0\0\0\0\0\0\0\0\0\0' > "$SPLASH"
-fi
+# resource, so a 1x1 placeholder (splash/Install_Final.bmp) is enough for rc.exe.
+cp -n "$HERE/splash/Install_Final.bmp" "$ROOT/Generals/Code/Main/"
 
 echo "fetch-deps: done"
