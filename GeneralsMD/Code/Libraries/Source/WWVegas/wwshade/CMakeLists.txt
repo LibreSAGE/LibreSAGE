@@ -110,7 +110,7 @@ foreach(shader IN LISTS shaders)
     add_custom_command(
         OUTPUT ${shader}_code.h
         COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CMAKE_CURRENT_SOURCE_DIR}/${shader} ${shader}
-        COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/shdpp.exe ${shader}
+        COMMAND ${CMAKE_CROSSCOMPILING_EMULATOR} ${CMAKE_CURRENT_SOURCE_DIR}/shdpp.exe ${shader}
         MAIN_DEPENDENCY ${shader}
         VERBATIM
     )

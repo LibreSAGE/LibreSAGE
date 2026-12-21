@@ -45,7 +45,7 @@ target_link_libraries(z_rts PRIVATE
     z_gameengine z_gameenginedevice z_wwmath z_ww3d2 z_wwdebug z_wwlib z_wwutil z_wwsaveload
     gamespy_http gamespy_patching z_wwdownload gamespy_peer gamespy_presence gamespy_stats
     benchmark_lib z_wwshade
-    d3d8lib rts_safedisc
+    d3d8lib rts_safedisc afxres
 )
 
 # msdev also named profile.lib and debug.lib, which add nothing to the executable; the

@@ -24,11 +24,41 @@
             "displayName": "VC6, Internal",
             "inherits": "vc6",
             "cacheVariables": { "CMAKE_BUILD_TYPE": "Internal" }
+        },
+        {
+            "name": "msvc",
+            "displayName": "MSVC x86, Release",
+            "description": "Visual Studio 2026, 32-bit (docker/msvc/build.sh).",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "CMAKE_SYSTEM_NAME": "Windows",
+                "CMAKE_SYSTEM_PROCESSOR": "x86",
+                "CMAKE_C_COMPILER": "cl",
+                "CMAKE_CXX_COMPILER": "cl"
+            }
+        },
+        {
+            "name": "msvc-debug",
+            "displayName": "MSVC x86, Debug",
+            "inherits": "msvc",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+        },
+        {
+            "name": "msvc-internal",
+            "displayName": "MSVC x86, Internal",
+            "inherits": "msvc",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Internal" }
         }
     ],
     "buildPresets": [
         { "name": "vc6", "configurePreset": "vc6" },
         { "name": "vc6-debug", "configurePreset": "vc6-debug" },
-        { "name": "vc6-internal", "configurePreset": "vc6-internal" }
+        { "name": "vc6-internal", "configurePreset": "vc6-internal" },
+        { "name": "msvc", "configurePreset": "msvc" },
+        { "name": "msvc-debug", "configurePreset": "msvc-debug" },
+        { "name": "msvc-internal", "configurePreset": "msvc-internal" }
     ]
 }

@@ -17,4 +17,5 @@ These are replacements for the third-party code EA could not release (see the ro
 | NVASM shader assembler          | `nvasm/nvasm.c`: D3DX8 assembler plus a small `#define`/`#ifdef` preprocessor                                                         |
 | SafeDisc `CdaPfn.h`             | `safedisc/` (`Common/SafeDisc/CdaPfn.h`, `SafeDisk/CdaPfn.h`): the markers expand to nothing                                          |
 | Platform SDK `dbghelp.h`/`.lib` | `dbghelp/dbghelp.h` (wraps VC6's `imagehlp.h`); `Dbghelp.lib` generated from VC6's `imagehlp.lib` by `docker/vc6/entrypoint.sh`       |
+| MFC `afxres.h` (msvc-wine)      | `afxres/afxres.h`: includes the Windows SDK's `winres.h`; only the modern MSVC build uses it                                       |
 | Generals' `Install_Final.bmp`   | `splash/Install_Final.bmp`, a 1×1 placeholder (the game loads the real one from the install folder)                                   |

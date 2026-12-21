@@ -35,6 +35,19 @@ if(MSVC)
     unset(exceptions_flag)
 endif()
 
+# Language standard of the modern compilers (VC6 knows only its own dialect).
+# MSVC gets the switch directly instead of through cxx_std_20, as /permissive has to come
+# after it (CMake adds the standard switch last):
+#   /Zc:char8_t-   u8"..." literals stay arrays of char, as before C++20
+#   /permissive    the C++20 switch implies strict conformance (/permissive-), which much
+#                  of the old code does not meet yet
+if(MSVC AND NOT IS_VS6_BUILD)
+    target_compile_options(rts_config INTERFACE
+        $<$<COMPILE_LANGUAGE:CXX>:/std:c++20 /Zc:char8_t- /permissive>)
+elseif(NOT IS_VS6_BUILD)
+    target_compile_features(rts_config INTERFACE cxx_std_20)
+endif()
+
 # The C runtime DLL (/MD, /MDd), as in the original projects.
 # RTS_VC6_BLENDED targets get no runtime flag, which is VC6's single-threaded /ML.
 set(CMAKE_MSVC_RUNTIME_LIBRARY

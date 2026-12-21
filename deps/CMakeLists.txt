@@ -122,6 +122,14 @@ add_library(benchmark_lib STATIC)
 target_link_libraries(benchmark_lib PUBLIC benchmark)
 set_target_properties(benchmark_lib PROPERTIES OUTPUT_NAME Benchmark OUTPUT_NAME_DEBUG BenchmarkD)
 
+# --- afxres.h ------------------------------------------------------------------------------
+# MFC's resource header, which the resource scripts include. VC6 has it; the msvc-wine
+# toolset comes without MFC and gets the stand-in in afxres/.
+add_library(afxres INTERFACE)
+if(NOT IS_VS6_BUILD)
+    target_include_directories(afxres INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/afxres")
+endif()
+
 # --- SafeDisc -----------------------------------------------------------------------------
 # CdaPfn.h: the SafeDisc markers expand to nothing.
 add_library(rts_safedisc INTERFACE)
