@@ -1,0 +1,56 @@
+# Visual Studio 2026 (MSVC, 32-bit x86 target) build environment running under Wine.
+# The Build Tools are downloaded from Microsoft by msvc-wine; their license does not allow
+# redistribution, so this image is built locally only.
+FROM debian:12.10-slim
+
+ARG UID=1000
+ARG GID=1000
+# msvc-wine (https://github.com/mstorsjo/msvc-wine), pinned by commit.
+ARG MSVC_WINE_COMMIT=38ecd7f1e1d8a0d247e68e1c35499ae089b4fe02
+# Visual Studio 2026 toolset and Windows SDK.
+ARG MSVC_VERSION=14.52
+ARG SDK_VERSION=10.0.26100
+
+RUN dpkg --add-architecture i386 \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates wget gpg git python3 msitools \
+       cmake ninja-build \
+    && mkdir -pm755 /etc/apt/keyrings \
+    && wget -qO - https://dl.winehq.org/wine-builds/winehq.key | gpg --dearmor -o /etc/apt/keyrings/winehq-archive.key - \
+    && wget -qNP /etc/apt/sources.list.d/ https://dl.winehq.org/wine-builds/debian/dists/bookworm/winehq-bookworm.sources \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends winehq-stable \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+RUN groupadd -o -g ${GID} build && useradd -o -m -u ${UID} -g ${GID} build \
+    && mkdir -p /build/tools /build/tmp/home /build/cnc && chown -R ${UID}:${GID} /build
+
+USER build
+ENV WINEDEBUG=-all \
+    WINEARCH=win64 \
+    WINEPREFIX=/build/prefix64 \
+    HOME=/build/tmp/home
+
+RUN wineboot --init && wineserver -w
+
+# Download the x86 toolset and the SDK, then let msvc-wine add its wrapper scripts
+# (bin/x86/cl, link, rc, mt, ...) that run the tools under Wine.
+WORKDIR /build/tools
+RUN git init -q msvc-wine \
+    && git -C msvc-wine fetch -q --depth 1 https://github.com/mstorsjo/msvc-wine.git ${MSVC_WINE_COMMIT} \
+    && git -C msvc-wine checkout -q FETCH_HEAD \
+    && PYTHONUNBUFFERED=1 python3 msvc-wine/vsdownload.py --accept-license --dest /build/tools/msvc \
+       --msvc-version ${MSVC_VERSION} --sdk-version ${SDK_VERSION} --architecture x86 --with-asan no \
+    && msvc-wine/install.sh /build/tools/msvc \
+    && rm -rf msvc-wine
+
+# cl.exe /Zi talks to mspdbsrv.exe, which needs winbind under Wine; without it the build
+# fails or hangs now and then.
+USER root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends winbind \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+USER build
+
+ENV PATH=/build/tools/msvc/bin/x86:$PATH
+WORKDIR /build/cnc

@@ -1,0 +1,36 @@
+# Visual Studio 2026 Docker build
+
+This builds the root `CMakeLists.txt` with the current Microsoft compiler (MSVC 14.52 from Visual Studio 2026, 32-bit x86 target) under Wine. The toolset comes from Microsoft's servers through [msvc-wine](https://github.com/mstorsjo/msvc-wine), pinned by commit. Its license does not allow redistribution, so the image is only built locally.
+
+```sh
+docker/msvc/build.sh                  # preset msvc (Release) -> build/msvc/GeneralsMD/Code/Run/RTS.exe
+docker/msvc/build.sh msvc-debug       # or msvc-internal
+docker/msvc/build.sh msvc -- -k 0     # arguments after -- go to cmake --build
+```
+
+The first `docker build` downloads about 4 GB and the image takes about 9 GB. `CMAKE_ARGS` passes extra configure arguments, for example `CMAKE_ARGS=-DRTS_BUILD_GENERALS=OFF`. As with VC6, `entrypoint.sh` clones the pinned dependencies with `deps/fetch-deps.sh --clone-only` and hands them to FetchContent.
+
+Unlike the VC6 image, CMake and Ninja are the native Linux programs. They call msvc-wine's wrapper scripts (`cl`, `link`, `rc`, ...), which run the Windows tools under Wine. A few things are needed for that:
+- `CMAKE_CROSSCOMPILING_EMULATOR=wine` runs the Windows programs the build itself uses (`shdpp.exe`, `nvasm`).
+- `lib.sh` archives through a response file. On a Linux host Ninja does not use one, and the command line of the engine libraries is longer than the 32K that Windows allows.
+- `mspdbsrv.exe`, which `cl /Zi` talks to, is started once before the build (and needs `winbind`). Started by `cl` itself, it inherits the output pipe of the wrapper script, which then never finishes.
+- `entrypoint.sh` copies Microsoft's runtime DLLs (`vcruntime140.dll`, `msvcp140.dll`, `ucrtbase.dll`) to `build/<preset>/runtime/` for running the game.
+
+## Compiler settings
+
+The language is C++20 with MSVC's own standard library, instead of STLport:
+- `/Zc:char8_t-` keeps `u8"..."` literals arrays of `char`.
+- `/permissive` keeps the non-conforming code the game still has accepted. The C++20 switch would otherwise imply `/permissive-`.
+
+STLport's `std::hash_map` becomes a thin class over `std::unordered_map` (`STLTypedefs.h`). Unlike the standard one, STLport's `hash<const char*>` hashes the characters, so `rts::hash<const char*>` does that too.
+
+## Replay check
+
+`docker/vc6/replay-check.sh` also plays replays with these builds. `RUNTIME` gives it the runtime DLLs, which are then used instead of Wine's own:
+
+```sh
+EXE=build/msvc/GeneralsMD/Code/Run/RTS.exe RUNTIME=build/msvc/runtime \
+  docker/vc6/replay-check.sh GeneralsMD <retail install> <replay dir>
+```
+
+The game logic is not expected to stay in sync with the retail VC6 build yet: the floating-point code differs (SSE2 instead of x87, different math functions), and so does the iteration order of the hash maps.
