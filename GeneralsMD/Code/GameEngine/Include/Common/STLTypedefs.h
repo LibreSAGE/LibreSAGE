@@ -70,7 +70,23 @@ enum DrawableID;
 
 #include <algorithm>
 #include <bitset>
+#ifdef _STLPORT_VERSION
 #include <hash_map>
+#else
+#include <unordered_map>
+namespace std
+{
+	// STLport's hash_map, as the standard library calls it
+	template <class Key, class T, class Hash = hash<Key>, class Equal = equal_to<Key>,
+		class Alloc = allocator<pair<const Key, T> > >
+	class hash_map : public unordered_map<Key, T, Hash, Equal, Alloc>
+	{
+	public:
+		using unordered_map<Key, T, Hash, Equal, Alloc>::unordered_map;
+		void resize(typename hash_map::size_type n) { this->rehash(n); }
+	};
+}
+#endif
 #include <list>
 #include <map>
 #include <queue>
@@ -188,11 +204,29 @@ namespace rts
 		}
 	};
 
+	// Hashes the characters of a string, as STLport's hash<const char*> does (the
+	// standard library's hashes the pointer).
+	template<> struct hash<const char*>
+	{
+		size_t operator()(const char* s) const
+		{
+#ifdef _STLPORT_VERSION
+			std::hash<const char *> tmp;
+			return tmp(s);
+#else
+			unsigned long h = 0;
+			for ( ; *s; ++s)
+				h = 5*h + *s;
+			return size_t(h);
+#endif
+		}
+	};
+
 	template<> struct hash<AsciiString>
 	{
 		size_t operator()(AsciiString ast) const
 		{ 
-			std::hash<const char *> tmp;
+			rts::hash<const char *> tmp;
 			return tmp((const char *) ast.str());
 		}
 	};

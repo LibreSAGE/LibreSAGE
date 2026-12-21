@@ -73,7 +73,7 @@ public:
 	bool		IsCameraShaking(void);
 	void		Update_Camera_Shaker(Vector3 camera_position, Vector3 * shaker_angles);
 
-protected:
+public:	// for DEFINE_AUTO_POOL
 
 	/**
 	** CameraShakerClass 
@@ -101,6 +101,8 @@ protected:
 		Vector3				Omega;
 		Vector3				Phi;
 	};
+
+protected:
 
 	MultiListClass<CameraShakerClass>	CameraShakerList;
 

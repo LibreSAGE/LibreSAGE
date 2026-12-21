@@ -647,7 +647,8 @@ void MeshMatDescClass::Post_Load_Process(bool lighting_enabled,MeshModelClass * 
 	** Pre-multiply the vertex color arrays.
 	*/
 	bool set_lighting_to_false=true;
-	for (int pass=0; pass<PassCount; pass++) {
+	int pass;
+	for (pass=0; pass<PassCount; pass++) {
 
 		/*
 		** If this pass doesn't have a vertex material, create one
@@ -958,7 +959,8 @@ bool MeshMatDescClass::Do_Mappers_Need_Normals(void)
 {
 	if (DX8Wrapper::Is_Initted() && DX8Wrapper::Get_Current_Caps()->Support_NPatches() && WW3D::Get_NPatches_Level()>1) return true;
 
-	for (int pass=0; pass<PassCount; pass++) {
+	int pass;
+	for (pass=0; pass<PassCount; pass++) {
 		/*
 		** Check the materials on this pass to see if any have mappers which require normals
 		*/

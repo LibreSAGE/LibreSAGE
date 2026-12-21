@@ -91,8 +91,12 @@
 	// additional overloads for 'placement new'
 	//inline void* __cdecl operator new							(size_t s, void *p) { return p; }
 	//inline void __cdecl operator delete						(void *, void *p)		{ }
+#if defined(_MSC_VER) && _MSC_VER < 1300 // <new> has them since VC7
 	inline void* __cdecl operator new[]						(size_t s, void *p) { return p; }
 	inline void __cdecl operator delete[]					(void *, void *p)		{ }
+#else
+#include <new>
+#endif
 
 #endif
 

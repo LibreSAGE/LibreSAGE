@@ -158,7 +158,11 @@ void DebugExceptionhandler::LogFPURegisters(Debug &dbg, struct _EXCEPTION_POINTE
       << " ErrSel:  "    << Debug::Width(8) << flt.ErrorSelector << "\n"
       << "DataOfs:     " << Debug::Width(8) << flt.DataOffset
       << " DataSel: "    << Debug::Width(8) << flt.DataSelector << "\n"
+#if defined(_MSC_VER) && _MSC_VER < 1300
       << "Cr0NpxState: " << Debug::Width(8) << flt.Cr0NpxState << "\n";
+#else
+      << "Cr0NpxState: " << Debug::Width(8) << flt.Spare0 << "\n"; // renamed in newer SDKs
+#endif
 
   for (unsigned k=0;k<SIZE_OF_80387_REGISTERS/10;++k)
   {

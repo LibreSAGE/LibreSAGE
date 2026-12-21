@@ -325,7 +325,7 @@ LRESULT CALLBACK WndProc( HWND hWnd, UINT message,
 #endif
 
 #ifdef	DEBUG_WINDOWS_MESSAGES
-		static msgCount=0;
+		static int msgCount=0;
 		char testString[256];
 		sprintf(testString,"\n%d: %s (%X,%X)", msgCount++,messageToString(message), wParam, lParam); 
 		OutputDebugString(testString);

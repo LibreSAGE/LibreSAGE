@@ -548,7 +548,7 @@ void W3DShroud::render(CameraClass *cam)
 
 #ifdef LOAD_DUMMY_SHROUD
 	
-	static doInit=1;
+	static int doInit=1;
 	if (doInit)
 	{	
 		//some temporary code here to debug the shroud.

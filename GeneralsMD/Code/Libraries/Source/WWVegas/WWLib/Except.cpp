@@ -168,6 +168,7 @@ static char const *ImagehelpFunctionNames[] =
  * HISTORY:                                                                                    *
  *   8/22/00 11:42AM ST : Created                                                              *
  *=============================================================================================*/
+#if _MSC_VER < 1300 // newer C runtime DLLs do not let it be replaced
 int __cdecl _purecall(void)
 {
 	int return_code = 0;
@@ -182,6 +183,7 @@ int __cdecl _purecall(void)
 
 	return(return_code);
 }
+#endif
 
 
 
@@ -434,7 +436,8 @@ void Dump_Exception_Info(EXCEPTION_POINTERS *e_info)
 	/*
 	** Match the exception type with the error string and print it out
 	*/
-	for (int i=0 ; _codes[i] != 0xffffffff ; i++) {
+	int i;
+	for (i=0 ; _codes[i] != 0xffffffff ; i++) {
 		if (_codes[i] == e_info->ExceptionRecord->ExceptionCode) {
 			DebugString("Exception Handler: Found exception description\n");
 			break;
@@ -611,7 +614,11 @@ void Dump_Exception_Info(EXCEPTION_POINTERS *e_info)
 	Add_Txt(scrap);
 	sprintf(scrap, "    Data Selector: %08x\r\n", context->FloatSave.DataSelector);
 	Add_Txt(scrap);
+	#if defined(_MSC_VER) && _MSC_VER < 1300
 	sprintf(scrap, "      Cr0NpxState: %08x\r\n", context->FloatSave.Cr0NpxState);
+#else
+	sprintf(scrap, "      Cr0NpxState: %08x\r\n", context->FloatSave.Spare0); // renamed in newer SDKs
+#endif
 	Add_Txt(scrap);
 
 	for (int fp=0 ; fp<SIZE_OF_80387_REGISTERS / 10 ; fp++) {

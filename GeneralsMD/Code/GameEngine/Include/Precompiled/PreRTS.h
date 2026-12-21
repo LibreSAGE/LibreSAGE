@@ -41,20 +41,22 @@ class STLSpecialAlloc;
 // PLEASE DO NOT ABUSE WINDOWS OR IT WILL BE REMOVED ENTIRELY. :-)
 //--------------------------------------------------------------------------------- System Includes 
 #define WIN32_LEAN_AND_MEAN
+// Newer Windows headers declare an AnimateWindow() function, which would hide the
+// AnimateWindow class.
+#define AnimateWindow Win32AnimateWindow
 #include <atlbase.h>
 #include <windows.h>
+#undef AnimateWindow
 
 #include <assert.h>
 #include <ctype.h>
 #include <direct.h>
 #include <EXCPT.H>
 #include <float.h>
-#include <fstream.h>
 #include <imagehlp.h>
 #include <io.h>
 #include <limits.h>
 #include <lmcons.h>
-#include <mapicode.h>
 #include <math.h>
 #include <memory.h>
 #include <mmsystem.h>

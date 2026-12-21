@@ -987,7 +987,7 @@ void W3DDisplay::gatherDebugStats( void )
 #ifdef EXTENDED_STATS
 		static FILE *pListFile = NULL;
 		static Int64 lastFrameTime=0;
-		static samples = 0;
+		static int samples = 0;
 		if (pListFile == NULL) {
 			pListFile = fopen("FrameRateLog.txt", "w");
 		}
@@ -1461,7 +1461,7 @@ void W3DDisplay::gatherDebugStats( void )
 
 			unibuffer.concat( L"\nModelStates: " );
 			ModelConditionFlags mcFlags = draw->getModelConditionFlags();
-			const numEntriesPerLine = 4;
+			const int numEntriesPerLine = 4;
 			int lineCount = 0;
 
 			for( int i = 0; i < MODELCONDITION_COUNT; i++ )
@@ -1557,7 +1557,7 @@ void W3DDisplay::drawCurrentDebugDisplay( void )
 		if ( m_debugDisplay && m_debugDisplayCallback )
 		{
 			m_debugDisplay->reset();
-			m_debugDisplayCallback( m_debugDisplay, m_debugDisplayUserData );
+			m_debugDisplayCallback( m_debugDisplay, m_debugDisplayUserData, NULL );
 		}
 	}
 }  // end drawCurrentDebugDisplay

@@ -244,7 +244,8 @@ void W3DMouse::initD3DAssets(void)
 void W3DMouse::freeD3DAssets(void)
 {
 	//free pointers to texture surfaces.
-	for (Int i=0; i<MAX_2D_CURSOR_ANIM_FRAMES; i++)
+	Int i;
+	for (i=0; i<MAX_2D_CURSOR_ANIM_FRAMES; i++)
 		REF_PTR_RELEASE(m_currentD3DSurface[i]);
 
 	//free textures.
@@ -268,7 +269,8 @@ void W3DMouse::initW3DAssets(void)
 	//Check if model assets already loaded
 	if ((cursorModels[1] == NULL && W3DDisplay::m_assetManager))
 	{
-		for (Int i=1; i<NUM_MOUSE_CURSORS; i++)
+		Int i;
+		for (i=1; i<NUM_MOUSE_CURSORS; i++)
 		{
 			if (!m_cursorInfo[i].W3DModelName.isEmpty())
 			{
@@ -286,7 +288,8 @@ void W3DMouse::initW3DAssets(void)
 	}
 	if ((cursorAnims[1] == NULL && W3DDisplay::m_assetManager))
 	{
-		for (Int i=1; i<NUM_MOUSE_CURSORS; i++)
+		Int i;
+		for (i=1; i<NUM_MOUSE_CURSORS; i++)
 		{
 			if (!m_cursorInfo[i].W3DAnimName.isEmpty())
 			{
