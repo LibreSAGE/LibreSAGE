@@ -5,3 +5,9 @@
 /GeneralsMD/Code/Libraries/Source/Benchmark/*.c
 # Placeholder for the unreleased splash bitmap embedded by Generals' RTS.RC
 /Generals/Code/Main/Install_Final.bmp
+
+# VC6 build outputs not covered by EA's own .gitignore files
+/Generals*/Code/**/Lib/*.lib
+/Generals*/Code/**/Lib/*.pdb
+/Generals*/Code/**/Lib/*.idb
+/Generals*/Code/Main/buildVersion.h
