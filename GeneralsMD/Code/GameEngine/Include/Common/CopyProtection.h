@@ -33,7 +33,10 @@
 #define COPYPROTECTION_H
 
 // Comment out the following line to disable copy protection checks
-#define DO_COPY_PROTECTION
+// Disabled: the retail release builds did not use the launcher protection
+// (it belongs to the "Multiplayer Test" beta and makes the game self-destruct at
+// frame 1024 unless started by a COPY_PROTECT launcher with a matching Generals.dat).
+//#define DO_COPY_PROTECTION
 
 #ifdef DO_COPY_PROTECTION
 
