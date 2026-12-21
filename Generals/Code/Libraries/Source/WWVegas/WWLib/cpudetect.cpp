@@ -1328,5 +1328,7 @@ void Get_OS_Info(
 			os_info.Code="WINXX";
 			return;
 		}
+		os_info.Code="WINXX";
+		return;
 	}
 }
