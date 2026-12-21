@@ -8,6 +8,8 @@
 # need beyond the retail ones are taken from <replay dir>/../Maps if present.
 # Logs: build/replays/<Game>/. TIMEOUT (seconds per replay) and RESOLUTION can be set, and EXE
 # (relative to the repository root) selects another build, e.g. build/vc6/GeneralsMD/Code/Run/RTS.exe.
+# RUNTIME (a folder relative to the repository root) holds C runtime DLLs to use instead of
+# Wine's, for builds of newer compilers, e.g. build/msvc/runtime (see docker/msvc).
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 GAME=${1:?game}; GAMEDATA="$(realpath "${2:?retail install}")"; REPLAYDIR="$(realpath "${3:?replay dir}")"
@@ -20,6 +22,6 @@ MAPS=()
 
 docker build -q -t cnc-vc6 --build-arg UID="$(id -u)" --build-arg GID="$(id -g)" "$ROOT/docker/vc6" >/dev/null
 docker run --rm -v "$ROOT:/build/cnc" -v "$GAMEDATA:/gamedata:ro" -v "$REPLAYDIR:/replays/Replays:ro" "${MAPS[@]}" \
-  -e GAME="$GAME" -e EXE="$EXE" -e GAMEDATA=/gamedata -e REPLAYDIR=/replays/Replays \
+  -e GAME="$GAME" -e EXE="$EXE" -e RUNTIME="${RUNTIME:-}" -e GAMEDATA=/gamedata -e REPLAYDIR=/replays/Replays \
   -e TIMEOUT="${TIMEOUT:-1800}" -e RESOLUTION="${RESOLUTION:-800x600}" \
   --entrypoint /bin/bash cnc-vc6 /build/cnc/docker/vc6/replay-run.sh "$@"

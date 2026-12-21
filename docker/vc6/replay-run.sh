@@ -39,7 +39,15 @@ cp "$SRC/${EXE:-$GAME/Run/RTS.exe}" "$RUNDIR/RTS.exe"
 # game logic is sensitive to the last bit: replays then go out of sync after a few minutes.
 # The prefix belongs to this container only, so the compiler environment is not affected.
 cp /build/tools/vc6redist/msvcrt.dll "$WINEPREFIX/drive_c/windows/syswow64/msvcrt.dll"
-export WINEDLLOVERRIDES="msvcrt=n,b${WINEDLLOVERRIDES:+;$WINEDLLOVERRIDES}"
+# winedbg is disabled so that a crash ends the run at once instead of waiting for the timeout.
+export WINEDLLOVERRIDES="msvcrt=n,b;winedbg.exe=d${WINEDLLOVERRIDES:+;$WINEDLLOVERRIDES}"
+# Builds of newer compilers bring their runtime DLLs (RUNTIME), for the same reason.
+if [ -n "${RUNTIME:-}" ]; then
+  cp "$SRC/$RUNTIME"/*.dll "$RUNDIR/"
+  for dll in "$SRC/$RUNTIME"/*.dll; do
+    name=$(basename "${dll%.*}"); WINEDLLOVERRIDES="$WINEDLLOVERRIDES;$name=n,b"
+  done
+fi
 
 # --- registry: what the installer would have written -----------------------------------
 win() { echo "Z:${1//\//\\}"; }
