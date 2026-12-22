@@ -56,10 +56,14 @@ Int REPLAY_CRC_INTERVAL = 100;
 const char *replayExtention = ".rep";
 const char *lastReplayFileName = "00000000";	// a name the user is unlikely to ever type, but won't cause panic & confusion
 
+// The replay header stores the start and end time in 32 bits, the size of time_t in VC6.
+// Newer compilers have a 64-bit time_t.
+typedef Int ReplayTime;
+
 static time_t startTime;
 static const UnsignedInt startTimeOffset = 6;
-static const UnsignedInt endTimeOffset = startTimeOffset + sizeof(time_t);
-static const UnsignedInt framesOffset = endTimeOffset + sizeof(time_t);
+static const UnsignedInt endTimeOffset = startTimeOffset + sizeof(ReplayTime);
+static const UnsignedInt framesOffset = endTimeOffset + sizeof(ReplayTime);
 static const UnsignedInt desyncOffset = framesOffset + sizeof(UnsignedInt);
 static const UnsignedInt quitEarlyOffset = desyncOffset + sizeof(Bool);
 static const UnsignedInt disconOffset = quitEarlyOffset + sizeof(Bool);
@@ -75,7 +79,8 @@ void RecorderClass::logGameStart(AsciiString options)
 	if (!fseek(m_file, startTimeOffset, SEEK_SET))
 	{
 		// save off start time
-		fwrite(&startTime, sizeof(time_t), 1, m_file);
+		ReplayTime replayStartTime = (ReplayTime)startTime;
+		fwrite(&replayStartTime, sizeof(ReplayTime), 1, m_file);
 	}
 	// move back to end of stream
 #ifdef DEBUG_CRASHING
@@ -229,7 +234,8 @@ void RecorderClass::logGameEnd( void )
 	if (!fseek(m_file, endTimeOffset, SEEK_SET))
 	{
 		// save off end time
-		fwrite(&t, sizeof(time_t), 1, m_file);
+		ReplayTime replayEndTime = (ReplayTime)t;
+		fwrite(&replayEndTime, sizeof(ReplayTime), 1, m_file);
 	}
 	// move to appropriate offset
 	if (!fseek(m_file, framesOffset, SEEK_SET))
@@ -571,9 +577,9 @@ void RecorderClass::startRecording(GameDifficulty diff, Int originalGameMode, In
 	//
 	// **** if this changes, change the LAN Playtest code above ****
 	//
-	time_t t = 0;
-	fwrite(&t, sizeof(time_t), 1, m_file);	// reserve space for start time
-	fwrite(&t, sizeof(time_t), 1, m_file);	// reserve space for end time
+	ReplayTime t = 0;
+	fwrite(&t, sizeof(ReplayTime), 1, m_file);	// reserve space for start time
+	fwrite(&t, sizeof(ReplayTime), 1, m_file);	// reserve space for end time
 
 	UnsignedInt frames = 0;
 	fwrite(&frames, sizeof(UnsignedInt), 1, m_file);	// reserve space for duration in frames
@@ -850,8 +856,11 @@ Bool RecorderClass::readReplayHeader(ReplayHeader& header)
 	}
 
 	// read in some stats
-	fread(&header.startTime, sizeof(time_t), 1, m_file);
-	fread(&header.endTime, sizeof(time_t), 1, m_file);
+	ReplayTime replayTime = 0;
+	fread(&replayTime, sizeof(ReplayTime), 1, m_file);
+	header.startTime = replayTime;
+	fread(&replayTime, sizeof(ReplayTime), 1, m_file);
+	header.endTime = replayTime;
 
 	fread(&header.frameDuration, sizeof(UnsignedInt), 1, m_file);
 
