@@ -23,6 +23,7 @@ option(RTS_BUILD_ZEROHOUR "Build Command & Conquer Generals Zero Hour (GeneralsM
 option(RTS_BUILD_GENERALS "Build Command & Conquer Generals." ON)
 
 add_subdirectory(deps)
+add_subdirectory(Common/Compat)
 
 if(RTS_BUILD_ZEROHOUR)
     add_subdirectory(GeneralsMD/Code)

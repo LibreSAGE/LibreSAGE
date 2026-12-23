@@ -28,12 +28,13 @@ VS=/build/tools/vs6/VC98
 bash "$DEPSRC/fetch-deps.sh" "$SRC"
 
 # Windows-side search paths, as EA had them configured globally in the VC6 IDE.
-# STLport and the DirectX SDK must come before VC6's own (older) headers.
+# STLport and the DirectX SDK must come before VC6's own (older) headers. Common/Compat
+# is ours: the CMake build adds it through rts_config.
 export INCLUDE="$(win "$DEPS/stlport-4.5.3");$(win "$DEPS/min-dx8-sdk");$(win "$DEPS/min-dx8-sdk/extra");\
 $(win "$VS/Include");$(win "$VS/MFC/Include");$(win "$VS/ATL/Include");\
 $(win "$DEPS/miles-sdk-stub");$(win "$DEPS/miles-sdk-stub/mss");$(win "$DEPS/bink-sdk-stub");\
 $(win "$CODE/Libraries/Source/GameSpy/GameSpy");$(win "$CODE/Libraries/Source/GameSpy/src/stdint");\
-$(win "$DEPSRC/safedisc");$(win "$DEPSRC/dbghelp")"
+$(win "$DEPSRC/safedisc");$(win "$DEPSRC/dbghelp");$(win "$SRC/Common/Compat")"
 export LIB="$(win "$DEPS/min-dx8-sdk");$(win "$VS/Lib");$(win "$VS/MFC/Lib");$(win "$STUBS")"
 
 # --- stub libraries (built once) --------------------------------------------------
