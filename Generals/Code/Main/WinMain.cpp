@@ -63,7 +63,7 @@
 #include "Common/Version.h"
 #include "BuildVersion.h"
 #include "GeneratedVersion.h"
-#include "Resource.h"
+#include "resource.h"
 
 #ifdef _INTERNAL
 // for occasional debugging...

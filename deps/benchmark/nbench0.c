@@ -4,7 +4,7 @@
 ** to GameLOD, to pick a detail preset. Report zero so the game falls back to its
 ** defaults instead of reading garbage.
 */
-#include "benchmark.h"
+#include "Benchmark.h"
 
 int RunBenchmark(int argc, char *argv[], float *floatResult, float *intResult, float *memResult)
 {

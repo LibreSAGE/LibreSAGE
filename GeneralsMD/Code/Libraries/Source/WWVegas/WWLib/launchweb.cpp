@@ -31,7 +31,7 @@
 *
 ******************************************************************************/
 
-#include "LaunchWeb.h"
+#include "launchweb.h"
 #include <windows.h>
 #include <shellapi.h>
 #include <stdio.h>
