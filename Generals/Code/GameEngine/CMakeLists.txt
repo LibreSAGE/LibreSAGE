@@ -561,7 +561,7 @@ target_sources(g_gameengine PRIVATE
     Include/Common/ClientUpdateModule.h
     Include/Common/CommandLine.h
     Include/Common/CopyProtection.h
-    Include/Common/crc.h
+    Include/Common/CRC.h
     Include/Common/CRCDebug.h
     Include/Common/CriticalSection.h
     Include/Common/CustomMatchPreferences.h
@@ -576,7 +576,7 @@ target_sources(g_gameengine PRIVATE
     Include/Common/encrypt.h
     Include/Common/Energy.h
     Include/Common/Errors.h
-    Include/Common/file.h
+    Include/Common/File.h
     Include/Common/FileSystem.h
     Include/Common/FunctionLexicon.h
     Include/Common/GameAudio.h
@@ -664,7 +664,7 @@ target_sources(g_gameengine PRIVATE
     Include/Common/UnitTimings.h
     Include/Common/Upgrade.h
     Include/Common/UserPreferences.h
-    Include/Common/version.h
+    Include/Common/Version.h
     Include/Common/WellKnownKeys.h
     Include/Common/Xfer.h
     Include/Common/XferCRC.h
@@ -1069,7 +1069,7 @@ target_sources(g_gameengine PRIVATE
     Include/GameNetwork/NetPacket.h
     Include/GameNetwork/NetworkDefs.h
     Include/GameNetwork/NetworkInterface.h
-    Include/GameNetwork/networkutil.h
+    Include/GameNetwork/NetworkUtil.h
     Include/GameNetwork/RankPointValue.h
     Include/GameNetwork/Transport.h
     Include/GameNetwork/udp.h

@@ -20,8 +20,8 @@ target_sources(z_wwlib PRIVATE
     data.cpp
     ddraw.cpp
     dsurface.cpp
-    Except.cpp
-    FastAllocator.cpp
+    except.cpp
+    fastallocator.cpp
     ffactory.cpp
     gcd_lcm.cpp
     hash.cpp
@@ -30,7 +30,7 @@ target_sources(z_wwlib PRIVATE
     int.cpp
     jshell.cpp
     keyboard.cpp
-    LaunchWeb.cpp
+    launchweb.cpp
     lcw.cpp
     load.cpp
     mixfile.cpp
@@ -66,7 +66,7 @@ target_sources(z_wwlib PRIVATE
     strtok_r.cpp
     systimer.cpp
     tagblock.cpp
-    TARGA.CPP
+    targa.cpp
     textfile.cpp
     tgatodxt.cpp
     thread.cpp
@@ -75,7 +75,7 @@ target_sources(z_wwlib PRIVATE
     verchk.cpp
     widestring.cpp
     win.cpp
-    WWCOMUtil.cpp
+    wwcomutil.cpp
     wwfile.cpp
     wwfont.cpp
     wwstring.cpp
@@ -95,56 +95,56 @@ target_sources(z_wwlib PRIVATE
     bool.h
     borlandc.h
     bound.h
-    BSEARCH.H
+    bsearch.h
     bsurface.h
-    BUFF.H
+    buff.h
     bufffile.h
-    CallbackHook.h
+    callbackhook.h
     chunkio.h
-    Convert.h
+    convert.h
     cpudetect.h
-    CRC.H
+    crc.h
     cstraw.h
     data.h
     dsurface.h
-    FastAllocator.h
+    fastallocator.h
     ffactory.h
-    FONT.H
+    font.h
     gcd_lcm.h
     hash.h
     hashcalc.h
-    HASHLIST.H
+    hashlist.h
     hashtemplate.h
-    IFF.H
-    INDEX.H
-    INI.H
+    iff.h
+    index.h
+    ini.h
     inisup.h
-    INT.H
+    int.h
     iostruct.h
     keyboard.h
-    LaunchWeb.h
-    LCW.H
-    LISTNODE.H
+    launchweb.h
+    lcw.h
+    listnode.h
     mempool.h
     mixfile.h
-    MONO.H
-    MONODRVR.H
-    MPMATH.H
-    MPU.H
+    mono.h
+    monodrvr.h
+    mpmath.h
+    mpu.h
     msgloop.h
     multilist.h
     mutex.h
     notifier.h
     nstrdup.h
     ntree.h
-    PALETTE.H
-    pcx.H
-    PIPE.H
-    PK.H
-    Point.h
-    RAMFILE.H
-    RANDOM.H
-    RAWFILE.H
+    palette.h
+    pcx.h
+    pipe.h
+    pk.h
+    point.h
+    ramfile.h
+    random.h
+    rawfile.h
     rc4.h
     rcfile.h
     readline.h
@@ -152,9 +152,9 @@ target_sources(z_wwlib PRIVATE
     ref_ptr.h
     refcount.h
     registry.h
-    RGB.H
-    RLE.H
-    RNDSTRAW.H
+    rgb.h
+    rle.h
+    rndstraw.h
     rndstrng.h
     rng.h
     rsacrypt.h
@@ -162,19 +162,19 @@ target_sources(z_wwlib PRIVATE
     sha.h
     shapeset.h
     sharebuf.h
-    Signaler.h
+    signaler.h
     simplevec.h
-    SLIST.H
-    SLNODE.H
+    slist.h
+    slnode.h
     srandom.h
     stl.h
-    STRAW.H
+    straw.h
     strtok_r.h
-    Surface.h
+    surface.h
     surfrect.h
     systimer.h
-    TagBlock.h
-    TARGA.H
+    tagblock.h
+    targa.h
     textfile.h
     tgatodxt.h
     thread.h
@@ -183,18 +183,18 @@ target_sources(z_wwlib PRIVATE
     trect.h
     trim.h
     uarray.h
-    Vector.H
+    vector.h
     verchk.h
     visualc.h
-    WATCOM.H
+    watcom.h
     widestring.h
     win.h
-    WWCOMUtil.h
-    WWFILE.H
+    wwcomutil.h
+    wwfile.h
     wwstring.h
     xmouse.h
-    XPIPE.H
-    XSTRAW.H
+    xpipe.h
+    xstraw.h
     xsurface.h
 )
 

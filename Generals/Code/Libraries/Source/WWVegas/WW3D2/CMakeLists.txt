@@ -32,7 +32,7 @@ target_sources(g_ww3d2 PRIVATE
     dynamesh.cpp
     font3d.cpp
     formconv.cpp
-    FramGrab.cpp
+    framgrab.cpp
     hanim.cpp
     hanimmgr.cpp
     hcanim.cpp
@@ -89,7 +89,7 @@ target_sources(g_ww3d2 PRIVATE
     sphereobj.cpp
     statistics.cpp
     streak.cpp
-    streakRender.cpp
+    streakrender.cpp
     stripoptimizer.cpp
     surfaceclass.cpp
     texfcach.cpp
@@ -144,7 +144,7 @@ target_sources(g_ww3d2 PRIVATE
     hanimmgr.h
     hcanim.h
     hlod.h
-    hmdldef.H
+    hmdldef.h
     hmorphanim.h
     hrawanim.h
     htree.h
@@ -194,13 +194,13 @@ target_sources(g_ww3d2 PRIVATE
     seglinerenderer.h
     shader.h
     shattersystem.h
-    snapPts.h
+    snappts.h
     sortingrenderer.h
     soundrobj.h
     sphereobj.h
     statistics.h
     streak.h
-    streakRender.h
+    streakrender.h
     stripoptimizer.h
     surfaceclass.h
     texfcach.h
