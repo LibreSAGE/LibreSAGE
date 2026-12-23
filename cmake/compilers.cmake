@@ -74,6 +74,29 @@ if(IS_VS6_BUILD)
     # resources and relink. VC6 builds skip the scan.
     set(CMAKE_NINJA_CMCLDEPS_RC OFF)
 
+    # VC6 cannot list the headers of a compile (no /showIncludes), so Ninja would not
+    # rebuild anything when a header changes. vc6deps.exe runs each compile and writes the
+    # headers to the depfile Ninja reads (see cmake/vc6deps.c). It is built with VC6 here.
+    set(vc6deps_src "${CMAKE_CURRENT_LIST_DIR}/vc6deps.c")
+    set(vc6deps_exe "${CMAKE_BINARY_DIR}/vc6deps.exe")
+    set_property(DIRECTORY "${CMAKE_SOURCE_DIR}" APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${vc6deps_src}")
+    if(NOT EXISTS "${vc6deps_exe}" OR "${vc6deps_src}" IS_NEWER_THAN "${vc6deps_exe}")
+        file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/CMakeFiles/vc6deps")
+        execute_process(
+            COMMAND "${CMAKE_C_COMPILER}" /nologo /O1 /W3 "${vc6deps_src}" "/Fe${vc6deps_exe}"
+            WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/CMakeFiles/vc6deps"
+            RESULT_VARIABLE result
+            OUTPUT_VARIABLE output
+            ERROR_VARIABLE output)
+        if(NOT result EQUAL 0)
+            message(FATAL_ERROR "Building vc6deps.exe failed:\n${output}")
+        endif()
+    endif()
+    set(CMAKE_C_COMPILER_LAUNCHER "${vc6deps_exe}")
+    set(CMAKE_CXX_COMPILER_LAUNCHER "${vc6deps_exe}")
+    unset(vc6deps_src)
+    unset(vc6deps_exe)
+
     # VC6's link.exe does not cope with parallel links (under Wine).
     set_property(GLOBAL APPEND PROPERTY JOB_POOLS link=1)
     set(CMAKE_JOB_POOL_LINK link)

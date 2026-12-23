@@ -27,6 +27,8 @@ docker/vc6/cmake-build.sh vc6 -- -k 0      # arguments after -- go to cmake --bu
 
 `CMAKE_ARGS` passes extra configure arguments, for example `CMAKE_ARGS=-DRTS_BUILD_GENERALS=OFF`. `cmake-entrypoint.sh` clones the pinned dependencies with `deps/fetch-deps.sh --clone-only` and hands them to CMake's FetchContent as `FETCHCONTENT_SOURCE_DIR_<NAME>`, so CMake itself needs no network. Unlike the msdev build, `INCLUDE`/`LIB` hold only VC6's own folders. Every other path comes from the CMake targets.
 
+VC6 cannot report the headers a source includes (newer compilers have `/showIncludes`), so Ninja would not rebuild anything after a header change. CMake therefore builds `cmake/vc6deps.c` with VC6 when it configures and runs every compile through it. After a successful compile, it follows the `#include` lines and writes the headers it finds to the `.d` file Ninja reads. Like CMake's own scanner for makefiles, it ignores `#if`, so a header may cause a rebuild it did not need to.
+
 The Release objects of both games match the msdev build's, compared section by section (without debug info and timestamps), with two kinds of exceptions:
 - **Libraries with a precompiled header** (GameEngine, debug, profile). They use CMake's `target_precompile_headers()`, which creates the PCH from a generated source and forces it into every file with `/FI`. msdev created it from the project's own source (`PreRTS.cpp`, `_pch.cpp`). This changes VC6's output for some files.
 - **Objects that VC6 does not build reproducibly** across build environments:
