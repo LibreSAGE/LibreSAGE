@@ -424,7 +424,6 @@ Int W3DBridge::getModelVertices(VertexFormatXYZNDUV1 *destination_vb, Int curVer
 	{
 		lightPos=&TheGlobalData->m_terrainLightPos[lightIndex];
 		lightRay[lightIndex].Set(-lightPos->x,-lightPos->y,	-lightPos->z);
-//		__asm {int 3}; //see if it really needs normalization!!
 		lightRay[lightIndex].Normalize();
 	}
 

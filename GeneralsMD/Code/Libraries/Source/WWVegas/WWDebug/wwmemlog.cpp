@@ -73,13 +73,11 @@
 #ifndef _UNIX
 #define MEMLOG_USE_MUTEX					0
 #define MEMLOG_USE_CRITICALSECTION		1
-#define MEMLOG_USE_FASTCRITICALSECTION	0
 #else
 #undef DISABLE_MEMLOG
 #define DISABLE_MEMLOG						1
 #define MEMLOG_USE_MUTEX					0
 #define MEMLOG_USE_CRITICALSECTION		0
-#define MEMLOG_USE_FASTCRITICALSECTION	0
 #endif
 
 #if (DISABLE_MEMLOG == 0)
@@ -261,10 +259,6 @@ static bool							_MemLogCriticalSectionAllocated = false;
 static char							_MemLogCriticalSectionHandle[sizeof(CRITICAL_SECTION)];
 #endif
 
-#if MEMLOG_USE_FASTCRITICALSECTION
-volatile unsigned					_MemLogSemaphore = 0;
-#endif
-
 /*
 ** Use this code to get access to the mutex...
 */
@@ -310,28 +304,6 @@ WWINLINE void Lock_Mem_Log_Mutex(void)
 	EnterCriticalSection((CRITICAL_SECTION*)_MemLogCriticalSectionHandle);
 
 #endif
-
-#if MEMLOG_USE_FASTCRITICALSECTION
-
-	volatile unsigned& nFlag=_MemLogSemaphore;
-
-	#define ts_lock _emit 0xF0
-	assert(((unsigned)&nFlag % 4) == 0);
-
-	__asm mov ebx, [nFlag]
-	__asm ts_lock
-	__asm bts dword ptr [ebx], 0
-	__asm jc The_Bit_Was_Previously_Set_So_Try_Again
-	return;
-
-	The_Bit_Was_Previously_Set_So_Try_Again:
-	ThreadClass::Switch_Thread();
-	__asm mov ebx, [nFlag]
-	__asm ts_lock
-	__asm bts dword ptr [ebx], 0
-	__asm jc  The_Bit_Was_Previously_Set_So_Try_Again
-
-#endif
 }
 
 WWINLINE void Unlock_Mem_Log_Mutex(void)
@@ -352,10 +324,6 @@ WWINLINE void Unlock_Mem_Log_Mutex(void)
 	Get_Mem_Log_Mutex();
 	LeaveCriticalSection((CRITICAL_SECTION*)_MemLogCriticalSectionHandle);
 
-#endif
-
-#if MEMLOG_USE_FASTCRITICALSECTION
-	_MemLogSemaphore = 0;
 #endif
 }
 
