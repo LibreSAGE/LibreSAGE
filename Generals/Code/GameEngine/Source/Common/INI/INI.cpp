@@ -1611,7 +1611,8 @@ void INI::initFromINIMulti( void *what, const MultiIniFieldParse& parseTableList
 	Real value;
 	if (sscanf( token, "%f", &value ) != 1)
 		throw INI_INVALID_DATA;
-	return value / 100.0f;
+	// VC6 compiled the division by 100 as this multiplication, and retail values depend on its rounding.
+	return value * (1.0f / 100.0f);
 }
 
 //-------------------------------------------------------------------------------------------------
