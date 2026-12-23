@@ -20,6 +20,15 @@
 #include "wwdebug.h"
 #include <windows.h>
 
+#if defined(_MSC_VER) && _MSC_VER < 1300
+// Spins until the flag was clear. Newer compilers have std::atomic_flag (see mutex.h).
+void FastCriticalSectionClass::Lock()
+{
+	while (InterlockedExchange(&Flag,1))
+		ThreadClass::Switch_Thread();
+}
+#endif
+
 
 // ----------------------------------------------------------------------------
 

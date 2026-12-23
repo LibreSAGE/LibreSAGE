@@ -242,6 +242,14 @@ template <class T> T max(T a,T b)
 #include	"watcom.h"
 #endif
 
+/*
+**	Replacements for the x86 inline assembly and for compiler intrinsics (Common/Compat).
+*/
+#include	"compiler_compat.h"
+#include	"stdint_compat.h"
+#include	"fpu_compat.h"
+#include	"intrin_compat.h"
+
 
 #ifndef	NULL
 	#define	NULL		0

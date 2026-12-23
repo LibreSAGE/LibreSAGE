@@ -34,6 +34,10 @@
 
 #include <math.h>
 #include <string.h>
+#include "compiler_compat.h"
+#include "stdint_compat.h"
+#include "fpu_compat.h"
+#include "intrin_compat.h"
 
 /*
 **	Turn off some unneeded warnings.
@@ -182,32 +186,13 @@ inline Real deg2rad(Real rad) { return rad * (PI/180); }
 // code, so use this function with caution -- it might not round in the way you want.
 __forceinline long fast_float2long_round(float f)
 {
-	long i;
-
-	__asm {
-		fld [f]
-		fistp [i]
-	}
-
-	return i;
+	return fpu_float_to_int(f);
 }
 
 // super fast float trunc routine, works always (independent of any FPU modes)
-// code courtesy of Martin Hoffesommer (grin)
 __forceinline float fast_float_trunc(float f)
 {
-  _asm
-  {
-    mov ecx,[f]
-    shr ecx,23
-    mov eax,0xff800000
-    xor ebx,ebx
-    sub cl,127
-    cmovc eax,ebx
-    sar eax,cl
-    and [f],eax
-  }
-  return f;
+  return fpu_trunc(f);
 }
 
 // same here, fast floor function

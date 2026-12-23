@@ -25,6 +25,9 @@
 
 #include "always.h"
 #include "thread.h"
+#if !defined(_MSC_VER) || _MSC_VER >= 1300
+#include <atomic>
+#endif
 
 
 // Always use mutex or critical section when accessing the same data from multiple threads!
@@ -117,11 +120,29 @@ public:
 
 class FastCriticalSectionClass
 {
-	unsigned Flag;
+#if defined(_MSC_VER) && _MSC_VER < 1300
+	long Flag;
+
+	void Lock();	// mutex.cpp: InterlockedExchange needs windows.h
+	void Unlock() { Flag=0; }
+#else
+	std::atomic_flag Flag;
+
+	void Lock()
+	{
+		while (Flag.test_and_set(std::memory_order_acquire))
+			ThreadClass::Switch_Thread();
+	}
+	void Unlock() { Flag.clear(std::memory_order_release); }
+#endif
 
 public:
 	// Name can (and usually should) be NULL. Use name only if you wish to create a globally unique mutex
+#if defined(_MSC_VER) && _MSC_VER < 1300
 	FastCriticalSectionClass() : Flag(0) {}
+#else
+	FastCriticalSectionClass() {}
+#endif
 
 	class LockClass
 	{
@@ -129,41 +150,12 @@ public:
 	public:
 		__forceinline LockClass(FastCriticalSectionClass& critical_section) : cs(critical_section)
 		{
-		  unsigned& nFlag=cs.Flag;
-
-		  #define ts_lock _emit 0xF0
-		  assert(((unsigned)&nFlag % 4) == 0);
-
-      // I'm terribly sorry for these emits in here but
-      // VC won't inline any functions that have labels in them...
-
-      // Had to remove the emits back to normal
-      // ASM statements because sometimes the jump
-      // would be 1 byte off....
-      
-		  __asm mov ebx, [nFlag]
-		  __asm ts_lock
-		  __asm bts dword ptr [ebx], 0
-		  __asm jnc BitSet
-      //__asm _emit 0x73
-      //__asm _emit 0x0f
-
-		  The_Bit_Was_Previously_Set_So_Try_Again:
-		    ThreadClass::Switch_Thread();
-		  __asm mov ebx, [nFlag]
-		  __asm ts_lock
-		  __asm bts dword ptr [ebx], 0
-		  __asm jc  The_Bit_Was_Previously_Set_So_Try_Again
-      //_asm _emit 0x72
-      //_asm _emit 0xf1
-
-      BitSet:
-        ;
+			cs.Lock();
 		}
 
 		~LockClass()
 		{
-      cs.Flag=0;
+			cs.Unlock();
 		}
     
 	private:

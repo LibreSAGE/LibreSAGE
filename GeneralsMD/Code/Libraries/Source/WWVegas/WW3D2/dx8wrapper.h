@@ -1002,74 +1002,52 @@ WWINLINE unsigned int DX8Wrapper::Convert_Color(const Vector4& color)
 //
 // ----------------------------------------------------------------------------
 
+// One color component: value * 255 as the original x87 code computed it. It set the FPU to
+// round towards zero, so the product was rounded towards zero to 24 bits, then truncated to
+// an integer. 0x80000000 for NaN, infinity and results out of the integer range.
+__forceinline int Convert_Color_Component(float value)
+{
+	// The product rounded to nearest gives the same integer in this range.
+	if (value >= 0.0f && value <= 1.0f) {
+		return (int)(value * 255.0f);
+	}
+
+	const unsigned bits = fpu_float_bits(value);
+	const int exponent = (bits >> 23) & 0xff;
+	if (exponent == 0xff) {
+		return (int)0x80000000u;
+	}
+	// value * 255 = product * 2^shift, exactly
+	unsigned product = ((bits & 0x7fffff) | (exponent ? 0x800000u : 0)) * 255u;
+	const int shift = (exponent ? exponent : 1) - 150;
+	int length = 0;
+	for (unsigned p = product; p; p >>= 1) {
+		++length;
+	}
+	if (length > 24) {
+		product &= ~((1u << (length - 24)) - 1);
+	}
+	unsigned magnitude;
+	if (shift >= 0) {
+		if (length + shift > 31) {
+			return (int)0x80000000u;
+		}
+		magnitude = product << shift;
+	} else {
+		magnitude = (shift <= -32) ? 0 : product >> -shift;
+	}
+	return (bits & 0x80000000u) ? -(int)magnitude : (int)magnitude;
+}
+
 WWINLINE unsigned int DX8Wrapper::Convert_Color(const Vector3& color,float alpha)
 {
-	const float scale = 255.0;
-	unsigned int col;
-
-	// Multiply r, g, b and a components (0.0,...,1.0) by 255 and convert to integer. Or the integer values togerher
-	// such that 32 bit ingeger has AAAAAAAARRRRRRRRGGGGGGGGBBBBBBBB.
-	__asm
-	{
-		sub	esp,20					// space for a, r, g and b float plus fpu rounding mode
-
-		// Store the fpu rounding mode
-
-		fwait
-		fstcw		[esp+16]				// store control word to stack
-		mov		eax,[esp+16]		// load it to eax
-		mov		edi,eax				// take copy
-		and		eax,~(1024|2048)	// mask out certain bits
-		or			eax,(1024|2048)	// or with precision control value "truncate"
-		sub		edi,eax				// did it change?
-		jz			skip					// .. if not, skip
-		mov		[esp],eax			// .. change control word
-		fldcw		[esp]
-skip:
-
-		// Convert the color
-
-		mov	esi,dword ptr color
-		fld	dword ptr[scale]
-
-		fld	dword ptr[esi]			// r
-		fld	dword ptr[esi+4]		// g
-		fld	dword ptr[esi+8]		// b
-		fld	dword ptr[alpha]		// a
-		fld	st(4)
-		fmul	st(4),st
-		fmul	st(3),st
-		fmul	st(2),st
-		fmulp	st(1),st
-		fistp	dword ptr[esp+0]		// a
-		fistp	dword ptr[esp+4]		// b
-		fistp	dword ptr[esp+8]		// g
-		fistp	dword ptr[esp+12]		// r
-		mov	ecx,[esp]				// a
-		mov	eax,[esp+4]				// b
-		mov	edx,[esp+8]				// g
-		mov	ebx,[esp+12]			// r
-		shl	ecx,24					// a << 24
-		shl	ebx,16					// r << 16
-		shl	edx,8						//	g << 8
-		or		eax,ecx					// (a << 24) | b
-		or		eax,ebx					// (a << 24) | (r << 16) | b
-		or		eax,edx					// (a << 24) | (r << 16) | (g << 8) | b
-
-		fstp	st(0)
-
-		// Restore fpu rounding mode
-
-		cmp	edi,0					// did we change the value?
-		je		not_changed			// nope... skip now...
-		fwait
-		fldcw	[esp+16];
-not_changed:
-		add	esp,20
-
-		mov	col,eax
-	}
-	return col;
+	// Multiply r, g, b and a components (0.0,...,1.0) by 255 and convert to integer. Or the integer values together
+	// such that 32 bit integer has AAAAAAAARRRRRRRRGGGGGGGGBBBBBBBB.
+	const unsigned r = (unsigned)Convert_Color_Component(color.X);
+	const unsigned g = (unsigned)Convert_Color_Component(color.Y);
+	const unsigned b = (unsigned)Convert_Color_Component(color.Z);
+	const unsigned a = (unsigned)Convert_Color_Component(alpha);
+	return (a << 24) | (r << 16) | (g << 8) | b;
 }
 
 // ----------------------------------------------------------------------------
@@ -1080,55 +1058,13 @@ not_changed:
 
 WWINLINE void DX8Wrapper::Clamp_Color(Vector4& color)
 {
-	if (!CPUDetectClass::Has_CMOV_Instruction()) {
-		for (int i=0;i<4;++i) {
-			float f=(color[i]<0.0f) ? 0.0f : color[i];
-			color[i]=(f>1.0f) ? 1.0f : f;
-		}
-		return;
-	}
-
-	__asm
-	{
-		mov	esi,dword ptr color
-
-		mov edx,0x3f800000
-
-		mov edi,dword ptr[esi]
-		mov ebx,edi
-		sar edi,31
-		not edi			// mask is now zero if negative value
-		and edi,ebx
-		cmp edi,edx		// if no less than 1.0 set to 1.0
-		cmovnb edi,edx
-		mov dword ptr[esi],edi
-
-		mov edi,dword ptr[esi+4]
-		mov ebx,edi
-		sar edi,31
-		not edi			// mask is now zero if negative value
-		and edi,ebx
-		cmp edi,edx		// if no less than 1.0 set to 1.0
-		cmovnb edi,edx
-		mov dword ptr[esi+4],edi
-
-		mov edi,dword ptr[esi+8]
-		mov ebx,edi
-		sar edi,31
-		not edi			// mask is now zero if negative value
-		and edi,ebx
-		cmp edi,edx		// if no less than 1.0 set to 1.0
-		cmovnb edi,edx
-		mov dword ptr[esi+8],edi
-
-		mov edi,dword ptr[esi+12]
-		mov ebx,edi
-		sar edi,31
-		not edi			// mask is now zero if negative value
-		and edi,ebx
-		cmp edi,edx		// if no less than 1.0 set to 1.0
-		cmovnb edi,edx
-		mov dword ptr[esi+12],edi
+	// Compares the bits, so -0 and negative NaNs become 0, other NaNs 1.
+	for (int i=0;i<4;++i) {
+		unsigned bits;
+		memcpy(&bits,&color[i],sizeof(bits));
+		bits&=~(unsigned)((int)bits>>31);
+		if (bits>=0x3f800000u) bits=0x3f800000u;
+		memcpy(&color[i],&bits,sizeof(bits));
 	}
 }
 

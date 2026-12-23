@@ -66,6 +66,68 @@
 #include <crtdbg.h>
 #include	<stdio.h>
 
+/*
+** v >> shift, rounded to nearest even.
+*/
+static uint64_t Shift_Right_Round(uint64_t v, int shift)
+{
+	if (shift > 64) return 0;
+	if (shift == 64) return (v > ((uint64_t)1 << 63)) ? 1 : 0;
+	const uint64_t q = v >> shift;
+	const uint64_t rest = v & (((uint64_t)1 << shift) - 1);
+	const uint64_t half = (uint64_t)1 << (shift - 1);
+	return (rest > half || (rest == half && (q & 1))) ? q + 1 : q;
+}
+
+/*
+** Converts an x87 register (80-bit extended precision) to a double, for the crash log, as
+** fld tbyte / fstp qword did: rounded to nearest, invalid encodings become the default NaN.
+** Integer arithmetic only, so the precision the FPU is set to does not matter.
+*/
+static double Extended_To_Double(const unsigned char *p)
+{
+	uint64_t mantissa;
+	unsigned short sign_exponent;
+	memcpy(&mantissa, p, sizeof(mantissa));
+	memcpy(&sign_exponent, p + 8, sizeof(sign_exponent));
+
+	const uint64_t top_bit = (uint64_t)1 << 63;
+	const uint64_t fraction_mask = ((uint64_t)1 << 52) - 1;
+	const uint64_t exponent_mask = (uint64_t)0x7ff << 52;
+	const uint64_t quiet_bit = (uint64_t)1 << 51;
+	uint64_t bits = (uint64_t)(sign_exponent & 0x8000) << 48;
+	int exponent = sign_exponent & 0x7fff;
+
+	if (exponent != 0 && !(mantissa & top_bit)) {
+		bits = exponent_mask | ((uint64_t)1 << 63) | quiet_bit;	// unnormal, pseudo-NaN: invalid
+	} else if (exponent == 0x7fff) {
+		bits |= exponent_mask;
+		if (mantissa << 1) {
+			bits |= ((mantissa >> 11) & fraction_mask) | quiet_bit;	// NaN
+		}
+	} else if (mantissa != 0) {
+		if (exponent == 0) {
+			exponent = 1;	// denormal
+		}
+		while (!(mantissa & top_bit)) {
+			mantissa <<= 1;
+			--exponent;
+		}
+		const int e = exponent - 16383 + 1023;
+		if (e >= 0x7ff) {
+			bits |= exponent_mask;	// overflow: infinity
+		} else if (e <= 0) {
+			bits |= Shift_Right_Round(mantissa, 12 - e);	// denormal double
+		} else {
+			bits |= ((uint64_t)(e - 1) << 52) + Shift_Right_Round(mantissa, 11);
+		}
+	}
+
+	double value;
+	memcpy(&value, &bits, sizeof(value));
+	return value;
+}
+
 #ifdef WWDEBUG
 #define DebugString 	WWDebug_Printf
 #else
@@ -178,7 +240,7 @@ int __cdecl _purecall(void)
 	** Use int3 to cause an exception.
 	*/
 	WWDEBUG_SAY(("Pure Virtual Function call. Oh No!\n"));
-	_asm int 0x03;
+	__debugbreak();
 #endif	//_DEBUG_ASSERT
 
 	return(return_code);
@@ -635,13 +697,7 @@ void Dump_Exception_Info(EXCEPTION_POINTERS *e_info)
 		/*
 		** Convert FP dump from temporary real value (10 bytes) to double (8 bytes).
 		*/
-		_asm {
-			push	eax
-			mov	eax,fp_data_ptr
-			fld   tbyte ptr [eax]
-			fstp	qword ptr [fp_value]
-			pop	eax
-		}
+		fp_value = Extended_To_Double((const unsigned char *)fp_data_ptr);
 		sprintf(scrap, "   %+#.17e\r\n", fp_value);
 		Add_Txt(scrap);
 	}
@@ -1237,6 +1293,7 @@ int Stack_Walk(unsigned long *return_addresses, int num_addresses, CONTEXT *cont
 
 	unsigned long reg_eip, reg_ebp, reg_esp;
 
+#if defined(_MSC_VER) && _MSC_VER < 1300
 	__asm {
 here:
 		lea	eax,here
@@ -1244,6 +1301,15 @@ here:
 		mov	reg_ebp,ebp
 		mov	reg_esp,esp
 	}
+#else
+	CONTEXT here;
+	memset(&here, 0, sizeof(here));
+	here.ContextFlags = CONTEXT_CONTROL;
+	RtlCaptureContext(&here);
+	reg_eip = here.Eip;
+	reg_ebp = here.Ebp;
+	reg_esp = here.Esp;
+#endif
 
 	stack_frame.AddrPC.Mode = AddrModeFlat;
 	stack_frame.AddrPC.Offset = reg_eip;

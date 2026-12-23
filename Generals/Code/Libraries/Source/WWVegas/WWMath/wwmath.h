@@ -120,19 +120,15 @@ static WWINLINE float Fabs(float val)
 static WWINLINE int Float_To_Int_Chop(const float& f);
 static WWINLINE int Float_To_Int_Floor(const float& f);
 
-#if defined(_MSC_VER) && defined(_M_IX86)
 static WWINLINE float Cos(float val);
 static WWINLINE float Sin(float val);
 static WWINLINE float Sqrt(float val);
+#if defined(_MSC_VER) && _MSC_VER < 1300
 static float __fastcall Inv_Sqrt(float a);	// Some 30% faster inverse square root than regular C++ compiled, from Intel's math library
-static WWINLINE long	 Float_To_Long(float f);
 #else
-static float Cos(float val);
-static float Sin(float val);
-static float Sqrt(float val);
-static float Inv_Sqrt(float a);
-static long	Float_To_Long(float f);
+static WWINLINE float Inv_Sqrt(float a);
 #endif
+static WWINLINE long	 Float_To_Long(float f);
 
 
 static WWINLINE float Fast_Sin(float val);
@@ -290,80 +286,33 @@ WWINLINE bool WWMath::Is_Valid_Double(double x)
 // Float to long
 // ----------------------------------------------------------------------------
 
-#if defined(_MSC_VER) && defined(_M_IX86)
 WWINLINE long WWMath::Float_To_Long(float f)
 {
-	long i;
-
-	__asm {
-		fld [f]
-		fistp [i]
-	}
-
-	return i;
+	return fpu_float_to_int(f);
 }
-#else 
-WWINLINE long WWMath::Float_To_Long(float f)
-{
-	return (long) f;
-}
-#endif
 
 WWINLINE long WWMath::Float_To_Long(double f)	
 {
-#if defined(_MSC_VER) && defined(_M_IX86)
-	long retval;
-	__asm fld	qword ptr [f]
-	__asm fistp dword ptr [retval]
-	return retval;
-#else 
-	return (long) f;
-#endif
+	return fpu_double_to_int(f);
 }
 
 // ----------------------------------------------------------------------------
 // Cos
 // ----------------------------------------------------------------------------
 
-#if defined(_MSC_VER) && defined(_M_IX86)
 WWINLINE float WWMath::Cos(float val)
 {
-	float retval;
-	__asm {
-		fld [val]
-		fcos
-		fstp [retval]
-	}
-	return retval;
+	return fpu_cos(val);
 }
-#else
-WWINLINE float WWMath::Cos(float val)
-{
-	return cosf(val);
-}
-#endif
 
 // ----------------------------------------------------------------------------
 // Sin
 // ----------------------------------------------------------------------------
 
-#if defined(_MSC_VER) && defined(_M_IX86)
 WWINLINE float WWMath::Sin(float val)
 {
-	float retval;
-	__asm {
-		fld [val]
-		fsin
-		fstp [retval]
-	}
-	return retval;
+	return fpu_sin(val);
 }
-#else
-WWINLINE float WWMath::Sin(float val)
-{
-	return sinf(val);
-}
-#endif
 
 // ----------------------------------------------------------------------------
 // Fast, table based sin
@@ -537,23 +486,10 @@ WWINLINE float WWMath::Asin(float val)
 // Sqrt
 // ----------------------------------------------------------------------------
 
-#if defined(_MSC_VER) && defined(_M_IX86)
 WWINLINE float WWMath::Sqrt(float val)
 {
-	float retval;
-	__asm {
-		fld [val]
-		fsqrt
-		fstp [retval]
-	}
-	return retval;
+	return fpu_sqrt(val);
 }
-#else
-WWINLINE float WWMath::Sqrt(float val)
-{
-	return (float)sqrt(val);
-}
-#endif
 
 WWINLINE int WWMath::Float_To_Int_Chop(const float& f)
 {
@@ -585,7 +521,8 @@ WWINLINE int WWMath::Float_To_Int_Floor (const float& f)
 // Inverse square root
 // ----------------------------------------------------------------------------
 
-#if defined(_MSC_VER) && defined(_M_IX86)
+// Visual C++ 6.0 keeps the original x87 version: a naked function, which cannot be shared.
+#if defined(_MSC_VER) && _MSC_VER < 1300
 WWINLINE __declspec(naked) float __fastcall WWMath::Inv_Sqrt(float a)
 {
 	__asm {
@@ -634,7 +571,7 @@ WWINLINE __declspec(naked) float __fastcall WWMath::Inv_Sqrt(float a)
 #else
 WWINLINE float WWMath::Inv_Sqrt(float val)
 {
-	return 1.0f / (float)sqrt(val);
+	return fpu_inv_sqrt(val);
 }
 #endif
 

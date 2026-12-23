@@ -78,6 +78,7 @@ void StackDump(void (*callback)(const char*))
 
 	DWORD myeip,myesp,myebp;
 
+#if defined(_MSC_VER) && _MSC_VER < 1300
 _asm
 {
 MYEIP1:
@@ -88,6 +89,15 @@ MYEIP1:
  mov eax, ebp
  mov dword ptr [myebp] , eax
 }
+#else
+	CONTEXT here;
+	memset(&here, 0, sizeof(here));
+	here.ContextFlags = CONTEXT_CONTROL;
+	RtlCaptureContext(&here);
+	myeip = here.Eip;
+	myesp = here.Esp;
+	myebp = here.Ebp;
+#endif
 
 
 	MakeStackTrace(myeip,myesp,myebp, 2, callback);
@@ -342,6 +352,7 @@ void FillStackAddresses(void**addresses, unsigned int count, unsigned int skip)
     gsContext.ContextFlags = CONTEXT_FULL;
 
 	DWORD myeip,myesp,myebp;
+#if defined(_MSC_VER) && _MSC_VER < 1300
 _asm
 {
 MYEIP2:
@@ -353,6 +364,15 @@ MYEIP2:
  mov dword ptr [myebp] , eax
  xor eax,eax
 }
+#else
+	CONTEXT here;
+	memset(&here, 0, sizeof(here));
+	here.ContextFlags = CONTEXT_CONTROL;
+	RtlCaptureContext(&here);
+	myeip = here.Eip;
+	myesp = here.Esp;
+	myebp = here.Ebp;
+#endif
 memset(&stack_frame, 0, sizeof(STACKFRAME));
 stack_frame.AddrPC.Mode = AddrModeFlat;
 stack_frame.AddrPC.Offset = myeip;
