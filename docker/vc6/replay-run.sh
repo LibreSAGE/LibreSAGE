@@ -49,6 +49,11 @@ if [ -n "${RUNTIME:-}" ]; then
   done
 fi
 
+# --- sound: an ALSA null device ----------------------------------------------------------
+# Without a sound device the game turns audio off. Scripted sounds then skip the calls to
+# the logic random generator they make otherwise, and replays go out of sync.
+printf 'pcm.!default { type null }\nctl.!default { type hw card 0 }\n' > "$HOME/.asoundrc"
+
 # --- registry: what the installer would have written -----------------------------------
 win() { echo "Z:${1//\//\\}"; }
 regadd() { wine reg add "$1" /v "$2" /t REG_SZ /d "$3" /f /reg:32 >/dev/null 2>&1; }

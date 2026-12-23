@@ -77,8 +77,9 @@ Wine's debugger is disabled, so a crash is reported at once. The game is started
 
 The [GeneralsReplays](https://github.com/TheSuperHackers/GeneralsReplays) sets (Generals 1.08, Zero Hour 1.04) pass with the Steam versions of both games. A build with 1% more weapon damage is reported as a mismatch within the first fight.
 
-Under Wine, two settings are needed for results that match retail Windows:
+Under Wine, three settings are needed for results that match retail Windows:
 - Microsoft's `msvcrt.dll` instead of Wine's. Wine's `acos`/`asin`/`pow`/`fmod` differ in the last bit, and replays go out of sync after a few minutes.
 - No Direct3D command-stream thread (`csmt=0`). With it, some replays went out of sync at random frames.
+- A sound device, here ALSA's null device. Without one the game turns audio off, and scripted sounds then skip the logic random numbers they draw otherwise: some replays go out of sync at the same frame every time.
 
 Even so, a replay occasionally goes out of sync at a random frame (about 1 run in 30) and passes when run again. The cause is not known yet.
