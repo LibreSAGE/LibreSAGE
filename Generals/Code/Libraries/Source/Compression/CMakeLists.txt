@@ -29,18 +29,15 @@ target_include_directories(g_compression PUBLIC
 target_compile_definitions(g_compression PRIVATE
     _MBCS
     _LIB
-    Z_PREFIX
 )
 
 target_link_libraries(g_compression
     PUBLIC
-        zlib_1_1_4_headers
-        lzhl_1_0_headers
+        ZLIB::ZLIB
+        lzhl::lzhl
     PRIVATE
         rts_config
         g_libraries
-        zlib_1_1_4
-        lzhl_1_0
 )
 
 # The library names of the original project.

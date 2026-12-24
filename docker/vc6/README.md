@@ -25,7 +25,7 @@ docker/vc6/cmake-build.sh vc6-debug        # or vc6-internal
 docker/vc6/cmake-build.sh vc6 -- -k 0      # arguments after -- go to cmake --build
 ```
 
-`CMAKE_ARGS` passes extra configure arguments, for example `CMAKE_ARGS=-DRTS_BUILD_GENERALS=OFF`. `cmake-entrypoint.sh` clones the pinned dependencies with `deps/fetch-deps.sh --clone-only` and hands them to CMake's FetchContent as `FETCHCONTENT_SOURCE_DIR_<NAME>`, so CMake itself needs no network.
+`CMAKE_ARGS` passes extra configure arguments, for example `CMAKE_ARGS=-DRTS_BUILD_GENERALS=OFF`. The dependencies come from vcpkg (see [vcpkg](#vcpkg)).
 
 The presets use the toolchain file `cmake/toolchains/vc6.cmake`. It names the scripts in `bin/` as compiler (`cl`), linker (`link`), librarian (`lib`) and resource compiler (`rc`); `midl` and `dumpbin` are found next to them. Each script runs the VC6 tool under Wine through `bin/wine-vc6.sh`, which:
 - turns absolute Linux paths in the arguments into `Z:\...` paths. VC6 would read `/build/...` as an option, and the paths end up in the programs (`__FILE__`, the PDB name) spelled as Windows CMake wrote them.
@@ -50,10 +50,22 @@ To get this parity, the CMake build replicates several msdev behaviours:
 - msdev passed every library to the linker twice, first by name and then by path. The game relies on this: WWLib's `_purecall` must win over the CRT's. `GeneralsMD/Code/Main/CMakeLists.txt` keeps that order.
 - VC6's linker runs out of memory with debug information from every library. VC6 Release builds therefore keep `/Z7` debug information only in executables. This does not change the code.
 
+## vcpkg
+
+The presets use vcpkg's toolchain file and chain-load `cmake/toolchains/vc6.cmake`. When CMake configures, vcpkg installs the packages of `vcpkg.json` for the triplet `x86-windows-vc6` (`cmake/vcpkg-triplets/`), with the feature `vc6` (STLport, `vc6-dbghelp`). It builds them with the same VC6 scripts: static libraries against the C runtime DLL, debug information in the objects (VC6 cannot write one PDB from parallel compiles). The ports of the game's own dependencies come from [feliwir/vcpkg-registry](https://github.com/feliwir/vcpkg-registry), the others from vcpkg itself; `vcpkg-configuration.json` pins both by commit. zlib is vcpkg's port with a small patch for VC6 (no `long long`, no `EWOULDBLOCK`).
+
+vcpkg itself is cloned at the same commit into the image (`VCPKG_ROOT=/build/tools/vcpkg`). Its binary cache, downloads and registry clones are kept in `build/vcpkg-cache/`, so a new container restores the packages instead of building them again. To try changed ports before they are pushed, mount the registry and set `VCPKG_OVERLAY_PORTS`:
+
+```sh
+DOCKER_RUN_ARGS="-v $HOME/vcpkg-registry:/build/registry:ro -e VCPKG_OVERLAY_PORTS=/build/registry/ports" \
+  docker/vc6/cmake-build.sh
+```
+
 ## Image
 
 - Debian 12 with winehq-stable, Xvfb and cabextract.
 - CMake and Ninja for Linux, checked against SHA-256 hashes, for the CMake build.
+- vcpkg, pinned by commit, and the Linux C compiler and `pkg-config` it needs for its host tools.
 - VC6 SP6 (cl 12.00.8804) from [itsmattkc/MSVC600](https://github.com/itsmattkc/MSVC600), pinned by commit.
 - The MFC 4.2 runtime that `msdev.exe` needs, taken from Microsoft's VC6 redistributable and checked against a SHA-256 hash. The redistributable's `msvcrt.dll` is kept aside for the replay check.
 - 32-bit Mesa (llvmpipe), so that the game itself can run under Wine for the replay check.

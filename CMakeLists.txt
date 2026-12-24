@@ -29,7 +29,7 @@ else()
     set(RTS_BUILD_TOOLS OFF)
 endif()
 
-add_subdirectory(deps)
+add_subdirectory(resources/placeholders)
 add_subdirectory(Common/Compat)
 
 if(RTS_BUILD_ZEROHOUR)

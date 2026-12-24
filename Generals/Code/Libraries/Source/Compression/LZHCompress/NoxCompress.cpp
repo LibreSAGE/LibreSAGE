@@ -24,7 +24,7 @@
 #include <stdlib.h>
 #include "Lib/BaseType.h"
 #include "NoxCompress.h"
-#include "CompLibHeader/lzhl.h"
+#include <lzhl.h>
 
 #ifdef _INTERNAL
 // for occasional debugging...

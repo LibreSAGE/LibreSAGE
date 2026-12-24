@@ -39,7 +39,7 @@ target_include_directories(z_imagepacker PRIVATE
 )
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(z_imagepacker PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
-rts_target_link_by_name(z_imagepacker z_ww3d2 z_wwdebug z_wwlib z_wwutil z_wwmath z_gameengine z_gameenginedevice benchmark_lib)
+rts_target_link_by_name(z_imagepacker z_ww3d2 z_wwdebug z_wwlib z_wwutil z_wwmath z_gameengine z_gameenginedevice bytemark-stub::benchmark)
 target_link_libraries(z_imagepacker PRIVATE rts_config
-    z_ww3d2 z_wwdebug z_wwlib z_wwutil z_wwmath z_gameengine z_gameenginedevice benchmark_lib wsock32 wininet dxguid dinput8 d3dx8 d3d8lib kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 vfw32 winmm dsound comctl32 imm32 z_wwsaveload gamespy z_wwdownload z_eabrowserdispatch z_wwshade z_profile)
+    z_ww3d2 z_wwdebug z_wwlib z_wwutil z_wwmath z_gameengine z_gameenginedevice bytemark-stub::benchmark wsock32 wininet dxguid dinput8 d3dx8 min-dx8-sdk::d3d8lib kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 vfw32 winmm dsound comctl32 imm32 z_wwsaveload gamespy::gamespy z_wwdownload z_eabrowserdispatch z_wwshade z_profile)
 target_link_options(z_imagepacker PRIVATE /NODEFAULTLIB:libc.lib)

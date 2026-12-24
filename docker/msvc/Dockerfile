@@ -13,7 +13,7 @@ ARG SDK_VERSION=10.0.26100
 
 RUN dpkg --add-architecture i386 \
     && apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates wget gpg git python3 msitools \
+    && apt-get install -y --no-install-recommends ca-certificates wget curl gpg git python3 msitools zip unzip \
        cmake ninja-build \
     && mkdir -pm755 /etc/apt/keyrings \
     && wget -qO - https://dl.winehq.org/wine-builds/winehq.key | gpg --dearmor -o /etc/apt/keyrings/winehq-archive.key - \
@@ -61,6 +61,24 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends winbind \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 USER build
+
+# vcpkg needs a Linux C/C++ compiler for its host triplet (x64-linux) and pkg-config, even
+# when it only builds Windows libraries.
+USER root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends gcc g++ libc6-dev pkg-config \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+USER build
+
+# vcpkg, pinned by commit (a release tag); vcpkg-configuration.json uses the same commit as
+# the baseline of its own ports. The caches live in the repository's build folder (see
+# the entrypoint).
+ARG VCPKG_COMMIT=9eec002df1cd109f8f104cd966a763daf9751489
+RUN git init -q vcpkg \
+    && git -C vcpkg fetch -q --depth 1 https://github.com/microsoft/vcpkg.git ${VCPKG_COMMIT} \
+    && git -C vcpkg checkout -q FETCH_HEAD \
+    && vcpkg/bootstrap-vcpkg.sh -disableMetrics
+ENV VCPKG_ROOT=/build/tools/vcpkg
 
 ENV PATH=/build/tools/msvc/bin/x86:$PATH
 WORKDIR /build/cnc

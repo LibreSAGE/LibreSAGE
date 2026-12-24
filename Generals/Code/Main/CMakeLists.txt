@@ -17,7 +17,7 @@ target_sources(g_rts PRIVATE
 
 # RTS.RC embeds the splash screen bitmap, which EA did not release: use the placeholder
 # unless a real one is next to RTS.RC.
-set_property(SOURCE RTS.RC APPEND PROPERTY INCLUDE_DIRECTORIES "${PROJECT_SOURCE_DIR}/deps/splash")
+set_property(SOURCE RTS.RC APPEND PROPERTY INCLUDE_DIRECTORIES "${PROJECT_SOURCE_DIR}/resources/placeholders")
 
 rts_add_version_headers(g_rts)
 
@@ -36,7 +36,7 @@ target_compile_definitions(g_rts PRIVATE
 # GeneralsMD/Code/Main/CMakeLists.txt): the names from RTS.dsp first, then the outputs of
 # the projects RTS depends on by path. Unlike in Zero Hour, RTS itself links Compression.
 set(rts_named_libraries
-    benchmark_lib g_ww3d2 g_wwdebug g_wwlib g_wwutil g_wwmath g_gameengine g_gameenginedevice
+    bytemark-stub::benchmark g_ww3d2 g_wwdebug g_wwlib g_wwutil g_wwmath g_gameengine g_gameenginedevice
 )
 foreach(library IN LISTS rts_named_libraries)
     target_link_libraries(g_rts PRIVATE $<TARGET_LINKER_FILE_NAME:${library}>)
@@ -44,12 +44,12 @@ foreach(library IN LISTS rts_named_libraries)
 endforeach()
 target_link_libraries(g_rts PRIVATE
     rts_config
-    binkstub dxguid dinput8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32
-    oleaut32 uuid odbc32 odbccp32 d3dx8 milesstub d3d8 winmm vfw32 dsound wsock32 imm32 wininet
+    BinkStub::BinkStub dxguid dinput8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32
+    oleaut32 uuid odbc32 odbccp32 d3dx8 MilesStub::MilesStub d3d8 winmm vfw32 dsound wsock32 imm32 wininet
     g_gameengine g_gameenginedevice g_wwmath g_ww3d2 g_wwdebug g_wwlib g_wwutil g_wwsaveload
-    gamespy_http gamespy_patching g_wwdownload gamespy_peer gamespy_presence gamespy_stats
-    benchmark_lib g_compression
-    d3d8lib rts_safedisc
+    gamespy::gamespy g_wwdownload
+    bytemark-stub::benchmark g_compression
+    min-dx8-sdk::d3d8lib safedisc-stub::safedisc
 )
 
 if(MSVC)

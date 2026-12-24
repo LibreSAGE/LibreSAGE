@@ -32,7 +32,7 @@ target_compile_definitions(z_rts PRIVATE
 # linker searches a library once per spelling, and the game relies on the second search:
 # WWLib's _purecall must come before the C runtime's. Hence the names first, as with msdev.
 set(rts_named_libraries
-    benchmark_lib z_ww3d2 z_wwdebug z_wwlib z_wwutil z_wwmath z_gameengine z_gameenginedevice
+    bytemark-stub::benchmark z_ww3d2 z_wwdebug z_wwlib z_wwutil z_wwmath z_gameengine z_gameenginedevice
 )
 foreach(library IN LISTS rts_named_libraries)
     target_link_libraries(z_rts PRIVATE $<TARGET_LINKER_FILE_NAME:${library}>)
@@ -40,12 +40,12 @@ foreach(library IN LISTS rts_named_libraries)
 endforeach()
 target_link_libraries(z_rts PRIVATE
     rts_config
-    binkstub dxguid dinput8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32
-    oleaut32 uuid odbc32 odbccp32 d3dx8 milesstub d3d8 winmm vfw32 dsound wsock32 imm32 wininet
+    BinkStub::BinkStub dxguid dinput8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32
+    oleaut32 uuid odbc32 odbccp32 d3dx8 MilesStub::MilesStub d3d8 winmm vfw32 dsound wsock32 imm32 wininet
     z_gameengine z_gameenginedevice z_wwmath z_ww3d2 z_wwdebug z_wwlib z_wwutil z_wwsaveload
-    gamespy_http gamespy_patching z_wwdownload gamespy_peer gamespy_presence gamespy_stats
-    benchmark_lib z_wwshade
-    d3d8lib rts_safedisc
+    gamespy::gamespy z_wwdownload
+    bytemark-stub::benchmark z_wwshade
+    min-dx8-sdk::d3d8lib safedisc-stub::safedisc
 )
 
 # msdev also named profile.lib and debug.lib, which add nothing to the executable; the

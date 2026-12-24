@@ -8,14 +8,18 @@ docker/msvc/build.sh msvc-debug       # or msvc-internal
 docker/msvc/build.sh msvc -- -k 0     # arguments after -- go to cmake --build
 ```
 
-The first `docker build` downloads about 4 GB and the image takes about 9 GB. `CMAKE_ARGS` passes extra configure arguments, for example `CMAKE_ARGS=-DRTS_BUILD_GENERALS=OFF`. As with VC6, `entrypoint.sh` clones the pinned dependencies with `deps/fetch-deps.sh --clone-only` and hands them to FetchContent.
+The first `docker build` downloads about 4 GB and the image takes about 11 GB. `CMAKE_ARGS` passes extra configure arguments, for example `CMAKE_ARGS=-DRTS_BUILD_GENERALS=OFF`.
 
 Unlike the VC6 image, CMake and Ninja are the native Linux programs. They call msvc-wine's wrapper scripts (`cl`, `link`, `rc`, ...), which run the Windows tools under Wine. A few things are needed for that:
 - The tools are the 32-bit ones (`Hostx86`). `#import` reads `BrowserEngine.dll`'s type library through Wine's `oleaut32`, which reports the vtable offsets for the pointer size of the reading process: the 64-bit `cl.exe` generated interfaces with a gap before every method.
-- `CMAKE_CROSSCOMPILING_EMULATOR=wine` runs the Windows programs the build itself uses (`shdpp.exe`, `nvasm`).
-- `lib.sh` archives through a response file. On a Linux host Ninja does not use one, and the command line of the engine libraries is longer than the 32K that Windows allows.
+- `cmake/toolchains/msvc-wine.cmake` names the wrapper scripts. Its `CMAKE_CROSSCOMPILING_EMULATOR=wine` runs the Windows programs the build itself uses (`shdpp.exe`, `nvasm`).
+- `lib.sh` (the toolchain's `CMAKE_AR`) archives through a response file. On a Linux host Ninja does not use one, and the command line of the engine libraries is longer than the 32K that Windows allows.
 - `mspdbsrv.exe`, which `cl /Zi` talks to, is started once before the build (and needs `winbind`). Started by `cl` itself, it inherits the output pipe of the wrapper script, which then never finishes.
 - `entrypoint.sh` copies Microsoft's runtime DLLs (`vcruntime140.dll`, `msvcp140.dll`, `ucrtbase.dll`) to `build/<preset>/runtime/` for running the game.
+
+## vcpkg
+
+As with VC6, the presets use vcpkg's toolchain file and chain-load `cmake/toolchains/msvc-wine.cmake`; vcpkg builds the packages of `vcpkg.json` for the triplet `x86-windows-msvcwine` (`cmake/vcpkg-triplets/`) with the same wrapper scripts, without the feature `vc6`. The image has vcpkg at the commit of `vcpkg-configuration.json`'s baseline, and the caches are in `build/vcpkg-cache/` (see [the VC6 README](../vc6/README.md#vcpkg)).
 
 ## Compiler settings
 

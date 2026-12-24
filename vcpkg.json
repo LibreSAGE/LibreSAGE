@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "cnc-generals",
+  "version-string": "1.0",
+  "description": "Command & Conquer Generals and Zero Hour",
+  "dependencies": [
+    "bink-sdk-stub",
+    "bytemark-stub",
+    "gamespy-sdk",
+    "lzhl",
+    "miles-sdk-stub",
+    "min-dx8-sdk",
+    "nvasm-stub",
+    "safedisc-stub",
+    "zlib"
+  ],
+  "features": {
+    "vc6": {
+      "description": "Visual C++ 6.0: EA's STLport instead of the compiler's C++ library, and DbgHelp, which VC6 lacks",
+      "dependencies": [
+        "stlport",
+        "vc6-dbghelp"
+      ]
+    }
+  }
+}

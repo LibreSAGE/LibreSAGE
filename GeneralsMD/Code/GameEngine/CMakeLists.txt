@@ -1161,7 +1161,6 @@ target_compile_definitions(z_gameengine PRIVATE
     _MBCS
     _LIB
     _WINDOWS
-    Z_PREFIX
     $<$<CONFIG:Debug>:BROWSER_DEBUG>
 )
 
@@ -1169,15 +1168,15 @@ target_link_libraries(z_gameengine
     PUBLIC
         z_libraries
         z_wwlib
-        gamespy
-        d3d8lib
+        gamespy::gamespy
+        min-dx8-sdk::d3d8lib
     PRIVATE
         rts_config
         z_compression
         z_eabrowserdispatch
-        benchmark
+        bytemark-stub::benchmark
         rts_dbghelp
-        rts_safedisc
+        safedisc-stub::safedisc
 )
 
 # The library names of the original project.

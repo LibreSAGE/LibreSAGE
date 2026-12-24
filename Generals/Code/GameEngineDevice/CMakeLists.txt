@@ -197,15 +197,19 @@ target_link_libraries(g_gameenginedevice
         g_wwdebug
         g_wwmath
         g_wwsaveload
-        d3d8lib
-        milesstub
-        binkstub
+        min-dx8-sdk::d3d8lib
+        MilesStub::MilesStub
+        BinkStub::BinkStub
     PRIVATE
         rts_config
         g_compression
         g_eabrowserdispatch
-        benchmark
+        bytemark-stub::benchmark
 )
+
+# Benchmark.h declares the function of the Benchmark library (bytemark-stub). Both games
+# include it as Zero Hour's copy spells it.
+target_include_directories(g_gameenginedevice PRIVATE "${PROJECT_SOURCE_DIR}/GeneralsMD/Code/Libraries/Source/Benchmark")
 
 # The library names of the original project.
 set_target_properties(g_gameenginedevice PROPERTIES
@@ -220,7 +224,8 @@ rts_target_vc6_auto_pch(g_gameenginedevice)
 # VC6 code generation as in the original project (browse information).
 rts_target_vc6_browse_info(g_gameenginedevice)
 
-# The D3D8 vertex and pixel shaders, assembled with nvasm into the game's run directory.
+# The D3D8 vertex and pixel shaders, assembled with nvasm (nvasm-stub, a Windows program)
+# into the game's run directory.
 set(shaders
     Source/W3DDevice/GameClient/Water/wave.nvp wave.pso
     Source/W3DDevice/GameClient/Water/wave.nvv wave.vso
@@ -237,9 +242,10 @@ while(shaders)
     list(POP_FRONT shaders source output)
     add_custom_command(
         OUTPUT ${RTS_RUN_DIR}/${output}
-        COMMAND nvasm -d ${CMAKE_CURRENT_SOURCE_DIR}/${source} ${RTS_RUN_DIR}/${output}
+        COMMAND ${CMAKE_CROSSCOMPILING_EMULATOR} $<TARGET_FILE:nvasm-stub::nvasm>
+                -d ${CMAKE_CURRENT_SOURCE_DIR}/${source} ${RTS_RUN_DIR}/${output}
         MAIN_DEPENDENCY ${source}
-        DEPENDS nvasm
+        DEPENDS $<TARGET_FILE:nvasm-stub::nvasm>
         VERBATIM
     )
     target_sources(g_gameenginedevice PRIVATE ${RTS_RUN_DIR}/${output})

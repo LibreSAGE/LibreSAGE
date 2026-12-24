@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg-configuration.schema.json",
+  "default-registry": {
+    "kind": "builtin",
+    "baseline": "9eec002df1cd109f8f104cd966a763daf9751489"
+  },
+  "registries": [
+    {
+      "kind": "git",
+      "repository": "https://github.com/feliwir/vcpkg-registry",
+      "baseline": "70244a1ceb44fe7f8354a6814e08c2ae55a6d666",
+      "packages": [
+        "bink-sdk-stub",
+        "bytemark-stub",
+        "gamespy-sdk",
+        "lzhl",
+        "miles-sdk-stub",
+        "min-dx8-sdk",
+        "nvasm-stub",
+        "safedisc-stub",
+        "stlport",
+        "vc6-dbghelp",
+        "zlib"
+      ]
+    }
+  ],
+  "overlay-triplets": [
+    "cmake/vcpkg-triplets"
+  ]
+}

@@ -243,10 +243,10 @@ target_link_libraries(g_ww3d2
         g_wwmath
         g_wwdebug
         g_wwsaveload
-        d3d8lib
+        min-dx8-sdk::d3d8lib
     PRIVATE
         rts_config
-        milesstub
+        MilesStub::MilesStub
 )
 
 # The library names of the original project.

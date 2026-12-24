@@ -24,7 +24,11 @@
 #include "Compression.h"
 #include "LZHCompress/NoxCompress.h"
 extern "C" {
-#include "ZLib/zlib.h"
+// zlib's Byte (unsigned char) would clash with the game's (BaseType.h): rename it, as
+// zlib's Z_PREFIX does.
+#define Byte zlib_Byte
+#include <zlib.h>
+#undef Byte
 }
 #include "EAC/codex.h"
 #include "EAC/btreecodex.h"
@@ -262,7 +266,7 @@ Int CompressionManager::compressData( CompressionType compType, void *srcVoid, I
 		*(Int *)(dest+4) = 0;
 
 		unsigned long outLen = destLen;
-		Int err = z_compress2( dest+8, &outLen, src, srcLen, level );
+		Int err = compress2( dest+8, &outLen, src, srcLen, level );
 
 		if (err == Z_OK || err == Z_STREAM_END)
 		{
@@ -333,7 +337,7 @@ Int CompressionManager::decompressData( void *srcVoid, Int srcLen, void *destVoi
 #endif
 
 		unsigned long outLen = destLen;
-		Int err = z_uncompress(dest, &outLen, src+8, srcLen-8);
+		Int err = uncompress(dest, &outLen, src+8, srcLen-8);
 		if (err == Z_OK || err == Z_STREAM_END)
 		{
 			return outLen;

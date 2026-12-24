@@ -223,6 +223,6 @@ target_include_directories(g_worldbuilder PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMA
 # collides with d3d8types.h. MFC needs nothing from it; its include guard skips it.
 target_compile_definitions(g_worldbuilder PRIVATE _d3d9TYPES_H_)
 rts_target_mfc(g_worldbuilder SHARED)
-rts_target_link_by_name(g_worldbuilder benchmark_lib)
+rts_target_link_by_name(g_worldbuilder bytemark-stub::benchmark)
 target_link_libraries(g_worldbuilder PRIVATE rts_config
-    benchmark_lib dinput8 ddraw d3dx8 milesstub d3d8lib winmm vfw32 dsound wsock32 imm32 wininet g_compression g_gameengine g_gameenginedevice g_ww3d2 g_wwdebug g_wwdownload g_wwlib g_wwmath g_wwsaveload g_wwutil gamespy)
+    bytemark-stub::benchmark dinput8 ddraw d3dx8 MilesStub::MilesStub min-dx8-sdk::d3d8lib winmm vfw32 dsound wsock32 imm32 wininet g_compression g_gameengine g_gameenginedevice g_ww3d2 g_wwdebug g_wwdownload g_wwlib g_wwmath g_wwsaveload g_wwutil gamespy::gamespy)

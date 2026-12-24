@@ -62,6 +62,6 @@ target_include_directories(g_launcher PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_C
 # The project used the single-threaded C runtime (/ML).
 set_target_properties(g_launcher PROPERTIES RTS_VC6_BLENDED ON)
 target_link_libraries(g_launcher PRIVATE rts_config
-    kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 comctl32 rts_safedisc)
+    kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 comctl32 safedisc-stub::safedisc)
 
 add_subdirectory(DatGen)

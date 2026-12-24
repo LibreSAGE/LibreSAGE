@@ -80,7 +80,7 @@ done
 
 # Generals' RTS.RC embeds Install_Final.bmp (the splash screen), which was not released.
 # WinMain.cpp loads the splash from the install directory at run time, never from the
-# resource, so a 1x1 placeholder (splash/Install_Final.bmp) is enough for rc.exe.
-cp -n "$HERE/splash/Install_Final.bmp" "$ROOT/Generals/Code/Main/"
+# resource, so a 1x1 placeholder (resources/placeholders/Install_Final.bmp) is enough for rc.exe.
+cp -n "$ROOT/resources/placeholders/Install_Final.bmp" "$ROOT/Generals/Code/Main/"
 
 echo "fetch-deps: done"

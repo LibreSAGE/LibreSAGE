@@ -12,7 +12,7 @@ ARG MSVC600_COMMIT=001c4bafdcf2ef4b474d693acccd35a91e848f40
 # when the game itself runs (replay checks).
 RUN dpkg --add-architecture i386 \
     && apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates wget gpg git cabextract unzip xvfb xauth \
+    && apt-get install -y --no-install-recommends ca-certificates wget curl gpg git cabextract zip unzip xvfb xauth \
     && mkdir -pm755 /etc/apt/keyrings \
     && wget -qO - https://dl.winehq.org/wine-builds/winehq.key | gpg --dearmor -o /etc/apt/keyrings/winehq-archive.key - \
     && wget -qNP /etc/apt/sources.list.d/ https://dl.winehq.org/wine-builds/debian/dists/bookworm/winehq-bookworm.sources \
@@ -70,6 +70,24 @@ RUN mkdir /build/tmp/redist && cd /build/tmp/redist \
     && cp dlls/mfc42.dll dlls/mfc42u.dll dlls/msvcirt.dll "${WINEPREFIX}/drive_c/windows/syswow64/" \
     && mkdir -p /build/tools/vc6redist && cp dlls/msvcrt.dll /build/tools/vc6redist/ \
     && cd / && rm -rf /build/tmp/redist
+
+# vcpkg needs a Linux C/C++ compiler for its host triplet (x64-linux) and pkg-config, even
+# when it only builds Windows libraries.
+USER root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends gcc g++ libc6-dev pkg-config \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+USER build
+
+# vcpkg, pinned by commit (a release tag); vcpkg-configuration.json uses the same commit as
+# the baseline of its own ports. The caches live in the repository's build folder (see
+# the entrypoint).
+ARG VCPKG_COMMIT=9eec002df1cd109f8f104cd966a763daf9751489
+RUN git init -q vcpkg \
+    && git -C vcpkg fetch -q --depth 1 https://github.com/microsoft/vcpkg.git ${VCPKG_COMMIT} \
+    && git -C vcpkg checkout -q FETCH_HEAD \
+    && vcpkg/bootstrap-vcpkg.sh -disableMetrics
+ENV VCPKG_ROOT=/build/tools/vcpkg
 
 ENV VS="Z:\\build\\tools\\vs6"
 ENV MSVCDir="${VS}\\VC98" \

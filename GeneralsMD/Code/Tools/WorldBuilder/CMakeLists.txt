@@ -228,6 +228,6 @@ target_include_directories(z_worldbuilder PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMA
 # collides with d3d8types.h. MFC needs nothing from it; its include guard skips it.
 target_compile_definitions(z_worldbuilder PRIVATE _d3d9TYPES_H_)
 rts_target_mfc(z_worldbuilder SHARED)
-rts_target_link_by_name(z_worldbuilder benchmark_lib)
+rts_target_link_by_name(z_worldbuilder bytemark-stub::benchmark)
 target_link_libraries(z_worldbuilder PRIVATE rts_config
-    benchmark_lib ddraw dinput8 d3dx8 milesstub d3d8lib winmm vfw32 dsound wsock32 imm32 wininet z_ww3d2 z_wwdebug z_wwlib z_wwmath z_wwsaveload z_wwutil z_gameenginedevice z_gameengine gamespy z_wwdownload z_eabrowserdispatch z_wwshade z_profile)
+    bytemark-stub::benchmark ddraw dinput8 d3dx8 MilesStub::MilesStub min-dx8-sdk::d3d8lib winmm vfw32 dsound wsock32 imm32 wininet z_ww3d2 z_wwdebug z_wwlib z_wwmath z_wwsaveload z_wwutil z_gameenginedevice z_gameengine gamespy::gamespy z_wwdownload z_eabrowserdispatch z_wwshade z_profile)

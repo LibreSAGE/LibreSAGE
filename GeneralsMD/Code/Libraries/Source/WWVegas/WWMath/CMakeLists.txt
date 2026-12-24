@@ -100,7 +100,7 @@ target_link_libraries(z_wwmath
         z_wwsaveload
     PRIVATE
         rts_config
-        d3d8lib
+        min-dx8-sdk::d3d8lib
 )
 
 # The library names of the original project.
