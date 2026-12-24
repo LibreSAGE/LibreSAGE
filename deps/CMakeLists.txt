@@ -127,6 +127,12 @@ set_target_properties(benchmark_lib PROPERTIES OUTPUT_NAME Benchmark OUTPUT_NAME
 add_library(rts_safedisc INTERFACE)
 target_include_directories(rts_safedisc INTERFACE safedisc)
 
+# --- Tool resources -----------------------------------------------------------------------
+# Placeholders for the bitmaps, cursor and sound that the resource scripts of Autorun and
+# patchgrabber embed and EA did not release. The resource compiler finds them on the include path.
+add_library(rts_tool_resources INTERFACE)
+target_include_directories(rts_tool_resources INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/tool-resources")
+
 # --- DbgHelp ------------------------------------------------------------------------------
 # StackDump.cpp uses the DbgHelp API. VC6 has neither dbghelp.h nor Dbghelp.lib: the header
 # here wraps VC6's imagehlp.h, and the import library is made from imagehlp.lib's exports

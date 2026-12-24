@@ -135,6 +135,32 @@ function(rts_target_vc6_auto_pch target)
     endforeach()
 endfunction()
 
+# Libraries that a tool's project named in its link command. msdev passed them by file name
+# first, then the outputs of the projects it depends on by path. The linker searches a
+# library once per spelling, and the second search matters: WWLib's _purecall must come
+# before the C runtime's (see also Main/CMakeLists.txt).
+function(rts_target_link_by_name target)
+    foreach(library IN LISTS ARGN)
+        target_link_libraries(${target} PRIVATE $<TARGET_LINKER_FILE_NAME:${library}>)
+        target_link_directories(${target} PRIVATE $<TARGET_LINKER_FILE_DIR:${library}>)
+        add_dependencies(${target} ${library})
+    endforeach()
+endfunction()
+
+# MFC for a tool, as its project used it: SHARED (MFC DLL, _AFXDLL) or STATIC (MFC
+# linked in). The headers select the MFC libraries themselves (#pragma comment(lib)). The
+# static MFC libraries require the static C runtime.
+function(rts_target_mfc target kind)
+    if(kind STREQUAL "SHARED")
+        target_compile_definitions(${target} PRIVATE _AFXDLL)
+        set_property(TARGET ${target} PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
+    elseif(kind STREQUAL "STATIC")
+        set_property(TARGET ${target} PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+    else()
+        message(FATAL_ERROR "rts_target_mfc: kind must be SHARED or STATIC, not '${kind}'")
+    endif()
+endfunction()
+
 # VC6 code generation of a project that wrote browse information (/Fr): it changes how VC6
 # numbers its internal symbols, and so the order of some instructions. The .sbr files are
 # not used.

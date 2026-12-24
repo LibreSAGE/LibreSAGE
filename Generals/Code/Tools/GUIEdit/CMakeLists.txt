@@ -1,0 +1,64 @@
+# GUIEdit, from GUIEdit.dsp.
+add_executable(g_guiedit WIN32)
+set_target_properties(g_guiedit PROPERTIES
+    OUTPUT_NAME GUIEdit
+    RUNTIME_OUTPUT_DIRECTORY "${RTS_RUN_DIR}"
+)
+target_sources(g_guiedit PRIVATE
+    "Source/Dialog Procedures/CallbackEditor.cpp"
+    "Source/Dialog Procedures/CheckBoxProperties.cpp"
+    "Source/Dialog Procedures/ColorDialog.cpp"
+    "Source/Dialog Procedures/ComboBoxProperties.cpp"
+    "Source/Dialog Procedures/GenericProperties.cpp"
+    "Source/Dialog Procedures/GridSettings.cpp"
+    "Source/Dialog Procedures/ListboxProperties.cpp"
+    "Source/Dialog Procedures/NewLayoutDialog.cpp"
+    "Source/Dialog Procedures/ProgressBarProperties.cpp"
+    "Source/Dialog Procedures/PushButtonProperties.cpp"
+    "Source/Dialog Procedures/RadioButtonProperties.cpp"
+    "Source/Dialog Procedures/SliderProperties.cpp"
+    "Source/Dialog Procedures/StaticTextProperties.cpp"
+    "Source/Dialog Procedures/TabControlProperties.cpp"
+    "Source/Dialog Procedures/TextEntryProperties.cpp"
+    Source/EditWindow.cpp
+    Source/GUIEdit.cpp
+    Source/GUIEditDisplay.cpp
+    Source/GUIEditWindowManager.cpp
+    Source/HierarchyView.cpp
+    Source/LayoutScheme.cpp
+    Source/Properties.cpp
+    Source/Save.cpp
+    Source/WinMain.cpp
+    Include/DialogProc.h
+    Include/EditWindow.h
+    Include/GUIEdit.h
+    Include/GUIEditColor.h
+    Include/GUIEditDisplay.h
+    Include/GUIEditWindowManager.h
+    Include/HierarchyView.h
+    Include/LayoutScheme.h
+    Include/Properties.h
+    Include/WinMain.h
+    Resource/GUIEdit.rc
+    Resource/resource.h
+)
+target_compile_definitions(g_guiedit PRIVATE _WINDOWS _MBCS)
+target_include_directories(g_guiedit PRIVATE
+    Include
+    Resource
+    ../../Libraries/Include
+    ../../GameEngine/Include
+    ../../GameEngineDevice/Include
+    ../../Libraries/Source/WWVegas
+    ../../Libraries/Source/WWVegas/WWLib
+    ../../Libraries/Source/WWVegas/WWMath
+    ../../Libraries/Source/WWVegas/WWDebug
+    ../../Libraries/Source/WWVegas/WWSaveLoad
+    ../../Libraries/Source/WWVegas/WW3D2
+)
+# The resource compiler ran in the project folder, where the scripts find their files.
+target_include_directories(g_guiedit PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
+rts_target_link_by_name(g_guiedit benchmark_lib g_ww3d2 g_wwdebug g_wwlib g_wwutil g_wwmath g_gameengine g_gameenginedevice)
+target_link_libraries(g_guiedit PRIVATE rts_config
+    benchmark_lib g_ww3d2 g_wwdebug g_wwlib g_wwutil g_wwmath g_gameengine g_gameenginedevice wsock32 dxguid dinput8 d3dx8 d3d8lib kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 vfw32 winmm dsound comctl32 imm32 g_wwsaveload g_compression gamespy g_wwdownload)
+target_link_options(g_guiedit PRIVATE /NODEFAULTLIB:libc.lib)

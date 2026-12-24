@@ -21,6 +21,13 @@ include(version)
 
 option(RTS_BUILD_ZEROHOUR "Build Command & Conquer Generals Zero Hour (GeneralsMD)." ON)
 option(RTS_BUILD_GENERALS "Build Command & Conquer Generals." ON)
+# The development tools of the games (WorldBuilder, GUIEdit, ...), except the 3ds Max
+# plugins. They are Windows programs, several of them MFC applications.
+if(WIN32)
+    option(RTS_BUILD_TOOLS "Build the tools of the games." ON)
+else()
+    set(RTS_BUILD_TOOLS OFF)
+endif()
 
 add_subdirectory(deps)
 add_subdirectory(Common/Compat)

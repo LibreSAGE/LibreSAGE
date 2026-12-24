@@ -1,0 +1,31 @@
+# MapCacheBuilder, from MapCacheBuilder.dsp.
+add_executable(g_mapcachebuilder WIN32)
+set_target_properties(g_mapcachebuilder PROPERTIES
+    OUTPUT_NAME MapCacheBuilder
+    RUNTIME_OUTPUT_DIRECTORY "${RTS_RUN_DIR}"
+)
+target_sources(g_mapcachebuilder PRIVATE
+    Source/WinMain.cpp
+    Resource/MapCacheBuilder.rc
+    Resource/Resource.h
+)
+target_compile_definitions(g_mapcachebuilder PRIVATE _WINDOWS _MBCS)
+target_include_directories(g_mapcachebuilder PRIVATE
+    Include
+    Resource
+    ../../Libraries/Include
+    ../../GameEngine/Include
+    ../../GameEngineDevice/Include
+    ../../Libraries/Source/WWVegas
+    ../../Libraries/Source/WWVegas/WWLib
+    ../../Libraries/Source/WWVegas/WWMath
+    ../../Libraries/Source/WWVegas/WWDebug
+    ../../Libraries/Source/WWVegas/WWSaveLoad
+    ../../Libraries/Source/WWVegas/WW3D2
+)
+# The resource compiler ran in the project folder, where the scripts find their files.
+target_include_directories(g_mapcachebuilder PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
+rts_target_link_by_name(g_mapcachebuilder g_ww3d2 g_wwdebug g_wwlib g_wwutil g_wwmath g_gameengine g_gameenginedevice)
+target_link_libraries(g_mapcachebuilder PRIVATE rts_config
+    g_ww3d2 g_wwdebug g_wwlib g_wwutil g_wwmath g_gameengine g_gameenginedevice wsock32 wininet dxguid dinput8 d3dx8 d3d8lib kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 vfw32 winmm dsound comctl32 imm32 milesstub g_compression gamespy g_wwdownload g_wwsaveload benchmark_lib)
+target_link_options(g_mapcachebuilder PRIVATE /NODEFAULTLIB:libc.lib)
