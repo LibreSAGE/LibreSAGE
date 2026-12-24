@@ -1000,28 +1000,6 @@ target_sources(g_gameengine PRIVATE
     Include/GameClient/WinInstanceData.h
     Include/GameNetwork/WOLBrowser/FEBDispatch.h
     Include/GameNetwork/WOLBrowser/WebBrowser.h
-    ../Libraries/Source/GameSpy/GameSpy/md5.h
-    ../Libraries/Source/GameSpy/GameSpy/pinger/pinger.h
-    ../Libraries/Source/GameSpy/GameSpy/hashtable.h
-    ../Libraries/Source/GameSpy/GameSpy/chat/chat.h
-    ../Libraries/Source/GameSpy/GameSpy/chat/chatcallbacks.h
-    ../Libraries/Source/GameSpy/GameSpy/chat/chatchannel.h
-    ../Libraries/Source/GameSpy/GameSpy/chat/chatcrypt.h
-    ../Libraries/Source/GameSpy/GameSpy/chat/chathandlers.h
-    ../Libraries/Source/GameSpy/GameSpy/chat/chatmain.h
-    ../Libraries/Source/GameSpy/GameSpy/chat/chatsocket.h
-    ../Libraries/Source/GameSpy/GameSpy/nonport.h
-    ../Libraries/Source/GameSpy/GameSpy/darray.h
-    ../Libraries/Source/GameSpy/GameSpy/peer/peer.h
-    ../Libraries/Source/GameSpy/GameSpy/peer/peercallbacks.h
-    ../Libraries/Source/GameSpy/GameSpy/peer/peerglobalcallbacks.h
-    ../Libraries/Source/GameSpy/GameSpy/peer/peerkeys.h
-    ../Libraries/Source/GameSpy/GameSpy/peer/peermain.h
-    ../Libraries/Source/GameSpy/GameSpy/peer/peermangle.h
-    ../Libraries/Source/GameSpy/GameSpy/peer/peeroperations.h
-    ../Libraries/Source/GameSpy/GameSpy/peer/peerping.h
-    ../Libraries/Source/GameSpy/GameSpy/peer/peerplayers.h
-    ../Libraries/Source/GameSpy/GameSpy/peer/peerrooms.h
     Include/GameNetwork/GameSpy/BuddyThread.h
     Include/GameNetwork/GameSpy/GameResultsThread.h
     Include/GameNetwork/GameSpy/PeerThread.h
@@ -1095,10 +1073,12 @@ target_link_libraries(g_gameengine
         g_wwlib
         gamespy::gamespy
         min-dx8-sdk::d3d8lib
+        # The public header WebBrowser.h includes the generated BrowserDispatch.h. The
+        # objects are only merged into this library.
+        g_eabrowserdispatch
     PRIVATE
         rts_config
         g_compression
-        g_eabrowserdispatch
         bytemark-stub::benchmark
         rts_dbghelp
         safedisc-stub::safedisc

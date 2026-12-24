@@ -21,7 +21,10 @@ rts_target_vc6_auto_pch(g_eabrowserdispatch)
 # MIDL generates the interface header and the GUIDs. It comes with the compiler.
 get_filename_component(compiler_dir "${CMAKE_CXX_COMPILER}" DIRECTORY)
 find_program(MIDL_EXECUTABLE midl HINTS "${compiler_dir}" REQUIRED)
-set(midl_out ${CMAKE_CURRENT_BINARY_DIR}/include/EABrowserDispatch)
+# The output goes where the original project had it, Libraries/Include/EABrowserDispatch,
+# but in the build tree: Generals' RTS.RC embeds the type library by that relative path.
+get_filename_component(midl_include "${CMAKE_CURRENT_BINARY_DIR}/../../Include" ABSOLUTE)
+set(midl_out ${midl_include}/EABrowserDispatch)
 add_custom_command(
     OUTPUT ${midl_out}/BrowserDispatch.h ${midl_out}/BrowserDispatch_i.c ${midl_out}/BrowserDispatch.tlb
     COMMAND ${CMAKE_COMMAND} -E make_directory ${midl_out}
@@ -31,4 +34,4 @@ add_custom_command(
     VERBATIM
 )
 target_sources(g_eabrowserdispatch PRIVATE ${midl_out}/BrowserDispatch_i.c ${midl_out}/BrowserDispatch.h)
-target_include_directories(g_eabrowserdispatch PUBLIC ${CMAKE_CURRENT_BINARY_DIR}/include)
+target_include_directories(g_eabrowserdispatch PUBLIC ${midl_include})

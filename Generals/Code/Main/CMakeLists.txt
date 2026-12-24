@@ -18,6 +18,12 @@ target_sources(g_rts PRIVATE
 # RTS.RC embeds the splash screen bitmap, which EA did not release: use the placeholder
 # unless a real one is next to RTS.RC.
 set_property(SOURCE RTS.RC APPEND PROPERTY INCLUDE_DIRECTORIES "${PROJECT_SOURCE_DIR}/resources/placeholders")
+# It also embeds the type library that MIDL generates, by the relative path
+# ../Libraries/Include/EABrowserDispatch: search from the build folder of this directory,
+# where the path resolves to the MIDL output (see EABrowserDispatch).
+set_property(SOURCE RTS.RC APPEND PROPERTY INCLUDE_DIRECTORIES "${CMAKE_CURRENT_BINARY_DIR}")
+get_filename_component(rts_browser_tlb "${CMAKE_CURRENT_BINARY_DIR}/../Libraries/Include/EABrowserDispatch/BrowserDispatch.tlb" ABSOLUTE)
+set_property(SOURCE RTS.RC APPEND PROPERTY OBJECT_DEPENDS "${rts_browser_tlb}")
 
 rts_add_version_headers(g_rts)
 
