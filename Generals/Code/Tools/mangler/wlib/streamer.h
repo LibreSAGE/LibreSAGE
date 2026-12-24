@@ -22,7 +22,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdarg.h>
-#include <iostream.h>
+#include <iostream>
 #include <string.h>
 
 // Windows headers have a tendency to redefine IN
@@ -42,6 +42,7 @@
 
 
 // Provide a streambuf interface for a class that can 'print'
+#if defined(_MSC_VER) && _MSC_VER < 1300
 class Streamer : public streambuf
 {
  public:
@@ -62,5 +63,26 @@ class Streamer : public streambuf
 
     OutputDevice  *Output_Device;
 };
+#else
+// The same on the standard streambuf, which has no reserve area of its own (setb, base,
+// doallocate): the put area is a member buffer, flushed to the device when it is full or
+// on sync, as the stream above does with its buffer.
+class Streamer : public std::streambuf
+{
+ public:
+               Streamer();
+    virtual   ~Streamer();
+
+    int        setOutputDevice(OutputDevice *output_device);
+
+ protected:
+    int       overflow(int c = EOF);        // flush buffer and make more room
+    int       underflow(void);              // Does nothing
+    int       sync();
+
+    OutputDevice  *Output_Device;
+    char           Buffer[STREAMER_BUFSIZ];
+};
+#endif
 
 #endif

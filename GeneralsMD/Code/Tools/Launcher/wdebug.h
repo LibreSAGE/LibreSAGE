@@ -53,7 +53,12 @@ will you be ready to leave grasshopper.
 #ifndef WDEBUG_HEADER
 #define WDEBUG_HEADER
 
-#include <iostream.h>
+#include <iostream>
+#if !defined(_MSC_VER) || _MSC_VER >= 1300
+// VC6 (with EA's STLport) has the pre-standard iostreams in the global namespace.
+using std::endl;
+using std::ostream;
+#endif
 #include "odevice.h"
 #include "streamer.h"
 #include <time.h>

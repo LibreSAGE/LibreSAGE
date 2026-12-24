@@ -22,6 +22,8 @@
 #endif
 
 
+#if defined(_MSC_VER) && _MSC_VER < 1300
+
 Streamer::Streamer() : streambuf()
 {
   int state=unbuffered();
@@ -138,3 +140,59 @@ int Streamer::sync()
   }
   return(0);
 }
+
+#else
+
+Streamer::Streamer() : std::streambuf(), Output_Device(NULL)
+{
+  setp(Buffer,Buffer+STREAMER_BUFSIZ);
+}
+
+Streamer::~Streamer()
+{
+}
+
+int Streamer::setOutputDevice(OutputDevice *device)
+{
+  Output_Device=device;
+  return(0);
+}
+
+// Flush the buffer and make more room if needed
+int Streamer::overflow(int c)
+{
+  if (c==EOF)
+    return(sync());
+  if ((pptr() >= epptr()) && (sync()==EOF))
+    return(EOF);
+  *pptr()=(char)c;
+  pbump(1);
+  if ((pptr() >= epptr()) && (sync()==EOF))
+    return(EOF);
+  return(c);
+}
+
+// This is a write only stream, this should never happen
+int Streamer::underflow(void)
+{
+  return(EOF);
+}
+
+int Streamer::sync()
+{
+  if (pptr()<=pbase()) {
+    return(0);
+  }
+
+  int wlen=(int)(pptr()-pbase());
+
+  if (Output_Device)
+  {
+    Output_Device->print(pbase(),wlen);
+  }
+
+  setp(Buffer,Buffer+STREAMER_BUFSIZ);
+  return(0);
+}
+
+#endif

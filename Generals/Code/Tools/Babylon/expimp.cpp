@@ -256,7 +256,7 @@ static int export_trans ( TransDB *db, LangID langid, TROPTIONS *options, void (
 		
 		while ( text )
 		{
-			int export;
+			int exportText;
 			int bad_format = FALSE;
 			int too_long = FALSE;
 
@@ -264,53 +264,53 @@ static int export_trans ( TransDB *db, LangID langid, TROPTIONS *options, void (
 
 			if ( options->filter == TR_UNSENT )
 			{
-				export = !text->IsSent ();
+				exportText = !text->IsSent ();
 			}
 			else	if ( options->filter == TR_NONDIALOG )
 			{
-				export = !text->IsDialog ();
+				exportText = !text->IsDialog ();
 			}
 			else if ( options->filter == TR_UNVERIFIED )
 			{
-					export = text->IsDialog() && text->DialogIsPresent( DialogPath, langid) && !text->DialogIsValid( DialogPath, langid);
+					exportText = text->IsDialog() && text->DialogIsPresent( DialogPath, langid) && !text->DialogIsValid( DialogPath, langid);
 			}
 			else if ( options->filter == TR_MISSING_DIALOG )
 			{
-					export = text->IsDialog() && !text->DialogIsPresent( DialogPath, langid);
+					exportText = text->IsDialog() && !text->DialogIsPresent( DialogPath, langid);
 			}
 			else if ( options->filter == TR_DIALOG )
 			{
-				export = text->IsDialog ();
+				exportText = text->IsDialog ();
 			}
 			else
 			{
-				if ( ! (export = all) )
+				if ( ! (exportText = all) )
 				{
 					if ( !trans )
 					{
-						export = TRUE;
+						exportText = TRUE;
 					}
 					else
 					{
 						if ( text->Revision () > trans->Revision ())
 						{
-							export = TRUE;
+							exportText = TRUE;
 						}
 						else if ( trans->TooLong ( label->MaxLen ()) )
 						{
-							export = TRUE;
+							exportText = TRUE;
 							too_long = TRUE;
 						}
 						else if ( !trans->ValidateFormat ( text ) )
 						{
-							export = TRUE;
+							exportText = TRUE;
 							bad_format = TRUE;
 						}
 					}
 				}
 			}
 
-			if ( export && text->Len () )
+			if ( exportText && text->Len () )
 			{
 				count++;
 				if ( cb )

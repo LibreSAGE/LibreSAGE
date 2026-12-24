@@ -3550,7 +3550,7 @@ void GUIEdit::stripNameDecorations( GameWindow *root )
 	if( !instData->m_decoratedNameString.isEmpty() )
 	{
 		char nameOnly[ MAX_WINDOW_NAME_LEN ];
-		char *c;
+		const char *c;
 
 		// skip past the "filename.wnd:" to the name only
 		c = strchr( instData->m_decoratedNameString.str(), ':' );

@@ -37,6 +37,8 @@
 #ifndef UTYPES_H
 #define UTYPES_H
 
+#include <wchar.h>
+
 //! Signed integer value
 typedef int Int;
 
@@ -68,7 +70,7 @@ typedef char Char;
 typedef unsigned char UChar;
 
 //! Wide character (Unicode)
-typedef unsigned short WChar;
+typedef wchar_t WChar;
 
 //! 32bit floating point value
 typedef float Float32;

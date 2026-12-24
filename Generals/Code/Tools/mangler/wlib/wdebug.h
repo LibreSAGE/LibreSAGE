@@ -58,8 +58,8 @@ will you be ready to leave grasshopper.
 #include "wstypes.h"
 
 #ifdef _WINDOWS
-#include <iostream.h>
-#include <strstrea.h>
+#include <iostream>
+#include <strstream>
 #else
 #include <iostream>
 
@@ -69,6 +69,13 @@ will you be ready to leave grasshopper.
 #endif
 #define IN const
 
+#endif
+
+#if !defined(_MSC_VER) || _MSC_VER >= 1300
+// VC6 (with EA's STLport) has the pre-standard iostreams in the global namespace.
+using std::endl;
+using std::ostream;
+using std::strstream;
 #endif
 
 #ifdef USE_DEBUG_SEM

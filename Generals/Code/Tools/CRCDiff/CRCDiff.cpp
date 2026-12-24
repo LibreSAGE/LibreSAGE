@@ -25,6 +25,8 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+using namespace std;
+
 //=============================================================================
 
 std::string tableRow;

@@ -135,15 +135,13 @@ void DebugWindowDialog::AdjustVariable(const std::string& varName, const std::st
 
 void DebugWindowDialog::SetFrameNumber(int frameNumber)
 {
-	static int numDigits;
-	numDigits = frameNumber / 10 + 2;	// 1 for 1 additional digit, 1 for \0
-
-	mFrameNumber.resize(numDigits);
-	sprintf(mFrameNumber.begin(), "%d", frameNumber);
+	char buffer[16];
+	sprintf(buffer, "%d", frameNumber);
+	mFrameNumber = buffer;
 
 	CWnd *pWnd = GetDlgItem(IDC_FrameNumber);
 	if (pWnd) {
-		pWnd->SetWindowText(mFrameNumber.begin());
+		pWnd->SetWindowText(mFrameNumber.c_str());
 	}
 }
 

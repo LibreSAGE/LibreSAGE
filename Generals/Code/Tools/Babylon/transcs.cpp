@@ -32,7 +32,7 @@ void CreateTranslationTable ( void )
 {
 	int i; 
 	FILE *out;
-	unsigned short wc;
+	wchar_t wc;
 	unsigned short mb;
 	DWORD last_error;
 

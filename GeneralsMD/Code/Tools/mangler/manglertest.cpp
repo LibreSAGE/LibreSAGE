@@ -17,7 +17,7 @@
 */
 
 
-#include <iostream.h>
+#include <iostream>
 #include <signal.h>
 #ifdef _WINDOWS
 #include <process.h> // *MUST* be included before ANY Wnet/Wlib headers if _REENTRANT is defined
@@ -36,6 +36,8 @@
 #include <wstring.h>
 #include <wdebug.h>
 #include <udp.h>
+
+using namespace std;
 
 // ST - 2/1/01 12:46PM
 bool BigEndian = false;

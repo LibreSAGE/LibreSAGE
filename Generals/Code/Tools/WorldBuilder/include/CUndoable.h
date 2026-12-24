@@ -234,6 +234,11 @@ public:
 	// if you want to just add/modify/remove a single dict item, pass the item's key.
 	// if you want to substitute the entire contents of the new dict, pass NAMEKEY_INVALID.
 	DictItemUndoable(Dict **d, Dict data, NameKeyType key, Int dictsToModify = 1, CWorldBuilderDoc *pDoc = NULL, Bool inval = false);
+#if !defined(_MSC_VER) || _MSC_VER >= 1300
+	// For the begin() of a vector of dicts, which VC6 made a plain pointer and later compilers a class.
+	DictItemUndoable(std::vector<Dict*>::iterator d, Dict data, NameKeyType key, Int dictsToModify = 1, CWorldBuilderDoc *pDoc = NULL, Bool inval = false) :
+		DictItemUndoable(dictsToModify > 0 ? &*d : NULL, data, key, dictsToModify, pDoc, inval) {}
+#endif
 	// destructor. 
 	~DictItemUndoable(void);
 
