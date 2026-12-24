@@ -8,14 +8,14 @@
     {
       "kind": "git",
       "repository": "https://github.com/feliwir/vcpkg-registry",
-      "baseline": "70244a1ceb44fe7f8354a6814e08c2ae55a6d666",
+      "baseline": "e3ecfc0bf8558747ab064a37550109763f32d05f",
       "packages": [
         "bink-sdk-stub",
-        "bytemark-stub",
         "gamespy-sdk",
         "lzhl",
         "miles-sdk-stub",
         "min-dx8-sdk",
+        "nbench",
         "nvasm-stub",
         "safedisc-stub",
         "stlport",

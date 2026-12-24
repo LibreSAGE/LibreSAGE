@@ -1146,15 +1146,15 @@ target_link_libraries(z_gameengine
     PUBLIC
         z_libraries
         z_wwlib
-        gamespy::gamespy
-        min-dx8-sdk::d3d8lib
+        gamespy-sdk::gamespy
+        min-dx8-sdk::dx8
         # The public header WebBrowser.h includes the generated BrowserDispatch.h. The
         # objects are only merged into this library.
         z_eabrowserdispatch
     PRIVATE
         rts_config
         z_compression
-        bytemark-stub::benchmark
+        nbench::benchmark
         rts_dbghelp
         safedisc-stub::safedisc
 )

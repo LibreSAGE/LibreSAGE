@@ -3,13 +3,13 @@
 
 find_package(ZLIB REQUIRED)
 find_package(lzhl CONFIG REQUIRED)
-find_package(gamespy CONFIG REQUIRED)
-find_package(bytemark-stub CONFIG REQUIRED)
+find_package(gamespy-sdk CONFIG REQUIRED)
+find_package(nbench CONFIG REQUIRED)
 find_package(safedisc-stub CONFIG REQUIRED)
 if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 4)
     find_package(min-dx8-sdk CONFIG REQUIRED)
-    find_package(MilesStub CONFIG REQUIRED)
-    find_package(BinkStub CONFIG REQUIRED)
+    find_package(miles-sdk-stub CONFIG REQUIRED)
+    find_package(bink-sdk-stub CONFIG REQUIRED)
     find_package(nvasm-stub CONFIG REQUIRED)
 
     # The link commands name the DirectX 8 libraries also by file name (d3d8, d3dx8,
@@ -30,7 +30,7 @@ if(IS_VS6_BUILD)
     find_package(stlport CONFIG REQUIRED)
     target_link_libraries(rts_config INTERFACE stlport::stlport)
     target_include_directories(rts_config INTERFACE
-        $<TARGET_PROPERTY:min-dx8-sdk::d3d8lib,INTERFACE_INCLUDE_DIRECTORIES>
+        $<TARGET_PROPERTY:min-dx8-sdk::dx8,INTERFACE_INCLUDE_DIRECTORIES>
     )
 endif()
 

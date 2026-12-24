@@ -42,7 +42,7 @@ target_compile_definitions(g_rts PRIVATE
 # GeneralsMD/Code/Main/CMakeLists.txt): the names from RTS.dsp first, then the outputs of
 # the projects RTS depends on by path. Unlike in Zero Hour, RTS itself links Compression.
 set(rts_named_libraries
-    bytemark-stub::benchmark g_ww3d2 g_wwdebug g_wwlib g_wwutil g_wwmath g_gameengine g_gameenginedevice
+    nbench::benchmark g_ww3d2 g_wwdebug g_wwlib g_wwutil g_wwmath g_gameengine g_gameenginedevice
 )
 foreach(library IN LISTS rts_named_libraries)
     target_link_libraries(g_rts PRIVATE $<TARGET_LINKER_FILE_NAME:${library}>)
@@ -50,12 +50,12 @@ foreach(library IN LISTS rts_named_libraries)
 endforeach()
 target_link_libraries(g_rts PRIVATE
     rts_config
-    BinkStub::BinkStub dxguid dinput8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32
-    oleaut32 uuid odbc32 odbccp32 d3dx8 MilesStub::MilesStub d3d8 winmm vfw32 dsound wsock32 imm32 wininet
+    bink-sdk-stub::binkw32 dxguid dinput8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32
+    oleaut32 uuid odbc32 odbccp32 d3dx8 miles-sdk-stub::mss32 d3d8 winmm vfw32 dsound wsock32 imm32 wininet
     g_gameengine g_gameenginedevice g_wwmath g_ww3d2 g_wwdebug g_wwlib g_wwutil g_wwsaveload
-    gamespy::gamespy g_wwdownload
-    bytemark-stub::benchmark g_compression
-    min-dx8-sdk::d3d8lib safedisc-stub::safedisc
+    gamespy-sdk::gamespy g_wwdownload
+    nbench::benchmark g_compression
+    min-dx8-sdk::dx8 safedisc-stub::safedisc
 )
 
 if(MSVC)

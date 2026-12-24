@@ -63,4 +63,4 @@ target_include_directories(g_autorun PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CU
 # The project used the single-threaded C runtime (/ML).
 set_target_properties(g_autorun PROPERTIES RTS_VC6_BLENDED ON)
 target_link_libraries(g_autorun PRIVATE rts_config
-    kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 winmm dxguid dinput8 d3dx8 min-dx8-sdk::d3d8lib wsock32 imm32 wininet vfw32 rts_tool_resources)
+    kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 winmm dxguid dinput8 d3dx8 min-dx8-sdk::dx8 wsock32 imm32 wininet vfw32 rts_tool_resources)

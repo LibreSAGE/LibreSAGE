@@ -197,17 +197,17 @@ target_link_libraries(g_gameenginedevice
         g_wwdebug
         g_wwmath
         g_wwsaveload
-        min-dx8-sdk::d3d8lib
-        MilesStub::MilesStub
-        BinkStub::BinkStub
+        min-dx8-sdk::dx8
+        miles-sdk-stub::mss32
+        bink-sdk-stub::binkw32
     PRIVATE
         rts_config
         g_compression
         g_eabrowserdispatch
-        bytemark-stub::benchmark
+        nbench::benchmark
 )
 
-# Benchmark.h declares the function of the Benchmark library (bytemark-stub). Both games
+# Benchmark.h declares the function of the Benchmark library (nbench). Both games
 # include it as Zero Hour's copy spells it.
 target_include_directories(g_gameenginedevice PRIVATE "${PROJECT_SOURCE_DIR}/GeneralsMD/Code/Libraries/Source/Benchmark")
 
