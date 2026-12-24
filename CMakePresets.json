@@ -5,7 +5,7 @@
         {
             "name": "vc6",
             "displayName": "VC6, Release",
-            "description": "Visual C++ 6.0 (docker/vc6/cmake-build.sh), the shipped configuration.",
+            "description": "Visual C++ 6.0 (docker/vc6/build.sh), the shipped configuration.",
             "generator": "Ninja",
             "binaryDir": "${sourceDir}/build/${presetName}",
             "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",

@@ -1,5 +1,5 @@
 # Visual C++ 6.0 SP6 under Wine, driven by CMake and Ninja on Linux (the cnc-vc6 image,
-# docker/vc6/cmake-entrypoint.sh). The compiler, linker, librarian and resource compiler
+# docker/vc6/entrypoint.sh). The compiler, linker, librarian and resource compiler
 # are the scripts in docker/vc6/bin, which run VC6's tools under Wine and translate the
 # paths. VC6_DIR (environment) is the VC6 installation, by default /build/tools/vs6.
 set(CMAKE_SYSTEM_NAME Windows)

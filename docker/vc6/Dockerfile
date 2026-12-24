@@ -1,6 +1,6 @@
 # VC6 (Visual C++ 6.0 SP6) build environment running under Wine.
-# Builds the original EA RTS.dsw workspaces via "msdev.com /MAKE", or the CMake project
-# with the Linux CMake and Ninja.
+# Builds the CMake project with the Linux CMake and Ninja, which run VC6's tools under Wine
+# (docker/vc6/bin), and runs the game for replay checks.
 FROM debian:12.10-slim
 
 ARG UID=1000
@@ -57,17 +57,15 @@ ENV WINEDEBUG=-all \
 # Initialise the Wine prefix once at image build time.
 RUN mkdir -p /build/tmp/home && wineboot --init && wineserver -w
 
-# The VC6 IDE (msdev.exe) needs the MFC 4.2 runtime, which the portable VC6 package
-# lacks. Take it from Microsoft's VC6 redistributable (same file/hash as winetricks).
-# Its msvcrt.dll is kept aside for replay checks (replay-run.sh): Wine's own msvcrt math
-# (acos/asin/pow/fmod) differs in the last bits and makes replays go out of sync.
+# Microsoft's msvcrt.dll from the VC6 redistributable (same file/hash as winetricks), kept
+# aside for replay checks (replay-run.sh): Wine's own msvcrt math (acos/asin/pow/fmod)
+# differs in the last bits and makes replays go out of sync.
 ARG VC6REDIST_URL=https://download.microsoft.com/download/vc60pro/Update/2/W9XNT4/EN-US/VC6RedistSetup_deu.exe
 ARG VC6REDIST_SHA256=c2eb91d9c4448d50e46a32fecbcc3b418706d002beab9b5f4981de552098cee7
 RUN mkdir /build/tmp/redist && cd /build/tmp/redist \
     && wget -q -O redist.exe "${VC6REDIST_URL}" \
     && echo "${VC6REDIST_SHA256}  redist.exe" | sha256sum -c - \
     && cabextract -q redist.exe && cabextract -q -d dlls vcredist.exe \
-    && cp dlls/mfc42.dll dlls/mfc42u.dll dlls/msvcirt.dll "${WINEPREFIX}/drive_c/windows/syswow64/" \
     && mkdir -p /build/tools/vc6redist && cp dlls/msvcrt.dll /build/tools/vc6redist/ \
     && cd / && rm -rf /build/tmp/redist
 

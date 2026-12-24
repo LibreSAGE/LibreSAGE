@@ -6,42 +6,45 @@ This repository includes source code for Command & Conquer Generals, and its exp
 
 ## Dependencies
 
-If you wish to rebuild the source code and tools successfully you will need to find or write new replacements (or remove the code using them entirely) for the following libraries;
+EA could not release several third-party libraries the games use. The build gets replacements for them from [vcpkg](https://vcpkg.io) (manifest mode, `vcpkg.json`). The ports come from [feliwir/vcpkg-registry](https://github.com/feliwir/vcpkg-registry); vcpkg's own registry only provides its CMake helper ports. `vcpkg-configuration.json` pins both by commit.
 
-- DirectX SDK (Version 9.0 or higher) (expected path `\Code\Libraries\DirectX\`)
-- STLport (4.5.3) - (expected path `\Code\Libraries\STLport-4.5.3`)
-- 3DSMax 4 SDK - (expected path `\Code\Libraries\Max4SDK\`)
-- NVASM - (expected path `\Code\Tools\NVASM\`)
-- BYTEmark - (expected path `\Code\Libraries\Source\Benchmark`)
-- RAD Miles Sound System SDK - (expected path `\Code\Libraries\Source\WWVegas\Miles6\`)
-- RAD Bink SDK - (expected path `\Code\GameEngineDevice\Include\VideoDevice\Bink`)
-- SafeDisk API - (expected path `\Code\GameEngine\Include\Common\SafeDisk` and `\Code\Tools\Launcher\SafeDisk\`)
-- Miles Sound System "Asimp3" - (expected path `\Code\Libraries\WPAudio\Asimp3`)
-- GameSpy SDK - (expected path `\Code\Libraries\Source\GameSpy\`)
-- ZLib (1.1.4) - (expected path `\Code\Libraries\Source\Compression\ZLib\`)
-- LZH-Light (1.0) - (expected path `\Code\Libraries\Source\Compression\LZHCompress\CompLibSource` and `CompLibHeader`)
+Each port is found with `find_package(<port> CONFIG REQUIRED)` and names its targets `<port>::<library>` (zlib keeps CMake's `ZLIB::ZLIB`).
+
+[![min-dx8-sdk](https://img.shields.io/badge/vcpkg-min--dx8--sdk-blue)](https://github.com/feliwir/vcpkg-registry/tree/main/ports/min-dx8-sdk)
+[![stlport](https://img.shields.io/badge/vcpkg-stlport-blue)](https://github.com/feliwir/vcpkg-registry/tree/main/ports/stlport)
+[![zlib](https://img.shields.io/badge/vcpkg-zlib-blue)](https://github.com/feliwir/vcpkg-registry/tree/main/ports/zlib)
+[![lzhl](https://img.shields.io/badge/vcpkg-lzhl-blue)](https://github.com/feliwir/vcpkg-registry/tree/main/ports/lzhl)
+[![gamespy-sdk](https://img.shields.io/badge/vcpkg-gamespy--sdk-blue)](https://github.com/feliwir/vcpkg-registry/tree/main/ports/gamespy-sdk)
+[![miles-sdk-stub](https://img.shields.io/badge/vcpkg-miles--sdk--stub-blue)](https://github.com/feliwir/vcpkg-registry/tree/main/ports/miles-sdk-stub)
+[![bink-sdk-stub](https://img.shields.io/badge/vcpkg-bink--sdk--stub-blue)](https://github.com/feliwir/vcpkg-registry/tree/main/ports/bink-sdk-stub)
+[![nbench](https://img.shields.io/badge/vcpkg-nbench-blue)](https://github.com/feliwir/vcpkg-registry/tree/main/ports/nbench)
+[![nvasm-stub](https://img.shields.io/badge/vcpkg-nvasm--stub-blue)](https://github.com/feliwir/vcpkg-registry/tree/main/ports/nvasm-stub)
+[![safedisc-stub](https://img.shields.io/badge/vcpkg-safedisc--stub-blue)](https://github.com/feliwir/vcpkg-registry/tree/main/ports/safedisc-stub)
+[![vc6-dbghelp](https://img.shields.io/badge/vcpkg-vc6--dbghelp-blue)](https://github.com/feliwir/vcpkg-registry/tree/main/ports/vc6-dbghelp)
+
+Resources the tools and Generals' `RTS.RC` embed but EA did not release (Autorun and patchgrabber bitmaps, cursor and sound, Generals' `Install_Final.bmp`) are replaced by placeholders in `resources/placeholders/`. The game loads the real splash screen from the install folder. The 3ds Max 4 SDK and Miles' Asimp3 are not needed: the 3ds Max plugins are not built.
 
 
-## Compiling (Win32 Only)
+## Compiling
 
 To use the compiled binaries, you must own the game. The C&C Ultimate Collection is available for purchase on [EA App](https://www.ea.com/en-gb/games/command-and-conquer/command-and-conquer-the-ultimate-collection/buy/pc) or [Steam](https://store.steampowered.com/bundle/39394/Command__Conquer_The_Ultimate_Collection/).
 
-The quickest way to build all configurations in the project is to open `rts.dsw` in Microsoft Visual Studio C++ 6.0 (SP6 recommended for binary matching to Generals patch 1.08 and Zero Hour patch 1.04) and select Build -> Batch Build, then hit the “Rebuild All” button.
+The games and tools build with CMake (`CMakeLists.txt`, presets in `CMakePresets.json`). Two Docker images run the Windows compilers under Wine on Linux:
 
-If you wish to compile the code under a modern version of Microsoft Visual Studio, you can convert the legacy project file to a modern MSVC solution by opening `rts.dsw` in Microsoft Visual Studio .NET 2003, and then opening the newly created project and solution file in MSVC 2015 or newer.
+- `docker/vc6`: Visual C++ 6.0 SP6, the compiler of Generals patch 1.08 and Zero Hour patch 1.04 (preset `vc6`). Replays recorded with the retail games stay in sync with these builds. See [docker/vc6/README.md](docker/vc6/README.md).
+- `docker/msvc`: Visual Studio 2026, 32-bit (preset `msvc`). See [docker/msvc/README.md](docker/msvc/README.md).
 
-NOTE: As modern versions of MSVC enforce newer revisions of the C++ standard, you will need to make extensive changes to the codebase before it successfully compiles, even more so if you plan on compiling for the Win64 platform.
+```sh
+docker/vc6/build.sh     # -> build/vc6/GeneralsMD/Code/Run/RTS.exe and build/vc6/Generals/Code/Run/RTS.exe
+docker/msvc/build.sh    # -> build/msvc/...
+```
 
-When the workspace has finished building, the compiled binaries will be copied to the folder called `/Run/` found in the root of each games directory. 
+The presets use vcpkg's toolchain file, so outside the images `VCPKG_ROOT` must name a vcpkg checkout.
 
 
 ## Known Issues
 
 Windows has a policy where executables that contain words “version”, “update” or “install” in their filename will require UAC Elevation to run. This will affect “versionUpdate” and “buildVersionUpdate” projects from running as post-build events. Renaming the output binary name for these projects to not include these words should resolve the issue for you.
-
-
-## STLport
-STLport will require changes to successfully compile this source code. The file [stlport.diff](stlport.diff) has been provided for you so you can review and apply these changes. Please make sure you are using STLport 4.5.3 before attempting to apply the patch.
 
 
 ## Contributing

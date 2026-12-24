@@ -7,7 +7,7 @@
 # The retail install and the replay directory are mounted read-only. Maps that replays
 # need beyond the retail ones are taken from <replay dir>/../Maps if present.
 # Logs: build/replays/<Game>/. TIMEOUT (seconds per replay) and RESOLUTION can be set, and EXE
-# (relative to the repository root) selects another build, e.g. build/vc6/GeneralsMD/Code/Run/RTS.exe.
+# (relative to the repository root) selects another build than the vc6 preset's, e.g. build/vc6-debug/GeneralsMD/Code/Run/RTS.exe.
 # RUNTIME (a folder relative to the repository root) holds C runtime DLLs to use instead of
 # Wine's, for builds of newer compilers, e.g. build/msvc/runtime (see docker/msvc).
 set -euo pipefail
@@ -15,8 +15,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 GAME=${1:?game}; GAMEDATA="$(realpath "${2:?retail install}")"; REPLAYDIR="$(realpath "${3:?replay dir}")"
 shift 3
 
-EXE=${EXE:-$GAME/Run/RTS.exe}
-[ -f "$ROOT/$EXE" ] || { echo "$EXE not found, build $GAME first: docker/vc6/build.sh $GAME Release" >&2; exit 1; }
+EXE=${EXE:-build/vc6/$GAME/Code/Run/RTS.exe}
+[ -f "$ROOT/$EXE" ] || { echo "$EXE not found, build it first: docker/vc6/build.sh" >&2; exit 1; }
 MAPS=()
 [ -d "$REPLAYDIR/../Maps" ] && MAPS=(-v "$(realpath "$REPLAYDIR/../Maps"):/replays/Maps:ro")
 
