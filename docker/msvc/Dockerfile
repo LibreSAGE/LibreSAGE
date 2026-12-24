@@ -33,20 +33,24 @@ ENV WINEDEBUG=-all \
 
 RUN wineboot --init && wineserver -w
 
-# Download the x86 toolset and the SDK, then let msvc-wine add its wrapper scripts
-# (bin/x86/cl, link, rc, mt, ...) that run the tools under Wine.
+# Download the x86 toolset with ATL/MFC (MFC for the tools) and the SDK, then let msvc-wine
+# add its wrapper scripts (bin/x86/cl, link, rc, mt, ...) that run the tools under Wine.
 # The tools are the 32-bit ones (Hostx86): #import reads a type library through Wine's
 # oleaut32, which reports vtable offsets for the pointer size of the reading process, so
 # the 64-bit cl.exe would generate wrong interfaces for 32-bit COM objects (BrowserEngine).
 # install.sh only knows 64-bit hosts, so it is told which one to use and where it is.
+# Its fixinclude rewrites every header line by line and drops all CR and LF bytes, which
+# breaks UTF-16 files such as MFC's afxres.rc; it is told to leave those alone.
 WORKDIR /build/tools
 RUN git init -q msvc-wine \
     && git -C msvc-wine fetch -q --depth 1 https://github.com/mstorsjo/msvc-wine.git ${MSVC_WINE_COMMIT} \
     && git -C msvc-wine checkout -q FETCH_HEAD \
     && PYTHONUNBUFFERED=1 python3 msvc-wine/vsdownload.py --accept-license --dest /build/tools/msvc \
-       --msvc-version ${MSVC_VERSION} --sdk-version ${SDK_VERSION} --architecture x86 --host-arch x86 --with-asan no \
+       --msvc-version ${MSVC_VERSION} --sdk-version ${SDK_VERSION} --architecture x86 --host-arch x86 --with-asan no --with-mfc \
     && sed -i -e 's/^host=x64$/host=x86/' \
        -e 's/^if \[ -d HostX64 \]; then$/[ -d HostX86 ] \&\& mv HostX86 Hostx86\n&/' msvc-wine/install.sh \
+    && sed -i -e '/open FHIN/i\      # UTF-16 files (the MFC resource scripts) would be broken by the rewrite of the line ends.\n      open(my $raw, "<:raw", "$dir/$i"); read($raw, my $bom, 2); close($raw);\n      next if($bom eq "\\xff\\xfe");' \
+       msvc-wine/fixinclude \
     && msvc-wine/install.sh /build/tools/msvc \
     && rm -rf msvc-wine
 

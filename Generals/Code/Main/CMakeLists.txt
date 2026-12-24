@@ -49,7 +49,7 @@ target_link_libraries(g_rts PRIVATE
     g_gameengine g_gameenginedevice g_wwmath g_ww3d2 g_wwdebug g_wwlib g_wwutil g_wwsaveload
     gamespy_http gamespy_patching g_wwdownload gamespy_peer gamespy_presence gamespy_stats
     benchmark_lib g_compression
-    d3d8lib rts_safedisc afxres
+    d3d8lib rts_safedisc
 )
 
 if(MSVC)
