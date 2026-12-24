@@ -1,0 +1,11 @@
+#!/bin/bash
+# VC6's cl.exe under Wine (see wine-vc6.sh).
+# VC6 cannot list the headers of a compile; cmake/compilers.cmake has vc6deps.exe write
+# them. That Windows program cannot start this script, so CMake names it in VC6DEPS
+# instead, and the compile runs through it here. VC6DEPS_UNIX makes it write Linux paths.
+here=$(dirname "$0")
+cl=${VC6_DIR:-/build/tools/vs6}/VC98/Bin/CL.EXE
+if [ -n "${VC6DEPS:-}" ]; then
+  VC6DEPS_UNIX=1 exec "$here/wine-vc6.sh" "$VC6DEPS" "$cl" "$@"
+fi
+exec "$here/wine-vc6.sh" "$cl" "$@"

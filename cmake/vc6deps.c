@@ -15,8 +15,13 @@
 ** #if, so it may list a header that is not used (an unneeded rebuild at worst), and it
 ** skips #include lines that name a macro. VC6's own headers, found through the INCLUDE
 ** variable, are followed but left out of the list, as they never change.
+**
+** With VC6DEPS_UNIX set (a build driven from Linux, see docker/vc6/bin/cl), the depfile
+** names the files by their Linux paths: without Wine's drive Z: and with the case each
+** part of the path has on disk, as Linux file names are case-sensitive.
 */
 #include <windows.h>
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -134,13 +139,20 @@ static const DirListing *list_dir(const char *dir)
 	if (find == INVALID_HANDLE_VALUE)
 		return listing;
 	do {
-		if (data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+		/* Directories end in a backslash, so a header is never found as one. */
+		int isDir = (data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
+		size_t len = strlen(data.cFileName);
+		if (isDir && (strcmp(data.cFileName, ".") == 0 || strcmp(data.cFileName, "..") == 0))
 			continue;
 		if (listing->count == max) {
 			max = max ? max * 2 : 64;
 			listing->names = (char **)realloc(listing->names, max * sizeof(char *));
 		}
-		listing->names[listing->count++] = _strdup(data.cFileName);
+		listing->names[listing->count] = (char *)malloc(len + 2);
+		strcpy(listing->names[listing->count], data.cFileName);
+		if (isDir)
+			strcat(listing->names[listing->count], "\\");
+		++listing->count;
 	} while (FindNextFileA(find, &data));
 	FindClose(find);
 	qsort(listing->names, listing->count, sizeof(char *), compare_names);
@@ -168,6 +180,33 @@ static int resolve(const char *dir, const char *name, char *out)
 	listing = list_dir(out);
 	filePart[-1] = '\\';
 	return bsearch(&filePart, listing->names, listing->count, sizeof(char *), compare_names) != NULL;
+}
+
+/* Gives each part of a full path (X:\dir\...\name) the case it has on disk. */
+static void true_case(char *path)
+{
+	char *part = strchr(path, '\\');
+	while (part) {
+		char *next = strchr(part + 1, '\\');
+		char key[MAX_PATH_LEN];
+		const char *keyPtr = key;
+		const DirListing *listing;
+		char **found;
+		size_t len = next ? (size_t)(next - part - 1) : strlen(part + 1);
+		if (len == 0 || len + 2 > sizeof(key))
+			return;
+		memcpy(key, part + 1, len);
+		key[len] = 0;
+		if (next)
+			strcat(key, "\\");
+		*part = 0;
+		listing = list_dir(path[0] ? path : "\\");
+		*part = '\\';
+		found = (char **)bsearch(&keyPtr, listing->names, listing->count, sizeof(char *), compare_names);
+		if (found)
+			memcpy(part + 1, *found, len);
+		part = next;
+	}
 }
 
 static void dir_of(const char *path, char *dir)
@@ -306,6 +345,7 @@ static void write_escaped(FILE *f, const char *s)
 
 int main(void)
 {
+	int unixPaths = getenv("VC6DEPS_UNIX") != NULL;
 	char *cmdline = GetCommandLineA();
 	const char *args = skip_blanks(token_end(skip_blanks(cmdline)));
 	char *compile = _strdup(args);
@@ -388,10 +428,16 @@ int main(void)
 	write_escaped(f, object);
 	fputs(":", f);
 	for (i = 0; i < g_numFiles; ++i) {
+		const char *path = g_files[i].path;
 		if (g_files[i].system)
 			continue;
+		if (unixPaths) {
+			true_case(g_files[i].path);
+			if (toupper((unsigned char)path[0]) == 'Z' && path[1] == ':')
+				path += 2;
+		}
 		fputs(" \\\n  ", f);
-		write_escaped(f, g_files[i].path);
+		write_escaped(f, path);
 	}
 	fputs("\n", f);
 	fclose(f);

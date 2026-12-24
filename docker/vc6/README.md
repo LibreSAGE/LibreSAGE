@@ -17,7 +17,7 @@ The build log is written to `build/msdev/<Game>-<Target>-<Config>.log`.
 
 ## CMake build
 
-The same image also builds the root `CMakeLists.txt` with VC6, through Windows CMake and Ninja under Wine:
+The same image also builds the root `CMakeLists.txt` with VC6. CMake and Ninja are the Linux programs; only VC6's tools run under Wine:
 
 ```sh
 docker/vc6/cmake-build.sh                  # preset vc6 (Release) -> build/vc6/GeneralsMD/Code/Run/RTS.exe
@@ -25,9 +25,17 @@ docker/vc6/cmake-build.sh vc6-debug        # or vc6-internal
 docker/vc6/cmake-build.sh vc6 -- -k 0      # arguments after -- go to cmake --build
 ```
 
-`CMAKE_ARGS` passes extra configure arguments, for example `CMAKE_ARGS=-DRTS_BUILD_GENERALS=OFF`. `cmake-entrypoint.sh` clones the pinned dependencies with `deps/fetch-deps.sh --clone-only` and hands them to CMake's FetchContent as `FETCHCONTENT_SOURCE_DIR_<NAME>`, so CMake itself needs no network. Unlike the msdev build, `INCLUDE`/`LIB` hold only VC6's own folders. Every other path comes from the CMake targets.
+`CMAKE_ARGS` passes extra configure arguments, for example `CMAKE_ARGS=-DRTS_BUILD_GENERALS=OFF`. `cmake-entrypoint.sh` clones the pinned dependencies with `deps/fetch-deps.sh --clone-only` and hands them to CMake's FetchContent as `FETCHCONTENT_SOURCE_DIR_<NAME>`, so CMake itself needs no network.
 
-VC6 cannot report the headers a source includes (newer compilers have `/showIncludes`), so Ninja would not rebuild anything after a header change. CMake therefore builds `cmake/vc6deps.c` with VC6 when it configures and runs every compile through it. After a successful compile, it follows the `#include` lines and writes the headers it finds to the `.d` file Ninja reads. Like CMake's own scanner for makefiles, it ignores `#if`, so a header may cause a rebuild it did not need to.
+The presets use the toolchain file `cmake/toolchains/vc6.cmake`. It names the scripts in `bin/` as compiler (`cl`), linker (`link`), librarian (`lib`) and resource compiler (`rc`); `midl` and `dumpbin` are found next to them. Each script runs the VC6 tool under Wine through `bin/wine-vc6.sh`, which:
+- turns absolute Linux paths in the arguments into `Z:\...` paths. VC6 would read `/build/...` as an option, and the paths end up in the programs (`__FILE__`, the PDB name) spelled as Windows CMake wrote them.
+- passes the arguments of `link` and `lib` in a response file, because Ninja on Linux puts them on the command line and a large link exceeds the 32K limit of Windows.
+- sets `INCLUDE`/`LIB` to VC6's own folders only. Unlike the msdev build, every other path comes from the CMake targets.
+- removes the CRs from the output and turns the file names of diagnostics back into Linux paths.
+
+`VC6_DIR` names another VC6 installation (default `/build/tools/vs6`). Windows programs that the build runs (`nvasm`, `shdpp`) go through `CMAKE_CROSSCOMPILING_EMULATOR=wine`.
+
+VC6 cannot report the headers a source includes (newer compilers have `/showIncludes`), so Ninja would not rebuild anything after a header change. CMake therefore builds `cmake/vc6deps.c` with VC6 when it configures and runs every compile through it. After a successful compile, it follows the `#include` lines and writes the headers it finds to the `.d` file Ninja reads. A Windows program cannot start the `cl` script, so CMake hands `vc6deps.exe` to the script in `VC6DEPS`, and the script runs the compile through it; the script also sets `VC6DEPS_UNIX`, so the `.d` file names the headers by their Linux paths, each part in the case it has on disk. Like CMake's own scanner for makefiles, it ignores `#if`, so a header may cause a rebuild it did not need to.
 
 The Release objects of both games match the msdev build's, compared section by section (without debug info and timestamps), with two kinds of exceptions:
 - **Libraries with a precompiled header** (GameEngine, debug, profile). They use CMake's `target_precompile_headers()`, which creates the PCH from a generated source and forces it into every file with `/FI`. msdev created it from the project's own source (`PreRTS.cpp`, `_pch.cpp`). This changes VC6's output for some files.
@@ -45,7 +53,7 @@ To get this parity, the CMake build replicates several msdev behaviours:
 ## Image
 
 - Debian 12 with winehq-stable, Xvfb and cabextract.
-- Windows CMake and ninja-win, checked against SHA-256 hashes, for the CMake build.
+- CMake and Ninja for Linux, checked against SHA-256 hashes, for the CMake build.
 - VC6 SP6 (cl 12.00.8804) from [itsmattkc/MSVC600](https://github.com/itsmattkc/MSVC600), pinned by commit.
 - The MFC 4.2 runtime that `msdev.exe` needs, taken from Microsoft's VC6 redistributable and checked against a SHA-256 hash. The redistributable's `msvcrt.dll` is kept aside for the replay check.
 - 32-bit Mesa (llvmpipe), so that the game itself can run under Wine for the replay check.

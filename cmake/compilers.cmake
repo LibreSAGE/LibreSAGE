@@ -92,8 +92,16 @@ if(IS_VS6_BUILD)
             message(FATAL_ERROR "Building vc6deps.exe failed:\n${output}")
         endif()
     endif()
-    set(CMAKE_C_COMPILER_LAUNCHER "${vc6deps_exe}")
-    set(CMAKE_CXX_COMPILER_LAUNCHER "${vc6deps_exe}")
+    if(CMAKE_HOST_WIN32)
+        set(CMAKE_C_COMPILER_LAUNCHER "${vc6deps_exe}")
+        set(CMAKE_CXX_COMPILER_LAUNCHER "${vc6deps_exe}")
+    else()
+        # From Linux, the compiler is a script that runs VC6 under Wine (docker/vc6/bin/cl),
+        # which vc6deps.exe cannot start. The script runs the compile through vc6deps.exe
+        # when VC6DEPS names it.
+        set(CMAKE_C_COMPILER_LAUNCHER env "VC6DEPS=${vc6deps_exe}")
+        set(CMAKE_CXX_COMPILER_LAUNCHER env "VC6DEPS=${vc6deps_exe}")
+    endif()
     unset(vc6deps_src)
     unset(vc6deps_exe)
 

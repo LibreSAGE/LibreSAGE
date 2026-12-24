@@ -1,0 +1,3 @@
+#!/bin/bash
+# VC6's lib.exe under Wine (see wine-vc6.sh), with a response file.
+exec "$(dirname "$0")/wine-vc6.sh" --rsp "${VC6_DIR:-/build/tools/vs6}/VC98/Bin/LIB.EXE" "$@"

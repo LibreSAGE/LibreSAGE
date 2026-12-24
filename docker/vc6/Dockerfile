@@ -1,6 +1,6 @@
 # VC6 (Visual C++ 6.0 SP6) build environment running under Wine.
 # Builds the original EA RTS.dsw workspaces via "msdev.com /MAKE", or the CMake project
-# with the Windows builds of CMake and Ninja.
+# with the Linux CMake and Ninja.
 FROM debian:12.10-slim
 
 ARG UID=1000
@@ -32,17 +32,20 @@ RUN git init -q vs6 \
     && git -C vs6 checkout -q FETCH_HEAD \
     && rm -rf vs6/.git
 
-# CMake and Ninja for Windows, to drive VC6 from CMake.
+# CMake and Ninja for Linux. They drive VC6 through the scripts in docker/vc6/bin, which
+# run its tools under Wine (cmake/toolchains/vc6.cmake).
 ARG CMAKE_VERSION=3.31.6
-ARG CMAKE_SHA256=d163cd3ab4959b0a53fa8988f2ddbd2e6c501658201e6a154386bad9dbe4f836
+ARG CMAKE_SHA256=5a1133ff103c71eb5120e2cc3de922733e7d8a26a98ae716397e8676adb367bf
 ARG NINJA_VERSION=1.12.1
-ARG NINJA_SHA256=f550fec705b6d6ff58f2db3c374c2277a37691678d6aba463adcbb129108467a
-RUN wget -q -O cmake.zip "https://github.com/Kitware/CMake/releases/download/v${CMAKE_VERSION}/cmake-${CMAKE_VERSION}-windows-x86_64.zip" \
-    && echo "${CMAKE_SHA256}  cmake.zip" | sha256sum -c - \
-    && unzip -q cmake.zip && mv "cmake-${CMAKE_VERSION}-windows-x86_64" cmake && rm cmake.zip \
-    && wget -q -O ninja.zip "https://github.com/ninja-build/ninja/releases/download/v${NINJA_VERSION}/ninja-win.zip" \
+ARG NINJA_SHA256=6f98805688d19672bd699fbbfa2c2cf0fc054ac3df1f0e6a47664d963d530255
+RUN wget -q -O cmake.tar.gz "https://github.com/Kitware/CMake/releases/download/v${CMAKE_VERSION}/cmake-${CMAKE_VERSION}-linux-x86_64.tar.gz" \
+    && echo "${CMAKE_SHA256}  cmake.tar.gz" | sha256sum -c - \
+    && tar xzf cmake.tar.gz && mv "cmake-${CMAKE_VERSION}-linux-x86_64" cmake && rm cmake.tar.gz \
+    && rm -rf cmake/doc cmake/man cmake/bin/cmake-gui \
+    && wget -q -O ninja.zip "https://github.com/ninja-build/ninja/releases/download/v${NINJA_VERSION}/ninja-linux.zip" \
     && echo "${NINJA_SHA256}  ninja.zip" | sha256sum -c - \
-    && unzip -q ninja.zip ninja.exe && rm ninja.zip
+    && mkdir bin && unzip -q -d bin ninja.zip ninja && rm ninja.zip
+ENV PATH="/build/tools/cmake/bin:/build/tools/bin:${PATH}"
 
 ENV WINEDEBUG=-all \
     WINEARCH=win64 \

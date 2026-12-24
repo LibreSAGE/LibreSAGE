@@ -143,7 +143,7 @@ if(IS_VS6_BUILD)
 
     get_filename_component(vc_dir "${CMAKE_CXX_COMPILER}" DIRECTORY)
     find_program(DUMPBIN dumpbin HINTS "${vc_dir}" REQUIRED)
-    find_file(IMAGEHLP_LIB IMAGEHLP.LIB HINTS "${vc_dir}/../Lib" REQUIRED)
+    find_file(IMAGEHLP_LIB NAMES IMAGEHLP.LIB imagehlp.lib HINTS "${vc_dir}/../Lib" "${VC6_DIR}/VC98/Lib" REQUIRED)
 
     set(stubs "${CMAKE_CURRENT_BINARY_DIR}/dbghelp_stubs.c")
     set(def "${CMAKE_CURRENT_BINARY_DIR}/dbghelp.def")

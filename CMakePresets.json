@@ -8,6 +8,7 @@
             "description": "Visual C++ 6.0 (docker/vc6/cmake-build.sh), the shipped configuration.",
             "generator": "Ninja",
             "binaryDir": "${sourceDir}/build/${presetName}",
+            "toolchainFile": "${sourceDir}/cmake/toolchains/vc6.cmake",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release",
                 "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"

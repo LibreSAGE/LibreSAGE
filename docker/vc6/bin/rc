@@ -1,0 +1,3 @@
+#!/bin/bash
+# VC6's resource compiler under Wine (see wine-vc6.sh).
+exec "$(dirname "$0")/wine-vc6.sh" "${VC6_DIR:-/build/tools/vs6}/Common/MSDev98/Bin/RC.EXE" "$@"

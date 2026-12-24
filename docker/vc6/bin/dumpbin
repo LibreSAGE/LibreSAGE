@@ -1,0 +1,3 @@
+#!/bin/bash
+# VC6's dumpbin.exe under Wine (see wine-vc6.sh).
+exec "$(dirname "$0")/wine-vc6.sh" "${VC6_DIR:-/build/tools/vs6}/VC98/Bin/DUMPBIN.EXE" "$@"
