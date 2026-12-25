@@ -33,6 +33,12 @@
         "stlport",
         "vc6-dbghelp"
       ]
+    },
+    "tests": {
+      "description": "The unit tests (GoogleTest)",
+      "dependencies": [
+        "gtest"
+      ]
     }
   }
 }

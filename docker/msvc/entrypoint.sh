@@ -6,6 +6,7 @@
 #   PRESET      CMake preset (default: msvc)
 #   CMAKE_ARGS  extra configure arguments
 #   VCPKG_OVERLAY_PORTS  ports that replace those of the registries (vcpkg's own variable)
+#   RUN_TESTS   1: run the unit tests (ctest, under Wine) after the build
 # Arguments are passed to "cmake --build".
 set -euo pipefail
 SRC=/build/cnc
@@ -35,3 +36,6 @@ cp /build/tools/msvc/VC/Redist/MSVC/*/x86/Microsoft.VC*.CRT/{vcruntime140,msvcp1
 # shellcheck disable=SC2086
 cmake --preset "$PRESET" ${CMAKE_ARGS:-}
 cmake --build --preset "$PRESET" "$@"
+if [ "${RUN_TESTS:-0}" = 1 ]; then
+  ctest --preset "$PRESET"
+fi

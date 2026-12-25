@@ -1,0 +1,17 @@
+# Unit tests with GoogleTest (RTS_BUILD_TESTS, the vcpkg manifest feature "tests"). Each
+# game has its tests next to its tools, in Code/Tests. ctest runs them (Windows builds made
+# on Linux through CMAKE_CROSSCOMPILING_EMULATOR).
+
+find_package(GTest CONFIG REQUIRED)
+include(GoogleTest)
+enable_testing()
+
+# rts_add_test(<target> SOURCES <files...> [LIBRARIES <targets...>] [INCLUDES <dirs...>])
+function(rts_add_test target)
+    cmake_parse_arguments(PARSE_ARGV 1 arg "" "" "SOURCES;LIBRARIES;INCLUDES")
+    add_executable(${target} ${arg_SOURCES})
+    target_link_libraries(${target} PRIVATE rts_config GTest::gtest_main ${arg_LIBRARIES})
+    target_include_directories(${target} PRIVATE ${arg_INCLUDES})
+    # Listed when ctest runs, not after the build: the build may not be able to run them.
+    gtest_discover_tests(${target} TEST_PREFIX "${target}." DISCOVERY_MODE PRE_TEST NO_PRETTY_VALUES)
+endfunction()

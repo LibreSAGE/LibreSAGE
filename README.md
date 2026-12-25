@@ -49,6 +49,15 @@ cmake --preset linux-x64 && cmake --build build/linux-x64
 
 The code tells the platforms apart with `_WINDOWS` (Windows) and `_UNIX` (every Unix system), which the build defines.
 
+## Tests
+
+Unit tests with [GoogleTest](https://github.com/google/googletest) live next to the tools of each game, in `Generals/Code/Tests` and `GeneralsMD/Code/Tests`. They cover the parts that are portable already: `BaseType.h` and the compatibility headers, the compression codecs, and helpers of the console tools. The `linux-x64` and `msvc` presets build them (CMake option `RTS_BUILD_TESTS`, vcpkg manifest feature `tests`); VC6 does not, as GoogleTest needs C++17.
+
+```sh
+ctest --preset linux-x64
+RUN_TESTS=1 docker/msvc/build.sh    # runs them under Wine
+```
+
 
 ## Known Issues
 

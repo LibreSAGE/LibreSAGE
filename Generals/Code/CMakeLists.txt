@@ -30,3 +30,7 @@ endif()
 if(RTS_BUILD_TOOLS)
     add_subdirectory(Tools)
 endif()
+
+if(RTS_BUILD_TESTS)
+    add_subdirectory(Tests)
+endif()

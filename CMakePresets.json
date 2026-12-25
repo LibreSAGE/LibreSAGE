@@ -40,7 +40,9 @@
                 "CMAKE_BUILD_TYPE": "Release",
                 "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
                 "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchains/msvc-wine.cmake",
-                "VCPKG_TARGET_TRIPLET": "x86-windows-msvcwine"
+                "VCPKG_TARGET_TRIPLET": "x86-windows-msvcwine",
+                "RTS_BUILD_TESTS": "ON",
+                "VCPKG_MANIFEST_FEATURES": "tests"
             }
         },
         {
@@ -66,7 +68,9 @@
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release",
                 "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-                "VCPKG_TARGET_TRIPLET": "x64-linux"
+                "VCPKG_TARGET_TRIPLET": "x64-linux",
+                "RTS_BUILD_TESTS": "ON",
+                "VCPKG_MANIFEST_FEATURES": "tests"
             }
         },
         {
@@ -92,5 +96,37 @@
         { "name": "linux-x64", "configurePreset": "linux-x64" },
         { "name": "linux-x64-debug", "configurePreset": "linux-x64-debug" },
         { "name": "linux-x64-internal", "configurePreset": "linux-x64-internal" }
+    ],
+    "testPresets": [
+        {
+            "name": "msvc",
+            "configurePreset": "msvc",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "msvc-debug",
+            "configurePreset": "msvc-debug",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "msvc-internal",
+            "configurePreset": "msvc-internal",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "linux-x64",
+            "configurePreset": "linux-x64",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "linux-x64-debug",
+            "configurePreset": "linux-x64-debug",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "linux-x64-internal",
+            "configurePreset": "linux-x64-internal",
+            "output": { "outputOnFailure": true }
+        }
     ]
 }

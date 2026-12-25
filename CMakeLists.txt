@@ -25,6 +25,12 @@ option(RTS_BUILD_GENERALS "Build Command & Conquer Generals." ON)
 # plugins. Most are Windows programs, several of them MFC applications; the console
 # tools are built on every platform.
 option(RTS_BUILD_TOOLS "Build the tools of the games." ON)
+# Unit tests with GoogleTest (the vcpkg manifest feature "tests"). GoogleTest needs C++17,
+# so there are none with VC6.
+option(RTS_BUILD_TESTS "Build the unit tests." OFF)
+if(RTS_BUILD_TESTS)
+    include(tests)
+endif()
 
 add_subdirectory(resources/placeholders)
 add_subdirectory(Common/Compat)
