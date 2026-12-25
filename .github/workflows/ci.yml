@@ -28,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        preset: [linux-x64, linux-x64-debug]
+        preset: [linux-x64, linux-x64-debug, linux-x64-internal]
     steps:
       - uses: actions/checkout@v4
 
@@ -66,7 +66,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        preset: [windows-x86, windows-x86-debug]
+        preset: [windows-x86, windows-x86-debug, windows-x86-internal]
     steps:
       - uses: actions/checkout@v4
 
@@ -102,8 +102,12 @@ jobs:
         run: ctest --preset ${{ matrix.preset }}
 
   vc6:
-    name: VC6 (vc6)
+    name: VC6 (${{ matrix.preset }})
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [vc6, vc6-debug, vc6-internal]
     steps:
       - uses: actions/checkout@v4
 
@@ -136,4 +140,4 @@ jobs:
 
       # GoogleTest needs C++17, so VC6 builds the games and tools only.
       - name: Build
-        run: NO_IMAGE_BUILD=1 docker/vc6/build.sh vc6
+        run: NO_IMAGE_BUILD=1 docker/vc6/build.sh ${{ matrix.preset }}
