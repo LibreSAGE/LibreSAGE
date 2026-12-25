@@ -18,7 +18,7 @@
 
 #include "critsec.h"
 #include <assert.h>
-#include "wlib/wdebug.h"
+#include "wdebug.h"
 
 
 

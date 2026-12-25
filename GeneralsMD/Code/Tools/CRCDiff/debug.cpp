@@ -20,7 +20,9 @@
 // Minmal debug info
 // Author: Matthew D. Campbell, Sept 2002
 
+#ifdef _WINDOWS
 #include <windows.h>
+#endif
 #include "debug.h"
 #include <cstdio>
 
@@ -36,7 +38,9 @@ void DebugLog(const char *fmt, ...)
 	va_end( va );
 
 	printf( "%s", buffer );
+#ifdef _WINDOWS
 	OutputDebugString( buffer );
+#endif
 }
 
 #endif // DEBUG

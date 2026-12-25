@@ -296,7 +296,7 @@ void Wstring::cellCopy(char *dest, uint32 len)
 char *Wstring::get(void) RO
 {
   if(!str)
-    return "";
+    return const_cast<char *>("");
   return str;
 }
 
@@ -383,7 +383,7 @@ bit8 Wstring::replace(IN char *replaceThis,IN char *withThis)
     foundStr = strstr(src, replaceThis);
     if(foundStr)
     {
-      len = (uint32)foundStr - (uint32)src;
+      len = (uint32)(foundStr - src);
       if(len)
       {
         if(!dest.cat(len, src))

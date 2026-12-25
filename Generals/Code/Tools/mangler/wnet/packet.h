@@ -40,7 +40,7 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include "field.h"
-#include <wlib/wstypes.h>
+#include "wstypes.h"
 
 
 class PacketClass

@@ -28,6 +28,7 @@
 #else
 #include <sys/types.h>
 #include <sys/stat.h>
+#include <sys/resource.h>
 #endif
 
 //#define THREADSAFE_HEADER
@@ -46,13 +47,16 @@
 #include <tcp.h>
 #include "mydebug.h"
 
-#ifdef _UNIX
+#if !defined(_MSC_VER) || _MSC_VER >= 1300
+// VC6 (with EA's STLport) has the pre-standard iostreams in the global namespace.
 using namespace std;
-#else
+#endif
+
+#ifndef _UNIX
 #define sleep(x) Sleep(1000 * (x))
 #endif
 
-static char *Program_Usage = "A config filename can be given on the command line (default=matchbot.cfg)\n";
+static const char *Program_Usage = "A config filename can be given on the command line (default=matchbot.cfg)\n";
 void logMonitor(void *);
 void paranoidLogMonitor(void *);
 
@@ -82,10 +86,10 @@ int VerifyFileDescriptors(int requested)
 {
 #ifdef _UNIX
 	struct rlimit limit;
-	if (!getrlimit(_SC_OPEN_MAX, &limit))
+	if (!getrlimit(RLIMIT_NOFILE, &limit))
 	{
 		INFMSG("Hard limit on file descriptors: " << limit.rlim_max);
-		if (limit.rlim_max < (unsigned int)requested)
+		if (limit.rlim_max != RLIM_INFINITY && limit.rlim_max < (rlim_t)requested)
 		{
 			ERRMSG("Too many file descriptors requested");
 			ERRMSG("Hard Limit: " << limit.rlim_max << ", requested: " << requested);
@@ -93,7 +97,7 @@ int VerifyFileDescriptors(int requested)
 		}
 
 		limit.rlim_cur = limit.rlim_max; /* make soft limit the max */
-		if (setrlimit(_SC_OPEN_MAX, &limit) == -1)
+		if (setrlimit(RLIMIT_NOFILE, &limit) == -1)
 		{
 			ERRMSG("Error setting max file descriptors to " << limit.rlim_cur);
 			exit(-1);
@@ -102,7 +106,7 @@ int VerifyFileDescriptors(int requested)
 	}
 	else
 	{
-		ERRMSG("Couldn't get limit for _SC_OPEN_MAX");
+		ERRMSG("Couldn't get limit for RLIMIT_NOFILE");
 		exit(-1);
 	}
 #endif

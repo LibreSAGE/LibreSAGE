@@ -35,6 +35,7 @@
 #include <math.h>
 #include <string.h>
 #include "compiler_compat.h"
+#include "string_compat.h"
 #include "stdint_compat.h"
 #include "fpu_compat.h"
 #include "intrin_compat.h"

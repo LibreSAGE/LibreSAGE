@@ -205,7 +205,8 @@ void Dictionary<K,V>::print(FILE *out) RO
 template <class K, class V>
 Dictionary<K,V> &Dictionary<K,V>::operator=(Dictionary<K,V> &other)
 {
-  _ASSERTE(0);
+  assert(0);
+  return *this;
 }
 
 

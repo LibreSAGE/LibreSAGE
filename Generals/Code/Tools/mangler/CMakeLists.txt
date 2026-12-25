@@ -58,12 +58,17 @@ target_compile_definitions(g_mangler PRIVATE _CONSOLE _MBCS)
 target_include_directories(g_mangler PRIVATE
     wlib
     wnet
-    .
 )
 # The project used the single-threaded C runtime (/ML).
 set_target_properties(g_mangler PROPERTIES RTS_VC6_BLENDED ON)
-target_link_libraries(g_mangler PRIVATE rts_config
-    kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 wsock32)
+target_link_libraries(g_mangler PRIVATE rts_config)
+if(WIN32)
+    target_link_libraries(g_mangler PRIVATE
+        kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 wsock32)
+else()
+    find_package(Threads REQUIRED)
+    target_link_libraries(g_mangler PRIVATE Threads::Threads)
+endif()
 
 # manglertest, from manglertest.dsp.
 add_executable(g_manglertest)
@@ -124,9 +129,14 @@ target_compile_definitions(g_manglertest PRIVATE _CONSOLE _MBCS)
 target_include_directories(g_manglertest PRIVATE
     wlib
     wnet
-    .
 )
 # The project used the single-threaded C runtime (/ML).
 set_target_properties(g_manglertest PROPERTIES RTS_VC6_BLENDED ON)
-target_link_libraries(g_manglertest PRIVATE rts_config
-    kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 wsock32)
+target_link_libraries(g_manglertest PRIVATE rts_config)
+if(WIN32)
+    target_link_libraries(g_manglertest PRIVATE
+        kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 wsock32)
+else()
+    find_package(Threads REQUIRED)
+    target_link_libraries(g_manglertest PRIVATE Threads::Threads)
+endif()

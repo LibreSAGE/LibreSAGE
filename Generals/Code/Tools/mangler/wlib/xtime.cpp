@@ -34,15 +34,15 @@ long long after you'll be dead.
 #endif
 #include "xtime.h"
 
-static char *DAYS[]={"Sun","Mon","Tue","Wed","Thu","Fri","Sat"};
+static const char *DAYS[]={"Sun","Mon","Tue","Wed","Thu","Fri","Sat"};
 
-static char *FULLDAYS[]={"Sunday","Monday","Tuesday","Wednesday","Thursday",
+static const char *FULLDAYS[]={"Sunday","Monday","Tuesday","Wednesday","Thursday",
                "Friday","Saturday"};
 
-static char *MONTHS[]={"Jan","Feb","Mar","Apr","May","Jun","Jul",
+static const char *MONTHS[]={"Jan","Feb","Mar","Apr","May","Jun","Jul",
                "Aug","Sep","Oct","Nov","Dec"};
 
-static char *FULLMONTHS[]={"January","February","March","April","May","June",
+static const char *FULLMONTHS[]={"January","February","March","April","May","June",
                "July","August","September","October","November","December"};
 
 
@@ -88,7 +88,7 @@ static sint32 Get_Day(int month, int day, int year)
 static bit8 Get_Date_From_Day(sint32 days, OUT sint32 &year, OUT sint32 &yday)
 {
   //register long int rem;
-  register long int y;
+  long int y;
   //register const unsigned short int *ip;
  
   if (days <= 365)
@@ -312,12 +312,12 @@ void Xtime::update(void)
 // To specify 12-hour format, use "aa" instead of "hh".
 // The hours will be 12 hour and the string will be
 // appended with " AM" or " PM".
-bit8 Xtime::FormatTime(char *out, char *format)
+bit8 Xtime::FormatTime(char *out, const char *format)
 {
   int lastWasH=0;
   int ampmflag = 0;
   out[0]=0;
-  char *ptr=format;
+  const char *ptr=format;
  
   if (*ptr=='"') ptr++;  // skip past open quote if exists
  
@@ -349,19 +349,19 @@ bit8 Xtime::FormatTime(char *out, char *format)
     }
     else if (strncmp(ptr,"c",1)==0)
     {
-      sprintf(out+strlen(out),"%ld/%ld/%02ld %ld:%02ld:%02ld",getMonth(),
+      sprintf(out+strlen(out),"%d/%d/%02d %d:%02d:%02d",getMonth(),
         getMDay(),getYear()%100,getHour(),getMinute(),getSecond());
       ptr+=1;
     }
     else if (strncmp(ptr,"dddddd",6)==0)
     {
-      sprintf(out+strlen(out),"%s %02ld, %ld",FULLMONTHS[getMonth()-1],
+      sprintf(out+strlen(out),"%s %02d, %d",FULLMONTHS[getMonth()-1],
         getMDay(),getYear());
       ptr+=6;
     }
     else if (strncmp(ptr,"ddddd",5)==0)
     {
-      sprintf(out+strlen(out),"%ld/%ld/%02ld",getMonth(),getMDay(),
+      sprintf(out+strlen(out),"%d/%d/%02d",getMonth(),getMDay(),
         getYear()%100);
       ptr+=5;
     }
@@ -377,22 +377,22 @@ bit8 Xtime::FormatTime(char *out, char *format)
     }*/
     else if (strncmp(ptr,"dd",2)==0)
     {
-      sprintf(out+strlen(out),"%02ld",getMDay());
+      sprintf(out+strlen(out),"%02d",getMDay());
       ptr+=2;
     }
     else if (strncmp(ptr,"d",1)==0)
     {
-      sprintf(out+strlen(out),"%ld",getMDay());
+      sprintf(out+strlen(out),"%d",getMDay());
       ptr+=1;
     }
     /*else if (strncmp(ptr,"ww",2)==0)
     {
-      sprintf(out+strlen(out),"%02ld",getYWeek());
+      sprintf(out+strlen(out),"%02d",getYWeek());
       ptr+=2;
     }*/
     /*else if (strncmp(ptr,"w",1)==0)
     {
-      sprintf(out+strlen(out),"%ld",getWDay());
+      sprintf(out+strlen(out),"%d",getWDay());
       ptr+=1;
     }*/
     else if (strncmp(ptr,"mmmm",4)==0)
@@ -408,81 +408,81 @@ bit8 Xtime::FormatTime(char *out, char *format)
     else if (strncmp(ptr,"mm",2)==0)
     {
       if (lastWasH==1)
-        sprintf(out+strlen(out),"%02ld",getMinute());
+        sprintf(out+strlen(out),"%02d",getMinute());
       else
-        sprintf(out+strlen(out),"%02ld",getMonth());
+        sprintf(out+strlen(out),"%02d",getMonth());
       ptr+=2;
     }
     else if (strncmp(ptr,"m",1)==0)
     {
       if (lastWasH==1)
-        sprintf(out+strlen(out),"%ld",getMinute());
+        sprintf(out+strlen(out),"%d",getMinute());
       else
-        sprintf(out+strlen(out),"%ld",getMonth());
+        sprintf(out+strlen(out),"%d",getMonth());
       ptr+=1;
     }
     else if (strncmp(ptr,"q",1)==0)
     {
-      sprintf(out+strlen(out),"%ld",((getMonth()-1)/4)+1);  // GetQuarter
+      sprintf(out+strlen(out),"%d",((getMonth()-1)/4)+1);  // GetQuarter
       ptr+=1;
     }
     else if (strncmp(ptr,"yyyy",4)==0)
     {
-      sprintf(out+strlen(out),"%ld",getYear());
+      sprintf(out+strlen(out),"%d",getYear());
       ptr+=4;
     }
     else if (strncmp(ptr,"yy",2)==0)
     {
-      sprintf(out+strlen(out),"%02ld",getYear()%100);
+      sprintf(out+strlen(out),"%02d",getYear()%100);
       ptr+=2;
     }
     /*else if (strncmp(ptr,"y",1)==0)
     {
-      sprintf(out+strlen(out),"%ld",getYDay());
+      sprintf(out+strlen(out),"%d",getYDay());
       ptr+=1;
     }*/
     else if (strncmp(ptr,"hh",2)==0)
     {
-      sprintf(out+strlen(out),"%02ld",getHour());
+      sprintf(out+strlen(out),"%02d",getHour());
       lastWasH=2;  // needs to be 1 after top of loop decs it
       ptr+=2;
     }
     else if (strncmp(ptr,"h",1)==0)
     {
-      sprintf(out+strlen(out),"%ld",getHour());
+      sprintf(out+strlen(out),"%d",getHour());
       lastWasH=2;  // needs to be 1 after top of loop decs it
       ptr+=1;
     }
     else if (strncmp(ptr,"nn",2)==0)
     {
-      sprintf(out+strlen(out),"%02ld",getMinute());
+      sprintf(out+strlen(out),"%02d",getMinute());
       ptr+=2;
     }
     else if (strncmp(ptr,"n",1)==0)
     {
-      sprintf(out+strlen(out),"%ld",getMinute());
+      sprintf(out+strlen(out),"%d",getMinute());
       ptr+=1;
     }
     else if (strncmp(ptr,"ss",2)==0)
     {
-      sprintf(out+strlen(out),"%02ld",getSecond());
+      sprintf(out+strlen(out),"%02d",getSecond());
       ptr+=2;
     }
     else if (strncmp(ptr,"s",1)==0)
     {
-      sprintf(out+strlen(out),"%ld",getSecond());
+      sprintf(out+strlen(out),"%d",getSecond());
       ptr+=1;
     }
     else if (strncmp(ptr,"ttttt",5)==0)
     {
-      sprintf(out+strlen(out),"%ld:%02ld:%02ld",getHour(),getMinute(),
+      sprintf(out+strlen(out),"%d:%02d:%02d",getHour(),getMinute(),
         getSecond());
       ptr+=5;
     }
     else if (strncmp(ptr,"aa",2)==0)
     {
       uint32 tmp = (getHour() <= 12) ? getHour() : getHour() - 12;
-      sprintf(out+strlen(out),"%02ld", tmp);
+      sprintf(out+strlen(out),"%02d", tmp);
       lastWasH=2;  // needs to be 1 after top of loop decs it
       ptr+=2;
       ampmflag = 1;
@@ -605,7 +605,7 @@ void Xtime::PrintTime(FILE *out) const
 
 void Xtime::PrintTime(char *out) const
 {
-  sprintf(out," %02lu:%02lu:%02lu",GetHour(),GetMinute(),GetSecond());
+  sprintf(out," %02u:%02u:%02u",GetHour(),GetMinute(),GetSecond());
 }
 
 void Xtime::PrintDate(FILE *out) const
@@ -617,7 +617,7 @@ void Xtime::PrintDate(FILE *out) const
 
 void Xtime::PrintDate(char *out) const
 {
-  sprintf(out,"%s, %lu %s %lu",DAYS[GetWDay()-1],GetMDay(),MONTHS[GetMonth()-1],
+  sprintf(out,"%s, %u %s %u",DAYS[GetWDay()-1],GetMDay(),MONTHS[GetMonth()-1],
     GetYear());
 }
 ********************************************/

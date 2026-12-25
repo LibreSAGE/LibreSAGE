@@ -17,7 +17,7 @@
 */
 
 #include "udp.h"
-#include "wlib/wdebug.h"
+#include "wdebug.h"
 
 UDP::UDP()
 {
@@ -80,7 +80,7 @@ sint32 UDP::Bind(uint32 IP,uint16 Port)
     return(status);
   }
 
-  int namelen=sizeof(addr);
+  socklen_t namelen=sizeof(addr);
   getsockname(fd, (struct sockaddr *)&addr, &namelen); 
 
   myIP=ntohl(addr.sin_addr.s_addr);
@@ -156,7 +156,7 @@ sint32 UDP::Write(uint8 *msg,uint32 len,uint32 IP,uint16 port)
 sint32 UDP::Read(uint8 *msg,uint32 len,sockaddr_in *from)
 {
   sint32 retval;
-  int    alen=sizeof(sockaddr_in);
+  socklen_t alen=sizeof(sockaddr_in);
 
   if (from!=NULL)
   {
@@ -347,7 +347,8 @@ bit8 UDP::SetOutputBuffer(uint32 bytes)
 int UDP::GetInputBuffer(void)
 {
   #ifndef _WINDOWS
-   int retval,arg=0,len=sizeof(int);
+   int retval,arg=0;
+   socklen_t len=sizeof(int);
 
    retval=getsockopt(fd,SOL_SOCKET,SO_RCVBUF,
      (char *)&arg,&len);
@@ -361,7 +362,8 @@ int UDP::GetInputBuffer(void)
 int UDP::GetOutputBuffer(void)
 {
   #ifndef _WINDOWS
-   int retval,arg=0,len=sizeof(int);
+   int retval,arg=0;
+   socklen_t len=sizeof(int);
 
    retval=getsockopt(fd,SOL_SOCKET,SO_SNDBUF,
      (char *)&arg,&len);

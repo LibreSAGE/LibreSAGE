@@ -27,6 +27,7 @@
 #include "KVPair.h"
 #include "debug.h"
 #include <stdio.h>
+#include <string.h>
 
 std::string intToString(int val)
 {
@@ -140,7 +141,8 @@ void KVPairClass::readFromFile( const std::string& in, const std::string& delim 
 
 		char *buf = new char[len + 1];
 		memset(buf, 0, len+1);
-		fread(buf, 1, len, fp);
+		size_t numRead = fread(buf, 1, len, fp);
+		buf[numRead] = 0;
 		fclose(fp);
 
 		s.append(buf);

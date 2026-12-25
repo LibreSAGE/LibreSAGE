@@ -55,9 +55,9 @@ struct ManglerData {
 	unsigned short	packetID PACK;
 	unsigned short	MyMangledPortNumber PACK;
 	unsigned short	OriginalPortNumber PACK;
-	unsigned char		MyMangledAddress[4] PACK;
-	unsigned char		NetCommandType PACK;
-	unsigned char		BlitzMe PACK;
+	unsigned char		MyMangledAddress[4];
+	unsigned char		NetCommandType;
+	unsigned char		BlitzMe;
 	unsigned short	Padding PACK;
 };
 

@@ -378,7 +378,7 @@ sint32 TCP::Printf(sint32 whichFD,const char *format,...)
 uint32 TCP::GetRemoteIP(sint32 whichFD)
 {
   struct sockaddr_in sin;
-  int    sinSize=sizeof(sin);
+  socklen_t sinSize=sizeof(sin);
 
   if (mode==CLIENT)
   {
@@ -399,7 +399,7 @@ uint32 TCP::GetRemoteIP(sint32 whichFD)
 uint16 TCP::GetRemotePort(sint32 whichFD)
 {
   struct sockaddr_in sin;
-  int    sinSize=sizeof(sin);
+  socklen_t sinSize=sizeof(sin);
 
   if (mode==CLIENT)
   {
@@ -419,7 +419,7 @@ uint16 TCP::GetRemotePort(sint32 whichFD)
 bit8 TCP::IsConnected(sint32 whichFD)
 {
   struct sockaddr_in sin;
-  int    sinSize=sizeof(sin);
+  socklen_t sinSize=sizeof(sin);
 
   if (mode==CLIENT)
     whichFD=fd;
@@ -1208,7 +1208,7 @@ sint32 TCP::GetConnection(void)
 
   sint32 clientFD;
   struct sockaddr_in clientAddr;
-  int addrlen=sizeof(clientAddr);
+  socklen_t addrlen=sizeof(clientAddr);
 
   clientFD=accept(fd,(struct sockaddr *)&clientAddr,&addrlen);
   if (clientFD!=-1)
@@ -1227,7 +1227,7 @@ sint32 TCP::GetConnection(struct sockaddr *clientAddr)
     return(-1);
 
   sint32 clientFD;
-  int addrlen=sizeof(struct sockaddr);
+  socklen_t addrlen=sizeof(struct sockaddr);
 
   clientFD=accept(fd,(struct sockaddr *)clientAddr,&addrlen);
   if (clientFD!=-1)

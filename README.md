@@ -41,7 +41,7 @@ docker/msvc/build.sh    # -> build/msvc/...
 
 The presets use vcpkg's toolchain file, so outside the images `VCPKG_ROOT` must name a vcpkg checkout that contains the builtin baseline of `vcpkg-configuration.json`.
 
-On Linux, the presets `linux-x64`, `linux-x64-debug` and `linux-x64-internal` build the parts that are already portable with the host compiler (GCC or Clang), 64-bit:
+On Linux, the presets `linux-x64`, `linux-x64-debug` and `linux-x64-internal` build the parts that are already portable with the host compiler (GCC or Clang), 64-bit: the Compression library and the console tools (Compress, CRCDiff, assetcull, timingTest, versionUpdate, buildVersionUpdate, mangler, matchbot):
 
 ```sh
 cmake --preset linux-x64 && cmake --build build/linux-x64

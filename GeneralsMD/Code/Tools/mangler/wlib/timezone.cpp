@@ -16,7 +16,7 @@
 **	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-#include "wlib/xtime.h"
+#include "xtime.h"
 #include "timezone.h"
 
 void GetTimezoneInfo(const char * &timezone_str, int &timezone_offset) {
@@ -38,21 +38,14 @@ void GetTimezoneInfo(const char * &timezone_str, int &timezone_offset) {
 
 #endif
 #ifndef _WINDOWS
-	struct timeval   unixtime;
-	struct timezone  unixtzone;
-	gettimeofday(&unixtime,&unixtzone);
-
+	time_t unixtime = time(NULL);
 	struct tm unixtm;
-	localtime_r(&unixtime.tv_sec, &unixtm);
+	localtime_r(&unixtime, &unixtm);
 
-	if (unixtm.tm_isdst) {
-		// Daylight savings time
-		if (daylight) timezone_str = tzname[1];
-		timezone_offset = altzone;
-	} else {
-		timezone_str = tzname[0];
-		timezone_offset = timezone;
-	}
+	// The name and the UTC offset of the local time, daylight savings time included;
+	// the offset is west of UTC in seconds, like the Windows one.
+	timezone_str = unixtm.tm_zone;
+	timezone_offset = -(int)unixtm.tm_gmtoff;
 #endif
 }
 

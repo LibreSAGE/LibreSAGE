@@ -19,12 +19,32 @@
 // timingTest.cpp : Defines the entry point for the console application.
 //
 
-#include "stdafx.h"
+#include "StdAfx.h"
+#include "intrin_compat.h"
+#include <iostream>
+#include <string.h>
+
+#ifdef _WINDOWS
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <mmsystem.h>
-#include <iostream>
-#include <string.h>
+#else
+#include <time.h>
+#include <unistd.h>
+
+// The milliseconds of a steady clock, like timeGetTime().
+static unsigned int timeGetTime()
+{
+	struct timespec ts;
+	clock_gettime(CLOCK_MONOTONIC, &ts);
+	return (unsigned int)(ts.tv_sec * 1000 + ts.tv_nsec / 1000000);
+}
+
+static void Sleep(unsigned int milliseconds)
+{
+	usleep(milliseconds * 1000);
+}
+#endif
 
 using namespace std;
 
@@ -33,23 +53,16 @@ double s_ticksPerMSec = 0.0f;
 char buffer[1024];
 
 //-------------------------------------------------------------------------------------------------
-void GetPrecisionTimer(INT64* t)
+void GetPrecisionTimer(int64_t* t)
 {
-	// CPUID is needed to force serialization of any previous instructions. 
-	__asm 
-	{
-		RDTSC
-		MOV ECX,[t]
-		MOV [ECX], EAX
-		MOV [ECX+4], EDX
-	}
+	*t = (int64_t)__rdtsc();
 }
 
 //-------------------------------------------------------------------------------------------------
 void InitPrecisionTimer()
 {
-	__int64 totalTime = 0;
-	INT64	TotalTicks = 0;
+	int64_t totalTime = 0;
+	int64_t	TotalTicks = 0;
 	static int TESTS = 10;
 
 	cout << "Starting tests..." << flush;
@@ -58,8 +71,8 @@ void InitPrecisionTimer()
 	{
 		int            TimeStart;
 		int            TimeStop;
-		INT64		   StartTicks;
-		INT64		   EndTicks;
+		int64_t		   StartTicks;
+		int64_t		   EndTicks;
 
 		TimeStart = timeGetTime();
 		GetPrecisionTimer(&StartTicks);
@@ -90,7 +103,7 @@ void InitPrecisionTimer()
 
 int main(int argc, char* argv[])
 {
-	INT64 startTime, endTime, totalTime = 0;
+	int64_t startTime, endTime, totalTime = 0;
 	InitPrecisionTimer();
 	FILE *out = fopen("output.txt", "w");
 	cout << "Beginning Looping tests: " << endl;

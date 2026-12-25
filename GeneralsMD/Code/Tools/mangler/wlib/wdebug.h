@@ -75,7 +75,9 @@ will you be ready to leave grasshopper.
 // VC6 (with EA's STLport) has the pre-standard iostreams in the global namespace.
 using std::endl;
 using std::ostream;
+#ifdef _WINDOWS
 using std::strstream;
+#endif
 #endif
 
 #ifdef USE_DEBUG_SEM

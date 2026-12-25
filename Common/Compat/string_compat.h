@@ -16,49 +16,20 @@
 **	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-#ifndef SEM4_HEADER
-#define SEM4_HEADER
+// String functions of the Windows C runtime that Unix spells differently.
 
-#include <limits.h>
-#ifndef _WINDOWS
-#include <unistd.h>
-#endif
-#include "wstypes.h"
+#ifndef STRING_COMPAT_H
+#define STRING_COMPAT_H
 
-#ifdef _REENTRANT
-#ifndef _WINDOWS
-#include <semaphore.h>
-#else
-#include <windows.h>
-#endif // _WINDOWS
-#endif // _REENTRANT
+#ifdef _UNIX
 
-// Windows headers have a tendency to redefine IN
-#ifdef IN
-#undef IN
-#endif
-#define IN const
+#include <strings.h>
 
-class Sem4
-{
- private:
-  #ifdef _REENTRANT
-#ifndef _WINDOWS
-  sem_t sem;
-#else
-  HANDLE sem;
-#endif
-  #endif
- public:
-               Sem4();
-               Sem4(uint32 value);
-              ~Sem4();
-
-  sint32       Wait(void) const;
-  sint32       TryWait(void) const;
-  sint32       Post(void) const;
-  sint32       GetValue(int *sval) const;
-  sint32       Destroy(void);
-};
+inline int stricmp(const char *a, const char *b) { return strcasecmp(a, b); }
+inline int strnicmp(const char *a, const char *b, size_t n) { return strncasecmp(a, b, n); }
+inline int _stricmp(const char *a, const char *b) { return strcasecmp(a, b); }
+inline int _strnicmp(const char *a, const char *b, size_t n) { return strncasecmp(a, b, n); }
 
 #endif
+
+#endif // STRING_COMPAT_H

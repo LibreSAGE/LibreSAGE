@@ -39,6 +39,9 @@ TCP                   Neal Kettler        neal@westwood.com
 #define read  _read
 #define write _write
 
+// Winsock takes the lengths of socket addresses as int.
+typedef int socklen_t;
+
 #else  //UNIX
 #include <netdb.h>
 #include <sys/types.h>
@@ -61,9 +64,9 @@ typedef signed int SOCKET;
 
 #define DEFAULT_PROTOCOL 0
 
-#include "wlib/wstypes.h"
-#include "wlib/wdebug.h"
-#include "wlib/wtime.h"
+#include "wstypes.h"
+#include "wdebug.h"
+#include "wtime.h"
 
 class TCP
 {

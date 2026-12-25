@@ -24,6 +24,7 @@
 #include <list>
 #include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
 
 using namespace std;
 
@@ -33,10 +34,12 @@ std::string tableRow;
 
 //=============================================================================
 
+#ifdef _WINDOWS
 static void exitWait(void)
 {
 	system("PAUSE");
 }
+#endif
 
 //=============================================================================
 
@@ -188,7 +191,9 @@ void dumpQueued(void)
 
 int main(int argc, char *argv[])
 {
+#ifdef _WINDOWS
 	atexit(exitWait);
+#endif
 	const char *inFname[2];
 	const char *outFname = "out.html";
 	FILE *ifp[2] = {NULL, NULL};

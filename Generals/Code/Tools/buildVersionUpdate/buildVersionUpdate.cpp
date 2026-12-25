@@ -21,9 +21,10 @@
 // Author: Matthew D. Campbell, November 2001
 
 // SYSTEM INCLUDES ////////////////////////////////////////////////////////////
+#ifdef _WINDOWS
 #define WIN32_LEAN_AND_MEAN  // only bare bones windows stuff wanted
 #include <windows.h>
-#include <lmcons.h>
+#endif
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -73,6 +74,8 @@ static void usage(char *progname)
 }
 
 
+#ifdef _WINDOWS
+
 // strtrim ====================================================================
 /** Trim leading and trailing whitespace from a character string (in place). */
 //=============================================================================
@@ -108,25 +111,10 @@ static char* strtrim(char* buffer)
 	return buffer;
 }
 
-int APIENTRY WinMain(HINSTANCE hInstance,
-                     HINSTANCE hPrevInstance,
-                     LPSTR     lpCmdLine,
-                     int       nCmdShow)
+#endif
+
+static int run(int argc, char *argv[])
 {
-	/*
-	** Convert WinMain arguments to simple main argc and argv
-	*/
-	int argc = 1;
-	char * argv[20];
-	argv[0] = NULL;
-
-	char * token = strtok(lpCmdLine, " ");
-	while (argc < 20 && token != NULL)
-	{
-		argv[argc++] = strtrim(token);
-		token = strtok(NULL, " ");
-	}
-
 	int major = 1;
 	int minor = 0;
 	int build = 0;
@@ -149,7 +137,8 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 
 				while (!feof(filePtr))
 				{
-					fread(buffer, 256, 1, filePtr);
+					size_t numRead = fread(buffer, 1, sizeof(buffer) - 1, filePtr);
+					buffer[numRead] = '\0';
 					if ((stringPtr = strstr(buffer, VERSION_STRING)) != NULL) 
 					{
 						char *ptr;
@@ -189,3 +178,36 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 
 	return 0;
 }
+
+#ifdef _WINDOWS
+
+int APIENTRY WinMain(HINSTANCE hInstance,
+                     HINSTANCE hPrevInstance,
+                     LPSTR     lpCmdLine,
+                     int       nCmdShow)
+{
+	/*
+	** Convert WinMain arguments to simple main argc and argv
+	*/
+	int argc = 1;
+	char * argv[20];
+	argv[0] = NULL;
+
+	char * token = strtok(lpCmdLine, " ");
+	while (argc < 20 && token != NULL)
+	{
+		argv[argc++] = strtrim(token);
+		token = strtok(NULL, " ");
+	}
+
+	return run(argc, argv);
+}
+
+#else
+
+int main(int argc, char *argv[])
+{
+	return run(argc, argv);
+}
+
+#endif

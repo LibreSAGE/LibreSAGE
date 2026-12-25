@@ -32,7 +32,7 @@ int SyslogD::print(const char *str, int len)
   char *temp_str=new char[len+1];
   memset(temp_str,0,len+1);
   strncpy(temp_str,str,len);
-  syslog(priority,temp_str);
+  syslog(priority,"%s",temp_str);
   delete[](temp_str);
 #endif
   return(len);

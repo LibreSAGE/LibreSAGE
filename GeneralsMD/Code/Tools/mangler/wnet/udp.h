@@ -32,6 +32,9 @@
 #define read  _read
 #define write _write
 
+// Winsock takes the lengths of socket addresses as int.
+typedef int socklen_t;
+
 #else  //UNIX
 #include <netdb.h>
 #include <sys/types.h>
@@ -50,8 +53,8 @@
 
 #define DEFAULT_PROTOCOL 0
 
-#include <wlib/wstypes.h>
-#include <wlib/wtime.h>
+#include "wstypes.h"
+#include "wtime.h"
 
 class UDP
 {

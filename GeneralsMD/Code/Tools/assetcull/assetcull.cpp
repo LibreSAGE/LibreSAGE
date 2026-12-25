@@ -30,7 +30,23 @@
 #include <vector>
 #include <sys/stat.h>
 #include <stdio.h>
+#include <string.h>
+
+#include "stdint_compat.h"
+
+#ifdef _WINDOWS
 #include <io.h>
+#define PATH_SEP "\\"
+#else
+#include <dirent.h>
+#include <unistd.h>
+#define PATH_SEP "/"
+#define _stat stat
+#define _chmod chmod
+#define _unlink unlink
+#define _S_IREAD S_IRUSR
+#define _S_IWRITE S_IWUSR
+#endif
 
 /*
   Usage: assetcull <dir1> <dir2> <bat-file>
@@ -78,6 +94,52 @@ static bool filesEqual(const char *fn1, const char *fn2)
   return k==s1.st_size;
 }
 
+// Lists the sub directories (without . and ..) and the files of a directory;
+// false if it can't be read.
+static bool listDirectory(const std::string &dir,
+                          std::vector<std::string> &subdirs,
+                          std::vector<std::string> &files)
+{
+#ifdef _WINDOWS
+  std::string pattern=dir+"*.*";
+  _finddata_t fd;
+  intptr_t h=_findfirst(pattern.c_str(),&fd);
+  if (h==-1)
+    return false;
+  do
+  {
+    if (fd.attrib&_A_SUBDIR)
+    {
+      if (strcmp(fd.name,".")&&
+          strcmp(fd.name,".."))
+        subdirs.push_back(fd.name);
+    }
+    else
+      files.push_back(fd.name);
+  } while (!_findnext(h,&fd));
+  _findclose(h);
+#else
+  DIR *d=opendir(dir.c_str());
+  if (!d)
+    return false;
+  while (struct dirent *e=readdir(d))
+  {
+    if (!strcmp(e->d_name,".")||
+        !strcmp(e->d_name,".."))
+      continue;
+    struct stat st;
+    if (stat((dir+e->d_name).c_str(),&st))
+      continue;
+    if (S_ISDIR(st.st_mode))
+      subdirs.push_back(e->d_name);
+    else
+      files.push_back(e->d_name);
+  }
+  closedir(d);
+#endif
+  return true;
+}
+
 static int recursiveCull(FILE *batchFile,
                          const char *dir1, const char *dir2,
                          const char *relDir)
@@ -85,47 +147,34 @@ static int recursiveCull(FILE *batchFile,
   // sub directory must exist both in dir1 and dir2
   // (but we're walking dir2 only later)
   std::string work;
-  work=dir1; work+=relDir; work+="*.*";
-  _finddata_t fd;
-  long h=_findfirst(work.c_str(),&fd);
-  if (h==-1)
-    return 0;
-  _findclose(h);
-
-  work=dir2; work+=relDir; work+="*.*";
-  h=_findfirst(work.c_str(),&fd);
-  if (h==-1)
+  std::vector<std::string> subdir,files;
+  work=dir1; work+=relDir;
+  if (!listDirectory(work,subdir,files))
     return 0;
 
   // walk dir2, collect sub directories and check for duplicate
   // files
-  std::vector<std::string> subdir,dupfiles;
+  subdir.clear();
+  files.clear();
+  work=dir2; work+=relDir;
+  if (!listDirectory(work,subdir,files))
+    return 0;
+
+  std::vector<std::string> dupfiles;
   int deleted=0;
-  for (;;)
+  std::vector<std::string>::iterator i;
+  for (i=files.begin();i!=files.end();++i)
   {
-    if (fd.attrib&_A_SUBDIR)
-    {
-      if (strcmp(fd.name,".")&&
-          strcmp(fd.name,".."))
-        subdir.push_back(fd.name);
-    }
-    else
-    {
-      std::string work1,work2;
-      work1=dir1; work1+=relDir; work1+=fd.name;
-      work2=dir2; work2+=relDir; work2+=fd.name;
-      if (filesEqual(work1.c_str(),work2.c_str()))
-        dupfiles.push_back(fd.name);
-    }
-    if (_findnext(h,&fd))
-      break;
+    std::string work1,work2;
+    work1=dir1; work1+=relDir; work1+=*i;
+    work2=dir2; work2+=relDir; work2+=*i;
+    if (filesEqual(work1.c_str(),work2.c_str()))
+      dupfiles.push_back(*i);
   }
-  _findclose(h);
 
   // remove duplicate files, at to batch file
   // (we can't just delete them inside the find loop because - at
   // least theoretically - that could screw up that find process...)
-  std::vector<std::string>::iterator i;
   for (i=dupfiles.begin();i!=dupfiles.end();++i)
   {
     std::string work;
@@ -135,8 +184,12 @@ static int recursiveCull(FILE *batchFile,
       fprintf(stderr,"Error: Can't delete %s\n",work.c_str());
     else
       deleted++;
+#ifdef _WINDOWS
     fprintf(batchFile,"attrib -r \"%s\"\n",work.c_str());
     fprintf(batchFile,"del -r \"%s\"\n",work.c_str());
+#else
+    fprintf(batchFile,"rm -f \"%s\"\n",work.c_str());
+#endif
   }
 
   // walk subdirectories
@@ -145,7 +198,7 @@ static int recursiveCull(FILE *batchFile,
     std::string work;
     work=relDir;
     work+=*i;
-    work+="\\";
+    work+=PATH_SEP;
     deleted+=recursiveCull(batchFile,dir1,dir2,work.c_str());
   }
 
@@ -173,7 +226,7 @@ int main(int argc, char *argv[])
     return 10;
   }
 
-  int n=recursiveCull(f,argv[1],argv[2],"\\.\\");
+  int n=recursiveCull(f,argv[1],argv[2],PATH_SEP "." PATH_SEP);
   fclose(f);
   printf("assetcull: %i files culled.\n",n);
 
