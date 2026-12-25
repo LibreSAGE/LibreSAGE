@@ -11,7 +11,7 @@ target_sources(g_datgen PRIVATE
     ../BFISH.H
     ../Toolkit/Debug/DebugPrint.h
 )
-target_compile_definitions(g_datgen PRIVATE _WINDOWS _MBCS)
+target_compile_definitions(g_datgen PRIVATE _MBCS)
 target_include_directories(g_datgen PRIVATE
     ..
     ../Toolkit

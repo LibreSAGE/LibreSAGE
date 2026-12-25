@@ -37,9 +37,12 @@ endforeach()
 mark_as_advanced(CMAKE_C_FLAGS_INTERNAL CMAKE_CXX_FLAGS_INTERNAL CMAKE_EXE_LINKER_FLAGS_INTERNAL
     CMAKE_SHARED_LINKER_FLAGS_INTERNAL CMAKE_MODULE_LINKER_FLAGS_INTERNAL CMAKE_STATIC_LINKER_FLAGS_INTERNAL)
 
+# The platform: the code tests _WINDOWS (Windows) and _UNIX (every Unix system: Linux,
+# macOS, ...), like Westwood's own Unix builds did, instead of compiler-specific macros.
 add_library(rts_config INTERFACE)
 target_compile_definitions(rts_config INTERFACE
-    $<$<PLATFORM_ID:Windows>:WIN32>
+    $<$<PLATFORM_ID:Windows>:WIN32;_WINDOWS>
+    $<$<BOOL:${UNIX}>:_UNIX>
     $<$<CONFIG:Release>:NDEBUG;_RELEASE;IG_DEBUG_STACKTRACE>
     $<$<CONFIG:Internal>:NDEBUG;_INTERNAL>
     $<$<CONFIG:Debug>:_DEBUG>

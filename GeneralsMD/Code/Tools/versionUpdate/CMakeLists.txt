@@ -7,7 +7,7 @@ set_target_properties(z_versionupdate PROPERTIES
 target_sources(z_versionupdate PRIVATE
     versionUpdate.cpp
 )
-target_compile_definitions(z_versionupdate PRIVATE _WINDOWS _MBCS)
+target_compile_definitions(z_versionupdate PRIVATE _MBCS)
 # The project used the single-threaded C runtime (/ML).
 set_target_properties(z_versionupdate PROPERTIES RTS_VC6_BLENDED ON)
 target_link_libraries(z_versionupdate PRIVATE rts_config

@@ -53,7 +53,7 @@ target_sources(g_launcher PRIVATE
     winblows.h
     wstypes.h
 )
-target_compile_definitions(g_launcher PRIVATE _WINDOWS USE_NOTEPAD)
+target_compile_definitions(g_launcher PRIVATE USE_NOTEPAD)
 target_include_directories(g_launcher PRIVATE
     Toolkit
 )

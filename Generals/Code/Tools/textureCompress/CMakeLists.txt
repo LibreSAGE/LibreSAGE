@@ -8,7 +8,7 @@ target_sources(g_texturecompress PRIVATE
     textureCompress.cpp
     textureCompress.rc
 )
-target_compile_definitions(g_texturecompress PRIVATE _WINDOWS _MBCS)
+target_compile_definitions(g_texturecompress PRIVATE _MBCS)
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(g_texturecompress PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
 rts_target_mfc(g_texturecompress SHARED)

@@ -14,7 +14,7 @@ target_sources(g_wolsetup PRIVATE
     wolSetup.h
     wolSetup.rc
 )
-target_compile_definitions(g_wolsetup PRIVATE _WINDOWS _MBCS)
+target_compile_definitions(g_wolsetup PRIVATE _MBCS)
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(g_wolsetup PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
 # wolapi.h declares the WOL interfaces with a 32-bit time_t, as VC6 had.

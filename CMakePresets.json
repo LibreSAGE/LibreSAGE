@@ -54,6 +54,32 @@
             "displayName": "MSVC x86, Internal",
             "inherits": "msvc",
             "cacheVariables": { "CMAKE_BUILD_TYPE": "Internal" }
+        },
+        {
+            "name": "linux-x64",
+            "displayName": "Linux x64, Release",
+            "description": "64-bit Linux with the host compiler (GCC or Clang): the portable libraries and tools.",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+            "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "VCPKG_TARGET_TRIPLET": "x64-linux"
+            }
+        },
+        {
+            "name": "linux-x64-debug",
+            "displayName": "Linux x64, Debug",
+            "inherits": "linux-x64",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+        },
+        {
+            "name": "linux-x64-internal",
+            "displayName": "Linux x64, Internal",
+            "inherits": "linux-x64",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Internal" }
         }
     ],
     "buildPresets": [
@@ -62,6 +88,9 @@
         { "name": "vc6-internal", "configurePreset": "vc6-internal" },
         { "name": "msvc", "configurePreset": "msvc" },
         { "name": "msvc-debug", "configurePreset": "msvc-debug" },
-        { "name": "msvc-internal", "configurePreset": "msvc-internal" }
+        { "name": "msvc-internal", "configurePreset": "msvc-internal" },
+        { "name": "linux-x64", "configurePreset": "linux-x64" },
+        { "name": "linux-x64-debug", "configurePreset": "linux-x64-debug" },
+        { "name": "linux-x64-internal", "configurePreset": "linux-x64-internal" }
     ]
 }

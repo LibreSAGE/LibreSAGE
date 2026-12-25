@@ -39,7 +39,15 @@ docker/vc6/build.sh     # -> build/vc6/GeneralsMD/Code/Run/RTS.exe and build/vc6
 docker/msvc/build.sh    # -> build/msvc/...
 ```
 
-The presets use vcpkg's toolchain file, so outside the images `VCPKG_ROOT` must name a vcpkg checkout.
+The presets use vcpkg's toolchain file, so outside the images `VCPKG_ROOT` must name a vcpkg checkout that contains the builtin baseline of `vcpkg-configuration.json`.
+
+On Linux, the presets `linux-x64`, `linux-x64-debug` and `linux-x64-internal` build the parts that are already portable with the host compiler (GCC or Clang), 64-bit:
+
+```sh
+cmake --preset linux-x64 && cmake --build build/linux-x64
+```
+
+The code tells the platforms apart with `_WINDOWS` (Windows) and `_UNIX` (every Unix system), which the build defines.
 
 
 ## Known Issues

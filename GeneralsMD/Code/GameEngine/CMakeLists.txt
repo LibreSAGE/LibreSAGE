@@ -1138,7 +1138,6 @@ target_include_directories(z_gameengine PUBLIC
 target_compile_definitions(z_gameengine PRIVATE
     _MBCS
     _LIB
-    _WINDOWS
     $<$<CONFIG:Debug>:BROWSER_DEBUG>
 )
 

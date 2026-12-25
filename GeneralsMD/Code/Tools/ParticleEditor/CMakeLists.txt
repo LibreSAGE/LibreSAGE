@@ -33,7 +33,7 @@ target_sources(z_particleeditor PRIVATE
     StdAfx.h
     VelocityTypePanels.h
 )
-target_compile_definitions(z_particleeditor PRIVATE _WINDOWS _WINDLL _MBCS _USRDLL)
+target_compile_definitions(z_particleeditor PRIVATE _WINDLL _MBCS _USRDLL)
 target_include_directories(z_particleeditor PRIVATE
     res
     ../../Libraries/Include

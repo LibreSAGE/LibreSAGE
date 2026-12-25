@@ -44,7 +44,6 @@ target_include_directories(g_wwsaveload PUBLIC
 
 target_compile_definitions(g_wwsaveload PRIVATE
     WINVER=0x400
-    _WINDOWS
 )
 
 target_link_libraries(g_wwsaveload

@@ -207,7 +207,7 @@ target_sources(z_worldbuilder PRIVATE
     res/resource.h
     res/WorldBuilder.rc
 )
-target_compile_definitions(z_worldbuilder PRIVATE EDITOR _WINDOWS _MBCS REGEX_MALLOC STDC_HEADERS WIN32_LEAN_AND_MEAN)
+target_compile_definitions(z_worldbuilder PRIVATE EDITOR _MBCS REGEX_MALLOC STDC_HEADERS WIN32_LEAN_AND_MEAN)
 target_include_directories(z_worldbuilder PRIVATE
     include
     res

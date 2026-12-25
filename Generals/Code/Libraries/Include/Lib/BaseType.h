@@ -131,6 +131,8 @@ typedef char							Char;							// 1 byte of text
 typedef bool							Bool;							// 
 typedef int64_t						Int64;							// 8 bytes 
 typedef uint64_t					UnsignedInt64;	  	// 8 bytes 
+typedef intptr_t					IntPtr;						// size of a pointer: 4 bytes (32-bit) or 8 bytes (64-bit)
+typedef uintptr_t				UnsignedIntPtr;			// size of a pointer
 
 #include "Lib/Trig.h"
 

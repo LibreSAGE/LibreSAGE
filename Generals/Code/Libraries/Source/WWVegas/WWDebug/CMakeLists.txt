@@ -17,7 +17,6 @@ target_include_directories(g_wwdebug PUBLIC
 
 target_compile_definitions(g_wwdebug PRIVATE
     WINVER=0x400
-    _WINDOWS
     WIN32_LEAN_AND_MEAN
 )
 

@@ -197,7 +197,6 @@ target_include_directories(g_wwlib PUBLIC
 
 target_compile_definitions(g_wwlib PRIVATE
     WINVER=0x400
-    _WINDOWS
     WIN32_LEAN_AND_MEAN
     REGEX_MALLOC
     STDC_HEADERS

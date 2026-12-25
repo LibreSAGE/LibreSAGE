@@ -23,7 +23,7 @@ target_sources(z_imagepacker PRIVATE
     Resource/ImagePacker.rc
     Resource/Resource.h
 )
-target_compile_definitions(z_imagepacker PRIVATE _WINDOWS _MBCS)
+target_compile_definitions(z_imagepacker PRIVATE _MBCS)
 target_include_directories(z_imagepacker PRIVATE
     Include
     Resource

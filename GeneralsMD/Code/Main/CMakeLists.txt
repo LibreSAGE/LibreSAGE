@@ -21,7 +21,6 @@ rts_add_version_headers(z_rts)
 rts_target_vc6_auto_pch(z_rts)
 
 target_compile_definitions(z_rts PRIVATE
-    _WINDOWS
     _MBCS
     $<$<CONFIG:Debug>:BROWSER_DEBUG>
 )

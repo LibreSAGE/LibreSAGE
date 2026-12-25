@@ -88,7 +88,6 @@ target_include_directories(g_wwmath PUBLIC
 
 target_compile_definitions(g_wwmath PRIVATE
     WINVER=0x400
-    _WINDOWS
     WIN32_LEAN_AND_MEAN
     $<$<CONFIG:Debug>:G_CODE_BASE;DIRECTX>
 )

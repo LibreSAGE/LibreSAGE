@@ -54,7 +54,6 @@ target_sources(z_autorun PRIVATE
     WSYS_StdFileSystem.h
     AUTORUN.RC
 )
-target_compile_definitions(z_autorun PRIVATE _WINDOWS)
 target_include_directories(z_autorun PRIVATE
     ../../Libraries/Include
 )

@@ -7,7 +7,7 @@ set_target_properties(g_buildversionupdate PROPERTIES
 target_sources(g_buildversionupdate PRIVATE
     buildVersionUpdate.cpp
 )
-target_compile_definitions(g_buildversionupdate PRIVATE _WINDOWS _MBCS)
+target_compile_definitions(g_buildversionupdate PRIVATE _MBCS)
 # The project used the single-threaded C runtime (/ML).
 set_target_properties(g_buildversionupdate PROPERTIES RTS_VC6_BLENDED ON)
 target_link_libraries(g_buildversionupdate PRIVATE rts_config

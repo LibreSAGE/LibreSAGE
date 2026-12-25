@@ -233,7 +233,6 @@ target_include_directories(g_ww3d2 PRIVATE
 
 target_compile_definitions(g_ww3d2 PRIVATE
     WINVER=0x400
-    _WINDOWS
     WIN32_LEAN_AND_MEAN
 )
 

@@ -56,7 +56,7 @@ target_sources(z_babylon PRIVATE
     VIEWDBSII.h
     XLStuff.h
 )
-target_compile_definitions(z_babylon PRIVATE _WINDOWS _MBCS)
+target_compile_definitions(z_babylon PRIVATE _MBCS)
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(z_babylon PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
 rts_target_mfc(z_babylon SHARED)

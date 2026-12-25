@@ -54,7 +54,6 @@ target_sources(g_autorun PRIVATE
     WSYS_StdFileSystem.h
     AUTORUN.RC
 )
-target_compile_definitions(g_autorun PRIVATE _WINDOWS)
 target_include_directories(g_autorun PRIVATE
     ../../Libraries/Include
 )

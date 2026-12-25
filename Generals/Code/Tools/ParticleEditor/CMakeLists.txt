@@ -33,7 +33,7 @@ target_sources(g_particleeditor PRIVATE
     StdAfx.h
     VelocityTypePanels.h
 )
-target_compile_definitions(g_particleeditor PRIVATE _WINDOWS _WINDLL _MBCS _USRDLL)
+target_compile_definitions(g_particleeditor PRIVATE _WINDLL _MBCS _USRDLL)
 target_include_directories(g_particleeditor PRIVATE
     res
     ../../Libraries/Include

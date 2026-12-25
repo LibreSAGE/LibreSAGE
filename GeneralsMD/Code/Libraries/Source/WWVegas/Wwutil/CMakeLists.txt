@@ -15,7 +15,6 @@ target_include_directories(z_wwutil PUBLIC
 target_compile_definitions(z_wwutil PRIVATE
     _MBCS
     _LIB
-    _WINDOWS
     WIN32_LEAN_AND_MEAN
 )
 

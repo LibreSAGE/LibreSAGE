@@ -185,7 +185,6 @@ target_include_directories(g_gameenginedevice PRIVATE
 
 target_compile_definitions(g_gameenginedevice PRIVATE
     _LIB
-    _WINDOWS
     _MBCS
 )
 

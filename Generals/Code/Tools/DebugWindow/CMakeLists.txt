@@ -16,7 +16,7 @@ target_sources(g_debugwindow PRIVATE
     Resource.h
     StdAfx.h
 )
-target_compile_definitions(g_debugwindow PRIVATE _WINDOWS _WINDLL _MBCS _USRDLL)
+target_compile_definitions(g_debugwindow PRIVATE _WINDLL _MBCS _USRDLL)
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(g_debugwindow PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
 rts_target_mfc(g_debugwindow STATIC)

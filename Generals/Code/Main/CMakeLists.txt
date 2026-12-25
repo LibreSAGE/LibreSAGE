@@ -33,7 +33,6 @@ rts_target_vc6_auto_pch(g_rts)
 rts_target_vc6_browse_info(g_rts)
 
 target_compile_definitions(g_rts PRIVATE
-    _WINDOWS
     _MBCS
     $<$<CONFIG:Debug>:BROWSER_DEBUG>
 )

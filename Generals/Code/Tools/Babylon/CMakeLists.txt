@@ -56,7 +56,7 @@ target_sources(g_noxstring PRIVATE
     VIEWDBSII.h
     XLStuff.h
 )
-target_compile_definitions(g_noxstring PRIVATE _WINDOWS _MBCS)
+target_compile_definitions(g_noxstring PRIVATE _MBCS)
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(g_noxstring PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
 rts_target_mfc(g_noxstring SHARED)

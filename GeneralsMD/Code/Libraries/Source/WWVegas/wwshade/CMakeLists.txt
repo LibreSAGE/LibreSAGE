@@ -64,7 +64,7 @@ target_include_directories(z_wwshade PUBLIC
 target_compile_definitions(z_wwshade PRIVATE
     $<$<CONFIG:Release>:_MBCS;_LIB>
     $<$<CONFIG:Debug>:_MBCS;_LIB;WWDEBUG>
-    $<$<CONFIG:Internal>:WINVER=0x400;WWDEBUG;_WINDOWS>
+    $<$<CONFIG:Internal>:WINVER=0x400;WWDEBUG>
 )
 
 target_link_libraries(z_wwshade

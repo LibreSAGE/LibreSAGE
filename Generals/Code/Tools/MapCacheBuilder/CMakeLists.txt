@@ -9,7 +9,7 @@ target_sources(g_mapcachebuilder PRIVATE
     Resource/MapCacheBuilder.rc
     Resource/Resource.h
 )
-target_compile_definitions(g_mapcachebuilder PRIVATE _WINDOWS _MBCS)
+target_compile_definitions(g_mapcachebuilder PRIVATE _MBCS)
 target_include_directories(g_mapcachebuilder PRIVATE
     Include
     Resource

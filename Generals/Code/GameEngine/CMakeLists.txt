@@ -1063,7 +1063,6 @@ target_include_directories(g_gameengine PUBLIC
 target_compile_definitions(g_gameengine PRIVATE
     _MBCS
     _LIB
-    _WINDOWS
     $<$<CONFIG:Debug>:BROWSER_DEBUG>
 )
 

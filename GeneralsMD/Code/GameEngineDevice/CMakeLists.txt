@@ -207,7 +207,6 @@ target_include_directories(z_gameenginedevice PRIVATE
 
 target_compile_definitions(z_gameenginedevice PRIVATE
     _LIB
-    _WINDOWS
     _MBCS
 )
 

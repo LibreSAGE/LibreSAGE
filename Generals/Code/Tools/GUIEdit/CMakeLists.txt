@@ -42,7 +42,7 @@ target_sources(g_guiedit PRIVATE
     Resource/GUIEdit.rc
     Resource/resource.h
 )
-target_compile_definitions(g_guiedit PRIVATE _WINDOWS _MBCS)
+target_compile_definitions(g_guiedit PRIVATE _MBCS)
 target_include_directories(g_guiedit PRIVATE
     Include
     Resource

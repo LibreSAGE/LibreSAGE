@@ -54,7 +54,7 @@ target_sources(g_mangler PRIVATE
     endian.h
     mangler.h
 )
-target_compile_definitions(g_mangler PRIVATE _WINDOWS _CONSOLE _MBCS)
+target_compile_definitions(g_mangler PRIVATE _CONSOLE _MBCS)
 target_include_directories(g_mangler PRIVATE
     wlib
     wnet
@@ -120,7 +120,7 @@ target_sources(g_manglertest PRIVATE
     crc.h
     endian.h
 )
-target_compile_definitions(g_manglertest PRIVATE _CONSOLE _MBCS _WINDOWS)
+target_compile_definitions(g_manglertest PRIVATE _CONSOLE _MBCS)
 target_include_directories(g_manglertest PRIVATE
     wlib
     wnet

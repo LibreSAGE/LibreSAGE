@@ -44,7 +44,6 @@ target_include_directories(z_wwsaveload PUBLIC
 
 target_compile_definitions(z_wwsaveload PRIVATE
     WINVER=0x400
-    _WINDOWS
     $<$<CONFIG:Debug>:WWDEBUG>
     $<$<CONFIG:Internal>:WWDEBUG>
 )
