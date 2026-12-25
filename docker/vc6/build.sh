@@ -9,7 +9,10 @@ PRESET=${1:-vc6}
 shift $(( $# > 0 ? 1 : 0 ))
 [ "${1:-}" = "--" ] && shift
 
-docker build -q -t cnc-vc6 --build-arg UID="$(id -u)" --build-arg GID="$(id -g)" \
-  "$ROOT/docker/vc6" >/dev/null
-docker run --rm ${DOCKER_RUN_ARGS:-} -v "$ROOT:/build/cnc" -e PRESET="$PRESET" \
+# NO_IMAGE_BUILD=1: use the cnc-vc6 image as it is (CI builds it with its own cache).
+if [ "${NO_IMAGE_BUILD:-0}" != 1 ]; then
+  docker build -q -t cnc-vc6 --build-arg UID="$(id -u)" --build-arg GID="$(id -g)" \
+    "$ROOT/docker/vc6" >/dev/null
+fi
+docker run --rm ${DOCKER_RUN_ARGS:-} -v "$ROOT:/build/cnc" -e PRESET="$PRESET" -e RUN_TESTS="${RUN_TESTS:-0}" \
   cnc-vc6 "$@"

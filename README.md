@@ -47,16 +47,20 @@ On Linux, the presets `linux-x64`, `linux-x64-debug` and `linux-x64-internal` bu
 cmake --preset linux-x64 && cmake --build build/linux-x64
 ```
 
+On Windows, the presets `windows-x86`, `windows-x86-debug` and `windows-x86-internal` build with Visual Studio 2026 from a Developer Command Prompt for x86.
+
 The code tells the platforms apart with `_WINDOWS` (Windows) and `_UNIX` (every Unix system), which the build defines.
 
 ## Tests
 
-Unit tests with [GoogleTest](https://github.com/google/googletest) live next to the tools of each game, in `Generals/Code/Tests` and `GeneralsMD/Code/Tests`. They cover the parts that are portable already: `BaseType.h` and the compatibility headers, the compression codecs, and helpers of the console tools. The `linux-x64` and `msvc` presets build them (CMake option `RTS_BUILD_TESTS`, vcpkg manifest feature `tests`); VC6 does not, as GoogleTest needs C++17.
+Unit tests with [GoogleTest](https://github.com/google/googletest) live next to the tools of each game, in `Generals/Code/Tests` and `GeneralsMD/Code/Tests`. They cover the parts that are portable already: `BaseType.h` and the compatibility headers, the compression codecs, and helpers of the console tools. The `linux-x64`, `windows-x86` and `msvc` presets build them (CMake option `RTS_BUILD_TESTS`, vcpkg manifest feature `tests`); VC6 does not, as GoogleTest needs C++17.
 
 ```sh
 ctest --preset linux-x64
 RUN_TESTS=1 docker/msvc/build.sh    # runs them under Wine
 ```
+
+GitHub Actions (`.github/workflows/ci.yml`) builds with GCC on Linux, Visual Studio 2026 on Windows and VC6 in its Docker image, and runs the tests of the first two.
 
 
 ## Known Issues

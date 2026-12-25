@@ -1,0 +1,139 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # The builtin baseline of vcpkg-configuration.json (and the commit the Docker images use).
+  VCPKG_COMMIT: 9eec002df1cd109f8f104cd966a763daf9751489
+  # vcpkg's binary packages, downloads and registry clones, cached between runs.
+  VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/build/vcpkg-cache/archives
+  VCPKG_DOWNLOADS: ${{ github.workspace }}/build/vcpkg-cache/downloads
+  X_VCPKG_REGISTRIES_CACHE: ${{ github.workspace }}/build/vcpkg-cache/registries
+  VCPKG_DISABLE_METRICS: 1
+
+jobs:
+  linux:
+    name: Linux GCC (${{ matrix.preset }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [linux-x64, linux-x64-debug]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Ninja
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ninja-build
+
+      - name: Restore the vcpkg cache
+        uses: actions/cache@v4
+        with:
+          path: build/vcpkg-cache
+          key: vcpkg-linux-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'cmake/vcpkg-triplets/**') }}
+          restore-keys: vcpkg-linux-
+
+      - name: Set up vcpkg
+        run: |
+          mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE" "$VCPKG_DOWNLOADS" "$X_VCPKG_REGISTRIES_CACHE"
+          git init -q "$RUNNER_TEMP/vcpkg"
+          git -C "$RUNNER_TEMP/vcpkg" fetch -q --depth 1 https://github.com/microsoft/vcpkg.git "$VCPKG_COMMIT"
+          git -C "$RUNNER_TEMP/vcpkg" checkout -q FETCH_HEAD
+          "$RUNNER_TEMP/vcpkg/bootstrap-vcpkg.sh" -disableMetrics
+          echo "VCPKG_ROOT=$RUNNER_TEMP/vcpkg" >> "$GITHUB_ENV"
+
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }}
+
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }}
+
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }}
+
+  windows:
+    name: Windows MSVC 2026 (${{ matrix.preset }})
+    runs-on: windows-2025-vs2026
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [windows-x86, windows-x86-debug]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Developer Command Prompt for x86
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+
+      - name: Restore the vcpkg cache
+        uses: actions/cache@v4
+        with:
+          path: build/vcpkg-cache
+          key: vcpkg-windows-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'cmake/vcpkg-triplets/**') }}
+          restore-keys: vcpkg-windows-
+
+      - name: Set up vcpkg
+        shell: bash
+        run: |
+          mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE" "$VCPKG_DOWNLOADS" "$X_VCPKG_REGISTRIES_CACHE"
+          git init -q "$RUNNER_TEMP/vcpkg"
+          git -C "$RUNNER_TEMP/vcpkg" fetch -q --depth 1 https://github.com/microsoft/vcpkg.git "$VCPKG_COMMIT"
+          git -C "$RUNNER_TEMP/vcpkg" checkout -q FETCH_HEAD
+          "$RUNNER_TEMP/vcpkg/bootstrap-vcpkg.bat" -disableMetrics
+          echo "VCPKG_ROOT=$RUNNER_TEMP/vcpkg" >> "$GITHUB_ENV"
+
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }}
+
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }}
+
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }}
+
+  vc6:
+    name: VC6 (vc6)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      # The image runs the build as the user that owns the checkout.
+      - name: Runner user
+        id: user
+        run: echo "uid=$(id -u)" >> "$GITHUB_OUTPUT" && echo "gid=$(id -g)" >> "$GITHUB_OUTPUT"
+
+      # The image with Wine, VC6 SP6, CMake, Ninja and vcpkg (docker/vc6), its layers cached.
+      - name: Build the VC6 image
+        uses: docker/build-push-action@v6
+        with:
+          context: docker/vc6
+          tags: cnc-vc6
+          load: true
+          build-args: |
+            UID=${{ steps.user.outputs.uid }}
+            GID=${{ steps.user.outputs.gid }}
+          cache-from: type=gha,scope=cnc-vc6
+          cache-to: type=gha,mode=max,scope=cnc-vc6
+
+      - name: Restore the vcpkg cache
+        uses: actions/cache@v4
+        with:
+          path: build/vcpkg-cache
+          key: vcpkg-vc6-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'cmake/vcpkg-triplets/**', 'cmake/toolchains/vc6.cmake', 'docker/vc6/bin/**') }}
+          restore-keys: vcpkg-vc6-
+
+      # GoogleTest needs C++17, so VC6 builds the games and tools only.
+      - name: Build
+        run: NO_IMAGE_BUILD=1 docker/vc6/build.sh vc6
