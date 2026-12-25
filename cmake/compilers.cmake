@@ -49,9 +49,19 @@ elseif(NOT IS_VS6_BUILD)
 endif()
 
 # The C runtime DLL (/MD, /MDd), as in the original projects.
-# RTS_VC6_BLENDED targets get no runtime flag, which is VC6's single-threaded /ML.
-set(CMAKE_MSVC_RUNTIME_LIBRARY
-    "$<$<NOT:$<BOOL:$<TARGET_PROPERTY:RTS_VC6_BLENDED>>>:MultiThreaded$<$<CONFIG:Debug>:Debug>DLL>")
+# RTS_VC6_BLENDED targets get no runtime flag with VC6, which is its single-threaded /ML.
+# The modern compilers have no single-threaded runtime, and no flag would mean the release
+# runtime /MT even in Debug, against the _DEBUG headers; those targets (libraries linked
+# into the game among them) get the runtime DLL as well.
+if(IS_VS6_BUILD)
+    set(CMAKE_MSVC_RUNTIME_LIBRARY
+        "$<$<NOT:$<BOOL:$<TARGET_PROPERTY:RTS_VC6_BLENDED>>>:MultiThreaded$<$<CONFIG:Debug>:Debug>DLL>")
+    # In Debug, the debug one (/MLd): the _DEBUG headers need the debug C runtime.
+    target_compile_options(rts_config INTERFACE
+        $<$<AND:$<CONFIG:Debug>,$<BOOL:$<TARGET_PROPERTY:RTS_VC6_BLENDED>>>:/MLd>)
+else()
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
+endif()
 
 # Debug information for every configuration; it does not change the generated code.
 # VC6, as in the original projects:

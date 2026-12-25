@@ -27,7 +27,8 @@
 
 #include <cstdarg>
 
-void DebugLog( const char *fmt, ... );
+// C linkage, as WWDownload declares it (DownloadDebug.h)
+extern "C" void DebugLog( const char *fmt, ... );
 #define DEBUG_LOG(x) DebugLog x
 
 #else // DEBUG

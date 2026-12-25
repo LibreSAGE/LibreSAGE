@@ -21,7 +21,7 @@ target_sources(g_patchgrabber PRIVATE
     WSTYPES.H
     SCRIPT1.RC
 )
-target_compile_definitions(g_patchgrabber PRIVATE _MBCS)
+target_compile_definitions(g_patchgrabber PRIVATE _MBCS $<$<CONFIG:Debug>:DEBUG;DEBUG_CRASHING>)
 target_include_directories(g_patchgrabber PRIVATE
     ../../Libraries
     ../../Libraries/Source/WWVegas

@@ -51,6 +51,7 @@
 #include <assert.h>
 #include <string.h>
 #include <signal.h>
+#include "intrin_compat.h"
 #include "except.h"
 
 

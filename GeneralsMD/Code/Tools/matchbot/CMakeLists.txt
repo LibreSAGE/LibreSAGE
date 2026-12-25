@@ -72,7 +72,7 @@ target_include_directories(z_matchbot PRIVATE
 )
 target_link_libraries(z_matchbot PRIVATE rts_config gamespy-sdk::gamespy)
 if(WIN32)
-    target_link_libraries(z_matchbot PRIVATE wsock32 advapi32)
+    target_link_libraries(z_matchbot PRIVATE wsock32 advapi32 user32)
 else()
     find_package(Threads REQUIRED)
     target_link_libraries(z_matchbot PRIVATE Threads::Threads)
