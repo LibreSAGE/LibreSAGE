@@ -33,9 +33,12 @@ cd "$SRC"
 mkdir -p "build/$PRESET/runtime"
 cp /build/tools/msvc/VC/Redist/MSVC/*/x86/Microsoft.VC*.CRT/{vcruntime140,msvcp140}.dll \
   "/build/tools/msvc/Windows Kits/10/Redist/"*/ucrt/DLLs/x86/ucrtbase.dll "build/$PRESET/runtime/"
+# The debug runtime, which Wine does not have, for the Debug configuration.
+cp /build/tools/msvc/VC/Redist/MSVC/*/debug_nonredist/x86/Microsoft.VC*.DebugCRT/{vcruntime140d,msvcp140d}.dll \
+  "/build/tools/msvc/Windows Kits/10/bin/"*/x86/ucrt/ucrtbased.dll "build/$PRESET/runtime/"
 # shellcheck disable=SC2086
 cmake --preset "$PRESET" ${CMAKE_ARGS:-}
 cmake --build --preset "$PRESET" "$@"
 if [ "${RUN_TESTS:-0}" = 1 ]; then
-  ctest --preset "$PRESET"
+  WINEPATH="Z:$SRC/build/$PRESET/runtime" ctest --preset "$PRESET"
 fi
