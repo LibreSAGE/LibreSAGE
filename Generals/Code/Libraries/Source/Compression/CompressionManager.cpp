@@ -147,10 +147,18 @@ Int CompressionManager::getMaxCompressedSize( Int uncompressedLen, CompressionTy
 		case COMPRESSION_NOXLZH:
 			return CalcNewSize(uncompressedLen) + 8;
 
-		case COMPRESSION_BTREE:   // guessing here
-		case COMPRESSION_HUFF:    // guessing here
-		case COMPRESSION_REFPACK: // guessing here
-			return uncompressedLen + 8;
+		// The encoders write without a size limit, so this must not be too small.
+		case COMPRESSION_REFPACK:
+			// Literals cost one control byte per 112 bytes, a reference never more than the
+			// bytes it replaces; plus the RefPack header (up to 6 bytes), the end code and our
+			// 8-byte header.
+			return uncompressedLen + uncompressedLen / 112 + 16;
+
+		case COMPRESSION_BTREE:
+		case COMPRESSION_HUFF:
+			// Not derived from the encoders: with incompressible data they were measured to
+			// grow by up to 46% for small inputs (Huff's code table) and below 1% from 100 KB.
+			return uncompressedLen + uncompressedLen / 2 + 1024 + 8;
 
 		case COMPRESSION_ZLIB1:
 		case COMPRESSION_ZLIB2:

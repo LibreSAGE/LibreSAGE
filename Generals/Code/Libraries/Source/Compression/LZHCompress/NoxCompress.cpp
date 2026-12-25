@@ -67,7 +67,11 @@ Bool DecompressFile		(char *infile, char *outfile)
 
 		// Get uncompressed size. Don't worry about endian, 
 		// this is always INTEL baby!
-		NoxRead(&rawSize, 1, sizeof(UnsignedInt), inFilePtr);
+		if (NoxRead(&rawSize, sizeof(UnsignedInt), 1, inFilePtr) != 1)
+		{
+			fclose(inFilePtr);
+			return FALSE;
+		}
 
 		// This is ick, but allocate a BIIIIG chunk o' memory x 2
 		inBlock = (char *) DbgMalloc( compressedSize );
@@ -77,7 +81,13 @@ Bool DecompressFile		(char *infile, char *outfile)
 			return FALSE;
 
 		// Read in a big chunk o file
-		NoxRead(inBlock, 1, compressedSize, inFilePtr);
+		if (NoxRead(inBlock, 1, compressedSize, inFilePtr) != compressedSize)
+		{
+			fclose(inFilePtr);
+			DbgFree(inBlock);
+			DbgFree(outBlock);
+			return FALSE;
+		}
 
 		fclose(inFilePtr);
 
@@ -156,7 +166,13 @@ Bool CompressFile			(char *infile, char *outfile)
 			return FALSE;
 
 		// Read in a big chunk o file
-		NoxRead(inBlock, 1, rawSize, inFilePtr);
+		if (NoxRead(inBlock, 1, rawSize, inFilePtr) != rawSize)
+		{
+			fclose(inFilePtr);
+			DbgFree(inBlock);
+			DbgFree(outBlock);
+			return FALSE;
+		}
 
 		fclose(inFilePtr);
 
