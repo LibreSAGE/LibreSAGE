@@ -55,7 +55,7 @@ std::string intToString(int val)
 
 static std::string trim(std::string s, const std::string& delim)
 {
-	unsigned int i;
+	std::string::size_type i;
 	i = s.find_first_not_of(delim);
 	if (i != s.npos)
 	{
@@ -63,7 +63,7 @@ static std::string trim(std::string s, const std::string& delim)
 	}
 
 	i = s.find_last_not_of(delim);
-	if (i>=0 && i<s.npos)
+	if (i != s.npos)
 	{
 		s = s.substr(0, i+1);
 	}

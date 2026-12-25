@@ -46,8 +46,8 @@ void Expander::expand( const std::string& input,
 		bool stripUnknown )
 {
 	output = "";
-	unsigned int pos = input.find(m_left);
-	unsigned int lastpos = input.npos;
+	std::string::size_type pos = input.find(m_left);
+	std::string::size_type lastpos = input.npos;
 	while (pos != input.npos)
 	{
 		// first, tack on the non-expansion part we just skipped over
@@ -75,7 +75,14 @@ void Expander::expand( const std::string& input,
 
 		// pos is the first position of a possible expansion
 		//DEBUG_LOG(("Looking for endpos via '%s' in '%s'\n", m_right.c_str(), input.substr(pos+m_left.length()).c_str()));
-		unsigned int endpos = input.find(m_right, pos+m_left.length());
+		std::string::size_type endpos = input.find(m_right, pos+m_left.length());
+		if (endpos == input.npos)
+		{
+			// no right marker: the rest is plain text
+			output.append(input.substr(pos));
+			lastpos = input.npos;
+			break;
+		}
 		//DEBUG_LOG(("substr is %d-%d of '%s'\n", pos, endpos, input.c_str()));
 		if (endpos != input.npos)
 		{
