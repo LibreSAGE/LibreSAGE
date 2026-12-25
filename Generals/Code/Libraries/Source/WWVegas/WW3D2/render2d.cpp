@@ -535,8 +535,8 @@ void Render2DClass::Render(void)
 
 
 	// save the view and projection matrices since we're nuking them
-	Matrix4 view,proj;
-	Matrix4 identity(true);
+	Matrix4x4 view,proj;
+	Matrix4x4 identity(true);
 
 	DX8Wrapper::Get_Transform(D3DTS_VIEW,view);
 	DX8Wrapper::Get_Transform(D3DTS_PROJECTION,proj);

@@ -41,7 +41,7 @@ target_compile_definitions(g_rts PRIVATE
 # GeneralsMD/Code/Main/CMakeLists.txt): the names from RTS.dsp first, then the outputs of
 # the projects RTS depends on by path. Unlike in Zero Hour, RTS itself links Compression.
 set(rts_named_libraries
-    nbench::benchmark g_ww3d2 c_wwdebug c_wwlib g_wwutil g_wwmath g_gameengine g_gameenginedevice
+    nbench::benchmark g_ww3d2 c_wwdebug c_wwlib g_wwutil c_wwmath g_gameengine g_gameenginedevice
 )
 foreach(library IN LISTS rts_named_libraries)
     target_link_libraries(g_rts PRIVATE $<TARGET_LINKER_FILE_NAME:${library}>)
@@ -51,7 +51,7 @@ target_link_libraries(g_rts PRIVATE
     rts_config
     bink-sdk-stub::binkw32 dxguid dinput8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32
     oleaut32 uuid odbc32 odbccp32 d3dx8 miles-sdk-stub::mss32 d3d8 winmm vfw32 dsound wsock32 imm32 wininet
-    g_gameengine g_gameenginedevice g_wwmath g_ww3d2 c_wwdebug c_wwlib g_wwutil g_wwsaveload
+    g_gameengine g_gameenginedevice c_wwmath g_ww3d2 c_wwdebug c_wwlib g_wwutil c_wwsaveload
     gamespy-sdk::gamespy c_wwdownload
     nbench::benchmark c_compression_lib
     min-dx8-sdk::dx8 safedisc-stub::safedisc

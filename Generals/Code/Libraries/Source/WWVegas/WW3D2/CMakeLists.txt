@@ -239,9 +239,9 @@ target_compile_definitions(g_ww3d2 PRIVATE
 target_link_libraries(g_ww3d2
     PUBLIC
         c_wwlib
-        g_wwmath
+        c_wwmath
         c_wwdebug
-        g_wwsaveload
+        c_wwsaveload
         min-dx8-sdk::dx8
     PRIVATE
         rts_config

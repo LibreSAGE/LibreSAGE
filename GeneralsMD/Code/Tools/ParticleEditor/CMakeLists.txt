@@ -44,8 +44,8 @@ target_include_directories(z_particleeditor PRIVATE
     ../../Libraries/Source/WWVegas/WW3D2
     ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWDebug
     ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWLib
-    ../../Libraries/Source/WWVegas/WWMath
-    ../../Libraries/Source/WWVegas/WWSaveLoad
+    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWMath
+    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWSaveLoad
 )
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(z_particleeditor PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)

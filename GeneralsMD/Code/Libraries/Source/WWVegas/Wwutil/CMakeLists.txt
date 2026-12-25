@@ -22,7 +22,7 @@ target_link_libraries(z_wwutil
     PUBLIC
         c_wwlib
         c_wwdebug
-        z_wwmath
+        c_wwmath
     PRIVATE
         rts_config
 )

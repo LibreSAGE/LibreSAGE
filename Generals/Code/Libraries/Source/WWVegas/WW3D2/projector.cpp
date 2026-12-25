@@ -64,7 +64,7 @@ ProjectorClass::ProjectorClass(void) :
 	Transform(1),
 	Projection(1),
 	LocalBoundingVolume(Vector3(0,0,0),Vector3(1,1,1)),
-	WorldBoundingVolume(Vector3(0,0,0),Vector3(1,1,1),Matrix3(1))
+	WorldBoundingVolume(Vector3(0,0,0),Vector3(1,1,1),Matrix3x3(1))
 {
 	Mapper=NEW_REF(MatrixMapperClass,(0));
 }
@@ -229,7 +229,7 @@ void ProjectorClass::Update_WS_Bounding_Volume(void)
 	/*
 	** Recompute our world-space bounding volume
 	*/
-	OBBoxClass localbox(LocalBoundingVolume.Center,LocalBoundingVolume.Extent,Matrix3(1));
+	OBBoxClass localbox(LocalBoundingVolume.Center,LocalBoundingVolume.Extent,Matrix3x3(1));
 	OBBoxClass::Transform(Transform,localbox,&WorldBoundingVolume);	
 }
 

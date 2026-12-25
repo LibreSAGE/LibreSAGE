@@ -264,11 +264,11 @@ void DecalGeneratorClass::Set_Mesh_Transform(const Matrix3D & mesh_transform)
 	*/
 	Matrix3D world_to_texture;
 	Matrix3D tmp;
-	Matrix4  mesh_to_texture;
+	Matrix4x4  mesh_to_texture;
 
 	Transform.Get_Orthogonal_Inverse(world_to_texture);
 	Matrix3D::Multiply(world_to_texture,mesh_transform,&tmp);
-	Matrix4::Multiply(Projection,tmp,&mesh_to_texture);
+	Matrix4x4::Multiply(Projection,tmp,&mesh_to_texture);
 
 	/*
 	** Plug the matrix and texture size into the mapper

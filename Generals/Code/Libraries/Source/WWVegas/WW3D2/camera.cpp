@@ -730,7 +730,7 @@ void CameraClass::Apply(void)
 	vp.MaxZ = ZBufferMax;
 	DX8Wrapper::Set_Viewport(&vp);
 
-	Matrix4 d3dprojection;
+	Matrix4x4 d3dprojection;
 	Get_D3D_Projection_Matrix(&d3dprojection);
 	DX8Wrapper::Set_Transform(D3DTS_PROJECTION,d3dprojection);
 	DX8Wrapper::Set_Transform(D3DTS_VIEW,CameraInvTransform);
@@ -766,7 +766,7 @@ float CameraClass::Get_Aspect_Ratio(void) const
 	return AspectRatio;
 }
 
-void CameraClass::Get_Projection_Matrix(Matrix4 * set_tm)
+void CameraClass::Get_Projection_Matrix(Matrix4x4 * set_tm)
 {
 	WWASSERT(set_tm != NULL);
 	
@@ -774,7 +774,7 @@ void CameraClass::Get_Projection_Matrix(Matrix4 * set_tm)
 	*set_tm = ProjectionTransform;
 }
 
-void CameraClass::Get_D3D_Projection_Matrix(Matrix4 * set_tm)
+void CameraClass::Get_D3D_Projection_Matrix(Matrix4x4 * set_tm)
 {
 	WWASSERT(set_tm != NULL);
 	Update_Frustum();
@@ -801,7 +801,7 @@ void CameraClass::Get_View_Matrix(Matrix3D * set_tm)
 	*set_tm = CameraInvTransform;
 }
 
-const Matrix4 & CameraClass::Get_Projection_Matrix(void)
+const Matrix4x4 & CameraClass::Get_Projection_Matrix(void)
 {
 	Update_Frustum();
 	return ProjectionTransform;

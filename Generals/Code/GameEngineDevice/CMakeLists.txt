@@ -194,8 +194,8 @@ target_link_libraries(g_gameenginedevice
         g_ww3d2
         c_wwlib
         c_wwdebug
-        g_wwmath
-        g_wwsaveload
+        c_wwmath
+        c_wwsaveload
         min-dx8-sdk::dx8
         miles-sdk-stub::mss32
         bink-sdk-stub::binkw32

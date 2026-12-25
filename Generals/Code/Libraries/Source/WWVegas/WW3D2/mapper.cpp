@@ -325,7 +325,7 @@ void RotateTextureMapperClass::Apply(int uv_array_index)
 	float c,s;
 	c=WWMath::Cos(CurrentAngle);
 	s=WWMath::Sin(CurrentAngle);
-	Matrix4 m(true);
+	Matrix4x4 m(true);
 
 	// subtract center
 	// rotate
@@ -676,7 +676,7 @@ void WSClassicEnvironmentMapperClass::Apply(int uv_array_index)
 							0.0f, 0.0f, 1.0f, 0.0f );
 
 	// multiply by inverse of view transform	
-	Matrix4 mat;
+	Matrix4x4 mat;
 	DX8Wrapper::Get_Transform(D3DTS_VIEW,mat);	
 	Matrix3D mat2(mat[0].X,mat[1].X,mat[2].X,0.0f,
 					  mat[0].Y,mat[1].Y,mat[2].Y,0.0f,
@@ -708,7 +708,7 @@ void WSEnvironmentMapperClass::Apply(int uv_array_index)
 							0.0f, 0.0f, 1.0f, 0.0f );		
 
 	// multiply by inverse of view transform	
-	Matrix4 mat;	
+	Matrix4x4 mat;	
 	DX8Wrapper::Get_Transform(D3DTS_VIEW,mat);		
 	Matrix3D mat2(mat[0].X,mat[1].X,mat[2].X,0.0f,
 					  mat[0].Y,mat[1].Y,mat[2].Y,0.0f,
@@ -742,7 +742,7 @@ void ScreenMapperClass::Apply(int uv_array_index)
 
 	// multiply by projection matrix	
 	// followed by scale and translation
-	Matrix4 mat;	
+	Matrix4x4 mat;	
 	DX8Wrapper::Get_Transform(D3DTS_PROJECTION,mat);	
 	mat[0]*=Scale.X; // entire row since we're pre-multiplying
 	mat[1]*=Scale.Y;

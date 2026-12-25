@@ -70,9 +70,9 @@ target_compile_definitions(z_wwshade PRIVATE
 target_link_libraries(z_wwshade
     PUBLIC
         z_ww3d2
-        z_wwsaveload
+        c_wwsaveload
         c_wwlib
-        z_wwmath
+        c_wwmath
         c_wwdebug
         min-dx8-sdk::dx8
     PRIVATE

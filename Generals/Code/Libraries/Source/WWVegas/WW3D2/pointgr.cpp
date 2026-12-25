@@ -876,7 +876,7 @@ void PointGroupClass::Render(RenderInfoClass &rinfo)
 	}
 
 	// Get the world and view matrices
-	Matrix4 view;
+	Matrix4x4 view;
 	DX8Wrapper::Get_Transform(D3DTS_VIEW,view);
 
 	// Transform the point locations from worldspace to camera space if needed
@@ -913,7 +913,7 @@ void PointGroupClass::Render(RenderInfoClass &rinfo)
 	// the locations are now in view space
 	// so set world and view matrices to identity and render
 	
-	Matrix4 identity(true);
+	Matrix4x4 identity(true);
 	DX8Wrapper::Set_Transform(D3DTS_WORLD,identity);	
 	DX8Wrapper::Set_Transform(D3DTS_VIEW,identity);	
 
@@ -1195,7 +1195,7 @@ void PointGroupClass::Update_Arrays(
 
 		case QUADS_SIZE_ORIENT:
 			{
-				Matrix4 view;
+				Matrix4x4 view;
 				Vector4 result;
 				if (!Billboard) {
 					DX8Wrapper::Get_Transform(D3DTS_VIEW,view);
@@ -1205,7 +1205,7 @@ void PointGroupClass::Update_Arrays(
 				for (i = 0; i < active_points; i++) {
 					if (!Billboard) {
 						// If we're not billboarding, then the coordinate we have is in screen space.
-						Matrix4 rotMat;
+						Matrix4x4 rotMat;
 						D3DXMatrixRotationZ(&(D3DXMATRIX&) rotMat, ((float)point_orientation[i] / 255.0f * 2 * D3DX_PI));
 						
 						Vector4 orientedVecX = rotMat * GroundMultiplierX;
@@ -1684,7 +1684,7 @@ void PointGroupClass::RenderVolumeParticle(RenderInfoClass &rinfo, unsigned int 
 	}
 
 		// Get the world and view matrices
-		Matrix4 view;
+		Matrix4x4 view;
 		DX8Wrapper::Get_Transform(D3DTS_VIEW,view);
 
 
@@ -1822,7 +1822,7 @@ void PointGroupClass::RenderVolumeParticle(RenderInfoClass &rinfo, unsigned int 
 		// the locations are now in view space
 		// so set world and view matrices to identity and render
 		
-		Matrix4 identity(true);
+		Matrix4x4 identity(true);
 		DX8Wrapper::Set_Transform(D3DTS_WORLD,identity);	
 		DX8Wrapper::Set_Transform(D3DTS_VIEW,identity);	
 

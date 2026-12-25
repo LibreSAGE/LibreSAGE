@@ -52,14 +52,14 @@ target_include_directories(z_guiedit PRIVATE
     ../../Libraries/Source/WWVegas
     ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas
     ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWLib
-    ../../Libraries/Source/WWVegas/WWMath
+    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWMath
     ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWDebug
-    ../../Libraries/Source/WWVegas/WWSaveLoad
+    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWSaveLoad
     ../../Libraries/Source/WWVegas/WW3D2
 )
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(z_guiedit PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
-rts_target_link_by_name(z_guiedit nbench::benchmark z_ww3d2 c_wwdebug c_wwlib z_wwutil z_wwmath z_gameengine z_gameenginedevice)
+rts_target_link_by_name(z_guiedit nbench::benchmark z_ww3d2 c_wwdebug c_wwlib z_wwutil c_wwmath z_gameengine z_gameenginedevice)
 target_link_libraries(z_guiedit PRIVATE rts_config
-    nbench::benchmark z_ww3d2 c_wwdebug c_wwlib z_wwutil z_wwmath z_gameengine z_gameenginedevice dxguid dinput8 d3dx8 min-dx8-sdk::dx8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 vfw32 winmm dsound comctl32 wsock32 imm32 wininet z_wwsaveload gamespy-sdk::gamespy c_wwdownload c_eabrowserdispatch z_wwshade z_profile)
+    nbench::benchmark z_ww3d2 c_wwdebug c_wwlib z_wwutil c_wwmath z_gameengine z_gameenginedevice dxguid dinput8 d3dx8 min-dx8-sdk::dx8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 vfw32 winmm dsound comctl32 wsock32 imm32 wininet c_wwsaveload gamespy-sdk::gamespy c_wwdownload c_eabrowserdispatch z_wwshade z_profile)
 target_link_options(z_guiedit PRIVATE /NODEFAULTLIB:libc.lib)

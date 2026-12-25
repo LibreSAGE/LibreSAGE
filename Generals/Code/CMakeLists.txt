@@ -14,8 +14,6 @@ target_include_directories(g_libraries INTERFACE Libraries/Include)
 
 # Not ported yet: Windows only.
 if(WIN32)
-    add_subdirectory(Libraries/Source/WWVegas/WWMath)
-    add_subdirectory(Libraries/Source/WWVegas/WWSaveLoad)
     add_subdirectory(Libraries/Source/WWVegas/Wwutil)
     add_subdirectory(Libraries/Source/WWVegas/WW3D2)
     add_subdirectory(GameEngine)

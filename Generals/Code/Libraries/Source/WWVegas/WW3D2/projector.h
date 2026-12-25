@@ -75,7 +75,7 @@ protected:
 	virtual void					Update_WS_Bounding_Volume(void);
 
 	Matrix3D							Transform;
-	Matrix4							Projection;
+	Matrix4x4							Projection;
 
 	AABoxClass						LocalBoundingVolume;
 	OBBoxClass						WorldBoundingVolume;
