@@ -40,9 +40,10 @@ target_include_directories(g_particleeditor PRIVATE
     ../../GameEngine/Include
     ../../GameEngineDevice/Include
     ../../Libraries/Source/WWVegas
+    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas
     ../../Libraries/Source/WWVegas/WW3D2
-    ../../Libraries/Source/WWVegas/WWDebug
-    ../../Libraries/Source/WWVegas/WWLib
+    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWDebug
+    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWLib
     ../../Libraries/Source/WWVegas/WWMath
     ../../Libraries/Source/WWVegas/WWSaveLoad
 )

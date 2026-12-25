@@ -567,7 +567,6 @@ target_sources(g_gameengine PRIVATE
     Include/Common/CustomMatchPreferences.h
     Include/Common/DamageFX.h
     Include/Common/DataChunk.h
-    Include/Common/Debug.h
     Include/Common/Dict.h
     Include/Common/Directory.h
     Include/Common/DisabledTypes.h
@@ -1058,6 +1057,8 @@ target_sources(g_gameengine PRIVATE
 target_include_directories(g_gameengine PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/Include
     ${CMAKE_CURRENT_SOURCE_DIR}/Include/Precompiled
+    # WW3D2/... of this game; WWLib/..., WWMath/... come from the libraries in Common.
+    ${CMAKE_CURRENT_SOURCE_DIR}/../Libraries/Source/WWVegas
 )
 # WWDownload/... (Common/Libraries/Source/WWVegas), also from public headers
 # (GameNetwork/DownloadManager.h). The programs link the library themselves.
@@ -1072,7 +1073,7 @@ target_compile_definitions(g_gameengine PRIVATE
 target_link_libraries(g_gameengine
     PUBLIC
         g_libraries
-        g_wwlib
+        c_wwlib
         gamespy-sdk::gamespy
         min-dx8-sdk::dx8
         # The public header WebBrowser.h includes the generated BrowserDispatch.h. The

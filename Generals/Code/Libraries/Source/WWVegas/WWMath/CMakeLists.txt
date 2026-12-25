@@ -94,8 +94,8 @@ target_compile_definitions(g_wwmath PRIVATE
 
 target_link_libraries(g_wwmath
     PUBLIC
-        g_wwlib
-        g_wwdebug
+        c_wwlib
+        c_wwdebug
         g_wwsaveload
     PRIVATE
         rts_config

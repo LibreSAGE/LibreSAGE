@@ -214,8 +214,8 @@ target_link_libraries(z_gameenginedevice
     PUBLIC
         z_gameengine
         z_ww3d2
-        z_wwlib
-        z_wwdebug
+        c_wwlib
+        c_wwdebug
         z_wwmath
         z_wwsaveload
         min-dx8-sdk::dx8

@@ -50,15 +50,16 @@ target_include_directories(g_guiedit PRIVATE
     ../../GameEngine/Include
     ../../GameEngineDevice/Include
     ../../Libraries/Source/WWVegas
-    ../../Libraries/Source/WWVegas/WWLib
+    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas
+    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWLib
     ../../Libraries/Source/WWVegas/WWMath
-    ../../Libraries/Source/WWVegas/WWDebug
+    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWDebug
     ../../Libraries/Source/WWVegas/WWSaveLoad
     ../../Libraries/Source/WWVegas/WW3D2
 )
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(g_guiedit PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
-rts_target_link_by_name(g_guiedit nbench::benchmark g_ww3d2 g_wwdebug g_wwlib g_wwutil g_wwmath g_gameengine g_gameenginedevice)
+rts_target_link_by_name(g_guiedit nbench::benchmark g_ww3d2 c_wwdebug c_wwlib g_wwutil g_wwmath g_gameengine g_gameenginedevice)
 target_link_libraries(g_guiedit PRIVATE rts_config
-    nbench::benchmark g_ww3d2 g_wwdebug g_wwlib g_wwutil g_wwmath g_gameengine g_gameenginedevice wsock32 dxguid dinput8 d3dx8 min-dx8-sdk::dx8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 vfw32 winmm dsound comctl32 imm32 g_wwsaveload c_compression_lib gamespy-sdk::gamespy c_wwdownload)
+    nbench::benchmark g_ww3d2 c_wwdebug c_wwlib g_wwutil g_wwmath g_gameengine g_gameenginedevice wsock32 dxguid dinput8 d3dx8 min-dx8-sdk::dx8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 vfw32 winmm dsound comctl32 imm32 g_wwsaveload c_compression_lib gamespy-sdk::gamespy c_wwdownload)
 target_link_options(g_guiedit PRIVATE /NODEFAULTLIB:libc.lib)

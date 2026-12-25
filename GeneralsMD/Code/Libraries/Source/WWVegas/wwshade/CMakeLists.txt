@@ -71,9 +71,9 @@ target_link_libraries(z_wwshade
     PUBLIC
         z_ww3d2
         z_wwsaveload
-        z_wwlib
+        c_wwlib
         z_wwmath
-        z_wwdebug
+        c_wwdebug
         min-dx8-sdk::dx8
     PRIVATE
         rts_config

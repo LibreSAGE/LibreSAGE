@@ -251,9 +251,9 @@ target_compile_definitions(z_ww3d2 PRIVATE
 
 target_link_libraries(z_ww3d2
     PUBLIC
-        z_wwlib
+        c_wwlib
         z_wwmath
-        z_wwdebug
+        c_wwdebug
         z_wwsaveload
         min-dx8-sdk::dx8
     PRIVATE

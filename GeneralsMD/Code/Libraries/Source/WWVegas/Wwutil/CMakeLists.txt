@@ -20,8 +20,8 @@ target_compile_definitions(z_wwutil PRIVATE
 
 target_link_libraries(z_wwutil
     PUBLIC
-        z_wwlib
-        z_wwdebug
+        c_wwlib
+        c_wwdebug
         z_wwmath
     PRIVATE
         rts_config

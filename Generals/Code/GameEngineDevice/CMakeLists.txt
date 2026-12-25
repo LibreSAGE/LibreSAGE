@@ -192,8 +192,8 @@ target_link_libraries(g_gameenginedevice
     PUBLIC
         g_gameengine
         g_ww3d2
-        g_wwlib
-        g_wwdebug
+        c_wwlib
+        c_wwdebug
         g_wwmath
         g_wwsaveload
         min-dx8-sdk::dx8

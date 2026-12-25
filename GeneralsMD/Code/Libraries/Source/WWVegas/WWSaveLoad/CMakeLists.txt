@@ -50,8 +50,8 @@ target_compile_definitions(z_wwsaveload PRIVATE
 
 target_link_libraries(z_wwsaveload
     PUBLIC
-        z_wwlib
-        z_wwdebug
+        c_wwlib
+        c_wwdebug
         z_wwmath
     PRIVATE
         rts_config

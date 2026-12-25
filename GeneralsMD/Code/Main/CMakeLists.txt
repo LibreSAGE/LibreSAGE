@@ -31,7 +31,7 @@ target_compile_definitions(z_rts PRIVATE
 # linker searches a library once per spelling, and the game relies on the second search:
 # WWLib's _purecall must come before the C runtime's. Hence the names first, as with msdev.
 set(rts_named_libraries
-    nbench::benchmark z_ww3d2 z_wwdebug z_wwlib z_wwutil z_wwmath z_gameengine z_gameenginedevice
+    nbench::benchmark z_ww3d2 c_wwdebug c_wwlib z_wwutil z_wwmath z_gameengine z_gameenginedevice
 )
 foreach(library IN LISTS rts_named_libraries)
     target_link_libraries(z_rts PRIVATE $<TARGET_LINKER_FILE_NAME:${library}>)
@@ -41,7 +41,7 @@ target_link_libraries(z_rts PRIVATE
     rts_config
     bink-sdk-stub::binkw32 dxguid dinput8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32
     oleaut32 uuid odbc32 odbccp32 d3dx8 miles-sdk-stub::mss32 d3d8 winmm vfw32 dsound wsock32 imm32 wininet
-    z_gameengine z_gameenginedevice z_wwmath z_ww3d2 z_wwdebug z_wwlib z_wwutil z_wwsaveload
+    z_gameengine z_gameenginedevice z_wwmath z_ww3d2 c_wwdebug c_wwlib z_wwutil z_wwsaveload
     gamespy-sdk::gamespy c_wwdownload
     nbench::benchmark z_wwshade
     min-dx8-sdk::dx8 safedisc-stub::safedisc

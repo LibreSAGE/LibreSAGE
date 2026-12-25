@@ -25,6 +25,7 @@ target_compile_definitions(g_patchgrabber PRIVATE _MBCS $<$<CONFIG:Debug>:DEBUG;
 target_include_directories(g_patchgrabber PRIVATE
     ../../Libraries
     ../../Libraries/Source/WWVegas
+    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas
 )
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(g_patchgrabber PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
