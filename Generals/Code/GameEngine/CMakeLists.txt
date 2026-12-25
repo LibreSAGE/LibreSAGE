@@ -1059,6 +1059,9 @@ target_include_directories(g_gameengine PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/Include
     ${CMAKE_CURRENT_SOURCE_DIR}/Include/Precompiled
 )
+# WWDownload/... (Common/Libraries/Source/WWVegas), also from public headers
+# (GameNetwork/DownloadManager.h). The programs link the library themselves.
+target_include_directories(g_gameengine PUBLIC $<TARGET_PROPERTY:c_wwdownload,INTERFACE_INCLUDE_DIRECTORIES>)
 
 target_compile_definitions(g_gameengine PRIVATE
     _MBCS
@@ -1074,10 +1077,10 @@ target_link_libraries(g_gameengine
         min-dx8-sdk::dx8
         # The public header WebBrowser.h includes the generated BrowserDispatch.h. The
         # objects are only merged into this library.
-        g_eabrowserdispatch
+        c_eabrowserdispatch
     PRIVATE
         rts_config
-        g_compression
+        c_compression_lib
         nbench::benchmark
         rts_dbghelp
         safedisc-stub::safedisc

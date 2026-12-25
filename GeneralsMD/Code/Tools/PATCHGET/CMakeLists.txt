@@ -29,4 +29,4 @@ target_include_directories(z_patchgrabber PRIVATE
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(z_patchgrabber PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
 target_link_libraries(z_patchgrabber PRIVATE rts_config
-    kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 winmm comctl32 gamespy-sdk::gamespy wsock32 z_wwdownload rts_tool_resources)
+    kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 winmm comctl32 gamespy-sdk::gamespy wsock32 c_wwdownload rts_tool_resources)

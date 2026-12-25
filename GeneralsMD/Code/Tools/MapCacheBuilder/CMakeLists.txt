@@ -27,5 +27,5 @@ target_include_directories(z_mapcachebuilder PRIVATE
 target_include_directories(z_mapcachebuilder PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
 rts_target_link_by_name(z_mapcachebuilder z_ww3d2 z_wwdebug z_wwlib z_wwutil z_wwmath z_gameengine z_gameenginedevice)
 target_link_libraries(z_mapcachebuilder PRIVATE rts_config
-    z_ww3d2 z_wwdebug z_wwlib z_wwutil z_wwmath z_gameengine z_gameenginedevice wsock32 wininet dxguid dinput8 d3dx8 min-dx8-sdk::dx8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 vfw32 winmm dsound comctl32 imm32 miles-sdk-stub::mss32 z_eabrowserdispatch gamespy-sdk::gamespy z_wwdownload z_wwsaveload z_wwshade nbench::benchmark z_profile)
+    z_ww3d2 z_wwdebug z_wwlib z_wwutil z_wwmath z_gameengine z_gameenginedevice wsock32 wininet dxguid dinput8 d3dx8 min-dx8-sdk::dx8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 vfw32 winmm dsound comctl32 imm32 miles-sdk-stub::mss32 c_eabrowserdispatch gamespy-sdk::gamespy c_wwdownload z_wwsaveload z_wwshade nbench::benchmark z_profile)
 target_link_options(z_mapcachebuilder PRIVATE /NODEFAULTLIB:libc.lib)

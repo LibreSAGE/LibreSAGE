@@ -19,10 +19,10 @@ target_sources(g_rts PRIVATE
 # unless a real one is next to RTS.RC.
 set_property(SOURCE RTS.RC APPEND PROPERTY INCLUDE_DIRECTORIES "${PROJECT_SOURCE_DIR}/resources/placeholders")
 # It also embeds the type library that MIDL generates, by the relative path
-# ../Libraries/Include/EABrowserDispatch: search from the build folder of this directory,
+# ../Libraries/Include/EABrowserDispatch: search from the build folder of Common/Libraries,
 # where the path resolves to the MIDL output (see EABrowserDispatch).
-set_property(SOURCE RTS.RC APPEND PROPERTY INCLUDE_DIRECTORIES "${CMAKE_CURRENT_BINARY_DIR}")
-get_filename_component(rts_browser_tlb "${CMAKE_CURRENT_BINARY_DIR}/../Libraries/Include/EABrowserDispatch/BrowserDispatch.tlb" ABSOLUTE)
+set_property(SOURCE RTS.RC APPEND PROPERTY INCLUDE_DIRECTORIES "${PROJECT_BINARY_DIR}/Common/Libraries")
+get_filename_component(rts_browser_tlb "${PROJECT_BINARY_DIR}/Common/Libraries/Include/EABrowserDispatch/BrowserDispatch.tlb" ABSOLUTE)
 set_property(SOURCE RTS.RC APPEND PROPERTY OBJECT_DEPENDS "${rts_browser_tlb}")
 
 rts_add_version_headers(g_rts)
@@ -52,8 +52,8 @@ target_link_libraries(g_rts PRIVATE
     bink-sdk-stub::binkw32 dxguid dinput8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32
     oleaut32 uuid odbc32 odbccp32 d3dx8 miles-sdk-stub::mss32 d3d8 winmm vfw32 dsound wsock32 imm32 wininet
     g_gameengine g_gameenginedevice g_wwmath g_ww3d2 g_wwdebug g_wwlib g_wwutil g_wwsaveload
-    gamespy-sdk::gamespy g_wwdownload
-    nbench::benchmark g_compression
+    gamespy-sdk::gamespy c_wwdownload
+    nbench::benchmark c_compression_lib
     min-dx8-sdk::dx8 safedisc-stub::safedisc
 )
 

@@ -201,8 +201,8 @@ target_link_libraries(g_gameenginedevice
         bink-sdk-stub::binkw32
     PRIVATE
         rts_config
-        g_compression
-        g_eabrowserdispatch
+        c_compression_lib
+        c_eabrowserdispatch
         nbench::benchmark
 )
 

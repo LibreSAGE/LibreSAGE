@@ -1,18 +1,6 @@
 # Unit tests (GoogleTest) of the parts of Generals that are portable already; see
 # cmake/tests.cmake.
 
-# BaseType.h and the compatibility headers (Common/Compat).
-rts_add_test(g_compat_tests
-    SOURCES compat_test.cpp
-    LIBRARIES g_libraries
-)
-
-# The compression codecs (Libraries/Source/Compression).
-rts_add_test(g_compression_tests
-    SOURCES compression_test.cpp
-    LIBRARIES g_compression g_libraries
-)
-
 # The text expansion and key/value parsing of CRCDiff (Tools/CRCDiff).
 rts_add_test(g_crcdiff_tests
     SOURCES

@@ -5,12 +5,12 @@
 set(RTS_RUN_DIR "${CMAKE_CURRENT_BINARY_DIR}/Run")
 file(MAKE_DIRECTORY "${RTS_RUN_DIR}/Shaders")
 
-# Libraries/Include: shared headers (Lib/BaseType.h, ...).
+# Libraries/Include: headers of this game (Granny, MSS).
+# Code that differs between the games (Lib/BaseType.h) tells them apart with this define.
+add_compile_definitions(RTS_GAME_GENERALS)
+
 add_library(g_libraries INTERFACE)
 target_include_directories(g_libraries INTERFACE Libraries/Include)
-
-# Portable: built on every platform.
-add_subdirectory(Libraries/Source/Compression)
 
 # Not ported yet: Windows only.
 if(WIN32)
@@ -20,8 +20,6 @@ if(WIN32)
     add_subdirectory(Libraries/Source/WWVegas/WWSaveLoad)
     add_subdirectory(Libraries/Source/WWVegas/Wwutil)
     add_subdirectory(Libraries/Source/WWVegas/WW3D2)
-    add_subdirectory(Libraries/Source/WWVegas/WWDownload)
-    add_subdirectory(Libraries/Source/EABrowserDispatch)
     add_subdirectory(GameEngine)
     add_subdirectory(GameEngineDevice)
     add_subdirectory(Main)

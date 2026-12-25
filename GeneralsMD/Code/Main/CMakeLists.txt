@@ -42,7 +42,7 @@ target_link_libraries(z_rts PRIVATE
     bink-sdk-stub::binkw32 dxguid dinput8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32
     oleaut32 uuid odbc32 odbccp32 d3dx8 miles-sdk-stub::mss32 d3d8 winmm vfw32 dsound wsock32 imm32 wininet
     z_gameengine z_gameenginedevice z_wwmath z_ww3d2 z_wwdebug z_wwlib z_wwutil z_wwsaveload
-    gamespy-sdk::gamespy z_wwdownload
+    gamespy-sdk::gamespy c_wwdownload
     nbench::benchmark z_wwshade
     min-dx8-sdk::dx8 safedisc-stub::safedisc
 )

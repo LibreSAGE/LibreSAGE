@@ -180,3 +180,8 @@ UnsignedInt GetRegistryMapPackVersion(void)
 	GetUnsignedIntFromRegistry("", "MapPackVersion", val);
 	return val;
 }
+
+// The game's values for WWDownload (Common/Libraries/Source/WWVegas/WWDownload), which both
+// games share: its registry key and its SKU in the patch server's URLs.
+extern const char WWDownloadRegistryKey[] = "SOFTWARE\\Electronic Arts\\EA Games\\Generals";
+extern const char WWDownloadSKU[] = "generals";

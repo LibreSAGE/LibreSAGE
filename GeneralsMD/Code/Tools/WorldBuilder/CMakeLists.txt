@@ -220,7 +220,7 @@ target_include_directories(z_worldbuilder PRIVATE
     ../../Libraries/Source/WWVegas/WWLib
     ../../Libraries/Source/WWVegas/WWMath
     ../../Libraries/Source/WWVegas/WWSaveLoad
-    ../../Libraries/Source/Compression
+    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/Compression
 )
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(z_worldbuilder PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
@@ -230,4 +230,4 @@ target_compile_definitions(z_worldbuilder PRIVATE _d3d9TYPES_H_)
 rts_target_mfc(z_worldbuilder SHARED)
 rts_target_link_by_name(z_worldbuilder nbench::benchmark)
 target_link_libraries(z_worldbuilder PRIVATE rts_config
-    nbench::benchmark ddraw dinput8 d3dx8 miles-sdk-stub::mss32 min-dx8-sdk::dx8 winmm vfw32 dsound wsock32 imm32 wininet z_ww3d2 z_wwdebug z_wwlib z_wwmath z_wwsaveload z_wwutil z_gameenginedevice z_gameengine gamespy-sdk::gamespy z_wwdownload z_eabrowserdispatch z_wwshade z_profile)
+    nbench::benchmark ddraw dinput8 d3dx8 miles-sdk-stub::mss32 min-dx8-sdk::dx8 winmm vfw32 dsound wsock32 imm32 wininet z_ww3d2 z_wwdebug z_wwlib z_wwmath z_wwsaveload z_wwutil z_gameenginedevice z_gameengine gamespy-sdk::gamespy c_wwdownload c_eabrowserdispatch z_wwshade z_profile)

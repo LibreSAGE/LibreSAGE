@@ -15,7 +15,7 @@ target_include_directories(z_compress PRIVATE
 )
 # The project used the single-threaded C runtime (/ML); the zlib and lzhl packages are
 # built against the DLL runtime, so the tool uses it as well.
-target_link_libraries(z_compress PRIVATE rts_config z_compression_lib)
+target_link_libraries(z_compress PRIVATE rts_config c_compression_lib)
 if(WIN32)
     target_link_libraries(z_compress PRIVATE
         kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32)
