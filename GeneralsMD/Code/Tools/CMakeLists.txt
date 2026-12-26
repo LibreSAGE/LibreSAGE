@@ -1,4 +1,5 @@
-# The tools of Zero Hour, from their .dsp projects, without the 3ds Max plugins in WW3D/.
+# The tools of Zero Hour, from their .dsp projects, without the 3ds Max plugins in WW3D/,
+# and Renegade's W3D tools (wdump, W3DView), built with Zero Hour's WW3D2.
 # They are put next to the game in RTS_RUN_DIR.
 
 # Portable: built on every platform.
@@ -24,5 +25,6 @@ if(WIN32)
     add_subdirectory(ParticleEditor)
     add_subdirectory(WorldBuilder)
     add_subdirectory(textureCompress)
+    add_subdirectory(wdump)
     add_subdirectory(wolSetup)
 endif()
