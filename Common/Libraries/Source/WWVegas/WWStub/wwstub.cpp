@@ -31,6 +31,8 @@
 #include <stdlib.h>
 #ifdef _WINDOWS
 #include <windows.h>
+#else
+#include "system_compat.h"
 #endif
 
 void * __cdecl operator new(size_t size)
@@ -108,7 +110,7 @@ DEBUG_EXTERN_C void DebugLog(const char *format, ...)
 	_vsnprintf(buffer, sizeof(buffer) - 1, format, args);
 	va_end(args);
 	buffer[sizeof(buffer) - 1] = 0;
-	::OutputDebugStringA(buffer);
+	OutputDebugString(buffer);
 }
 
 #endif
@@ -118,7 +120,7 @@ DEBUG_EXTERN_C void DebugLog(const char *format, ...)
 DEBUG_EXTERN_C char* TheCurrentIgnoreCrashPtr = NULL;
 
 // A failed assertion: Abort ends the program, Retry breaks into the debugger, Ignore
-// ignores this assertion from now on.
+// ignores this assertion from now on. Without a dialog (Unix): Abort.
 DEBUG_EXTERN_C void DebugCrash(const char *format, ...)
 {
 	char buffer[1024];
@@ -127,9 +129,13 @@ DEBUG_EXTERN_C void DebugCrash(const char *format, ...)
 	_vsnprintf(buffer, sizeof(buffer) - 1, format, args);
 	va_end(args);
 	buffer[sizeof(buffer) - 1] = 0;
-	::OutputDebugStringA(buffer);
-	::OutputDebugStringA("\n");
+	OutputDebugString(buffer);
+	OutputDebugString("\n");
 
+#ifdef _UNIX
+	// No dialog: Abort.
+	abort();
+#else
 	switch (::MessageBoxA(NULL, buffer, "Assertion failed", MB_ABORTRETRYIGNORE | MB_ICONERROR | MB_TASKMODAL)) {
 		case IDABORT:
 			::ExitProcess(1);
@@ -143,6 +149,7 @@ DEBUG_EXTERN_C void DebugCrash(const char *format, ...)
 			}
 			break;
 	}
+#endif
 }
 
 #endif

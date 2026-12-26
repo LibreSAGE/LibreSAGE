@@ -301,6 +301,11 @@ void WWDebug_Assert_Fail(const char * expr,const char * file, int line)
 
 	} else {
 
+#ifdef _UNIX
+		// No dialog: report the assert and abort, as the dialog's Abort button does.
+		fprintf(stderr, "%s (%d) Assert: %s\n", file, line, expr);
+		abort();
+#else
 		/*
 		// If the exception handler is try to quit the game then don't show an assert.
 		*/
@@ -322,6 +327,7 @@ void WWDebug_Assert_Fail(const char * expr,const char * file, int line)
 			__debugbreak();
       	return;
 		}
+#endif
    }
 }
 #endif
@@ -466,6 +472,10 @@ void WWDebug_Profile_Stop( const char * title)
  *=============================================================================================*/
 void WWDebug_DBWin32_Message_Handler( const char * str )
 {
+#ifdef _UNIX
+    // There is no DBWIN32 monitor: the debugger output (stderr).
+    OutputDebugString(str);
+#else
 
     HANDLE heventDBWIN;  /* DBWIN32 synchronization object */
     HANDLE heventData;   /* data passing synch object */
@@ -523,5 +533,6 @@ void WWDebug_DBWin32_Message_Handler( const char * str )
     CloseHandle(heventDBWIN);
 
     return;
+#endif
 }
 #endif // WWDEBUG

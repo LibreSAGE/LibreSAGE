@@ -17,7 +17,8 @@
 */
 
 // Windows system functions and values, for Unix: the truth values, the error code of the last
-// call (errno), the ID of the calling thread and the debugger output (stderr).
+// call (errno), the ID of the calling thread, the debugger output (stderr) and the breakpoint
+// (SIGTRAP).
 
 #ifndef SYSTEM_COMPAT_H
 #define SYSTEM_COMPAT_H
@@ -26,6 +27,7 @@
 
 #include <errno.h>
 #include <pthread.h>
+#include <signal.h>
 #include <stddef.h>
 #include <stdio.h>
 
@@ -41,6 +43,8 @@ inline int GetLastError(void) { return errno; }
 inline unsigned long GetCurrentThreadId(void) { return (unsigned long)(size_t)pthread_self(); }
 
 inline void OutputDebugString(const char *text) { fputs(text, stderr); }
+
+inline void DebugBreak(void) { raise(SIGTRAP); }
 
 #endif
 
