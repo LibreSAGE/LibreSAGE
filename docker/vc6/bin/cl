@@ -5,6 +5,19 @@
 # instead, and the compile runs through it here. VC6DEPS_UNIX makes it write Linux paths.
 here=$(dirname "$0")
 cl=${VC6_DIR:-/build/tools/vs6}/VC98/Bin/CL.EXE
+# Automatic precompiled headers (/YX, one .pch per file: rts_target_vc6_auto_pch): a .pch
+# from an earlier build can leave the file's own include guard defined (EAC/refencode.cpp
+# then compiled to an empty object). Every compile creates its .pch afresh, as a clean
+# build does.
+yx=
+for arg in "$@"; do
+  case $arg in /YX|-YX) yx=1 ;; esac
+done
+if [ -n "$yx" ]; then
+  for arg in "$@"; do
+    case $arg in /Fp*|-Fp*) rm -f "${arg#??p}" ;; esac
+  done
+fi
 if [ -n "${VC6DEPS:-}" ]; then
   VC6DEPS_UNIX=1 exec "$here/wine-vc6.sh" "$VC6DEPS" "$cl" "$@"
 fi
