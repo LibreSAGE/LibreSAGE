@@ -36,8 +36,12 @@ cp /build/tools/msvc/VC/Redist/MSVC/*/x86/Microsoft.VC*.CRT/{vcruntime140,msvcp1
 # The debug runtime, which Wine does not have, for the Debug configuration.
 cp /build/tools/msvc/VC/Redist/MSVC/*/debug_nonredist/x86/Microsoft.VC*.DebugCRT/{vcruntime140d,msvcp140d}.dll \
   "/build/tools/msvc/Windows Kits/10/bin/"*/x86/ucrt/ucrtbased.dll "build/$PRESET/runtime/"
+# The MFC DLLs, which Wine does not have either, are copied next to the tools that use MFC
+# as a DLL (rts_target_mfc).
+MFC_DIRS=$(printf '%s;' /build/tools/msvc/VC/Redist/MSVC/*/x86/Microsoft.VC*.MFC \
+  /build/tools/msvc/VC/Redist/MSVC/*/debug_nonredist/x86/Microsoft.VC*.DebugMFC)
 # shellcheck disable=SC2086
-cmake --preset "$PRESET" ${CMAKE_ARGS:-}
+cmake --preset "$PRESET" "-DRTS_MFC_RUNTIME_DIRS=${MFC_DIRS%;}" ${CMAKE_ARGS:-}
 cmake --build --preset "$PRESET" "$@"
 if [ "${RUN_TESTS:-0}" = 1 ]; then
   WINEPATH="Z:$SRC/build/$PRESET/runtime" ctest --preset "$PRESET"

@@ -165,6 +165,17 @@ function(rts_target_link_by_name target)
     endforeach()
 endfunction()
 
+# Folders with the MFC DLLs of the toolset, copied next to the tools that use MFC as a
+# DLL, so they run without an installed redistributable (and under Wine, which has none).
+# Default: the redistributable folders of the Visual Studio environment (VCToolsRedistDir,
+# set by vcvars). The Docker builds pass theirs.
+if(NOT DEFINED RTS_MFC_RUNTIME_DIRS AND DEFINED ENV{VCToolsRedistDir})
+    file(TO_CMAKE_PATH "$ENV{VCToolsRedistDir}" redist)
+    file(GLOB mfc_dirs "${redist}/x86/Microsoft.VC*.MFC" "${redist}/debug_nonredist/x86/Microsoft.VC*.DebugMFC")
+    set(RTS_MFC_RUNTIME_DIRS "${mfc_dirs}")
+endif()
+set(RTS_MFC_RUNTIME_DIRS "${RTS_MFC_RUNTIME_DIRS}" CACHE STRING "Folders with the MFC DLLs to put next to the tools")
+
 # MFC for a tool, as its project used it: SHARED (MFC DLL, _AFXDLL) or STATIC (MFC
 # linked in). The headers select the MFC libraries themselves (#pragma comment(lib)). The
 # static MFC libraries require the static C runtime.
@@ -172,6 +183,29 @@ function(rts_target_mfc target kind)
     if(kind STREQUAL "SHARED")
         target_compile_definitions(${target} PRIVATE _AFXDLL)
         set_property(TARGET ${target} PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
+        # The MFC DLL (ANSI) of the configuration, if one of RTS_MFC_RUNTIME_DIRS has it.
+        if(IS_VS6_BUILD)
+            set(dll mfc42)
+        else()
+            set(dll mfc140)
+        endif()
+        if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+            string(APPEND dll d)
+        endif()
+        # One copy per run folder (RTS_RUN_DIR, where all tools go), which the tools depend on.
+        find_file(mfc_dll ${dll}.dll PATHS ${RTS_MFC_RUNTIME_DIRS} NO_DEFAULT_PATH NO_CACHE)
+        if(mfc_dll)
+            string(MAKE_C_IDENTIFIER "rts_mfc_runtime_${RTS_RUN_DIR}" copy_target)
+            if(NOT TARGET ${copy_target})
+                add_custom_command(OUTPUT "${RTS_RUN_DIR}/${dll}.dll"
+                    COMMAND ${CMAKE_COMMAND} -E make_directory "${RTS_RUN_DIR}"
+                    COMMAND ${CMAKE_COMMAND} -E copy_if_different "${mfc_dll}" "${RTS_RUN_DIR}/${dll}.dll"
+                    DEPENDS "${mfc_dll}"
+                    VERBATIM)
+                add_custom_target(${copy_target} DEPENDS "${RTS_RUN_DIR}/${dll}.dll")
+            endif()
+            add_dependencies(${target} ${copy_target})
+        endif()
     elseif(kind STREQUAL "STATIC")
         set_property(TARGET ${target} PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
     else()

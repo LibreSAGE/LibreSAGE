@@ -25,6 +25,8 @@ wineserver -p
 wine wineboot >/dev/null 2>&1
 
 cd "$SRC"
+# mfc42.dll, which Wine does not have, is copied next to the tools that use MFC as a DLL
+# (rts_target_mfc). The redistributable has no debug MFC (mfc42d.dll).
 # shellcheck disable=SC2086
-cmake --preset "$PRESET" ${CMAKE_ARGS:-}
+cmake --preset "$PRESET" -DRTS_MFC_RUNTIME_DIRS=/build/tools/vc6redist ${CMAKE_ARGS:-}
 cmake --build --preset "$PRESET" "$@"

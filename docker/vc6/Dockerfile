@@ -59,14 +59,15 @@ RUN mkdir -p /build/tmp/home && wineboot --init && wineserver -w
 
 # Microsoft's msvcrt.dll from the VC6 redistributable (same file/hash as winetricks), kept
 # aside for replay checks (replay-run.sh): Wine's own msvcrt math (acos/asin/pow/fmod)
-# differs in the last bits and makes replays go out of sync.
+# differs in the last bits and makes replays go out of sync. And its mfc42.dll, which Wine
+# lacks, for the tools that use MFC as a DLL (copied next to them, see entrypoint.sh).
 ARG VC6REDIST_URL=https://download.microsoft.com/download/vc60pro/Update/2/W9XNT4/EN-US/VC6RedistSetup_deu.exe
 ARG VC6REDIST_SHA256=c2eb91d9c4448d50e46a32fecbcc3b418706d002beab9b5f4981de552098cee7
 RUN mkdir /build/tmp/redist && cd /build/tmp/redist \
     && wget -q -O redist.exe "${VC6REDIST_URL}" \
     && echo "${VC6REDIST_SHA256}  redist.exe" | sha256sum -c - \
     && cabextract -q redist.exe && cabextract -q -d dlls vcredist.exe \
-    && mkdir -p /build/tools/vc6redist && cp dlls/msvcrt.dll /build/tools/vc6redist/ \
+    && mkdir -p /build/tools/vc6redist && cp dlls/msvcrt.dll dlls/mfc42.dll /build/tools/vc6redist/ \
     && cd / && rm -rf /build/tmp/redist
 
 # vcpkg needs a Linux C/C++ compiler for its host triplet (x64-linux) and pkg-config, even
