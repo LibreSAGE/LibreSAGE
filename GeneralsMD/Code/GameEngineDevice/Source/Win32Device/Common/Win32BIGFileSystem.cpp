@@ -46,6 +46,20 @@
 
 static const char *BIGFileIdentifier = "BIGF";
 
+// -basedir: a plain buffer, as it is set before the memory manager that AsciiString needs exists.
+static char TheGeneralsDirectory[_MAX_PATH];
+
+void Win32BIGFileSystem::setGeneralsDirectory(const char *dir)
+{
+	TheGeneralsDirectory[0] = 0;
+	size_t length = strlen(dir);
+	if (length == 0 || length + 2 > sizeof(TheGeneralsDirectory))
+		return;
+	strcpy(TheGeneralsDirectory, dir);
+	if (dir[length - 1] != '\\')
+		strcat(TheGeneralsDirectory, "\\");
+}
+
 Win32BIGFileSystem::Win32BIGFileSystem() : ArchiveFileSystem() {
 }
 
@@ -59,6 +73,12 @@ void Win32BIGFileSystem::init() {
 	}
 
 	loadBigFilesFromDirectory("", "*.big");
+
+	// the original Generals assets from -basedir, if given
+	if (TheGeneralsDirectory[0] != 0) {
+		loadBigFilesFromDirectory(TheGeneralsDirectory, "*.big");
+		return;
+	}
 
     // load original Generals assets
     AsciiString installPath;

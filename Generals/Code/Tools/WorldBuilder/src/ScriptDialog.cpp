@@ -1138,17 +1138,7 @@ void ScriptDialog::OnSave()
 
 	// Open document dialog may change working directory, 
 	// change it back.
-	char buf[_MAX_PATH];
-	::GetModuleFileName(NULL, buf, sizeof(buf));
-	char *pEnd = buf + strlen(buf);
-	while (pEnd != buf) {
-		if (*pEnd == '\\') {
-			*pEnd = 0;
-			break;
-		}
-		pEnd--;
-	}
-	::SetCurrentDirectory(buf);
+	WbApp()->restoreDataDirectory();
 	if (IDCANCEL==result) {
 		return;
 	}
@@ -1355,18 +1345,8 @@ void ScriptDialog::OnLoad()
 
 	// Open document dialog may change working directory, 
 	// change it back.
-	char buf[_MAX_PATH];
-	::GetModuleFileName(NULL, buf, sizeof(buf));
-	char *pEnd = buf + strlen(buf);
-	while (pEnd != buf) {
-		if (*pEnd == '\\') {
-			*pEnd = 0;
-			break;
-		}
-		pEnd--;
-	}
 	CWorldBuilderDoc* pDoc = CWorldBuilderDoc::GetActiveDoc();
-	::SetCurrentDirectory(buf);
+	WbApp()->restoreDataDirectory();
 	if (IDCANCEL==result) {
 		return;
 	}

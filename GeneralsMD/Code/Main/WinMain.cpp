@@ -60,6 +60,7 @@
 #include "GameClient/Mouse.h"
 #include "GameClient/IMEManager.h"
 #include "Win32Device/GameClient/Win32Mouse.h"
+#include "Win32Device/Common/Win32BIGFileSystem.h"
 #include "Win32Device/Common/Win32GameEngine.h"
 #include "Common/Version.h"
 #include "BuildVersion.h"
@@ -909,7 +910,26 @@ Int APIENTRY WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance,
 			}
 			pEnd--;
 		}
-		::SetCurrentDirectory(buffer);
+		// The game's data folder: -dir <folder>, or else the folder of the .exe. Read here,
+		// before the engine loads the .big files; the engine's command line skips it.
+		// Zero Hour also reads the data of the original Generals from its folder: -basedir
+		// <folder>, or else the registry's InstallPath.
+		const Char *dataDirectory = buffer;
+		for (int arg = 1; arg + 1 < __argc; ++arg)
+		{
+			if (stricmp(__argv[arg], "-dir") == 0)
+				dataDirectory = __argv[arg + 1];
+			else if (stricmp(__argv[arg], "-basedir") == 0)
+				Win32BIGFileSystem::setGeneralsDirectory(__argv[arg + 1]);
+		}
+		if (!::SetCurrentDirectory(dataDirectory))
+		{
+			Char message[ _MAX_PATH + 64 ];
+			_snprintf(message, sizeof(message) - 1, "The data folder \"%s\" cannot be opened.", dataDirectory);
+			message[sizeof(message) - 1] = 0;
+			::MessageBox(NULL, message, "Command & Conquer Generals", MB_OK | MB_ICONERROR);
+			return 1;
+		}
 
 
 		/*

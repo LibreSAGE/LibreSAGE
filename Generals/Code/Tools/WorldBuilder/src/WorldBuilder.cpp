@@ -266,6 +266,32 @@ CWorldBuilderApp::~CWorldBuilderApp()
 
 
 /////////////////////////////////////////////////////////////////////////////
+// The command line of MFC (a file to open, DDE, ...) and -dir <folder>, which InitInstance
+// handles itself: the folder is not a file to open.
+
+class CWorldBuilderCommandLineInfo : public CCommandLineInfo
+{
+public:
+	CWorldBuilderCommandLineInfo() : m_skipNext(false) {}
+
+	virtual void ParseParam(const TCHAR* pszParam, BOOL bFlag, BOOL bLast)
+	{
+		if (m_skipNext) {
+			m_skipNext = false;
+		} else if (bFlag && stricmp(pszParam, "dir") == 0) {
+			m_skipNext = true;
+		} else {
+			CCommandLineInfo::ParseParam(pszParam, bFlag, bLast);
+			return;
+		}
+		ParseLast(bLast);
+	}
+
+private:
+	bool m_skipNext;
+};
+
+/////////////////////////////////////////////////////////////////////////////
 // CWorldBuilderApp initialization
 
 BOOL CWorldBuilderApp::InitInstance()
@@ -313,7 +339,8 @@ BOOL CWorldBuilderApp::InitInstance()
 	Enable3dControlsStatic();	// Call this when linking to MFC statically
 #endif
 
-	// Set the current directory to the app directory.
+	// The current directory is the game's data folder (INI and .big files): the folder given
+	// with -dir <folder>, or else the folder of the .exe.
 	char buf[_MAX_PATH];
 	GetModuleFileName(NULL, buf, sizeof(buf));
 	char *pEnd = buf + strlen(buf);
@@ -324,7 +351,19 @@ BOOL CWorldBuilderApp::InitInstance()
 		}
 		pEnd--;
 	}
-	::SetCurrentDirectory(buf);
+	m_dataDirectory = buf;
+	for (int arg = 1; arg + 1 < __argc; ++arg) {
+		if (stricmp(__argv[arg], "-dir") == 0) {
+			m_dataDirectory = __argv[arg + 1];
+			break;
+		}
+	}
+	if (!::SetCurrentDirectory(m_dataDirectory.str())) {
+		AsciiString message;
+		message.format("The data folder \"%s\" cannot be opened.", m_dataDirectory.str());
+		::MessageBox(NULL, message.str(), "World Builder", MB_OK | MB_ICONERROR);
+		return FALSE;
+	}
 
 	TheFileSystem = new FileSystem;
 
@@ -442,7 +481,7 @@ BOOL CWorldBuilderApp::InitInstance()
 #endif
 
 	// Parse command line for standard shell commands, DDE, file open
-	CCommandLineInfo cmdInfo;
+	CWorldBuilderCommandLineInfo cmdInfo;
 	ParseCommandLine(cmdInfo);
 
 	// Dispatch commands specified on the command line

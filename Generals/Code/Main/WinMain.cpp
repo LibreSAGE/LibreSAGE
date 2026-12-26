@@ -884,7 +884,22 @@ Int APIENTRY WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance,
 			}
 			pEnd--;
 		}
-		::SetCurrentDirectory(buffer);
+		// The game's data folder: -dir <folder>, or else the folder of the .exe. Read here,
+		// before the engine loads the .big files; the engine's command line skips it.
+		const Char *dataDirectory = buffer;
+		for (int arg = 1; arg + 1 < __argc; ++arg)
+		{
+			if (stricmp(__argv[arg], "-dir") == 0)
+				dataDirectory = __argv[arg + 1];
+		}
+		if (!::SetCurrentDirectory(dataDirectory))
+		{
+			Char message[ _MAX_PATH + 64 ];
+			_snprintf(message, sizeof(message) - 1, "The data folder \"%s\" cannot be opened.", dataDirectory);
+			message[sizeof(message) - 1] = 0;
+			::MessageBox(NULL, message, "Command & Conquer Generals", MB_OK | MB_ICONERROR);
+			return 1;
+		}
 
 
 		/*

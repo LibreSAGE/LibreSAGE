@@ -131,6 +131,7 @@ protected:
 	Int								m_lockCurTool;
 
 	AsciiString				m_currentDirectory; ///< Current directory for open file.
+	AsciiString				m_dataDirectory; ///< The game's data folder (-dir, or the folder of the .exe).
 
 	CDocTemplate			*m_3dtemplate;
 
@@ -162,6 +163,9 @@ public:
 
 	/// Sets the current directry for file opens.
 	void setCurrentDirectory(AsciiString dir) {m_currentDirectory = dir;};
+
+	/// Makes the game's data folder the current directory again (file dialogs change it).
+	void restoreDataDirectory(void) { ::SetCurrentDirectory(m_dataDirectory.str()); }
 
 	Tool *getCurTool() { return m_curTool; }
 

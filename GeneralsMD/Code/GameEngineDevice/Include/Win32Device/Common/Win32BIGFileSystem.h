@@ -53,6 +53,11 @@ public:
 	virtual void closeAllFiles( void );															///< Close all files associated with ArchiveFiles
 
 	virtual Bool loadBigFilesFromDirectory(AsciiString dir, AsciiString fileMask, Bool overwrite = FALSE);
+
+	/// The folder of the original Generals, whose .big files init() loads instead of those of the
+	/// registry's InstallPath (command line: -basedir <folder>). Set before the memory manager
+	/// exists, at the start of WinMain.
+	static void setGeneralsDirectory(const char *dir);
 protected:
 
 };
