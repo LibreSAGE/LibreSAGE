@@ -22,7 +22,9 @@ mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE" "$VCPKG_DOWNLOADS" "$X_VCPKG_REGISTRIES_C
 
 # One wineserver for all the tool invocations.
 wineserver -p
-wine wineboot >/dev/null 2>&1
+if ! wine wineboot >/tmp/wineboot.log 2>&1; then
+  echo "entrypoint: Wine does not start:" >&2; cat /tmp/wineboot.log >&2; exit 1
+fi
 
 cd "$SRC"
 # mfc42.dll, which Wine does not have, is copied next to the tools that use MFC as a DLL

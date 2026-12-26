@@ -124,7 +124,7 @@ jobs:
 
   vc6:
     name: VC6 (${{ matrix.preset }})
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -178,7 +178,7 @@ jobs:
   replays:
     name: Replays (${{ matrix.game }})
     needs: vc6
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
       fail-fast: false
