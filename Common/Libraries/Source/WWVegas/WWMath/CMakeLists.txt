@@ -99,8 +99,12 @@ target_link_libraries(c_wwmath
         c_wwsaveload
     PRIVATE
         rts_config
-        min-dx8-sdk::dx8
 )
+
+# Matrix3D::Get_Inverse uses D3DX on Windows.
+if(WIN32)
+    target_link_libraries(c_wwmath PRIVATE min-dx8-sdk::dx8)
+endif()
 
 # The library names of the original project.
 set_target_properties(c_wwmath PROPERTIES

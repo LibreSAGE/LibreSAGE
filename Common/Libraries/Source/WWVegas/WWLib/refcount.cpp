@@ -41,7 +41,9 @@
 
 
 #include "refcount.h"
+#ifdef _WINDOWS
 #include <windows.h>
+#endif
 
 
 #ifndef NDEBUG

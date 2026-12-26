@@ -27,14 +27,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #ifdef _UNIX
-#include "osdep.h"
-#include <linux/kernel.h>
-#include <linux/sys.h>
-
-extern "C" {
-	int sysinfo(struct sysinfo *info);
-}
-
+#include <unistd.h>
 #else
 
 #include "win.h"
@@ -161,20 +154,16 @@ void SecureRandomClass::Generate_Seed(void)
 	else
 		assert(0);
 #elif defined(_UNIX)
-	// UNIX without /dev/random (or it's too slow)
-
+	// Every Unix has /dev/urandom, which doesn't block like /dev/random.
 	int_seeds[0]^=getuid();
 
-	struct sysinfo info;
-	sysinfo(&info);
-
-	int_seeds[1 % int_seed_length]^=info.loads[0];
-	int_seeds[2 % int_seed_length]^=info.loads[1];
-	int_seeds[3 % int_seed_length]^=info.loads[2];
-	int_seeds[4 % int_seed_length]^=info.freeram;
-	int_seeds[5 % int_seed_length]^=info.freeswap;
-	int_seeds[6 % int_seed_length]^=info.procs;
-	int_seeds[7 % int_seed_length]^=info.bufferram;
+	FILE *in=fopen("/dev/urandom","rb");
+	if (in)
+	{
+		for (i=0; i<SeedLength; i++)
+			Seeds[i]^=fgetc(in);
+		fclose(in);
+	}
 #else
 
 	//

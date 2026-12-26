@@ -29,7 +29,9 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
+#ifdef _WINDOWS
 #include <windows.h>
+#endif
 
 void * __cdecl operator new(size_t size)
 {

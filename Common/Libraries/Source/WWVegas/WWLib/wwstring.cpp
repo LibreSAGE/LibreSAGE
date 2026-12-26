@@ -48,8 +48,8 @@
 
 FastCriticalSectionClass StringClass::m_Mutex;
 
-TCHAR		StringClass::m_NullChar					= 0;
-TCHAR *	StringClass::m_EmptyString				= &m_NullChar;
+char		StringClass::m_NullChar					= 0;
+char *	StringClass::m_EmptyString				= &m_NullChar;
 
 //
 // A trick to optimize strings that are allocated from the stack and used only temporarily
@@ -74,7 +74,7 @@ StringClass::Get_String (int length, bool is_temp)
 		return;
 	}
 
-	TCHAR *string = NULL;
+	char *string = NULL;
 
 	//
 	//	Should we attempt to use a temp buffer for this string?
@@ -103,7 +103,7 @@ StringClass::Get_String (int length, bool is_temp)
 				//
 				//	Grab this unused buffer for our string
 				//
-				unsigned temp_string=reinterpret_cast<unsigned>(m_TempStrings);
+				uintptr_t temp_string=reinterpret_cast<uintptr_t>(m_TempStrings);
 				temp_string+=MAX_TEMP_BYTES*MAX_TEMP_STRING;
 				temp_string&=~(MAX_TEMP_BYTES*MAX_TEMP_STRING-1);
 				temp_string+=index*MAX_TEMP_BYTES;
@@ -147,8 +147,8 @@ StringClass::Resize (int new_len)
 		//	Allocate the new buffer and copy the contents of our current
 		// string.
 		//
-		TCHAR *new_buffer = Allocate_Buffer (new_len);
-		_tcscpy (new_buffer, m_Buffer);
+		char *new_buffer = Allocate_Buffer (new_len);
+		strcpy (new_buffer, m_Buffer);
 
 		//
 		//	Switch to the new buffer
@@ -176,7 +176,7 @@ StringClass::Uninitialised_Grow (int new_len)
 		//
 		//	Switch to a newly allocated buffer
 		//
-		TCHAR *new_buffer = Allocate_Buffer (new_len);
+		char *new_buffer = Allocate_Buffer (new_len);
 		Set_Buffer_And_Allocated_Length (new_buffer, new_len);	
 	}
 		
@@ -198,8 +198,8 @@ StringClass::Free_String (void)
 {
 	if (m_Buffer != m_EmptyString) {
 
-		unsigned buffer_base=reinterpret_cast<unsigned>(m_Buffer-sizeof (StringClass::_HEADER));
-		unsigned temp_base=reinterpret_cast<unsigned>(m_TempStrings+MAX_TEMP_BYTES*MAX_TEMP_STRING);
+		uintptr_t buffer_base=reinterpret_cast<uintptr_t>(m_Buffer-sizeof (StringClass::_HEADER));
+		uintptr_t temp_base=reinterpret_cast<uintptr_t>(m_TempStrings+MAX_TEMP_BYTES*MAX_TEMP_STRING);
 
 		if ((buffer_base>>11)==(temp_base>>11)) {
 			m_Buffer[0] = 0;
@@ -239,22 +239,18 @@ StringClass::Free_String (void)
 //
 ///////////////////////////////////////////////////////////////////
 int _cdecl
-StringClass::Format_Args (const TCHAR *format, const va_list & arg_list )
+StringClass::Format_Args (const char *format, const va_list & arg_list )
 {
 	//
 	// Make a guess at the maximum length of the resulting string
 	//
-	TCHAR temp_buffer[512] = { 0 };
+	char temp_buffer[512] = { 0 };
 	int retval = 0;
 
 	//
 	//	Format the string
 	//
-	#ifdef _UNICODE
-		retval = _vsnwprintf (temp_buffer, 512, format, arg_list);
-	#else
-		retval = _vsnprintf (temp_buffer, 512, format, arg_list);
-	#endif
+	retval = _vsnprintf (temp_buffer, 512, format, const_cast<va_list &>(arg_list));
 	
 	//
 	//	Copy the string into our buffer
@@ -271,7 +267,7 @@ StringClass::Format_Args (const TCHAR *format, const va_list & arg_list )
 //
 ///////////////////////////////////////////////////////////////////
 int _cdecl
-StringClass::Format (const TCHAR *format, ...)
+StringClass::Format (const char *format, ...)
 {
 	va_list arg_list;
 	va_start (arg_list, format);
@@ -279,17 +275,13 @@ StringClass::Format (const TCHAR *format, ...)
 	//
 	// Make a guess at the maximum length of the resulting string
 	//
-	TCHAR temp_buffer[512] = { 0 };
+	char temp_buffer[512] = { 0 };
 	int retval = 0;
 
 	//
 	//	Format the string
 	//
-	#ifdef _UNICODE
-		retval = _vsnwprintf (temp_buffer, 512, format, arg_list);
-	#else
-		retval = _vsnprintf (temp_buffer, 512, format, arg_list);
-	#endif
+	retval = _vsnprintf (temp_buffer, 512, format, arg_list);
 	
 	//
 	//	Copy the string into our buffer
@@ -317,18 +309,29 @@ StringClass::Release_Resources (void)
 // Copy_Wide
 //
 ///////////////////////////////////////////////////////////////////
-bool StringClass::Copy_Wide (const WCHAR *source)
+bool StringClass::Copy_Wide (const wchar_t *source)
 {
 	if (source != NULL) {
 
 		int  length;
+#ifdef _WINDOWS
 		BOOL unmapped;
 			
 		length = WideCharToMultiByte (CP_ACP, 0 , source, -1, NULL, 0, NULL, &unmapped);
+#else
+		// The C library converts with the locale's encoding; it fails on unmappable characters.
+		size_t count = wcstombs (NULL, source, 0);
+		bool unmapped = (count == (size_t)-1);
+		length = unmapped ? 0 : (int)count + 1;
+#endif
 		if (length > 0) {
 
 			// Convert.
+#ifdef _WINDOWS
 			WideCharToMultiByte (CP_ACP, 0, source, -1, Get_Buffer (length), length, NULL, NULL);
+#else
+			wcstombs (Get_Buffer (length), source, length);
+#endif
 
 			// Update length.
 			Store_Length (length - 1);

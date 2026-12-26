@@ -42,6 +42,22 @@
 #define ALWAYS_H
 
 #include <assert.h>
+// uintptr_t, which VC6 lacks.
+#include "stdint_compat.h"
+
+// The spellings of Visual C++, its C runtime and the Windows functions WWLib uses, for GCC,
+// Clang and Unix. Not even included otherwise: VC6 allocates registers differently in some
+// functions already when there are more include guards.
+#ifndef _MSC_VER
+#include "compiler_compat.h"
+#endif
+#ifdef _UNIX
+#include <stddef.h>
+#include "string_compat.h"
+#include "malloc_compat.h"
+#include "system_compat.h"
+#include "time_compat.h"
+#endif
 
 // Disable warning about exception handling not being enabled. It's used as part of STL - in a part of STL we don't use.
 #pragma warning(disable : 4530)
@@ -78,11 +94,16 @@
 
 	#define _OPERATOR_NEW_DEFINED_
 
+#ifdef _MSC_VER
 	extern void * __cdecl operator new		(size_t size);
 	extern void __cdecl operator delete		(void *p);
 
 	extern void * __cdecl operator new[]	(size_t size);
 	extern void __cdecl operator delete[]	(void *p);
+#else
+	// GCC and Clang: <new> declares them, with the exception specifications of the standard.
+	#include <new>
+#endif
 
 	// additional overloads to account for VC/MFC funky versions
 	extern void* __cdecl operator new			(size_t nSize, const char *, int);

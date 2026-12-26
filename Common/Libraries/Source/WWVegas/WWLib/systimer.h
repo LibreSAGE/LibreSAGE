@@ -39,8 +39,10 @@
 #ifndef _SYSTIMER_H
 
 #include "always.h"
+#ifdef _WINDOWS
 #include <windows.h>
 #include "mmsys.h"
+#endif
 
 #define TIMEGETTIME SystemTime.Get
 #define MS_TIMER_SECOND 1000

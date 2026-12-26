@@ -44,7 +44,11 @@
 
 
 #include "wwdebug.h"
+#ifdef _WINDOWS
 #include <windows.h>
+#else
+#include "system_compat.h"
+#endif
 //#include "win.h" can use this if allowed to see wwlib
 #include <stdlib.h>
 #include <stdarg.h>

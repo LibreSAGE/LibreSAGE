@@ -43,6 +43,12 @@
 #include "rawfile.h"
 #include "win.h"
 #include "bittype.h"
+#ifdef _UNIX
+#include <dirent.h>
+#include <stdio.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#endif
 
 /*
 **
@@ -319,11 +325,20 @@ MixFileFactoryClass::Flush_Changes (void)
 	//
 	//	Get the path of the mix file
 	//
+#ifdef _WINDOWS
 	char drive[_MAX_DRIVE] = { 0 };
 	char dir[_MAX_DIR] = { 0 };
 	::_splitpath (MixFilename, drive, dir, NULL, NULL);
 	StringClass path	= drive;
 	path					+= dir;
+#else
+	// The folder is everything up to the last separator.
+	StringClass path	= MixFilename;
+	const char *name	= strrchr (MixFilename, '/');
+	const char *name2	= strrchr (MixFilename, '\\');
+	if (name2 > name) name = name2;
+	path.Erase ((name != NULL) ? (int)(name - (const char *)MixFilename) + 1 : 0, path.Get_Length ());
+#endif
 
 	//
 	//	Try to find a temp filename
@@ -371,8 +386,13 @@ MixFileFactoryClass::Flush_Changes (void)
 	//
 	//	Delete the old mix file and rename the new one
 	//
+#ifdef _WINDOWS
 	::DeleteFile (MixFilename);
 	::MoveFile (full_path, MixFilename);
+#else
+	remove (MixFilename);
+	rename (full_path, MixFilename);
+#endif
 
 	//
 	//	Reset the lists
@@ -399,7 +419,11 @@ MixFileFactoryClass::Get_Temp_Filename (const char *path, StringClass &full_path
 	//
 	for (int index = 0; index < 20; index ++) {
 		full_path.Format ("%s%.2d.dat", (const char *)temp_path, index + 1);
+#ifdef _WINDOWS
 		if (GetFileAttributes (full_path) == 0xFFFFFFFF) {
+#else
+		if (access (full_path, F_OK) != 0) {
+#endif
 			retval = true;
 			break;
 		}
@@ -656,6 +680,39 @@ void	MixFileCreator::Add_File( const char * filename, FileClass *file )
 /*
 **
 */
+#ifdef _UNIX
+void	Add_Files( const char * dir, MixFileCreator & mix )
+{
+	// The folders are given with backslashes, as on Windows.
+	StringClass path;
+	path.Format( "data/makemix/%s", dir );
+	for (char *c = path.Peek_Buffer(); *c; ++c) if (*c == '\\') *c = '/';
+	WWDEBUG_SAY(( "Adding files from %s\n", (const char *)path ));
+
+	DIR *folder = opendir( path );
+	if (folder == NULL) return;
+	for (dirent *entry = readdir( folder ); entry != NULL; entry = readdir( folder )) {
+		StringClass	file_path;
+		file_path.Format( "%s%s", (const char *)path, entry->d_name );
+		struct stat info;
+		if (stat( file_path, &info ) != 0) continue;
+		if ( S_ISDIR( info.st_mode ) ) {
+			if ( entry->d_name[0] != '.' ) {
+				StringClass	sub_dir;
+				sub_dir.Format( "%s%s\\", dir, entry->d_name );
+				Add_Files( sub_dir, mix );
+			}
+		} else {
+			StringClass name;
+			name.Format( "%s%s", dir, entry->d_name );
+			StringClass	source;
+			source.Format( "makemix\\%s", (const char *)name );
+			mix.Add_File( source, name );
+		}
+	}
+	closedir( folder );
+}
+#else
 void	Add_Files( const char * dir, MixFileCreator & mix )
 {
 	BOOL bcontinue = TRUE;
@@ -684,6 +741,7 @@ void	Add_Files( const char * dir, MixFileCreator & mix )
 		}
 	}
 }
+#endif
 
 void	Setup_Mix_File( void )
 {

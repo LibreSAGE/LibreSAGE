@@ -23,7 +23,9 @@
 #include "thread.h"
 #include "mpu.h"
 #pragma warning (disable : 4201)	// Nonstandard extension - nameless struct
+#ifdef _WINDOWS
 #include <windows.h>
+#endif
 #include "systimer.h"
 
 #ifdef _UNIX

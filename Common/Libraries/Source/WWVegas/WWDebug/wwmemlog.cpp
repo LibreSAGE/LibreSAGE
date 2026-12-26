@@ -44,7 +44,9 @@
 #include "wwdebug.h"
 #include "vector.h"
 #include "fastallocator.h"
+#ifdef _WINDOWS
 #include <windows.h>
+#endif
 
 #define USE_FAST_ALLOCATOR
 

@@ -55,7 +55,9 @@
 
 #include	"always.h"
 #include	"rawfile.h"
+#ifdef _WINDOWS
 #include	<direct.h>
+#endif
 //#include	<share.h>
 #include	<stddef.h>
 #include	<stdio.h>
@@ -67,6 +69,7 @@
 #ifdef _UNIX
 #include <sys/types.h>
 #include <sys/stat.h>
+#include <unistd.h>
 #endif
 
 
@@ -857,17 +860,10 @@ int RawFileClass::Size(void)
 	if (Is_Open()) {
 
       #ifdef _UNIX
-			fpos_t curpos,startpos,endpos;
-			fgetpos(Handle,&curpos);	
-
-			fseek(Handle,0,SEEK_SET);
-			fgetpos(Handle,&startpos);	
-
+			long curpos=ftell(Handle);
 			fseek(Handle,0,SEEK_END);
-			fgetpos(Handle,&endpos);	
-
-			size=endpos-startpos;
-			fsetpos(Handle,&curpos);
+			size=ftell(Handle);
+			fseek(Handle,curpos,SEEK_SET);
 		#else
 			size = GetFileSize(Handle, NULL);
 		#endif

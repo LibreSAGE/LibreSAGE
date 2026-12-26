@@ -54,7 +54,9 @@
 #include "wwprofile.h"
 #include "fastallocator.h"
 #include "wwdebug.h"
+#ifdef _WINDOWS
 #include <windows.h>
+#endif
 //#include "systimer.h"
 #include "systimer.h"
 #include "rawfile.h"

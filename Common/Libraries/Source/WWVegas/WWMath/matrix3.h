@@ -68,9 +68,6 @@
 #include "always.h"
 #include "vector3.h"
 #include "wwdebug.h"
-#ifdef _UNIX
-#include "osdep.h"
-#endif
 
 
 class Matrix3D;

@@ -258,7 +258,7 @@ char const * Fetch_String(int id)
 }
 
 
-void const * Fetch_Resource(LPCSTR resname, LPCSTR restype)
+void const * Fetch_Resource(const char * resname, const char * restype)
 {
 #ifdef _UNIX
 	return(NULL);

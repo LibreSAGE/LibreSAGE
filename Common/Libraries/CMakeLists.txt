@@ -13,14 +13,14 @@ target_link_libraries(rts_config INTERFACE c_libraries)
 
 # Portable: built on every platform.
 add_subdirectory(Source/Compression)
+add_subdirectory(Source/WWVegas/WWDebug)
+add_subdirectory(Source/WWVegas/WWLib)
+add_subdirectory(Source/WWVegas/WWLibStandalone)
+add_subdirectory(Source/WWVegas/WWMath)
+add_subdirectory(Source/WWVegas/WWSaveLoad)
 
 # Not ported yet: Windows only.
 if(WIN32)
-    add_subdirectory(Source/WWVegas/WWDebug)
-    add_subdirectory(Source/WWVegas/WWLib)
-    add_subdirectory(Source/WWVegas/WWLibStandalone)
-    add_subdirectory(Source/WWVegas/WWMath)
-    add_subdirectory(Source/WWVegas/WWSaveLoad)
     add_subdirectory(Source/WWVegas/Wwutil)
     add_subdirectory(Source/WWVegas/WWDownload)
     add_subdirectory(Source/EABrowserDispatch)

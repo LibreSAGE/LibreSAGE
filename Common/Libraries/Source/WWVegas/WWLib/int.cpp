@@ -40,10 +40,11 @@
 #include	"mpmath.h"
 #include	"rng.h"
 
-int bignum::Error = 0;
-bool bignum::Carry = false;
-bool bignum::Borrow = false;
-bignum bignum::Remainder;
+// Explicit specializations, which only an initializer makes definitions.
+template<> int bignum::Error = 0;
+template<> bool bignum::Carry = false;
+template<> bool bignum::Borrow = false;
+template<> bignum bignum::Remainder = bignum();
 
 
 

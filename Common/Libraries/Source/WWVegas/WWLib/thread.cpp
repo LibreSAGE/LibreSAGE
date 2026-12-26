@@ -22,8 +22,13 @@
 #include "thread.h"
 #include "except.h"
 #include "wwdebug.h"
+#ifdef _WINDOWS
 #include <process.h>
 #include <windows.h>
+#else
+#include <pthread.h>
+#include <sched.h>
+#endif
 #pragma warning ( push )
 #pragma warning ( disable : 4201 )
 #include "systimer.h"
@@ -79,8 +84,19 @@ void ThreadClass::Execute()
 {
 	WWASSERT(!handle);	// Only one thread at a time!
 	#ifdef _UNIX
-		// assert(0);
-		return;
+		// The thread runs detached; handle only tells whether it runs. It is set before the
+		// start, as the thread clears it when it ends.
+		handle=1;
+		pthread_attr_t attr;
+		pthread_attr_init(&attr);
+		pthread_attr_setdetachstate(&attr,PTHREAD_CREATE_DETACHED);
+		pthread_t thread;
+		int res=pthread_create(&thread,&attr,[](void* params) -> void* { Internal_Thread_Function(params); return NULL; },this);
+		pthread_attr_destroy(&attr);
+		if (res!=0) {
+			WWASSERT(0);	// Thread not started!
+			handle=0;
+		}
 	#else
 		handle=_beginthread(&Internal_Thread_Function,0,this);
 		SetThreadPriority((HANDLE)handle,THREAD_PRIORITY_NORMAL+thread_priority);
@@ -102,8 +118,16 @@ void ThreadClass::Set_Priority(int priority)
 void ThreadClass::Stop(unsigned ms)
 {
 	#ifdef _UNIX
-		// assert(0);
-		return;
+		// The thread is not killed (pthread_cancel is unsafe): wait for its function to return.
+		running=false;
+		unsigned time=TIMEGETTIME();
+		while (handle) {
+			if ((TIMEGETTIME()-time)>ms) {
+				WWASSERT(0);	// Thread still not stopped!
+				handle=0;
+			}
+			sched_yield();
+		}
 	#else
 		running=false;
 		unsigned time=TIMEGETTIME();
@@ -131,7 +155,7 @@ HANDLE test_event = ::CreateEvent (NULL, FALSE, FALSE, "");
 void ThreadClass::Switch_Thread()
 {
 	#ifdef _UNIX
-		return;
+		Sleep_Ms(1);
 	#else
 		//	::SwitchToThread ();
 		::WaitForSingleObject (test_event, 1);
@@ -142,11 +166,7 @@ void ThreadClass::Switch_Thread()
 // Return calling thread's unique thread id
 unsigned ThreadClass::_Get_Current_Thread_ID()
 {
-	#ifdef _UNIX
-		return 0;
-	#else
-		return GetCurrentThreadId();
-	#endif
+	return GetCurrentThreadId();
 }
 
 bool ThreadClass::Is_Running()

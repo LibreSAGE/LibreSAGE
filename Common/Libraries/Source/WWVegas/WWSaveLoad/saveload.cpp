@@ -47,7 +47,9 @@
 #include "wwprofile.h"
 
 #pragma warning(disable:4201) // warning C4201: nonstandard extension used : nameless struct/union
+#ifdef _WINDOWS
 #include <windows.h>
+#endif
 #include "systimer.h"
 
 

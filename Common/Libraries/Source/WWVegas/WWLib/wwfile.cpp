@@ -39,6 +39,9 @@
 #include <stdarg.h>
 #include <memory.h>
 #include "wwfile.h"
+#ifdef _UNIX
+#include "string_compat.h"
+#endif
 
 #pragma warning(disable : 4514)
 

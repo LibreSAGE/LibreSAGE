@@ -1,9 +1,12 @@
 # Westwood base library of both games (Zero Hour's revision), from wwlib.dsp.
 add_library(c_wwlib STATIC)
 
+# The $<$<PLATFORM_ID:Windows>:...> files use Windows APIs only: DirectDraw surfaces, the
+# keyboard and message loop, resources of a module, the monochrome debug display, the registry, COM, the structured
+# exception handler and the like.
 target_sources(c_wwlib PRIVATE
     _convert.cpp
-    _mono.cpp
+    $<$<PLATFORM_ID:Windows>:_mono.cpp>
     argv.cpp
     b64pipe.cpp
     b64straw.cpp
@@ -13,14 +16,14 @@ target_sources(c_wwlib PRIVATE
     buff.cpp
     bufffile.cpp
     chunkio.cpp
-    convert.cpp
-    cpudetect.cpp
+    $<$<PLATFORM_ID:Windows>:convert.cpp>
+    $<$<PLATFORM_ID:Windows>:cpudetect.cpp>
     crc.cpp
     cstraw.cpp
     data.cpp
-    ddraw.cpp
-    dsurface.cpp
-    except.cpp
+    $<$<PLATFORM_ID:Windows>:ddraw.cpp>
+    $<$<PLATFORM_ID:Windows>:dsurface.cpp>
+    $<$<PLATFORM_ID:Windows>:except.cpp>
     fastallocator.cpp
     ffactory.cpp
     gcd_lcm.cpp
@@ -29,15 +32,15 @@ target_sources(c_wwlib PRIVATE
     ini.cpp
     int.cpp
     jshell.cpp
-    keyboard.cpp
-    launchweb.cpp
+    $<$<PLATFORM_ID:Windows>:keyboard.cpp>
+    $<$<PLATFORM_ID:Windows>:launchweb.cpp>
     lcw.cpp
     load.cpp
     mixfile.cpp
-    mono.cpp
+    $<$<PLATFORM_ID:Windows>:mono.cpp>
     mpmath.cpp
-    mpu.cpp
-    msgloop.cpp
+    $<$<PLATFORM_ID:Windows>:mpu.cpp>
+    $<$<PLATFORM_ID:Windows>:msgloop.cpp>
     multilist.cpp
     mutex.cpp
     nstrdup.cpp
@@ -49,11 +52,11 @@ target_sources(c_wwlib PRIVATE
     random.cpp
     rawfile.cpp
     rc4.cpp
-    rcfile.cpp
+    $<$<PLATFORM_ID:Windows>:rcfile.cpp>
     readline.cpp
     realcrc.cpp
     refcount.cpp
-    registry.cpp
+    $<$<PLATFORM_ID:Windows>:registry.cpp>
     rgb.cpp
     rle.cpp
     rndstrng.cpp
@@ -68,14 +71,14 @@ target_sources(c_wwlib PRIVATE
     tagblock.cpp
     targa.cpp
     textfile.cpp
-    tgatodxt.cpp
+    $<$<PLATFORM_ID:Windows>:tgatodxt.cpp>
     thread.cpp
     trim.cpp
     vector.cpp
-    verchk.cpp
+    $<$<PLATFORM_ID:Windows>:verchk.cpp>
     widestring.cpp
-    win.cpp
-    wwcomutil.cpp
+    $<$<PLATFORM_ID:Windows>:win.cpp>
+    $<$<PLATFORM_ID:Windows>:wwcomutil.cpp>
     wwfile.cpp
     wwfont.cpp
     wwstring.cpp
@@ -216,6 +219,12 @@ target_link_libraries(c_wwlib
     PRIVATE
         rts_config
 )
+
+# ThreadClass, MutexClass and CriticalSectionClass use pthreads on Unix.
+if(UNIX)
+    find_package(Threads REQUIRED)
+    target_link_libraries(c_wwlib PUBLIC Threads::Threads)
+endif()
 
 # The library names of the original project.
 set_target_properties(c_wwlib PROPERTIES
