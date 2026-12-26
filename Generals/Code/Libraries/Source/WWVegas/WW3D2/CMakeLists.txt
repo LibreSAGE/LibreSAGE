@@ -228,7 +228,7 @@ target_include_directories(g_ww3d2 PUBLIC
 )
 
 target_include_directories(g_ww3d2 PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/../WWAudio
+    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWAudio
 )
 
 target_compile_definitions(g_ww3d2 PRIVATE
