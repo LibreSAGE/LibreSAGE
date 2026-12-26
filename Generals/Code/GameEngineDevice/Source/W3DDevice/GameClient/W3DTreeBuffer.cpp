@@ -358,7 +358,7 @@ void W3DTreeBuffer::loadTreesInVertexAndIndexBuffers(RefRenderObjListIterator *p
 			break;
 		}
 		Int numIndex = m_typeMesh[type]->Get_Model()->Get_Polygon_Count();
-		const Vector3i *pPoly = m_typeMesh[type]->Get_Model()->Get_Polygon_Array();
+		const TriIndex *pPoly = m_typeMesh[type]->Get_Model()->Get_Polygon_Array();
 		if (m_curNumTreeIndices+3*numIndex+6 >= MAX_TREE_INDEX) {
 			break;
 		}
@@ -529,8 +529,8 @@ W3DTreeBuffer::W3DTreeBuffer(void)
 		return;  // WorldBuilderTool doesn't initialize the asset manager.  jba.
 
 	m_treeTexture = NEW_REF(TextureClass, ("trees.tga"));
-	m_treeTexture->Set_U_Addr_Mode(TextureClass::TEXTURE_ADDRESS_CLAMP);
-	m_treeTexture->Set_V_Addr_Mode(TextureClass::TEXTURE_ADDRESS_CLAMP);
+	m_treeTexture->Get_Filter().Set_U_Addr_Mode(TextureFilterClass::TEXTURE_ADDRESS_CLAMP);
+	m_treeTexture->Get_Filter().Set_V_Addr_Mode(TextureFilterClass::TEXTURE_ADDRESS_CLAMP);
 	for (i=0; i<MAX_TYPES; i++) {
 		switch(i) {
 		case 0:

@@ -191,7 +191,7 @@ target_compile_definitions(g_gameenginedevice PRIVATE
 target_link_libraries(g_gameenginedevice
     PUBLIC
         g_gameengine
-        g_ww3d2
+        c_ww3d2
         c_wwlib
         c_wwdebug
         c_wwmath

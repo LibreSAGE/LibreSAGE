@@ -211,7 +211,7 @@ target_include_directories(g_worldbuilder PRIVATE
     ../../GameEngineDevice/Include
     ../../Libraries/Source/WWVegas
     ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas
-    ../../Libraries/Source/WWVegas/WW3D2
+    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WW3D2
     ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWDebug
     ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWLib
     ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWMath
@@ -226,4 +226,4 @@ target_compile_definitions(g_worldbuilder PRIVATE _d3d9TYPES_H_)
 rts_target_mfc(g_worldbuilder SHARED)
 rts_target_link_by_name(g_worldbuilder nbench::benchmark)
 target_link_libraries(g_worldbuilder PRIVATE rts_config
-    nbench::benchmark dinput8 ddraw d3dx8 miles-sdk-stub::mss32 min-dx8-sdk::dx8 winmm vfw32 dsound wsock32 imm32 wininet c_compression_lib g_gameengine g_gameenginedevice g_ww3d2 c_wwdebug c_wwdownload c_wwlib c_wwmath c_wwsaveload c_wwutil gamespy-sdk::gamespy)
+    nbench::benchmark dinput8 ddraw d3dx8 miles-sdk-stub::mss32 min-dx8-sdk::dx8 winmm vfw32 dsound wsock32 imm32 wininet c_compression_lib g_gameengine g_gameenginedevice c_ww3d2 c_wwdebug c_wwdownload c_wwlib c_wwmath c_wwsaveload c_wwutil gamespy-sdk::gamespy)

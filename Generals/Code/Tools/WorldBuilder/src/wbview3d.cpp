@@ -1559,7 +1559,7 @@ MapObject *WbView3d::picked3dObjectInView(CPoint viewPt)
 		this->GetClientRect(&client);
 		float logX = (Real)viewPt.x / (Real)client.Width();
 		float logY = (Real)viewPt.y / (Real)client.Height();
-		//m_intersector->Result.CollisionType = COLLISION_TYPE_0|COLLISION_TYPE_1;
+		//m_intersector->Result.CollisionType = COLL_TYPE_0|COLL_TYPE_1;
 		// do the intersection using W3D intersector class
 		Bool hit = m_intersector->Intersect_Screen_Point_Layer( logX, logY, *m_layer );
 		if( hit )
@@ -2209,8 +2209,7 @@ void WbView3d::initWW3D()
 		}
 
 		WW3D::Enable_Static_Sort_Lists(true);
-		WW3D::Set_Texture_Compression_Mode(WW3D::TEXTURE_COMPRESSION_ENABLE);
-		WW3D::Set_Texture_Thumbnail_Mode(WW3D::TEXTURE_THUMBNAIL_MODE_OFF);
+		WW3D::Set_Thumbnail_Enabled(false);
 		WW3D::Set_Screen_UV_Bias( TRUE );  ///< this makes text look good :)
 
 		W3DShaderManager::init();
