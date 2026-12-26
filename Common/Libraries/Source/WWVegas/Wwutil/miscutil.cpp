@@ -1,5 +1,6 @@
 /*
 **	Command & Conquer Generals(tm)
+**	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
 **
 **	This program is free software: you can redistribute it and/or modify
@@ -175,7 +176,7 @@ void cMiscUtil::Get_File_Id_String(LPCSTR filename, StringClass & str)
 	{
 		WWDEBUG_SAY(("Error: cMiscUtil::Get_File_Id_String for %s: filesize = %d\n", 
 			filename, filesize));
-		W3D_DIE;
+		//W3D_DIE;
 	}
    file.Close();
 

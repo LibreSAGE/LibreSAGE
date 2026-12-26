@@ -231,4 +231,4 @@ target_compile_definitions(z_worldbuilder PRIVATE _d3d9TYPES_H_)
 rts_target_mfc(z_worldbuilder SHARED)
 rts_target_link_by_name(z_worldbuilder nbench::benchmark)
 target_link_libraries(z_worldbuilder PRIVATE rts_config
-    nbench::benchmark ddraw dinput8 d3dx8 miles-sdk-stub::mss32 min-dx8-sdk::dx8 winmm vfw32 dsound wsock32 imm32 wininet z_ww3d2 c_wwdebug c_wwlib c_wwmath c_wwsaveload z_wwutil z_gameenginedevice z_gameengine gamespy-sdk::gamespy c_wwdownload c_eabrowserdispatch z_wwshade z_profile)
+    nbench::benchmark ddraw dinput8 d3dx8 miles-sdk-stub::mss32 min-dx8-sdk::dx8 winmm vfw32 dsound wsock32 imm32 wininet z_ww3d2 c_wwdebug c_wwlib c_wwmath c_wwsaveload c_wwutil z_gameenginedevice z_gameengine gamespy-sdk::gamespy c_wwdownload c_eabrowserdispatch z_wwshade z_profile)

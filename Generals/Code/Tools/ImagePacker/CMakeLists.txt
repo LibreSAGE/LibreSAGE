@@ -40,7 +40,7 @@ target_include_directories(g_imagepacker PRIVATE
 )
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(g_imagepacker PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
-rts_target_link_by_name(g_imagepacker g_ww3d2 c_wwdebug c_wwlib g_wwutil c_wwmath g_gameengine g_gameenginedevice nbench::benchmark)
+rts_target_link_by_name(g_imagepacker g_ww3d2 c_wwdebug c_wwlib c_wwutil c_wwmath g_gameengine g_gameenginedevice nbench::benchmark)
 target_link_libraries(g_imagepacker PRIVATE rts_config
-    g_ww3d2 c_wwdebug c_wwlib g_wwutil c_wwmath g_gameengine g_gameenginedevice nbench::benchmark wsock32 wininet dxguid dinput8 d3dx8 min-dx8-sdk::dx8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 vfw32 winmm dsound comctl32 imm32 c_compression_lib gamespy-sdk::gamespy c_wwdownload c_wwsaveload)
+    g_ww3d2 c_wwdebug c_wwlib c_wwutil c_wwmath g_gameengine g_gameenginedevice nbench::benchmark wsock32 wininet dxguid dinput8 d3dx8 min-dx8-sdk::dx8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 vfw32 winmm dsound comctl32 imm32 c_compression_lib gamespy-sdk::gamespy c_wwdownload c_wwsaveload)
 target_link_options(g_imagepacker PRIVATE /NODEFAULTLIB:libc.lib)
