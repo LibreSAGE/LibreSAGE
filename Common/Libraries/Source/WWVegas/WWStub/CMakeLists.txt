@@ -8,3 +8,5 @@ target_sources(c_wwstub PRIVATE
 )
 
 target_link_libraries(c_wwstub PRIVATE rts_config c_wwlib)
+# DebugCrash shows a message box.
+target_link_libraries(c_wwstub INTERFACE $<$<PLATFORM_ID:Windows>:user32>)

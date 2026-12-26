@@ -183,11 +183,15 @@ TEST(ThreadClass, RunsAndLocks)
 	CriticalSectionClass lock;
 	int counter = 0;
 	{
-		CountingThread first(lock, counter);
-		CountingThread second(lock, counter);
-		first.Execute();
-		second.Execute();
-		// The destructors wait for the threads.
+		// One ThreadClass only: the threads register in an unlocked list (except.cpp), so
+		// two at once may corrupt it. The main thread competes for the lock instead.
+		CountingThread thread(lock, counter);
+		thread.Execute();
+		for (int i = 0; i < 1000; ++i) {
+			CriticalSectionClass::LockClass guard(lock);
+			++counter;
+		}
+		// The destructor waits for the thread.
 	}
 	EXPECT_EQ(counter, 2000);
 
