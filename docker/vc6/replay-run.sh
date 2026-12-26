@@ -8,6 +8,8 @@
 #   REPLAYDIR    directory with *.rep files (and optionally ../Maps)
 #   TIMEOUT      seconds per replay (default 1800)
 #   RESOLUTION   game window size (default 800x600)
+#   GENERALSDATA Generals install for Zero Hour (default: $GAMEDATA/ZH_Generals)
+#   RETRIES      how often a failing replay is played again (default 0)
 # Arguments: replay file names inside REPLAYDIR (default: all *.rep).
 set -uo pipefail
 
@@ -16,13 +18,14 @@ GAMEDATA=${GAMEDATA:?}
 REPLAYDIR=${REPLAYDIR:?}
 TIMEOUT=${TIMEOUT:-1800}
 RESOLUTION=${RESOLUTION:-800x600}
+RETRIES=${RETRIES:-0}
 SRC=/build/cnc
 OUT="$SRC/build/replays/$GAME"
 mkdir -p "$OUT"
 
 if [ "$GAME" = GeneralsMD ]; then
   USERDIR_NAME="Command and Conquer Generals Zero Hour Data"
-  BASEDATA="$GAMEDATA/ZH_Generals"   # Zero Hour also loads the base game's .big files
+  BASEDATA="${GENERALSDATA:-$GAMEDATA/ZH_Generals}"   # Zero Hour also loads the base game's .big files
 else
   USERDIR_NAME="Command and Conquer Generals Data"
   BASEDATA="$GAMEDATA"
@@ -80,17 +83,17 @@ fi
 XRES=${RESOLUTION%x*}; YRES=${RESOLUTION#*x}
 pass=0; fail=0   # a failing replay does not stop the run: every replay gets a verdict
 SUMMARY="$OUT/summary.txt"; : > "$SUMMARY"
-for rep in "${REPLAYS[@]}"; do
-  log="$OUT/${rep%.rep}.log"
+play() {   # play() <replay> <log>: sets status and line
+  local start rc
   start=$(date +%s)
   (cd "$RUNDIR" && timeout --kill-after=30 "$TIMEOUT" \
      xvfb-run -a -s "-screen 0 ${XRES}x${YRES}x24" \
-     wine RTS.exe -win -xres "$XRES" -yres "$YRES" -replayCheck "$rep") > "$log" 2>&1
+     wine RTS.exe -win -xres "$XRES" -yres "$YRES" -replayCheck "$1") > "$2" 2>&1
   rc=$?
   wineserver -k 2>/dev/null; wineserver -w
   secs=$(( $(date +%s) - start ))
   # The game prints its verdict ("REPLAYCHECK: ...") and exits with 0 (OK), 1 (MISMATCH) or 2 (ERROR).
-  line=$(grep -a -m1 'REPLAYCHECK:' "$log" | tr -d '\r' | sed 's/^.*REPLAYCHECK: //')
+  line=$(grep -a -m1 'REPLAYCHECK:' "$2" | tr -d '\r' | sed 's/^.*REPLAYCHECK: //')
   case "$rc:$line" in
     0:OK*)          status=PASS ;;
     1:MISMATCH*)    status=MISMATCH ;;
@@ -98,6 +101,17 @@ for rep in "${REPLAYS[@]}"; do
     124:*|137:*)    status=TIMEOUT ;;
     *)              status="CRASH(rc=$rc)" ;;
   esac
+}
+for rep in "${REPLAYS[@]}"; do
+  log="$OUT/${rep%.rep}.log"
+  play "$rep" "$log"
+  try=0
+  while [ "$status" != PASS ] && [ "$try" -lt "$RETRIES" ]; do
+    try=$((try + 1))
+    printf '%-9s %5ss  %s  %s (playing it again)\n' "$status" "$secs" "$rep" "$line" | tee -a "$SUMMARY"
+    mv "$log" "${log%.log}.try$try.log"
+    play "$rep" "$log"
+  done
   [ "$status" = PASS ] && pass=$((pass + 1)) || fail=$((fail + 1))
   printf '%-9s %5ss  %s  %s\n' "$status" "$secs" "$rep" "$line" | tee -a "$SUMMARY"
 done

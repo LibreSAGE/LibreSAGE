@@ -66,6 +66,8 @@ docker/vc6/replay-check.sh Generals   "<Generals install>"  <replays>/Generals/1
 
 The retail installation and the replay folder are mounted read-only. Custom maps are taken from `<replay folder>/../Maps` if that folder exists. Each replay gets a verdict: `PASS`, `MISMATCH`, `ERROR`, `TIMEOUT` (`TIMEOUT` seconds per replay, 1800 by default) or `CRASH`. A failing replay does not stop the run. Logs and `summary.txt` are written to `build/replays/<Game>/`.
 
+Zero Hour also loads the `.big` files of Generals, by default from `ZH_Generals` in the Zero Hour installation (the Steam layout); `GENERALSDATA` names a separate Generals 1.08 installation instead. `RETRIES` plays a failing replay again up to that many times (0 by default); the summary keeps every verdict.
+
 Wine's debugger is disabled, so a crash is reported at once. The game is started with `-replayCheck <replay>`. This plays the replay with no frame limit and without drawing after the first frame. The game prints one `REPLAYCHECK:` line and exits with 0 (the replay or the match ended), 1 (CRC mismatch) or 2 (the replay cannot be played).
 
 The [GeneralsReplays](https://github.com/TheSuperHackers/GeneralsReplays) sets (Generals 1.08, Zero Hour 1.04) pass with the Steam versions of both games. A build with 1% more weapon damage is reported as a mismatch within the first fight.
