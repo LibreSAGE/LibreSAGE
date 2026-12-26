@@ -27,6 +27,18 @@
 #define __forceinline inline __attribute__((always_inline))
 #endif
 
+// Calling conventions: on x86, GCC and Clang know the attributes; elsewhere there is only
+// one convention.
+#if defined(__i386__)
+#define __cdecl __attribute__((cdecl))
+#define __stdcall __attribute__((stdcall))
+#else
+#define __cdecl
+#define __stdcall
+#endif
+#define _cdecl __cdecl
+#define _stdcall __stdcall
+
 #endif
 
 #endif // COMPILER_COMPAT_H

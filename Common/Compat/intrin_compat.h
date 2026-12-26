@@ -191,6 +191,21 @@ inline void cpuid_compat(unsigned regs[4], unsigned)
 
 #endif
 
+// The rotations of Visual C++ (<stdlib.h>), as functions that code may overload; on x86,
+// <x86intrin.h> has them as macros.
+#undef _rotl
+#undef _rotr
+inline unsigned int _rotl(unsigned int value, int shift)
+{
+	shift &= 31;
+	return shift ? (value << shift) | (value >> (32 - shift)) : value;
+}
+inline unsigned int _rotr(unsigned int value, int shift)
+{
+	shift &= 31;
+	return shift ? (value >> shift) | (value << (32 - shift)) : value;
+}
+
 #else
 
 #error intrin_compat.h: unknown compiler
