@@ -57,6 +57,17 @@ jobs:
       - name: Build
         run: cmake --build --preset ${{ matrix.preset }}
 
+      # A tar keeps the executable bits, which the artifact's zip would lose.
+      - name: Pack the binaries
+        run: tar -C build/${{ matrix.preset }} -czf ${{ matrix.preset }}.tar.gz Generals/Code/Run GeneralsMD/Code/Run
+
+      - name: Upload the binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.preset }}
+          path: ${{ matrix.preset }}.tar.gz
+          if-no-files-found: error
+
       - name: Test
         run: ctest --preset ${{ matrix.preset }}
 
@@ -97,6 +108,16 @@ jobs:
 
       - name: Build
         run: cmake --build --preset ${{ matrix.preset }}
+
+      # The games, tools and their PDBs; GitHub serves the artifact as a zip.
+      - name: Upload the binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.preset }}
+          path: |
+            build/${{ matrix.preset }}/Generals/Code/Run/
+            build/${{ matrix.preset }}/GeneralsMD/Code/Run/
+          if-no-files-found: error
 
       - name: Test
         run: ctest --preset ${{ matrix.preset }}
@@ -141,3 +162,13 @@ jobs:
       # GoogleTest needs C++17, so VC6 builds the games and tools only.
       - name: Build
         run: NO_IMAGE_BUILD=1 docker/vc6/build.sh ${{ matrix.preset }}
+
+      # The games, tools and their PDBs; GitHub serves the artifact as a zip.
+      - name: Upload the binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.preset }}
+          path: |
+            build/${{ matrix.preset }}/Generals/Code/Run/
+            build/${{ matrix.preset }}/GeneralsMD/Code/Run/
+          if-no-files-found: error
