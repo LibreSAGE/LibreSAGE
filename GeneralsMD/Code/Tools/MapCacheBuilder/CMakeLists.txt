@@ -13,16 +13,6 @@ target_compile_definitions(z_mapcachebuilder PRIVATE _MBCS)
 target_include_directories(z_mapcachebuilder PRIVATE
     Include
     Resource
-    ../../Libraries/Include
-    ../../GameEngine/Include
-    ../../GameEngineDevice/Include
-    ../../Libraries/Source/WWVegas
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWLib
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWMath
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWDebug
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWSaveLoad
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WW3D2
 )
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(z_mapcachebuilder PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)

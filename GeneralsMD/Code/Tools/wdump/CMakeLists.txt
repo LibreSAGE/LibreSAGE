@@ -32,7 +32,8 @@ target_sources(z_wdump PRIVATE
 )
 target_compile_definitions(z_wdump PRIVATE G_CODE_BASE)
 # w3d_file.h: the W3D format as Zero Hour's WW3D2 knows it.
-target_include_directories(z_wdump PRIVATE ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WW3D2)
+# The W3D file format headers of WW3D2, without linking it.
+target_include_directories(z_wdump PRIVATE $<TARGET_PROPERTY:c_ww3d2,INTERFACE_INCLUDE_DIRECTORIES>)
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(z_wdump PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
 rts_target_mfc(z_wdump SHARED)

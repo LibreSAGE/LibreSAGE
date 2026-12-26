@@ -206,17 +206,6 @@ target_compile_definitions(g_worldbuilder PRIVATE EDITOR _MBCS REGEX_MALLOC STDC
 target_include_directories(g_worldbuilder PRIVATE
     include
     res
-    ../../Libraries/Include
-    ../../GameEngine/Include
-    ../../GameEngineDevice/Include
-    ../../Libraries/Source/WWVegas
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WW3D2
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWDebug
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWLib
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWMath
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWSaveLoad
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/Compression
 )
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(g_worldbuilder PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)

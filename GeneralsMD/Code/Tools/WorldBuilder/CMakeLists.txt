@@ -211,18 +211,9 @@ target_compile_definitions(z_worldbuilder PRIVATE EDITOR _MBCS REGEX_MALLOC STDC
 target_include_directories(z_worldbuilder PRIVATE
     include
     res
-    ../../Libraries/Include
-    ../../GameEngine/Include
-    ../../GameEngineDevice/Include
-    ../../Libraries/Source/WWVegas
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WW3D2
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWDebug
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWLib
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWMath
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWSaveLoad
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/Compression
 )
+# Compression.h; the library comes with z_gameengine.
+target_include_directories(z_worldbuilder PRIVATE $<TARGET_PROPERTY:c_compression,INTERFACE_INCLUDE_DIRECTORIES>)
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(z_worldbuilder PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
 # The MFC of current Visual C++ includes d3d9types.h (afxrendertarget.h), which

@@ -54,12 +54,9 @@ target_sources(z_autorun PRIVATE
     WSYS_StdFileSystem.h
     AUTORUN.RC
 )
-target_include_directories(z_autorun PRIVATE
-    ../../Libraries/Include
-)
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(z_autorun PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
 # The project used the single-threaded C runtime (/ML).
 set_target_properties(z_autorun PROPERTIES RTS_VC6_BLENDED ON)
-target_link_libraries(z_autorun PRIVATE rts_config
+target_link_libraries(z_autorun PRIVATE rts_config z_libraries
     dxguid dinput8 d3dx8 min-dx8-sdk::dx8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 winmm wsock32 imm32 wininet vfw32 rts_tool_resources)

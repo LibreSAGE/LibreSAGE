@@ -36,16 +36,11 @@ target_sources(z_particleeditor PRIVATE
 target_compile_definitions(z_particleeditor PRIVATE _WINDLL _MBCS _USRDLL)
 target_include_directories(z_particleeditor PRIVATE
     res
-    ../../Libraries/Include
-    ../../GameEngine/Include
-    ../../GameEngineDevice/Include
-    ../../Libraries/Source/WWVegas
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WW3D2
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWDebug
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWLib
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWMath
-    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWSaveLoad
+)
+# The DLL uses the headers of the game libraries without linking them.
+target_include_directories(z_particleeditor PRIVATE
+    $<TARGET_PROPERTY:z_gameenginedevice,INTERFACE_INCLUDE_DIRECTORIES>
+    $<TARGET_PROPERTY:c_ww3d2,INTERFACE_INCLUDE_DIRECTORIES>
 )
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(z_particleeditor PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
