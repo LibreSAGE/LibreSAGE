@@ -22,6 +22,7 @@ add_subdirectory(Source/WWVegas/WWSaveLoad)
 # Not ported yet: Windows only.
 if(WIN32)
     add_subdirectory(Source/WWVegas/WWUtil)
+    add_subdirectory(Source/WWVegas/WW3D2)
     add_subdirectory(Source/WWVegas/WWDownload)
     add_subdirectory(Source/EABrowserDispatch)
 endif()

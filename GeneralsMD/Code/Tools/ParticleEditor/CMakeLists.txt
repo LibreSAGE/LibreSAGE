@@ -41,7 +41,7 @@ target_include_directories(z_particleeditor PRIVATE
     ../../GameEngineDevice/Include
     ../../Libraries/Source/WWVegas
     ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas
-    ../../Libraries/Source/WWVegas/WW3D2
+    ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WW3D2
     ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWDebug
     ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWLib
     ${PROJECT_SOURCE_DIR}/Common/Libraries/Source/WWVegas/WWMath

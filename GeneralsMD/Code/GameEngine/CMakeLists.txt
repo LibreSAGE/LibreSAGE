@@ -1132,10 +1132,10 @@ target_sources(z_gameengine PRIVATE
 target_include_directories(z_gameengine PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/Include
     ${CMAKE_CURRENT_SOURCE_DIR}/Include/Precompiled
-    # WW3D2/... of this game; WWLib/..., WWMath/... come from the libraries in Common.
+    # wwshade/... of this game; WW3D2/..., WWLib/..., WWMath/... come from Common (below).
     ${CMAKE_CURRENT_SOURCE_DIR}/../Libraries/Source/WWVegas
 )
-# WWDownload/... (Common/Libraries/Source/WWVegas), also from public headers
+# WW3D2/..., WWDownload/... (Common/Libraries/Source/WWVegas), also from public headers
 # (GameNetwork/DownloadManager.h). The programs link the library themselves.
 target_include_directories(z_gameengine PUBLIC $<TARGET_PROPERTY:c_wwdownload,INTERFACE_INCLUDE_DIRECTORIES>)
 
