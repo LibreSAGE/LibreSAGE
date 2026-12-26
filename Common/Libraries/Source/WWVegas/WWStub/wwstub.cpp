@@ -17,7 +17,7 @@
 **	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-// wwlibstandalone.cpp: what the game engine provides to WWLib, for programs that link the
+// wwstub.cpp: what the game engine provides to WWLib, for programs that link the
 // WW libraries without the engine (wdump, W3DView):
 // - the global operator new and delete and the W3D memory pools that WWLib's always.h
 //   declares (the game's GameMemory.cpp), on the C runtime's heap;

@@ -15,6 +15,6 @@ rts_add_test(c_compression_tests
 # must give the same results on every platform and with every word size.
 rts_add_test(c_wwlib_tests
     SOURCES wwlib_test.cpp
-    LIBRARIES c_wwlib c_wwmath c_wwdebug c_wwlibstandalone
+    LIBRARIES c_wwlib c_wwmath c_wwdebug c_wwstub
         $<$<PLATFORM_ID:Windows>:winmm advapi32>
 )

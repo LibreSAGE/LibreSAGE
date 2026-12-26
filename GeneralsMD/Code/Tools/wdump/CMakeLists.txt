@@ -36,4 +36,4 @@ target_include_directories(z_wdump PRIVATE ../../Libraries/Source/WWVegas/WW3D2)
 # The resource compiler ran in the project folder, where the scripts find their files.
 target_include_directories(z_wdump PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CURRENT_SOURCE_DIR}>)
 rts_target_mfc(z_wdump SHARED)
-target_link_libraries(z_wdump PRIVATE rts_config c_wwlibstandalone c_wwlib c_wwmath winmm)
+target_link_libraries(z_wdump PRIVATE rts_config c_wwstub c_wwlib c_wwmath winmm)

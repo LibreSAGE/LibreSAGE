@@ -15,7 +15,7 @@ target_link_libraries(rts_config INTERFACE c_libraries)
 add_subdirectory(Source/Compression)
 add_subdirectory(Source/WWVegas/WWDebug)
 add_subdirectory(Source/WWVegas/WWLib)
-add_subdirectory(Source/WWVegas/WWLibStandalone)
+add_subdirectory(Source/WWVegas/WWStub)
 add_subdirectory(Source/WWVegas/WWMath)
 add_subdirectory(Source/WWVegas/WWSaveLoad)
 

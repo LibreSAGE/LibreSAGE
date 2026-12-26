@@ -175,7 +175,7 @@ target_include_directories(z_w3dview PRIVATE $<$<COMPILE_LANGUAGE:RC>:${CMAKE_CU
 rts_target_mfc(z_w3dview SHARED)
 target_link_libraries(z_w3dview PRIVATE
     rts_config
-    c_wwlibstandalone
+    c_wwstub
     z_ww3d2
     c_wwlib
     c_wwmath
