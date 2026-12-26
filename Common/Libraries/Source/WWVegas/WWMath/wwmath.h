@@ -277,8 +277,8 @@ WWINLINE double WWMath::Lerp(double a, double b, float lerp )
 
 WWINLINE bool WWMath::Is_Valid_Float(float x)
 {
-	unsigned long * plong = (unsigned long *)(&x);
-	unsigned long exponent = ((*plong) & 0x7F800000) >> (32-9);
+	uint32_t * plong = (uint32_t *)(&x);
+	uint32_t exponent = ((*plong) & 0x7F800000) >> (32-9);
 
 	// if exponent is 0xFF, this is a NAN 
 	if (exponent == 0xFF) {
@@ -289,8 +289,8 @@ WWINLINE bool WWMath::Is_Valid_Float(float x)
 
 WWINLINE bool WWMath::Is_Valid_Double(double x)
 {
-	unsigned long * plong = (unsigned long *)(&x) + 1;
-	unsigned long exponent = ((*plong) & 0x7FF00000) >> (32-12);
+	uint32_t * plong = (uint32_t *)(&x) + 1;
+	uint32_t exponent = ((*plong) & 0x7FF00000) >> (32-12);
 
 	// if exponent is 0x7FF, this is a NAN 
 	if (exponent == 0x7FF) {

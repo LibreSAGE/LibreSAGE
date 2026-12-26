@@ -82,7 +82,7 @@ void SecureRandomClass::Add_Seeds(unsigned char *values, int length)
 //
 // Get a 32bit random value
 //
-unsigned long SecureRandomClass::Randval(void)
+uint32 SecureRandomClass::Randval(void)
 {
 	if (RandomCacheEntries == 0)
 	{
@@ -105,11 +105,11 @@ unsigned long SecureRandomClass::Randval(void)
 		Counter++;				// increment counter
 	}
 
-	unsigned long retval=RandomCache[--RandomCacheEntries];
+	uint32 retval=RandomCache[--RandomCacheEntries];
 
 	// SHA doesn't have the best distribution properties in the world
 	//   We'll XOR the result with the output of another random number
-	unsigned long helperval=RandomHelper();
+	uint32 helperval=RandomHelper();
 	retval^=helperval;
 
 	return(retval);

@@ -63,7 +63,7 @@ void CRCEngine::operator() (char datum)
 {
 	StagingBuffer.Buffer[Index++] = datum;
 
-	if (Index == sizeof(long))  {
+	if (Index == sizeof(sint32))  {
 		CRC = Value();
 		StagingBuffer.Composite = 0;
 		Index = 0;
@@ -89,7 +89,7 @@ void CRCEngine::operator() (char datum)
  * HISTORY:                                                                                    *
  *   03/02/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-long CRCEngine::operator() (void const * buffer, int length)
+sint32 CRCEngine::operator() (void const * buffer, int length)
 {
 	if (buffer != NULL && length > 0)  {
 		char const * dataptr = (char const *)buffer;
@@ -111,11 +111,11 @@ long CRCEngine::operator() (void const * buffer, int length)
 		**	Perform the fast 'bulk' processing by reading long word sized
 		**	data blocks.
 		*/
-		long const * longptr = (long const *)dataptr;
-		int longcount = bytes_left / sizeof(long);		// Whole 'long' elements remaining.
+		sint32 const * longptr = (sint32 const *)dataptr;
+		int longcount = bytes_left / sizeof(sint32);		// Whole 'sint32' elements remaining.
 		while (longcount--) {
 			CRC = _lrotl(CRC, 1) + *longptr++;
-			bytes_left -= sizeof(long);
+			bytes_left -= sizeof(sint32);
 		}
 
 		/*
@@ -136,7 +136,7 @@ long CRCEngine::operator() (void const * buffer, int length)
 	return(Value());
 }
 //    CRC for poly 0x04C11DB7   
-unsigned long  CRC::_Table[ 256 ] =
+uint32  CRC::_Table[ 256 ] =
 {
 	0x00000000L, 0x77073096L, 0xEE0E612CL, 0x990951BAL, 
 	0x076DC419L, 0x706AF48FL, 0xE963A535L, 0x9E6495A3L,
@@ -204,7 +204,7 @@ unsigned long  CRC::_Table[ 256 ] =
 	0xB40BBE37L, 0xC30C8EA1L, 0x5A05DF1BL, 0x2D02EF8DL
 };
 
-unsigned long	CRC::Memory( unsigned char *data, unsigned long length, unsigned long crc )
+uint32	CRC::Memory( unsigned char *data, uint32 length, uint32 crc )
 {
  	crc ^= 0xFFFFFFFF;									// invert previous CRC
 	while ( length-- ) {
@@ -213,7 +213,7 @@ unsigned long	CRC::Memory( unsigned char *data, unsigned long length, unsigned l
 	return (crc ^ 0xFFFFFFFF); 						// invert new CRC and return it
 }
 
-unsigned long	CRC::String( const char *string, unsigned long crc)
+uint32	CRC::String( const char *string, uint32 crc)
 {
  	crc ^= 0xFFFFFFFF;									// invert previous CRC
 	while ( *string )	{

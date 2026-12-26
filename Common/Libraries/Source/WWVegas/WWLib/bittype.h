@@ -44,24 +44,33 @@
 
 typedef unsigned char	uint8;
 typedef unsigned short	uint16;
-typedef unsigned long	uint32;
+typedef unsigned int	uint32;
 typedef unsigned int    uint;
 
 typedef signed char		sint8;
 typedef signed short		sint16;
-typedef signed long		sint32;
+typedef signed int		sint32;
 typedef signed int      sint;
 
 typedef float				float32;
 typedef double				float64;
 
+// As windows.h defines them on Windows; 32 bits elsewhere too (long has 64 bits on 64-bit Unix).
+#ifdef _WINDOWS
 typedef unsigned long   DWORD;
+#else
+typedef unsigned int    DWORD;
+#endif
 typedef unsigned short	WORD;
 typedef unsigned char   BYTE;
 typedef int             BOOL;
 typedef unsigned short	USHORT;
 typedef const char *		LPCSTR;
 typedef unsigned int    UINT;
+#ifdef _WINDOWS
 typedef unsigned long   ULONG;
+#else
+typedef unsigned int    ULONG;
+#endif
 
 #endif //BITTYPE_H

@@ -42,6 +42,8 @@
 #ifndef RANDOM_H
 #define RANDOM_H
 
+#include "bittype.h"
+
 // "unreferenced inline function has been removed" Yea, so what?
 #pragma warning(disable : 4514)
 
@@ -65,7 +67,7 @@ class RandomClass {
 		};
 
 	protected:
-		unsigned long Seed;
+		uint32 Seed;
 
 		/*
 		**	Internal working constants that are used to generate the next

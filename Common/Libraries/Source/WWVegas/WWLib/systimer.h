@@ -39,6 +39,7 @@
 #ifndef _SYSTIMER_H
 
 #include "always.h"
+#include "bittype.h"
 #ifdef _WINDOWS
 #include <windows.h>
 #include "mmsys.h"
@@ -63,9 +64,9 @@ class SysTimeClass
 		/*
 		** Get. Use everywhere you would use timeGetTime
 		*/
-		WWINLINE unsigned long Get(void);
-		WWINLINE unsigned long operator () (void) {return(Get());}
-		WWINLINE operator unsigned long(void) {return(Get());}
+		WWINLINE uint32 Get(void);
+		WWINLINE uint32 operator () (void) {return(Get());}
+		WWINLINE operator uint32(void) {return(Get());}
 
 		/*
 		** Use periodically (like every few days!) to make sure the timer doesn't wrap.
@@ -82,12 +83,12 @@ class SysTimeClass
 		/*
 		** Time we were first called.
 		*/
-		unsigned long StartTime;
+		uint32 StartTime;
 
 		/*
 		** Time to add after timer wraps.
 		*/
-		unsigned long WrapAdd;
+		uint32 WrapAdd;
 
 };
 
@@ -108,7 +109,7 @@ extern SysTimeClass SystemTime;
  * HISTORY:                                                                                    *
  *   10/25/2001 1:38PM ST : Created                                                            *
  *=============================================================================================*/
-WWINLINE unsigned long SysTimeClass::Get(void)
+WWINLINE uint32 SysTimeClass::Get(void)
 {
 	/*
 	** This has to be static here since we don't know if we will get called in a global constructor of another object before our
@@ -121,7 +122,7 @@ WWINLINE unsigned long SysTimeClass::Get(void)
 		is_init = true;
 	}
 
-	unsigned long time = timeGetTime();
+	uint32 time = timeGetTime();
 	if (time > StartTime) {
 		return(time - StartTime);
 	}

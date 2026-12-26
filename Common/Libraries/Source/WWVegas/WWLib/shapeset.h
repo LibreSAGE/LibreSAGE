@@ -42,6 +42,7 @@
 #define SHAPESET_H
 
 #include	"bool.h"
+#include	"bittype.h"
 #include	"trect.h"
 
 /*
@@ -149,7 +150,7 @@ class ShapeSet
 				**	Offset from the start of the shape data file to where the first pixel
 				**	of this shape image data is located.
 				*/
-				long Data;
+				sint32 Data;
 
 				bool Is_Transparent(void) const {return((Flags & SFLAG_TRANSPARENT) != 0);}
 				bool Is_RLE_Compressed(void) const {return((Flags & SFLAG_RLE) != 0);}

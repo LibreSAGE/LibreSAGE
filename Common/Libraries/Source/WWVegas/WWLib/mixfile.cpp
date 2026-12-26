@@ -56,14 +56,14 @@
 typedef struct
 {
 	char	signature[4];
-	long	header_offset;
-	long	names_offset;
+	sint32	header_offset;
+	sint32	names_offset;
 
 } MIXFILE_HEADER;
 
 typedef struct
 {
-	long	file_count;
+	sint32	file_count;
 
 } MIXFILE_DATA_HEADER;
 
@@ -72,7 +72,7 @@ struct FileOffsetStruct {
 		bool operator!= (const FileOffsetStruct &src)	{ return true; }
 
 		StringClass	Filename;
-		unsigned long Offset;
+		uint32 Offset;
 };
 
 /*
@@ -230,7 +230,7 @@ FileClass * MixFileFactoryClass::Get_File( char const *filename )
 	RawFileClass *file = NULL;
 
 	//	Create the key block that will be used to binary search for the file.
-	unsigned long crc = CRC_Stringi( filename );
+	uint32 crc = CRC_Stringi( filename );
 
 	//	Binary search for the file in this mixfile. If it is found, then create the file
 	FileInfoStruct * info = NULL;
@@ -501,11 +501,11 @@ MixFileCreator::MixFileCreator( const char * filename )
 	if ( MixFile != NULL ) {
 		MixFile->Open( FileClass::WRITE );
 		MixFile->Write( "MIX1", 4 );
-		long	header_offset = 0;
+		sint32	header_offset = 0;
 		MixFile->Write( &header_offset, sizeof( header_offset ) );
-		long	names_offset = 0;
+		sint32	names_offset = 0;
 		MixFile->Write( &names_offset, sizeof( names_offset ) );
-		long	unused = 0;
+		sint32	unused = 0;
 		MixFile->Write( &unused, sizeof( unused ) );
 	}
 }

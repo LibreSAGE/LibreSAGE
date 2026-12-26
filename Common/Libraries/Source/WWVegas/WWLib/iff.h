@@ -46,6 +46,7 @@
 #endif
 
 #include	"buff.h"
+#include "bittype.h"
 #include	<stddef.h>
 
 #define LZW_SUPPORTED			FALSE
@@ -90,7 +91,7 @@ typedef enum {
 typedef struct {
 	char	Method;		// Compression method (CompressionType).
 	char	pad;			// Reserved pad byte (always 0).
-	long	Size;			// Size of the uncompressed data.
+	sint32	Size;			// Size of the uncompressed data.
 	short	Skip;			// Number of bytes to skip before data.
 } CompHeaderType;
 

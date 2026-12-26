@@ -42,7 +42,7 @@ public:
 		SecureRandomClass();
 		~SecureRandomClass();
 
-		unsigned long				Randval();				// get a 32 bit random value
+		uint32						Randval();				// get a 32 bit random value
 
 																	// Add randomness to the seed pool
 		void							Add_Seeds(unsigned char *values, int length);
