@@ -24,19 +24,19 @@ env:
 jobs:
   linux:
     name: Linux GCC (${{ matrix.preset }})
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
         preset: [linux-x64, linux-x64-debug, linux-x64-internal]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Ninja
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ninja-build
 
       - name: Restore the vcpkg cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: build/vcpkg-cache
           key: vcpkg-linux-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'cmake/vcpkg-triplets/**') }}
@@ -62,7 +62,7 @@ jobs:
         run: tar -C build/${{ matrix.preset }} -czf ${{ matrix.preset }}.tar.gz Generals/Code/Run GeneralsMD/Code/Run
 
       - name: Upload the binaries
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.preset }}
           path: ${{ matrix.preset }}.tar.gz
@@ -79,7 +79,7 @@ jobs:
       matrix:
         preset: [windows-x86, windows-x86-debug, windows-x86-internal]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Developer Command Prompt for x86
         uses: ilammy/msvc-dev-cmd@v1
@@ -87,7 +87,7 @@ jobs:
           arch: x86
 
       - name: Restore the vcpkg cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: build/vcpkg-cache
           key: vcpkg-windows-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'cmake/vcpkg-triplets/**') }}
@@ -111,7 +111,7 @@ jobs:
 
       # The games, tools and their PDBs; GitHub serves the artifact as a zip.
       - name: Upload the binaries
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.preset }}
           path: |
@@ -124,15 +124,15 @@ jobs:
 
   vc6:
     name: VC6 (${{ matrix.preset }})
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
         preset: [vc6, vc6-debug, vc6-internal]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
 
       # The image runs the build as the user that owns the checkout.
       - name: Runner user
@@ -141,7 +141,7 @@ jobs:
 
       # The image with Wine, VC6 SP6, CMake, Ninja and vcpkg (docker/vc6), its layers cached.
       - name: Build the VC6 image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: docker/vc6
           tags: cnc-vc6
@@ -153,7 +153,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=cnc-vc6
 
       - name: Restore the vcpkg cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: build/vcpkg-cache
           key: vcpkg-vc6-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'cmake/vcpkg-triplets/**', 'cmake/toolchains/vc6.cmake', 'docker/vc6/bin/**') }}
@@ -165,10 +165,133 @@ jobs:
 
       # The games, tools and their PDBs; GitHub serves the artifact as a zip.
       - name: Upload the binaries
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.preset }}
           path: |
             build/${{ matrix.preset }}/Generals/Code/Run/
             build/${{ matrix.preset }}/GeneralsMD/Code/Run/
           if-no-files-found: error
+
+  # The VC6 build (artifact "vc6") plays TheSuperHackers' replays of retail games back and
+  # compares the CRCs of the game logic (docker/vc6/replay-check.sh).
+  replays:
+    name: Replays (${{ matrix.game }})
+    needs: vc6
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - game: Generals
+            replays: GeneralsReplays/Generals/1.08/Replays
+          - game: GeneralsMD
+            replays: GeneralsReplays/GeneralsZH/1.04/Replays
+    env:
+      # The retail game data is not redistributable: a private S3 bucket (the same as the
+      # main branch's). Lifted into env so that steps can test for it; pull requests from
+      # forks get no secrets and skip the replays.
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_REGION: ${{ vars.SAGE_DATA_AWS_REGION || 'eu-north-1' }}
+      SAGE_DATA_S3_BUCKET: ${{ vars.SAGE_DATA_S3_BUCKET || 'sage-game-files' }}
+      # Bump this repository variable to invalidate the cached download after re-uploading.
+      SAGE_DATA_VERSION: ${{ vars.SAGE_DATA_VERSION || 'v1' }}
+    steps:
+      - name: Game data available?
+        id: data
+        run: |
+          if [ -n "$AWS_ACCESS_KEY_ID" ] && [ -n "$SAGE_DATA_S3_BUCKET" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No access to the game data (secrets missing), the replays are skipped."
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.data.outputs.ok
+
+      - name: Check out the replays
+        if: steps.data.outputs.ok
+        uses: actions/checkout@v7
+        with:
+          repository: TheSuperHackers/GeneralsReplays
+          ref: 4046a96c13c98decc1fd85dfe7f4a869fe602b65
+          path: GeneralsReplays
+
+      - name: Download the VC6 build
+        if: steps.data.outputs.ok
+        uses: actions/download-artifact@v8
+        with:
+          name: vc6
+          path: build/vc6
+
+      - uses: docker/setup-buildx-action@v4
+        if: steps.data.outputs.ok
+
+      - name: Runner user
+        if: steps.data.outputs.ok
+        id: user
+        run: echo "uid=$(id -u)" >> "$GITHUB_OUTPUT" && echo "gid=$(id -g)" >> "$GITHUB_OUTPUT"
+
+      # The same image as the VC6 build's, from its layer cache.
+      - name: Build the VC6 image
+        if: steps.data.outputs.ok
+        uses: docker/build-push-action@v7
+        with:
+          context: docker/vc6
+          tags: cnc-vc6
+          load: true
+          build-args: |
+            UID=${{ steps.user.outputs.uid }}
+            GID=${{ steps.user.outputs.gid }}
+          cache-from: type=gha,scope=cnc-vc6
+
+      # The same path and key as on the main branch, so that the cache is shared.
+      - name: Cache the game data
+        if: steps.data.outputs.ok
+        id: gamefiles-cache
+        uses: actions/cache@v6
+        with:
+          path: ${{ github.workspace }}/gamefiles
+          key: gamefiles-${{ env.SAGE_DATA_VERSION }}
+
+      # Both installs: Zero Hour also loads the .big files of Generals.
+      - name: Download the game data
+        if: steps.data.outputs.ok && steps.gamefiles-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          # The runner images have shipped the AWS CLI so far.
+          if ! command -v aws >/dev/null; then
+            curl -fsSL https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip -o "$RUNNER_TEMP/awscli.zip"
+            unzip -q "$RUNNER_TEMP/awscli.zip" -d "$RUNNER_TEMP"
+            sudo "$RUNNER_TEMP/aws/install"
+          fi
+          aws sts get-caller-identity >/dev/null
+          aws s3 sync "s3://$SAGE_DATA_S3_BUCKET/Command and Conquer Generals/" gamefiles/Generals/ --no-progress
+          aws s3 sync "s3://$SAGE_DATA_S3_BUCKET/Command and Conquer Generals Zero Hour/" gamefiles/GeneralsMD/ --no-progress
+
+      - name: Play the replays
+        if: steps.data.outputs.ok
+        env:
+          NO_IMAGE_BUILD: 1
+          GENERALSDATA: ${{ matrix.game == 'GeneralsMD' && 'gamefiles/Generals' || '' }}
+          # A replay that goes out of sync is played once more before it counts as failed.
+          RETRIES: 1
+        run: |
+          docker/vc6/replay-check.sh ${{ matrix.game }} gamefiles/${{ matrix.game }} ${{ matrix.replays }}
+
+      - name: Summary
+        if: always() && steps.data.outputs.ok
+        run: |
+          f=build/replays/${{ matrix.game }}/summary.txt
+          [ -f "$f" ] || exit 0
+          { echo "### Replays ${{ matrix.game }}"; echo '```'; cat "$f"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the logs
+        if: always() && steps.data.outputs.ok
+        uses: actions/upload-artifact@v7
+        with:
+          name: replays-${{ matrix.game }}
+          path: build/replays/${{ matrix.game }}/
+          if-no-files-found: ignore
