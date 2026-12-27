@@ -11,7 +11,9 @@
       "baseline": "e3ecfc0bf8558747ab064a37550109763f32d05f",
       "packages": [
         "bink-sdk-stub",
+        "dxvk-native",
         "gamespy-sdk",
+        "hwdata",
         "lzhl",
         "miles-sdk-stub",
         "min-dx8-sdk",

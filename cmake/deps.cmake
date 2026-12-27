@@ -20,6 +20,22 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 4)
     unset(_rts_dx8_lib)
 endif()
 
+# The platform layers (see RTS_DXVK and RTS_SDL3 in the top CMakeLists.txt).
+if(RTS_DXVK)
+    find_package(dxvk-native CONFIG REQUIRED)
+endif()
+# The fonts of WW3D2 without GDI (see RTS_FREETYPE and RTS_FONTCONFIG).
+if(RTS_FREETYPE)
+    find_package(Freetype REQUIRED)
+endif()
+if(RTS_FONTCONFIG)
+    find_package(Fontconfig REQUIRED)
+endif()
+# SDL3 is also DXVK's window system on Unix.
+if(RTS_SDL3 OR (RTS_DXVK AND UNIX))
+    find_package(SDL3 CONFIG REQUIRED)
+endif()
+
 # vcpkg builds Release and Debug libraries; Internal uses the Release ones.
 set(CMAKE_MAP_IMPORTED_CONFIG_INTERNAL Release)
 

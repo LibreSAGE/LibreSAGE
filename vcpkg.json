@@ -34,6 +34,39 @@
         "vc6-dbghelp"
       ]
     },
+    "dxvk": {
+      "description": "Direct3D 8 from DXVK (Vulkan) instead of the DirectX 8 SDK (RTS_DXVK)",
+      "dependencies": [
+        {
+          "name": "dxvk-native",
+          "default-features": false,
+          "features": [
+            "sdl3"
+          ]
+        }
+      ]
+    },
+    "fontconfig": {
+      "description": "fontconfig to find the font files (RTS_FONTCONFIG)",
+      "dependencies": [
+        "fontconfig"
+      ]
+    },
+    "freetype": {
+      "description": "FreeType instead of GDI for the fonts (RTS_FREETYPE)",
+      "dependencies": [
+        {
+          "name": "freetype",
+          "default-features": false
+        }
+      ]
+    },
+    "sdl3": {
+      "description": "SDL3 for the window, the input and the main loop (RTS_SDL3)",
+      "dependencies": [
+        "sdl3"
+      ]
+    },
     "tests": {
       "description": "The unit tests (GoogleTest)",
       "dependencies": [

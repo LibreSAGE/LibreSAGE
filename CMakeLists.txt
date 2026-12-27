@@ -3,6 +3,29 @@ cmake_minimum_required(VERSION 3.25...3.31)
 # Our own default flags instead of CMake's, see cmake/flags-init.cmake.
 set(CMAKE_USER_MAKE_RULES_OVERRIDE "${CMAKE_CURRENT_LIST_DIR}/cmake/flags-init.cmake")
 
+# The platform layers. They select vcpkg manifest features, so they come before project(),
+# where the vcpkg toolchain installs the dependencies; the presets set them.
+# Direct3D 8 from DXVK (Vulkan) instead of the DirectX 8 SDK: Windows has d3d8.dll only for
+# 32-bit programs, and other systems have none.
+option(RTS_DXVK "Use Direct3D 8 from DXVK instead of the DirectX 8 SDK." OFF)
+# SDL3 instead of Win32 for the window, the input and the main loop (SDL3Main, SDL3Device).
+option(RTS_SDL3 "Use SDL3 instead of Win32 for the window, input and main loop." OFF)
+# FreeType instead of GDI for the fonts, and fontconfig to find the font files.
+option(RTS_FREETYPE "Use FreeType instead of GDI for the fonts." OFF)
+option(RTS_FONTCONFIG "Use fontconfig to find the font files (with RTS_FREETYPE)." OFF)
+if(RTS_DXVK)
+    list(APPEND VCPKG_MANIFEST_FEATURES dxvk)
+endif()
+if(RTS_SDL3)
+    list(APPEND VCPKG_MANIFEST_FEATURES sdl3)
+endif()
+if(RTS_FREETYPE)
+    list(APPEND VCPKG_MANIFEST_FEATURES freetype)
+endif()
+if(RTS_FONTCONFIG)
+    list(APPEND VCPKG_MANIFEST_FEATURES fontconfig)
+endif()
+
 project(cnc_generals LANGUAGES C CXX)
 
 if(PROJECT_SOURCE_DIR STREQUAL PROJECT_BINARY_DIR)

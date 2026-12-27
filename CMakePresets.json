@@ -99,6 +99,10 @@
                 "CMAKE_BUILD_TYPE": "Release",
                 "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
                 "VCPKG_TARGET_TRIPLET": "x64-linux",
+                "RTS_DXVK": "ON",
+                "RTS_SDL3": "ON",
+                "RTS_FREETYPE": "ON",
+                "RTS_FONTCONFIG": "ON",
                 "RTS_BUILD_TESTS": "ON",
                 "VCPKG_MANIFEST_FEATURES": "tests"
             }
