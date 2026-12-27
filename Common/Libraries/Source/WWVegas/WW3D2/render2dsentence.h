@@ -49,6 +49,14 @@
 #include "wwstring.h"
 #include "win.h"
 
+#ifdef RTS_FREETYPE
+#include <ft2build.h>
+#include FT_FREETYPE_H
+#endif
+#ifdef RTS_FONTCONFIG
+#include <fontconfig/fontconfig.h>
+#endif
+
 /*
 ** FontCharsClass
 */
@@ -105,9 +113,20 @@ private:
 	//
 	//	Private methods
 	//
+#ifdef RTS_FREETYPE
+	// The fonts with FreeType (and fontconfig) instead of GDI.
+	bool							Locate_Font( const char *font_name, StringClass &font_file_path );
+#ifdef RTS_FONTCONFIG
+	bool							Locate_Font_FontConfig( const char *font_name, StringClass &font_file_path );
+#endif
+	void							Create_Freetype_Font( const char *font_name );
+	void							Free_Freetype_Font( void );
+	const FontCharsClassCharDataStruct *	Store_Freetype_Char( WCHAR ch );
+#else
 	void							Create_GDI_Font( const char *font_name );
 	void							Free_GDI_Font( void );
 	const FontCharsClassCharDataStruct *	Store_GDI_Char( WCHAR ch );
+#endif
 	void							Update_Current_Buffer( int char_width );
 	const FontCharsClassCharDataStruct	*	Get_Char_Data( WCHAR ch );
 
@@ -126,12 +145,20 @@ private:
 	int									PixelOverlap;
 	int									PointSize;
 	StringClass							GDIFontName;
+#ifdef RTS_FREETYPE
+	FT_Library							FtLibrary;
+	FT_Face								FtFace;
+#ifdef RTS_FONTCONFIG
+	FcConfig *							FC;
+#endif
+#else
 	HFONT									OldGDIFont;
 	HBITMAP								OldGDIBitmap;
 	HBITMAP								GDIBitmap;	
 	HFONT									GDIFont;
 	uint8 *								GDIBitmapBits;
 	HDC									MemDC;
+#endif
 	FontCharsClassCharDataStruct *					ASCIICharArray[256];
 	FontCharsClassCharDataStruct **					UnicodeCharArray;
 	uint16								FirstUnicodeChar;

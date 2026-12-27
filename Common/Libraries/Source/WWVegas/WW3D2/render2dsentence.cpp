@@ -42,6 +42,17 @@
 #include "wwmemlog.h"
 #include "dx8wrapper.h"
 
+#ifdef RTS_FREETYPE
+#include FT_TRUETYPE_TABLES_H
+
+static void Log_Freetype_Error (const char *text, FT_Error error)
+{
+	// The strings exist only with FT_CONFIG_OPTION_ERROR_STRINGS.
+	const char *error_string = FT_Error_String( error );
+	WWDEBUG_SAY(( "%s: %s\n", text, error_string ? error_string : "error" ));
+}
+#endif
+
 #ifdef _INTERNAL
 // for occasional debugging...
 //#pragma optimize("", off)
@@ -1193,12 +1204,20 @@ Render2DSentenceClass::Build_Sentence (const WCHAR *text, int *hkX, int *hkY)
 //
 ////////////////////////////////////////////////////////////////////////////////////
 FontCharsClass::FontCharsClass (void) :
+#ifdef RTS_FREETYPE
+	FtLibrary( NULL ),
+	FtFace( NULL ),
+#ifdef RTS_FONTCONFIG
+	FC( NULL ),
+#endif
+#else
 	OldGDIFont(	NULL ),
 	OldGDIBitmap( NULL ),
 	GDIFont( NULL ),
 	GDIBitmap( NULL ),
 	GDIBitmapBits ( NULL ),
 	MemDC( NULL ),
+#endif
 	CurrPixelOffset( 0 ),
 	PointSize( 0 ),
 	CharHeight( 0 ),
@@ -1209,6 +1228,23 @@ FontCharsClass::FontCharsClass (void) :
 {
 	AlternateUnicodeFont = NULL;
 	::memset( ASCIICharArray, 0, sizeof (ASCIICharArray) );
+#ifdef RTS_FONTCONFIG
+	if ( FcInit() == FcTrue ) {
+		FC = FcInitLoadConfigAndFonts();
+		if ( FC == NULL ) {
+			WWDEBUG_SAY(( "Failed to load the fontconfig configuration and fonts\n" ));
+		}
+	} else {
+		WWDEBUG_SAY(( "Failed to initialize fontconfig\n" ));
+	}
+#endif
+#ifdef RTS_FREETYPE
+	FT_Error error = FT_Init_FreeType( &FtLibrary );
+	if ( error != FT_Err_Ok ) {
+		Log_Freetype_Error( "Failed to initialize the FreeType library", error );
+		FtLibrary = NULL;
+	}
+#endif
 	return ;
 }
 
@@ -1225,8 +1261,21 @@ FontCharsClass::~FontCharsClass (void)
 		BufferList.Delete(0);
 	}
 
+#ifdef RTS_FREETYPE
+	Free_Freetype_Font();
+	if ( FtLibrary != NULL ) {
+		FT_Done_FreeType( FtLibrary );
+	}
+#else
 	Free_GDI_Font();
+#endif
 	Free_Character_Arrays();
+#ifdef RTS_FONTCONFIG
+	if ( FC != NULL ) {
+		FcConfigDestroy( FC );
+	}
+	FcFini();
+#endif
 	return ;
 }
 
@@ -1259,7 +1308,11 @@ FontCharsClass::Get_Char_Data (WCHAR ch)
 	//	If the character wasn't found, then add it to our list
 	//
 	if ( retval == NULL ) {
+#ifdef RTS_FREETYPE
+		retval = Store_Freetype_Char( ch );
+#else
 		retval = Store_GDI_Char( ch );
+#endif
 	}
 
 	WWASSERT( retval->Value == ch );
@@ -1340,7 +1393,7 @@ FontCharsClass::Blit_Char (WCHAR ch, uint16 *dest_ptr, int dest_stride, int x, i
 	return ;
 }
 
-
+#ifndef RTS_FREETYPE
 ////////////////////////////////////////////////////////////////////////////////////
 //
 //	Store_GDI_Char
@@ -1468,7 +1521,7 @@ FontCharsClass::Store_GDI_Char (WCHAR ch)
 	return char_data;
 }
 
-
+#endif
 ////////////////////////////////////////////////////////////////////////////////////
 //
 //	Update_Current_Buffer
@@ -1504,7 +1557,7 @@ FontCharsClass::Update_Current_Buffer (int char_width)
 	return ;
 }
 
-
+#ifndef RTS_FREETYPE
 ////////////////////////////////////////////////////////////////////////////////////
 //
 //	Create_GDI_Font
@@ -1646,6 +1699,251 @@ FontCharsClass::Free_GDI_Font (void)
 	return ;
 }
 
+#endif
+#ifdef RTS_FREETYPE
+////////////////////////////////////////////////////////////////////////////////////
+//
+//	The fonts with FreeType instead of GDI: the font file comes from fontconfig, the
+//	glyphs are drawn into the same 4444 buffers as Store_GDI_Char does.
+//
+////////////////////////////////////////////////////////////////////////////////////
+const FontCharsClassCharDataStruct *
+FontCharsClass::Store_Freetype_Char (WCHAR ch)
+{
+	if ( FtFace == NULL ) {
+		return NULL;
+	}
+
+	FT_UInt glyph_index = FT_Get_Char_Index( FtFace, ch );
+
+	//
+	//	Load the glyph into the slot and render it anti-aliased
+	//
+	FT_Error error = FT_Load_Glyph( FtFace, glyph_index, FT_LOAD_DEFAULT );
+	if ( error != FT_Err_Ok ) {
+		Log_Freetype_Error( "Failed to load a character from the font", error );
+		return NULL;
+	}
+
+	error = FT_Render_Glyph( FtFace->glyph, FT_RENDER_MODE_NORMAL );
+	if ( error != FT_Err_Ok ) {
+		Log_Freetype_Error( "Failed to render a character of the font", error );
+		return NULL;
+	}
+
+	const FT_GlyphSlot glyph = FtFace->glyph;
+
+	//
+	//	The 'W' starts one pixel later, as with GDI
+	//
+	int x_pos = 0;
+	if ( ch == 'W' ) {
+		x_pos = 1;
+	}
+
+	//
+	//	Sometimes the bitmap is wider than the advance: the cell must hold all of it
+	//
+	int char_width = (int)(glyph->advance.x >> 6);
+	if ( char_width < (int)glyph->bitmap.width + glyph->bitmap_left ) {
+		char_width = (int)glyph->bitmap.width + glyph->bitmap_left;
+	}
+	char_width += PixelOverlap + x_pos;
+
+	//
+	//	Get a pointer to the surface that this character should use
+	//
+	Update_Current_Buffer( char_width );
+	uint16 *curr_buffer_p = BufferList[BufferList.Count () - 1]->Buffer;
+	curr_buffer_p += CurrPixelOffset;
+	::memset( curr_buffer_p, 0, char_width * CharHeight * sizeof (uint16) );
+
+	//
+	//	The glyph's baseline goes to CharAscent
+	//
+	int x_offset = glyph->bitmap_left + x_pos;
+	int y_offset = CharAscent - glyph->bitmap_top;
+
+	// These checks prevent writing outside of the character cell
+	if ( x_offset < 0 ) {
+		x_offset = 0;
+	}
+	if ( y_offset < 0 ) {
+		y_offset = 0;
+	}
+
+	for ( int row = 0; row < (int)glyph->bitmap.rows && y_offset + row < CharHeight; row ++ ) {
+		const unsigned char *src_ptr = glyph->bitmap.buffer + row * glyph->bitmap.pitch;
+		uint16 *dest_ptr = curr_buffer_p + (y_offset + row) * char_width;
+		for ( int col = 0; col < (int)glyph->bitmap.width && x_offset + col < char_width; col ++ ) {
+			unsigned char pixel_value = src_ptr[col];
+			uint16 pixel_color = 0;
+			if ( pixel_value != 0 ) {
+				pixel_color = 0x0FFF;
+			}
+			dest_ptr[x_offset + col] = pixel_color | ((pixel_value >> 4) << 12);
+		}
+	}
+
+	//
+	//	Save information about this character in our list
+	//
+	FontCharsClassCharDataStruct *char_data = W3DNEW FontCharsClassCharDataStruct;
+	char_data->Value	= ch;
+	char_data->Width	= char_width;
+	char_data->Buffer	= BufferList[BufferList.Count () - 1]->Buffer + CurrPixelOffset;
+
+	if ( ch < 256 ) {
+		ASCIICharArray[ch] = char_data;
+	} else {
+		UnicodeCharArray[ch - FirstUnicodeChar] = char_data;
+	}
+
+	//
+	//	Advance the character position
+	//
+	CurrPixelOffset += (char_width * CharHeight);
+	return char_data;
+}
+
+#ifdef RTS_FONTCONFIG
+bool
+FontCharsClass::Locate_Font_FontConfig (const char *font_name, StringClass &font_file_path)
+{
+	if ( FC == NULL ) {
+		return false;
+	}
+
+	//
+	//	A fontconfig pattern: the name, bold as asked for
+	//
+	StringClass pattern_name;
+	pattern_name.Format( "%s%s", font_name, IsBold ? ":bold" : "" );
+	FcPattern *pattern = FcNameParse( (const FcChar8 *)(const char *)pattern_name );
+	if ( pattern == NULL ) {
+		return false;
+	}
+	FcConfigSubstitute( FC, pattern, FcMatchPattern );
+	FcDefaultSubstitute( pattern );
+
+	//
+	//	Find the font
+	//
+	bool found = false;
+	FcResult result;
+	FcPattern *font = FcFontMatch( FC, pattern, &result );
+	if ( font != NULL ) {
+		FcChar8 *file = NULL;
+		if ( FcPatternGetString( font, FC_FILE, 0, &file ) == FcResultMatch ) {
+			font_file_path = (const char *)file;
+			found = true;
+		}
+		FcPatternDestroy( font );
+	}
+
+	FcPatternDestroy( pattern );
+	return found;
+}
+#endif
+
+bool
+FontCharsClass::Locate_Font (const char *font_name, StringClass &font_file_path)
+{
+#ifdef RTS_FONTCONFIG
+	return Locate_Font_FontConfig( font_name, font_file_path );
+#else
+	return false;
+#endif
+}
+
+void
+FontCharsClass::Create_Freetype_Font (const char *font_name)
+{
+	bool doingGenerals = false;
+	if ( strcmp( font_name, "Generals" ) == 0 ) {
+		font_name = "Arial";
+		doingGenerals = true;
+	}
+
+	//
+	//	Calculate the height of the font in pixels, as Create_GDI_Font does
+	//
+	const int dotsPerInch = 96; // always use 96.	jba.
+	int font_height = FT_MulDiv( PointSize, dotsPerInch, 72 );
+
+	int fontWidth = 0; // use font default.
+	if ( doingGenerals ) {
+		fontWidth = font_height*0.40f; // one pixel tighter
+	}
+	PixelOverlap = font_height/8;
+
+	// Sanity check in case of perversion. :)
+	if (PixelOverlap<0) PixelOverlap = 0;
+	if (PixelOverlap>4) PixelOverlap = 4;
+
+	//
+	//	Locate the font
+	//
+	StringClass font_file_path;
+	if ( !Locate_Font( font_name, font_file_path ) ) {
+		WWDEBUG_SAY(( "Failed to locate the font %s, trying Arial\n", font_name ));
+		font_name = "Arial";
+		if ( !Locate_Font( font_name, font_file_path ) ) {
+			WWDEBUG_SAY(( "Failed to locate the font Arial\n" ));
+			return;
+		}
+	}
+
+	//
+	//	Create the FreeType face
+	//
+	FT_Error error = FT_New_Face( FtLibrary, font_file_path, 0, &FtFace );
+	if ( error != FT_Err_Ok ) {
+		Log_Freetype_Error( "Failed to load the FreeType face from the file", error );
+		FtFace = NULL;
+		return;
+	}
+
+	//
+	//	The width as GDI's lfWidth: the average character width
+	//
+	int pixel_width = 0;
+	const TT_OS2 *os2 = (const TT_OS2 *)FT_Get_Sfnt_Table( FtFace, FT_SFNT_OS2 );
+	if ( fontWidth > 0 && os2 != NULL && os2->xAvgCharWidth > 0 ) {
+		pixel_width = FT_MulDiv( fontWidth, FtFace->units_per_EM, os2->xAvgCharWidth );
+	}
+
+	error = FT_Set_Pixel_Sizes( FtFace, pixel_width, font_height );
+	if ( error != FT_Err_Ok ) {
+		Log_Freetype_Error( "Failed to set the character size", error );
+		return;
+	}
+
+	//
+	//	The same metrics as Wine's GDI emulation
+	//
+	if ( FT_IS_SCALABLE( FtFace ) ) {
+		CharAscent = FT_MulFix( FtFace->ascender, FtFace->size->metrics.y_scale ) >> 6;
+		int descent = -FT_MulFix( FtFace->descender, FtFace->size->metrics.y_scale ) >> 6;
+		CharHeight = CharAscent + descent;
+	} else {
+		WWDEBUG_SAY(( "The font %s is not scalable\n", font_name ));
+		CharAscent = FtFace->size->metrics.ascender >> 6;
+		CharHeight = FtFace->size->metrics.height >> 6;
+	}
+	CharOverhang = 0;
+}
+
+void
+FontCharsClass::Free_Freetype_Font (void)
+{
+	if ( FtFace != NULL ) {
+		FT_Done_Face( FtFace );
+		FtFace = NULL;
+	}
+	return ;
+}
+#endif
 
 ////////////////////////////////////////////////////////////////////////////////////
 //
@@ -1670,7 +1968,11 @@ FontCharsClass::Initialize_GDI_Font (const char *font_name, int point_size, bool
 	//
 	//	Create the actual font object
 	//
+#ifdef RTS_FREETYPE
+	Create_Freetype_Font (font_name);
+#else
 	Create_GDI_Font (font_name);
+#endif
 	return ;
 }
 

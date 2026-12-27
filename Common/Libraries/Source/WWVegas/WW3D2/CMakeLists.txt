@@ -242,6 +242,17 @@ if(NOT WIN32)
     set_source_files_properties(framgrab.cpp soundrobj.cpp PROPERTIES HEADER_FILE_ONLY ON)
 endif()
 
+# The fonts with FreeType instead of GDI, the font files from fontconfig (render2dsentence.cpp).
+# PUBLIC: they change the members of FontCharsClass.
+if(RTS_FREETYPE)
+    target_compile_definitions(c_ww3d2 PUBLIC RTS_FREETYPE)
+    target_link_libraries(c_ww3d2 PUBLIC Freetype::Freetype)
+endif()
+if(RTS_FONTCONFIG)
+    target_compile_definitions(c_ww3d2 PUBLIC RTS_FONTCONFIG)
+    target_link_libraries(c_ww3d2 PUBLIC Fontconfig::Fontconfig)
+endif()
+
 target_include_directories(c_ww3d2 PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
