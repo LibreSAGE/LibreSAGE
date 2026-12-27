@@ -29,7 +29,7 @@
 
 #include <memory.h>
 #ifdef _UNIX
-#include "osdep.h"
+#include "always.h"
 #endif
 
 // ----------------------------------------------------------------------------

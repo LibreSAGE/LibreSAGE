@@ -48,8 +48,10 @@
 #include "definition.h"
 #include "definitionmgr.h"
 #include "definitionclassids.h"
+#ifdef _WINDOWS
 #include "WWAudio.h"
 #include "AudibleSound.h"
+#endif
 #include "htree.h"
 #include "hanim.h"
 #include "soundlibrarybridge.h"

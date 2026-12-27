@@ -236,6 +236,12 @@ target_sources(c_ww3d2 PRIVATE
     ww3dtrig.h
 )
 
+# Windows only: the AVI movie capture (Video for Windows) and the sound render objects (WWAudio,
+# Miles). They stay in the list for the order of the objects in the library.
+if(NOT WIN32)
+    set_source_files_properties(framgrab.cpp soundrobj.cpp PROPERTIES HEADER_FILE_ONLY ON)
+endif()
+
 target_include_directories(c_ww3d2 PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
@@ -258,10 +264,10 @@ target_link_libraries(c_ww3d2
         c_wwmath
         c_wwdebug
         c_wwsaveload
-        min-dx8-sdk::dx8
+        rts_d3d8
     PRIVATE
         rts_config
-        miles-sdk-stub::mss32
+        $<TARGET_NAME_IF_EXISTS:miles-sdk-stub::mss32>
 )
 
 # The library names of the original project.

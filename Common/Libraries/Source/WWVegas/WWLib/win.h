@@ -60,7 +60,7 @@
 #define WIN32_LEAN_AND_MEAN
 #endif
 
-#ifdef _WINDOWS
+#if defined(_WINDOWS) || defined(RTS_DXVK)
 #include	<windows.h>
 #endif
 //#include <mmsystem.h>

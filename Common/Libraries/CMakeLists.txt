@@ -19,10 +19,14 @@ add_subdirectory(Source/WWVegas/WWStub)
 add_subdirectory(Source/WWVegas/WWMath)
 add_subdirectory(Source/WWVegas/WWSaveLoad)
 
-# Not ported yet: Windows only.
-if(WIN32)
+# The renderer: with the DirectX 8 SDK on Windows, or with DXVK (RTS_DXVK).
+if(WIN32 OR RTS_DXVK)
     add_subdirectory(Source/WWVegas/WWUtil)
     add_subdirectory(Source/WWVegas/WW3D2)
+endif()
+
+# Not ported yet: Windows only.
+if(WIN32)
     add_subdirectory(Source/WWVegas/WWDownload)
     add_subdirectory(Source/EABrowserDispatch)
 endif()

@@ -25,6 +25,8 @@ target_link_libraries(c_wwutil
         c_wwmath
     PRIVATE
         rts_config
+        # Win32 for DXVK on Unix (the file functions).
+        $<TARGET_NAME_IF_EXISTS:rts_dxvk_win32>
 )
 
 # The library names of the original project.

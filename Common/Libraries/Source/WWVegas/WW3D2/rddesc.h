@@ -68,9 +68,9 @@ class RenderDeviceDescClass
 
 public:
 
-	RenderDeviceDescClass(void) : DeviceName(NULL), DeviceVendor(NULL), DevicePlatform(NULL), 
-											DriverName(NULL), DriverVendor(NULL), DriverVersion(NULL),
-											HardwareName(NULL), HardwareVendor(NULL), HardwareChipset(NULL)
+	RenderDeviceDescClass(void) : DeviceName(0), DeviceVendor(0), DevicePlatform(0), 
+											DriverName(0), DriverVendor(0), DriverVersion(0),
+											HardwareName(0), HardwareVendor(0), HardwareChipset(0)
 	{
 	}
 

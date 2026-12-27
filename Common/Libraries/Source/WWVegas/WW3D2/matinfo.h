@@ -50,7 +50,7 @@
 #include "texture.h"
 #include "shader.h"
 #ifdef _UNIX
-#include "osdep.h"
+#include "always.h"
 #endif
 
 class MeshModelClass;

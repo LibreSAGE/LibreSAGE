@@ -72,7 +72,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #ifdef _UNIX
-#include "osdep.h"
+#include "always.h"
 #endif
 
 #define FILE_HEADER_NAME	"Texture File Cache Header"
