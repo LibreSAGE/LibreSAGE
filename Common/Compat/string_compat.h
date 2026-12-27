@@ -24,6 +24,8 @@
 #ifdef _UNIX
 
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include <stdarg.h>
 #include <ctype.h>
 #include <strings.h>
@@ -39,6 +41,47 @@ inline char *_strlwr(char *s) { for (char *c = s; *c; ++c) *c = (char)tolower((u
 inline char *_strupr(char *s) { for (char *c = s; *c; ++c) *c = (char)toupper((unsigned char)*c); return s; }
 inline char *strlwr(char *s) { return _strlwr(s); }
 inline char *strupr(char *s) { return _strupr(s); }
+inline char *_strdup(const char *s) { return strdup(s); }
+
+// The string functions of the Windows API (ANSI).
+inline char *lstrcpy(char *dst, const char *src) { return strcpy(dst, src); }
+inline char *lstrcpyn(char *dst, const char *src, int n)
+{
+	if (n <= 0) return dst;
+	strncpy(dst, src, n - 1);
+	dst[n - 1] = 0;
+	return dst;
+}
+inline char *lstrcat(char *dst, const char *src) { return strcat(dst, src); }
+inline int lstrlen(const char *s) { return s ? (int)strlen(s) : 0; }
+inline int lstrcmp(const char *a, const char *b) { return strcmp(a, b); }
+inline int lstrcmpi(const char *a, const char *b) { return strcasecmp(a, b); }
+
+// Splits a path (with slashes or backslashes) into its directory, name and extension
+// (stdlib.h of the Visual C++ runtime). Unix paths have no drive: it is always empty.
+inline void _splitpath(const char *path, char *drive, char *dir, char *fname, char *ext)
+{
+	const char *name = path;
+	for (const char *c = path; *c; ++c)
+		if (*c == '/' || *c == '\\')
+			name = c + 1;
+	const char *dot = strrchr(name, '.');
+	if (!dot)
+		dot = name + strlen(name);
+	if (drive)
+		drive[0] = 0;
+	if (dir) {
+		memcpy(dir, path, name - path);
+		dir[name - path] = 0;
+	}
+	if (fname) {
+		memcpy(fname, name, dot - name);
+		fname[dot - name] = 0;
+	}
+	if (ext)
+		strcpy(ext, dot);
+}
+
 #define _snprintf snprintf
 #define _vsnwprintf vswprintf
 #define _vsnprintf vsnprintf

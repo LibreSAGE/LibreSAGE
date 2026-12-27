@@ -26,6 +26,8 @@
 #ifdef _UNIX
 
 #include <errno.h>
+#include <math.h>
+#include <wchar.h>
 #include <pthread.h>
 #include <signal.h>
 #include <stddef.h>
@@ -37,6 +39,25 @@
 #ifndef FALSE
 #define FALSE 0
 #endif
+
+// The path limits of the Visual C++ runtime (stdlib.h).
+#define _MAX_PATH 260
+#define _MAX_DRIVE 3
+#define _MAX_DIR 256
+#define _MAX_FNAME 256
+#define _MAX_EXT 256
+
+// float.h of the Visual C++ runtime.
+#define _isnan(x) isnan(x)
+#define _finite(x) isfinite(x)
+
+// The wide character of the Windows API (as in DXVK Native's windows.h).
+typedef wchar_t WCHAR;
+
+// The generic text characters of the Windows API (tchar.h), in the ANSI build.
+typedef char TCHAR;
+typedef char *LPTSTR;
+typedef const char *LPCTSTR;
 
 inline int GetLastError(void) { return errno; }
 

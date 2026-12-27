@@ -36,8 +36,10 @@ inline unsigned long timeGetTime(void)
 inline unsigned long GetTickCount(void) { return timeGetTime(); }
 
 // The clock always has millisecond precision.
-inline unsigned int timeBeginPeriod(unsigned int) { return 0; }
-inline unsigned int timeEndPeriod(unsigned int) { return 0; }
+typedef unsigned int MMRESULT;
+#define TIMERR_NOERROR 0
+inline MMRESULT timeBeginPeriod(unsigned int) { return TIMERR_NOERROR; }
+inline MMRESULT timeEndPeriod(unsigned int) { return TIMERR_NOERROR; }
 
 inline void Sleep(unsigned long ms)
 {
