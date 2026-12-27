@@ -74,7 +74,7 @@ target_link_libraries(z_wwshade
         c_wwlib
         c_wwmath
         c_wwdebug
-        min-dx8-sdk::dx8
+        rts_d3d8
     PRIVATE
         rts_config
 )
@@ -89,7 +89,16 @@ set_target_properties(z_wwshade PROPERTIES
 # Code generation as in the original project: wwshade.dsp builds without automatic inlining.
 set_target_properties(z_wwshade PROPERTIES RTS_NO_AUTO_INLINE ON)
 
-# shdpp.exe (shipped with the sources) compiles each shader to <shader>_code.h.
+# shdpp.exe (shipped with the sources) compiles each shader to <shader>_code.h; where Windows
+# programs don't run, shdpp.cpp does the same.
+if(WIN32)
+    set(shdpp ${CMAKE_CROSSCOMPILING_EMULATOR} ${CMAKE_CURRENT_SOURCE_DIR}/shdpp.exe)
+else()
+    add_executable(z_shdpp shdpp.cpp)
+    set_target_properties(z_shdpp PROPERTIES OUTPUT_NAME shdpp)
+    set(shdpp z_shdpp)
+endif()
+
 set(shaders
     shd6bumpspec.vsh
     shd7bumpspecpass0.vsh
@@ -110,7 +119,7 @@ foreach(shader IN LISTS shaders)
     add_custom_command(
         OUTPUT ${shader}_code.h
         COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CMAKE_CURRENT_SOURCE_DIR}/${shader} ${shader}
-        COMMAND ${CMAKE_CROSSCOMPILING_EMULATOR} ${CMAKE_CURRENT_SOURCE_DIR}/shdpp.exe ${shader}
+        COMMAND ${shdpp} ${shader}
         MAIN_DEPENDENCY ${shader}
         VERBATIM
     )

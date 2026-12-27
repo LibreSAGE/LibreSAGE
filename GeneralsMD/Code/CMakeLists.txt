@@ -12,9 +12,13 @@ add_compile_definitions(RTS_GAME_ZEROHOUR)
 add_library(z_libraries INTERFACE)
 target_include_directories(z_libraries INTERFACE Libraries/Include)
 
+# The shaders of WW3D2 need Direct3D 8: the SDK on Windows, DXVK elsewhere.
+if(WIN32 OR RTS_DXVK)
+    add_subdirectory(Libraries/Source/WWVegas/wwshade)
+endif()
+
 # Not ported yet: Windows only.
 if(WIN32)
-    add_subdirectory(Libraries/Source/WWVegas/wwshade)
     add_subdirectory(Libraries/Source/debug)
     add_subdirectory(Libraries/Source/profile)
     add_subdirectory(GameEngine)
