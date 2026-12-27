@@ -35,33 +35,14 @@
 #endif
 
 
+#if !defined(_MSC_VER) || _MSC_VER >= 1300
+// VC6 (with EA's STLport) has the pre-standard iostreams in the global namespace.
+using std::streambuf;
+#endif
+
 // Provide a streambuf interface for a class that can 'print'
-#if defined(_MSC_VER) && _MSC_VER < 1300
+// The put area is a member buffer, flushed to the device when it is full or on sync.
 class Streamer : public streambuf
-{
- public:
-               Streamer();
-    virtual   ~Streamer();
-
-    int        setOutputDevice(OutputDevice *output_device);
-
- protected:
-    // Virtual methods from streambuf
-    int       xsputn(const char* s, int n); // buffer some characters
-    int       overflow(int = EOF);          // flush buffer and make more room
-    int       underflow(void);              // Does nothing
-    int       sync();
-
-    int       doallocate();                 // allocate a buffer
-
-
-    OutputDevice  *Output_Device;
-};
-#else
-// The same on the standard streambuf, which has no reserve area of its own (setb, base,
-// doallocate): the put area is a member buffer, flushed to the device when it is full or
-// on sync, as the stream above does with its buffer.
-class Streamer : public std::streambuf
 {
  public:
                Streamer();
@@ -77,6 +58,5 @@ class Streamer : public std::streambuf
     OutputDevice  *Output_Device;
     char           Buffer[STREAMER_BUFSIZ];
 };
-#endif
 
 #endif
