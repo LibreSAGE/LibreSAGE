@@ -41,7 +41,7 @@
 #ifndef TRIM_H
 #define TRIM_H
 
-#include <wchar.h>
+#include "unicode_compat.h"
 
 char * strtrim(char * buffer);
 WideChar * wcstrim(WideChar * buffer);

@@ -22,25 +22,24 @@
 // UChar (RTS_ICU). The functions of the C runtime for wide strings get overloads here that
 // use ICU, so that the code is the same for both.
 
-#ifndef UNICODE_COMPAT_H
-#define UNICODE_COMPAT_H
-
-#ifdef __cplusplus
-
-#include <stdarg.h>
-#include <stddef.h>
-#include <wchar.h>
-#include <wctype.h>
-
+// No include guard here: VC6 allocates registers differently in some functions when there is one
+// more, and the results of the game logic change with them.
 #ifndef RTS_ICU
+
+#include <wchar.h>
 
 typedef wchar_t WideChar;
 
 // A literal where nothing converts L"..." to WideChar, such as the arguments of format().
 #define WIDE_TEXT(text) L##text
 
-#else
+#elif !defined(UNICODE_COMPAT_H) && defined(__cplusplus)
+#define UNICODE_COMPAT_H
 
+#include <stdarg.h>
+#include <stddef.h>
+#include <wchar.h>
+#include <wctype.h>
 #include <cstdio>	// before the macros below: it undefines the functions
 #include <stdlib.h>
 #include <string.h>
@@ -248,8 +247,4 @@ inline int icu_vsnprintf(char *buffer, size_t count, const char *format, va_list
 #define _vsnprintf icu_vsnprintf
 #define vsprintf(buffer, format, args) icu_vsnprintf(buffer, 0x7FFFFFFF, format, args)
 
-#endif // RTS_ICU
-
-#endif // __cplusplus
-
-#endif // UNICODE_COMPAT_H
+#endif

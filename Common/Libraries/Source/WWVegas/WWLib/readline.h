@@ -43,7 +43,7 @@
 
 #include	"straw.h"
 #include	"wwfile.h"
-#include <wchar.h>
+#include "unicode_compat.h"
 
 int Read_Line(FileClass & file, char * buffer, int len, bool & eof);
 int Read_Line(Straw & file, char * buffer, int len, bool & eof);

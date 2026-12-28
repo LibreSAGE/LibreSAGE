@@ -42,7 +42,7 @@
 #ifndef INI_H
 #define INI_H
 
-#include <wchar.h>
+#include "unicode_compat.h"
 
 //#include	"listnode.h"
 //#include	"trect.h"
