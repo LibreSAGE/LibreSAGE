@@ -29,7 +29,11 @@
 #include "Common/GameEngine.h"
 #include "GameLogic/GameLogic.h"
 #include "GameNetwork/NetworkInterface.h"
+#ifdef RTS_MINIAUDIO
+#include "MiniAudioDevice/MiniAudioManager.h"
+#else
 #include "MilesAudioDevice/MilesAudioManager.h"
+#endif
 #include "SDL3Device/Common/SDL3BIGFileSystem.h"
 #include "SDL3Device/Common/SDL3LocalFileSystem.h"
 #include "SDL3Device/GameClient/SDL3GameClient.h"
@@ -93,6 +97,10 @@ inline NetworkInterface *SDL3GameEngine::createNetwork( void ) { return NetworkI
 inline Radar *SDL3GameEngine::createRadar( void ) { return NEW W3DRadar; }
 // the embedded browser is a COM control of Windows; the game does without (TheWebBrowser NULL)
 inline WebBrowser *SDL3GameEngine::createWebBrowser( void ) { return NULL; }
+#ifdef RTS_MINIAUDIO
+inline AudioManager *SDL3GameEngine::createAudioManager( void ) { return NEW MiniAudioManager; }
+#else
 inline AudioManager *SDL3GameEngine::createAudioManager( void ) { return NEW MilesAudioManager; }
+#endif
 
 #endif  // end __SDL3GAMEENGINE_H_

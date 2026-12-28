@@ -61,6 +61,12 @@
         }
       ]
     },
+    "miniaudio": {
+      "description": "MiniAudio instead of Miles for the sound (RTS_MINIAUDIO)",
+      "dependencies": [
+        "miniaudio"
+      ]
+    },
     "sdl3": {
       "description": "SDL3 for the window, the input and the main loop (RTS_SDL3)",
       "dependencies": [

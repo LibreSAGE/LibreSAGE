@@ -32,6 +32,10 @@ endif()
 if(RTS_FONTCONFIG)
     find_package(Fontconfig REQUIRED)
 endif()
+# The sound without Miles (see RTS_MINIAUDIO).
+if(RTS_MINIAUDIO)
+    find_path(MINIAUDIO_INCLUDE_DIR miniaudio.h REQUIRED)
+endif()
 # SDL3 is also DXVK's window system on Unix.
 if(RTS_SDL3 OR (RTS_DXVK AND UNIX))
     find_package(SDL3 CONFIG REQUIRED)

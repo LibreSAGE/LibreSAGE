@@ -8,7 +8,7 @@
     {
       "kind": "git",
       "repository": "https://github.com/feliwir/vcpkg-registry",
-      "baseline": "e3ecfc0bf8558747ab064a37550109763f32d05f",
+      "baseline": "cc62b02272c3ee9ec87a878c4217f4a3b958548e",
       "packages": [
         "bink-sdk-stub",
         "dxvk-native",
@@ -17,6 +17,7 @@
         "lzhl",
         "miles-sdk-stub",
         "min-dx8-sdk",
+        "miniaudio",
         "nbench",
         "nvasm-stub",
         "safedisc-stub",

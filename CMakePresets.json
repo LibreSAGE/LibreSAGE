@@ -105,6 +105,7 @@
                 "RTS_SDL3": "ON",
                 "RTS_FREETYPE": "ON",
                 "RTS_FONTCONFIG": "ON",
+                "RTS_MINIAUDIO": "ON",
                 "RTS_BUILD_TESTS": "ON",
                 "VCPKG_MANIFEST_FEATURES": "tests"
             }

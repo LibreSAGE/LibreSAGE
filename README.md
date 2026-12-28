@@ -60,6 +60,8 @@ On Windows, the presets `windows-x86`, `windows-x86-debug` and `windows-x86-inte
 
 With `RTS_SDL3` (on in the `msvc` and `windows-x86` presets) each game is also built as `RTS_SDL3.exe`, next to `RTS.exe`: the same engine with the window, the input and the files of SDL3 (`Common/Main/SDL3Main.cpp` and the `SDL3Device` of each game) instead of Win32 and DirectInput. The engine itself is not ported to Unix yet, so there is no Linux build of the games.
 
+Miles exists only for 32-bit Windows. Instead of it, `RTS_SDL3.exe` can use [miniaudio](https://miniaud.io) for the sound (`RTS_MINIAUDIO`). It is on in the Linux presets and off in the others.
+
 The code tells the platforms apart with `_WINDOWS` (Windows) and `_UNIX` (every Unix system), which the build defines.
 
 ## Tests

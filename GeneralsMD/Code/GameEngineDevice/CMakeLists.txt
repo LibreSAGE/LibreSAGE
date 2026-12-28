@@ -303,4 +303,5 @@ if(RTS_SDL3)
         PRIVATE
             rts_config
     )
+    rts_add_common_devices(z_sdl3device)
 endif()
