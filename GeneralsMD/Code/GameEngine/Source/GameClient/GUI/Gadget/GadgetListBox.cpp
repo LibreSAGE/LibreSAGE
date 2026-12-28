@@ -186,11 +186,12 @@ static Int getListboxTopEntry( ListboxData *list )
 	// determin which entry is at the top of the display area
 	for( entry=0; ; entry++ )
 	{
-		if( list->listData[entry].listHeight > list->displayPos )
-			return entry;
-
+		// there may be no memory behind the last entry
 		if( entry >= list->endPos )
 			return 0;
+
+		if( list->listData[entry].listHeight > list->displayPos )
+			return entry;
 	}
 
 	return 0;
@@ -205,14 +206,15 @@ static Int getListboxBottomEntry( ListboxData *list )
 	// determin which entry is at the top of the display area
 	for( entry=list->endPos - 1; ; entry-- )
 	{
+		// there is no memory in front of the first entry
+		if( entry < 0 )
+			return 0;
 		if( list->listData[entry].listHeight == list->displayPos + list->displayHeight )
 			return entry;
 		if( list->listData[entry].listHeight < list->displayPos + list->displayHeight && entry != list->endPos - 1)
 			return entry + 1;
 		if( list->listData[entry].listHeight < list->displayPos + list->displayHeight)
 			return entry;
-		if( entry < 0 )
-			return 0;
 	}
 
 	return 0;
