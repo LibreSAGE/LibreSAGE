@@ -58,6 +58,8 @@ Install the X11 and Wayland headers before the first build: without them vcpkg b
 
 On Windows, the presets `windows-x86`, `windows-x86-debug` and `windows-x86-internal` build with Visual Studio 2026 from a Developer Command Prompt for x86.
 
+With `RTS_SDL3` (on in the `msvc` and `windows-x86` presets) each game is also built as `RTS_SDL3.exe`, next to `RTS.exe`: the same engine with the window, the input and the files of SDL3 (`Common/Main/SDL3Main.cpp` and the `SDL3Device` of each game) instead of Win32 and DirectInput. The engine itself is not ported to Unix yet, so there is no Linux build of the games.
+
 The code tells the platforms apart with `_WINDOWS` (Windows) and `_UNIX` (every Unix system), which the build defines.
 
 ## Tests

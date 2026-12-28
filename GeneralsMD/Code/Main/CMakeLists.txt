@@ -63,3 +63,47 @@ if(MSVC)
         $<$<CONFIG:Internal>:/FIXED>
     )
 endif()
+
+# The same game with the window, the input and the files of SDL3 (RTS_SDL3), next to RTS.exe.
+if(RTS_SDL3)
+    add_executable(z_rts_sdl3 WIN32)
+
+    set_target_properties(z_rts_sdl3 PROPERTIES
+        OUTPUT_NAME RTS_SDL3
+        OUTPUT_NAME_DEBUG RTS_SDL3D
+        OUTPUT_NAME_INTERNAL RTS_SDL3I
+        RUNTIME_OUTPUT_DIRECTORY "${RTS_RUN_DIR}"
+    )
+
+    target_sources(z_rts_sdl3 PRIVATE
+        "${PROJECT_SOURCE_DIR}/Common/Main/SDL3Main.cpp"
+        resource.h
+        RTS.RC
+    )
+    target_include_directories(z_rts_sdl3 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+
+    rts_add_version_headers(z_rts_sdl3)
+
+    target_compile_definitions(z_rts_sdl3 PRIVATE _MBCS)
+
+    # The SDL3 device comes before the engine's libraries, whose Win32 device defines some of
+    # the same functions (OSDisplayWarningBox, CreateCDManager).
+    target_link_libraries(z_rts_sdl3 PRIVATE
+        rts_config
+        z_sdl3device
+        c_wwutil c_wwdownload z_wwshade
+        dxguid dinput8 winmm vfw32 wsock32 imm32 wininet
+    )
+    # The headers of the engine ask for profile.lib and debug.lib by name, as for z_rts.
+    add_dependencies(z_rts_sdl3 z_profile z_debug)
+    target_link_directories(z_rts_sdl3 PRIVATE
+        $<TARGET_LINKER_FILE_DIR:z_profile>
+        $<TARGET_LINKER_FILE_DIR:z_debug>
+    )
+    if(MSVC)
+        target_link_options(z_rts_sdl3 PRIVATE
+            "/MAP:$<TARGET_FILE_DIR:z_rts_sdl3>/$<TARGET_FILE_BASE_NAME:z_rts_sdl3>.map"
+            $<$<CONFIG:Release>:/NODEFAULTLIB:debug.lib>
+        )
+    endif()
+endif()
