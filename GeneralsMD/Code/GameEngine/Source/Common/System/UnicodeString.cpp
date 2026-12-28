@@ -86,8 +86,9 @@ void UnicodeString::ensureUniqueBufferOfSize(int numCharsNeeded, Bool preserveDa
 			m_data->m_numCharsAllocated >= numCharsNeeded)
 	{
 		// no buffer manhandling is needed (it's already large enough, and unique to us)
+		// strToCopy can point into our own buffer (e.g. in nextToken), so the two may overlap
 		if (strToCopy)
-			wcscpy(m_data->peek(), strToCopy);
+			memmove(m_data->peek(), strToCopy, (wcslen(strToCopy) + 1) * sizeof(WideChar));
 		if (strToCat)
 			wcscat(m_data->peek(), strToCat);
 		return;
@@ -347,7 +348,7 @@ Bool UnicodeString::nextToken(UnicodeString* tok, UnicodeString delimiters)
 	{
 		Int len = end - start;
 		WideChar* tmp = tok->getBufferForRead(len + 1);
-		memcpy(tmp, start, len*2);
+		memcpy(tmp, start, len*sizeof(WideChar));
 		tmp[len] = 0;
 
 		this->set(end);
