@@ -480,6 +480,8 @@ AudioHandle AudioManager::addAudioEvent(const AudioEventRTS *eventToAdd)
 		return AHSV_Muted;
 	}
 
+	// The managers may release audioEvent.
+	AudioHandle handle = audioEvent->getPlayingHandle();
 	AudioType type = eventToAdd->getAudioEventInfo()->m_soundType;
 	if (type == AT_Music) 
 	{
@@ -487,15 +489,10 @@ AudioHandle AudioManager::addAudioEvent(const AudioEventRTS *eventToAdd)
 	} 
 	else 
 	{
-		//Possible to nuke audioEvent inside.
 		m_sound->addAudioEvent(audioEvent);
 	}
 
-	if( audioEvent )
-	{
-		return audioEvent->getPlayingHandle();
-	}
-	return AHSV_NoSound;
+	return handle;
 }
 
 //-------------------------------------------------------------------------------------------------
