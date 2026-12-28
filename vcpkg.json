@@ -43,6 +43,13 @@
           "features": [
             "sdl3"
           ]
+        },
+        {
+          "name": "sdl3",
+          "features": [
+            "vulkan"
+          ],
+          "platform": "!windows"
         }
       ]
     },

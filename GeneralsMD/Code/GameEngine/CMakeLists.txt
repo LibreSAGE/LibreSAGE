@@ -1150,17 +1150,35 @@ target_link_libraries(z_gameengine
         z_libraries
         c_wwlib
         gamespy-sdk::gamespy
-        min-dx8-sdk::dx8
+        $<$<BOOL:${WIN32}>:min-dx8-sdk::dx8>
+        # Elsewhere: Direct3D 8 and the Win32 functions from Common/Compat.
+        $<$<BOOL:${UNIX}>:rts_d3d8>
         # The public header WebBrowser.h includes the generated BrowserDispatch.h. The
         # objects are only merged into this library.
-        c_eabrowserdispatch
+        $<$<BOOL:${WIN32}>:c_eabrowserdispatch>
     PRIVATE
         rts_config
         c_compression
         nbench::benchmark
-        rts_dbghelp
+        $<$<BOOL:${WIN32}>:rts_dbghelp>
         safedisc-stub::safedisc
 )
+
+# Unix has neither DbgHelp nor the input method editors of Windows.
+if(UNIX)
+    get_target_property(sources z_gameengine SOURCES)
+    list(REMOVE_ITEM sources
+        Source/Common/System/StackDump.cpp
+        Source/GameClient/GUI/IMEManager.cpp
+    )
+    set_property(TARGET z_gameengine PROPERTY SOURCES "${sources}")
+    target_sources(z_gameengine PRIVATE
+        Source/Common/System/StackDumpUnix.cpp
+        Source/GameClient/GUI/IMEManagerUnix.cpp
+    )
+    # The tables of angles and colors have ints like 0xFFFFF001.
+    target_compile_options(z_gameengine PRIVATE -Wno-narrowing)
+endif()
 
 # The library names of the original project.
 set_target_properties(z_gameengine PROPERTIES

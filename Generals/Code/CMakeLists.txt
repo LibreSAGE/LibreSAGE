@@ -12,10 +12,14 @@ add_compile_definitions(RTS_GAME_GENERALS)
 add_library(g_libraries INTERFACE)
 target_include_directories(g_libraries INTERFACE Libraries/Include)
 
-# Not ported yet: Windows only.
-if(WIN32)
+# The game needs Direct3D 8: from the DirectX 8 SDK on Windows, or from DXVK.
+if(WIN32 OR RTS_DXVK)
     add_subdirectory(GameEngine)
     add_subdirectory(GameEngineDevice)
+endif()
+
+# Outside Windows the game is the one with SDL3.
+if(WIN32 OR (RTS_DXVK AND RTS_SDL3))
     add_subdirectory(Main)
 endif()
 

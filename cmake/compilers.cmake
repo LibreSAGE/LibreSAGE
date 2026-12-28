@@ -35,6 +35,20 @@ if(MSVC)
     unset(exceptions_flag)
 endif()
 
+# GCC and Clang optimize on the assumption that the code avoids what the C++ standard leaves
+# undefined. Visual C++ does not, and the game relies on it: values read through pointers of
+# another type, integers that overflow, member functions called on NULL. FP contraction
+# (fused multiply-add) would change the results of the simulation from one CPU to another.
+if(NOT MSVC)
+    target_compile_options(rts_config INTERFACE
+        -fno-strict-aliasing
+        -fwrapv
+        -fno-delete-null-pointer-checks
+        -ffp-contract=off)
+    # The sources have no C++20 modules, so CMake need not look for them.
+    set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
+endif()
+
 # Language standard of the modern compilers (VC6 knows only its own dialect).
 # MSVC gets the switch directly instead of through cxx_std_20, as /permissive has to come
 # after it (CMake adds the standard switch last):

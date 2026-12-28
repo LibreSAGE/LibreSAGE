@@ -218,15 +218,23 @@ target_link_libraries(z_gameenginedevice
         c_wwdebug
         c_wwmath
         c_wwsaveload
-        min-dx8-sdk::dx8
-        miles-sdk-stub::mss32
-        bink-sdk-stub::binkw32
+        $<$<BOOL:${WIN32}>:min-dx8-sdk::dx8>
+        $<$<BOOL:${UNIX}>:rts_d3d8>
+        $<$<BOOL:${WIN32}>:miles-sdk-stub::mss32>
+        $<$<BOOL:${WIN32}>:bink-sdk-stub::binkw32>
     PRIVATE
         rts_config
         c_compression
-        c_eabrowserdispatch
+        $<$<BOOL:${WIN32}>:c_eabrowserdispatch>
         nbench::benchmark
 )
+
+# Unix: only the renderer. The other devices are those of SDL3, MiniAudio and FFmpeg below.
+if(UNIX)
+    get_target_property(sources z_gameenginedevice SOURCES)
+    list(FILTER sources EXCLUDE REGEX "/(Win32Device|Bink|MilesAudioDevice)/|W3DWebBrowser|W3DMouse")
+    set_property(TARGET z_gameenginedevice PROPERTY SOURCES "${sources}")
+endif()
 
 # Benchmark.h declares the function of the Benchmark library (nbench). Both games
 # include it as Zero Hour's copy spells it.
@@ -243,7 +251,7 @@ set_target_properties(z_gameenginedevice PROPERTIES
 rts_target_vc6_auto_pch(z_gameenginedevice)
 
 # The D3D8 vertex and pixel shaders, assembled with nvasm (nvasm-stub, a Windows program)
-# into the game's run directory.
+# into the game's run directory. Elsewhere the game takes them from its data (Shaders*.big).
 set(shaders
     Source/W3DDevice/GameClient/Water/wave.nvp wave.pso
     Source/W3DDevice/GameClient/Water/wave.nvv wave.vso
@@ -258,6 +266,9 @@ set(shaders
     Source/W3DDevice/GameClient/Shaders/Trees.nvp Shaders/Trees.pso
     Source/W3DDevice/GameClient/Shaders/Trees.nvv Shaders/Trees.vso
 )
+if(NOT WIN32)
+    set(shaders)
+endif()
 while(shaders)
     list(POP_FRONT shaders source output)
     add_custom_command(

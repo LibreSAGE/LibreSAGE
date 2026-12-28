@@ -41,7 +41,7 @@ docker/msvc/build.sh    # -> build/msvc/...
 
 The presets use vcpkg's toolchain file, so outside the images `VCPKG_ROOT` must name a vcpkg checkout that contains the builtin baseline of `vcpkg-configuration.json`.
 
-On Linux, the presets `linux-x64`, `linux-x64-debug` and `linux-x64-internal` build the parts that are already portable with the host compiler (GCC or Clang), 64-bit: the Compression library and the console tools (Compress, CRCDiff, assetcull, timingTest, versionUpdate, buildVersionUpdate, mangler, matchbot):
+On Linux, the presets `linux-x64`, `linux-x64-debug` and `linux-x64-internal` build 64-bit with the host compiler (GCC or Clang): both games (`RTS_SDL3`, in the `Run` folder of each game) and the console tools (Compress, CRCDiff, assetcull, timingTest, versionUpdate, buildVersionUpdate, mangler, matchbot):
 
 ```sh
 cmake --preset linux-x64 && cmake --build build/linux-x64
@@ -58,7 +58,7 @@ Install the X11 and Wayland headers before the first build: without them vcpkg b
 
 On Windows, the presets `windows-x86`, `windows-x86-debug` and `windows-x86-internal` build with Visual Studio 2026 from a Developer Command Prompt for x86.
 
-With `RTS_SDL3` (on in the `msvc` and `windows-x86` presets) each game is also built as `RTS_SDL3.exe`, next to `RTS.exe`: the same engine with the window, the input and the files of SDL3 (`Common/Main/SDL3Main.cpp` and the `SDL3Device` of each game) instead of Win32 and DirectInput. The engine itself is not ported to Unix yet, so there is no Linux build of the games.
+With `RTS_SDL3` (on in the `msvc` and `windows-x86` presets) each game is also built as `RTS_SDL3.exe`, next to `RTS.exe`: the same engine with the window, the input and the files of SDL3 (`Common/Main/SDL3Main.cpp` and the `SDL3Device` of each game) instead of Win32 and DirectInput. On Linux it is the only one, without the embedded browser. Replays of the 32-bit game go out of sync in it.
 
 Miles and Bink exist only for 32-bit Windows. Instead of them, `RTS_SDL3.exe` can use [miniaudio](https://miniaud.io) for the sound (`RTS_MINIAUDIO`) and FFmpeg for the videos (`RTS_FFMPEG`). Both are on in the Linux presets and off in the others.
 

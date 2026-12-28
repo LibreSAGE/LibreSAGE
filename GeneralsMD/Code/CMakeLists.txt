@@ -17,12 +17,20 @@ if(WIN32 OR RTS_DXVK)
     add_subdirectory(Libraries/Source/WWVegas/wwshade)
 endif()
 
-# Not ported yet: Windows only.
+# The game needs Direct3D 8, too.
+if(WIN32 OR RTS_DXVK)
+    add_subdirectory(GameEngine)
+    add_subdirectory(GameEngineDevice)
+endif()
+
+# Windows only: the libraries of the original project for debugging.
 if(WIN32)
     add_subdirectory(Libraries/Source/debug)
     add_subdirectory(Libraries/Source/profile)
-    add_subdirectory(GameEngine)
-    add_subdirectory(GameEngineDevice)
+endif()
+
+# Elsewhere the game is the one with SDL3.
+if(WIN32 OR (RTS_DXVK AND RTS_SDL3))
     add_subdirectory(Main)
 endif()
 

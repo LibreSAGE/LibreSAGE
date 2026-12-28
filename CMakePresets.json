@@ -92,7 +92,7 @@
         {
             "name": "linux-x64",
             "displayName": "Linux x64, Release",
-            "description": "64-bit Linux with the host compiler (GCC or Clang): the portable libraries and tools.",
+            "description": "64-bit Linux with the host compiler (GCC or Clang): the games with SDL3 and DXVK, and the portable tools.",
             "generator": "Ninja",
             "binaryDir": "${sourceDir}/build/${presetName}",
             "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
