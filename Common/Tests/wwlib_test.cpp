@@ -144,7 +144,7 @@ TEST(StringClass, Format)
 	EXPECT_STREQ((const char *)text, "hello world 42");
 
 	StringClass wide;
-	EXPECT_TRUE(wide.Copy_Wide(L"wide text"));
+	EXPECT_TRUE(wide.Copy_Wide(WIDE_TEXT("wide text")));
 	EXPECT_STREQ((const char *)wide, "wide text");
 }
 
