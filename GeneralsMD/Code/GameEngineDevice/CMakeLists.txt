@@ -270,3 +270,37 @@ while(shaders)
     )
     target_sources(z_gameenginedevice PRIVATE ${RTS_RUN_DIR}/${output})
 endwhile()
+
+# The window, the input and the files through SDL3 (RTS_SDL3), for the SDL3 main of the game:
+# the same engine as the Win32 devices above, which stay as they are.
+if(RTS_SDL3)
+    add_library(z_sdl3device STATIC
+        Source/SDL3Device/Common/SDL3BIGFile.cpp
+        Source/SDL3Device/Common/SDL3BIGFileSystem.cpp
+        Source/SDL3Device/Common/SDL3CDManager.cpp
+        Source/SDL3Device/Common/SDL3GameEngine.cpp
+        Source/SDL3Device/Common/SDL3LocalFile.cpp
+        Source/SDL3Device/Common/SDL3LocalFileSystem.cpp
+        Source/SDL3Device/Common/SDL3OSDisplay.cpp
+        Source/SDL3Device/GameClient/SDL3AnimatedCursor.cpp
+        Source/SDL3Device/GameClient/SDL3Keyboard.cpp
+        Source/SDL3Device/GameClient/SDL3Mouse.cpp
+        Include/SDL3Device/Common/SDL3BIGFile.h
+        Include/SDL3Device/Common/SDL3BIGFileSystem.h
+        Include/SDL3Device/Common/SDL3CDManager.h
+        Include/SDL3Device/Common/SDL3GameEngine.h
+        Include/SDL3Device/Common/SDL3LocalFile.h
+        Include/SDL3Device/Common/SDL3LocalFileSystem.h
+        Include/SDL3Device/GameClient/SDL3AnimatedCursor.h
+        Include/SDL3Device/GameClient/SDL3GameClient.h
+        Include/SDL3Device/GameClient/SDL3Keyboard.h
+        Include/SDL3Device/GameClient/SDL3Mouse.h
+    )
+    target_link_libraries(z_sdl3device
+        PUBLIC
+            z_gameenginedevice
+            SDL3::SDL3
+        PRIVATE
+            rts_config
+    )
+endif()
