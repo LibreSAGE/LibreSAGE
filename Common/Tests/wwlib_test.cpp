@@ -32,6 +32,7 @@
 #include "sha.h"
 #include "systimer.h"
 #include "thread.h"
+#include "wwmath.h"
 #include "wwstring.h"
 
 #include <string.h>
@@ -201,5 +202,20 @@ TEST(ThreadClass, RunsAndLocks)
 		MutexClass::LockClass inner(mutex, 0);	// recursive, like a Windows mutex
 		EXPECT_FALSE(outer.Failed());
 		EXPECT_FALSE(inner.Failed());
+	}
+}
+
+TEST(WWMath, FloatToInt)
+{
+	const struct { float value; int chop; int floor; } values[] =
+	{
+		{ 0.0f, 0, 0 }, { -0.0f, 0, 0 }, { 0.25f, 0, 0 }, { -0.25f, 0, -1 }, { 1.0f, 1, 1 }, { -1.0f, -1, -1 },
+		{ 1.5f, 1, 1 }, { -1.5f, -1, -2 }, { 1000.75f, 1000, 1000 }, { -1000.75f, -1000, -1001 },
+		{ 1e-30f, 0, 0 }, { -1e-30f, 0, -1 }, { 16777216.0f, 16777216, 16777216 },
+	};
+	for (const auto & v : values)
+	{
+		EXPECT_EQ(WWMath::Float_To_Int_Chop(v.value), v.chop) << v.value;
+		EXPECT_EQ(WWMath::Float_To_Int_Floor(v.value), v.floor) << v.value;
 	}
 }
