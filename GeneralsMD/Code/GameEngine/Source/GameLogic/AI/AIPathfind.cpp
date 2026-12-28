@@ -4031,6 +4031,9 @@ void Pathfinder::classifyFence( Object *obj, Bool insert )
 	IRegion2D cellBounds;
 	cellBounds.lo.x = REAL_TO_INT_FLOOR((pos->x + 0.5f)/PATHFIND_CELL_SIZE_F);
 	cellBounds.lo.y = REAL_TO_INT_FLOOR((pos->y + 0.5f)/PATHFIND_CELL_SIZE_F);
+	// This was never initialized. The original game mostly got huge values here, which updated the zones
+	// up to the end of the map. Recorded games rely on it, the bounds of the fence alone put them out of sync.
+	cellBounds.hi = m_extent.hi;
 	Bool didAnything = false;
 
  	for (Int iy = 0; iy < numStepsY; ++iy, tl_x += ydx, tl_y += ydy)
