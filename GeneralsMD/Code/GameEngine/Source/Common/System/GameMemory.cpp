@@ -2249,7 +2249,7 @@ void *DynamicMemoryAllocator::allocateBytesDoNotZeroImplementation(Int numBytes 
 
 #if defined(_DEBUG) || defined(_INTERNAL)
   // check alignment
-  if (unsigned(result)&3)
+  if ((UnsignedIntPtr)result & 3)
     throw ERROR_OUT_OF_MEMORY;
 #endif
 
