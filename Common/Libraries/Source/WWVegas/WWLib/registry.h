@@ -111,9 +111,11 @@ public:
 
 private:
 
+#ifndef _UNIX
 	static void Delete_Registry_Values(HKEY key);
 	static void Save_Registry_Tree(char *path, INIClass *ini);
 	static void Save_Registry_Values(HKEY key, char *path, INIClass *ini);
+#endif
 
 
 	int	Key;

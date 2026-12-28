@@ -29,6 +29,8 @@ target_compile_definitions(c_wwdownload PRIVATE
 target_link_libraries(c_wwdownload
     PRIVATE
         rts_config
+        # The sockets and Win32 functions from Common/Compat.
+        $<$<BOOL:${UNIX}>:rts_d3d8>
 )
 
 # The library names of the original project.

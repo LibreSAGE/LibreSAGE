@@ -19,6 +19,9 @@
 
 #include <string>
 #include <stdio.h>
+#ifdef _UNIX
+#include "Lib/BaseType.h"
+#endif
 #include "Registry.h"
 #include "urlBuilder.h"
 

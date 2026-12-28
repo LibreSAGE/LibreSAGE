@@ -17,7 +17,7 @@ target_sources(c_wwlib PRIVATE
     bufffile.cpp
     chunkio.cpp
     $<$<PLATFORM_ID:Windows>:convert.cpp>
-    $<$<PLATFORM_ID:Windows>:cpudetect.cpp>
+    cpudetect.cpp
     crc.cpp
     cstraw.cpp
     data.cpp
@@ -56,7 +56,7 @@ target_sources(c_wwlib PRIVATE
     readline.cpp
     realcrc.cpp
     refcount.cpp
-    $<$<PLATFORM_ID:Windows>:registry.cpp>
+    $<IF:$<PLATFORM_ID:Windows>,registry.cpp,registry_unix.cpp>
     rgb.cpp
     rle.cpp
     rndstrng.cpp

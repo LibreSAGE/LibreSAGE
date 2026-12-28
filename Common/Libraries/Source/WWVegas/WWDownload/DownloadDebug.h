@@ -22,6 +22,11 @@
 #ifndef __DOWNLOADDEBUG_H_
 #define __DOWNLOADDEBUG_H_
 
+#ifdef _UNIX
+#include <windows.h>
+#include "Lib/BaseType.h"
+#endif
+
 // BGC 3/27/03 - added this for disabling debug logging for "release" worldbuilder.
 // uncomment this line to remove logging from game spy code.
 //#define DISABLE_DEBUG_LOGGING

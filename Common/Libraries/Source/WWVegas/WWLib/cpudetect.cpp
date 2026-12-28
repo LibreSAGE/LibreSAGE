@@ -30,6 +30,12 @@
 
 #ifdef _UNIX
 # include <time.h>  // for time(), localtime() and timezone variable.
+# include <sys/utsname.h>
+# include <unistd.h>
+// Known to the tables of Windows versions below.
+# define VER_PLATFORM_WIN32s 0
+# define VER_PLATFORM_WIN32_WINDOWS 1
+# define VER_PLATFORM_WIN32_NT 2
 #endif
 
 struct OSInfoStruct {
@@ -60,7 +66,7 @@ int CPUDetectClass::ProcessorFamily;
 int CPUDetectClass::ProcessorModel;
 int CPUDetectClass::ProcessorRevision;
 int CPUDetectClass::ProcessorSpeed;
-int64_t CPUDetectClass::ProcessorTicksPerSecond;	// Ticks per second
+sint64 CPUDetectClass::ProcessorTicksPerSecond;	// Ticks per second
 double CPUDetectClass::InvProcessorTicksPerSecond;	// 1.0 / Ticks per second
 
 unsigned CPUDetectClass::FeatureBits;
@@ -126,7 +132,7 @@ const char* CPUDetectClass::Get_Processor_Manufacturer_Name()
 	return ManufacturerNames[ProcessorManufacturer];
 }
 
-static unsigned Calculate_Processor_Speed(int64_t& ticks_per_second)
+static unsigned Calculate_Processor_Speed(sint64& ticks_per_second)
 {
 	const uint64_t timer0=__rdtsc();
 	uint64_t timer1=timer0;
@@ -138,7 +144,7 @@ static unsigned Calculate_Processor_Speed(int64_t& ticks_per_second)
 	}
 
 	int64_t t=(int64_t)(timer1-timer0);
-	ticks_per_second=(int64_t)((1000.0/(double)elapsed)*(double)t);	// Ticks per second
+	ticks_per_second=(sint64)((1000.0/(double)elapsed)*(double)t);	// Ticks per second
 	return unsigned((double)t/(double)(elapsed*1000));
 }
 
@@ -839,14 +845,24 @@ void CPUDetectClass::Init_Memory()
    TotalVirtualMemory      = mem.dwTotalVirtual;
    AvailableVirtualMemory  = mem.dwAvailVirtual;
 #elif defined(_UNIX)
-#warning FIX Init_Memory()
+	// Bytes, as much as fits (as GlobalMemoryStatus() with more than 4 GB).
+	const uint64_t limit = 0xffffffffu;
+	const uint64_t page_size = sysconf(_SC_PAGESIZE);
+	const uint64_t total = sysconf(_SC_PHYS_PAGES) * page_size;
+	const uint64_t available = sysconf(_SC_AVPHYS_PAGES) * page_size;
+	TotalPhysicalMemory     = (unsigned)(total < limit ? total : limit);
+	AvailablePhysicalMemory = (unsigned)(available < limit ? available : limit);
+	TotalPageMemory         = TotalPhysicalMemory;
+	AvailablePageMemory     = AvailablePhysicalMemory;
+	TotalVirtualMemory      = (unsigned)limit;
+	AvailableVirtualMemory  = (unsigned)limit;
 #endif
 }
 
 void CPUDetectClass::Init_OS()
 {
-	OSVERSIONINFO os;
 #ifdef WIN32
+	OSVERSIONINFO os;
    os.dwOSVersionInfoSize = sizeof(os);
 	GetVersionEx(&os);
 
@@ -856,7 +872,11 @@ void CPUDetectClass::Init_OS()
    OSVersionPlatformId  = os.dwPlatformId;
    OSVersionExtraInfo   = os.szCSDVersion;
 #elif defined(_UNIX)
-#warning FIX Init_OS()
+	OSVersionPlatformId = 0xffffffffu;	// none of Windows
+	struct utsname os;
+	if (uname(&os) == 0) {
+		OSVersionExtraInfo.Format("%s %s", os.sysname, os.release);
+	}
 #endif
 }
 
@@ -1002,7 +1022,7 @@ void CPUDetectClass::Init_Compact_Log()
 #elif defined(_UNIX)
    time_t t = time(NULL);
    localtime(&t);
-   COMPACTLOG(("%d\t", timezone));
+   COMPACTLOG(("%d\t", (int)(timezone / 60)));  // minutes, as Windows has it
 #endif
 
 	OSInfoStruct os_info;
