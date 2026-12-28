@@ -26,19 +26,20 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
+#include "Lib/BaseType.h"
 #include "Registry.h"
 
 bool  getStringFromRegistry(HKEY root, std::string path, std::string key, std::string& val)
 {
 	HKEY handle;
 	unsigned char buffer[256];
-	unsigned long size = 256;
-	unsigned long type;
+	UnsignedInt size = 256;
+	UnsignedInt type;
 	int returnValue;
 
 	if ((returnValue = RegOpenKeyEx( root, path.c_str(), 0, KEY_READ, &handle )) == ERROR_SUCCESS)
 	{
-		returnValue = RegQueryValueEx(handle, key.c_str(), NULL, &type, (unsigned char *) &buffer, &size);
+		returnValue = RegQueryValueEx(handle, key.c_str(), NULL, (LPDWORD)&type, (unsigned char *) &buffer, (LPDWORD)&size);
 		RegCloseKey( handle );
 	}
 
@@ -54,14 +55,14 @@ bool  getStringFromRegistry(HKEY root, std::string path, std::string key, std::s
 bool getUnsignedIntFromRegistry(HKEY root, std::string path, std::string key, unsigned int& val)
 {
 	HKEY handle;
-	unsigned long buffer;
-	unsigned long size = sizeof(buffer);
-	unsigned long type;
+	UnsignedInt buffer;
+	UnsignedInt size = sizeof(buffer);
+	UnsignedInt type;
 	int returnValue;
 
 	if ((returnValue = RegOpenKeyEx( root, path.c_str(), 0, KEY_READ, &handle )) == ERROR_SUCCESS)
 	{
-		returnValue = RegQueryValueEx(handle, key.c_str(), NULL, &type, (unsigned char *) &buffer, &size);
+		returnValue = RegQueryValueEx(handle, key.c_str(), NULL, (LPDWORD)&type, (unsigned char *) &buffer, (LPDWORD)&size);
 		RegCloseKey( handle );
 	}
 
@@ -77,8 +78,8 @@ bool getUnsignedIntFromRegistry(HKEY root, std::string path, std::string key, un
 bool setStringInRegistry( HKEY root, std::string path, std::string key, std::string val)
 {
 	HKEY handle;
-	unsigned long type;
-	unsigned long returnValue;
+	UnsignedInt type;
+	UnsignedInt returnValue;
 	int size;
 
 	if ((returnValue = RegCreateKeyEx( root, path.c_str(), 0, "REG_NONE", REG_OPTION_NON_VOLATILE, KEY_WRITE, NULL, &handle, NULL )) == ERROR_SUCCESS)
@@ -95,8 +96,8 @@ bool setStringInRegistry( HKEY root, std::string path, std::string key, std::str
 bool setUnsignedIntInRegistry( HKEY root, std::string path, std::string key, unsigned int val)
 {
 	HKEY handle;
-	unsigned long type;
-	unsigned long returnValue;
+	UnsignedInt type;
+	UnsignedInt returnValue;
 	int size;
 
 	if ((returnValue = RegCreateKeyEx( root, path.c_str(), 0, "REG_NONE", REG_OPTION_NON_VOLATILE, KEY_WRITE, NULL, &handle, NULL )) == ERROR_SUCCESS)

@@ -379,7 +379,7 @@ inline AsciiString::AsciiString(const AsciiString& stringSrc) : m_data(stringSrc
 	if (m_data)
 		// ++m_data->m_refCount;
     // yes, I know it's not a DWord but we're incrementing so we're safe
-    InterlockedIncrement((long *)&m_data->m_refCount);
+    InterlockedIncrement((LONG *)&m_data->m_refCount);
 	validate();
 }
 
@@ -391,7 +391,7 @@ inline void AsciiString::releaseBuffer()
 	validate();
 	if (m_data)
 	{
-    InterlockedDecrement((long *)&m_data->m_refCount);
+    InterlockedDecrement((LONG *)&m_data->m_refCount);
 		if (!m_data->m_refCount)
 			freeBytes();
 		m_data = 0;
@@ -456,14 +456,14 @@ inline void AsciiString::set(const AsciiString& stringSrc)
     // from the same thread which is illegal using fast CS's
 		if (m_data)
     {
-      InterlockedDecrement((long *)&m_data->m_refCount);
+      InterlockedDecrement((LONG *)&m_data->m_refCount);
 		  if (!m_data->m_refCount)
 			  freeBytes();
     }
 
 		m_data = stringSrc.m_data;
 		if (m_data)
-      InterlockedIncrement((long *)&m_data->m_refCount);
+      InterlockedIncrement((LONG *)&m_data->m_refCount);
 	}
 	validate();
 }

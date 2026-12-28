@@ -40,6 +40,7 @@
 #include <errno.h>
 //#include "wlib/wstring.h"
 
+#include "Lib/BaseType.h"
 #include "DownloadDebug.h"
 
 // umm... what?? BGC 3/27/03
@@ -123,7 +124,7 @@ static bool Use_Non_Blocking_Mode(void)
 	HKEY regKey;
 	LONG regRetval;
 	DWORD bufsiz=0;
-	DWORD type=0;
+	UnsignedInt type=0;
 	DWORD value=0;
 
 
@@ -135,7 +136,7 @@ static bool Use_Non_Blocking_Mode(void)
 	// Fetch the flag
 	bufsiz=sizeof(value);
 	type=REG_DWORD;
-	regRetval=RegQueryValueEx(regKey, "UseNonBlockingFTP", 0, &type, (BYTE*) &value, &bufsiz);
+	regRetval=RegQueryValueEx(regKey, "UseNonBlockingFTP", 0, (LPDWORD)&type, (BYTE*) &value, &bufsiz);
 
 	RegCloseKey(regKey);
 
@@ -263,7 +264,7 @@ DWORD WINAPI gethostbynameA( void * szName )
 int Cftp::AsyncGetHostByName(char * szName, struct sockaddr_in &address )
 {
 	static int            stat = 0;
-	static unsigned long  threadid;
+	static UnsignedInt  threadid;
 
 	if( stat == 0 )
 	{
@@ -271,7 +272,7 @@ int Cftp::AsyncGetHostByName(char * szName, struct sockaddr_in &address )
 		gThreadFlag = 0;
       memset(&gThreadAddress,0,sizeof(gThreadAddress));
 
-		if( CreateThread( NULL, 0, gethostbynameA, szName, 0, &threadid ) == NULL )
+		if( CreateThread( NULL, 0, gethostbynameA, szName, 0, (LPDWORD)&threadid ) == NULL )
 		{
 			return( FTP_FAILED );
 		}
@@ -321,8 +322,8 @@ int Cftp::AsyncGetHostByName(char * szName, struct sockaddr_in &address )
 HRESULT  Cftp::ConnectToServer(LPCSTR szServerName)
 {
 	struct sockaddr_in  address;
-	unsigned long       uTemp;
-	unsigned long       serverIP;
+	UnsignedInt       uTemp;
+	UnsignedInt       serverIP;
 	char                buffer[ 256 ];
 	int                 iReply, error;
 
@@ -388,7 +389,7 @@ HRESULT  Cftp::ConnectToServer(LPCSTR szServerName)
 		uTemp = 1;
 
 		if (Use_Non_Blocking_Mode()) {
-			if( ioctlsocket( m_iCommandSocket, FIONBIO, &uTemp ) == SOCKET_ERROR )
+			if( ioctlsocket( m_iCommandSocket, FIONBIO, (u_long *)&uTemp ) == SOCKET_ERROR )
 			{
 				return( FTP_FAILED );
 			}
@@ -982,7 +983,7 @@ HRESULT  Cftp::RecvReply( LPCSTR pReplyBuffer, int iSize, int * piRetCode )
 
 /*$_Function****************************************************************
 * $_Name        :
-*	unsigned long MyIPAddress( int sockfd )
+*	UnsignedInt MyIPAddress( int sockfd )
 *
 * $_Description :
 *	Finds the IP address of the local host.
@@ -999,15 +1000,14 @@ HRESULT  Cftp::RecvReply( LPCSTR pReplyBuffer, int iSize, int * piRetCode )
 ***************************************************************************/
 
 
-unsigned long MyIPAddress( int sockfd )
+UnsignedInt MyIPAddress( int sockfd )
 {
 
-	int		 test = 99;
 	int i;
 	char pBuffer[ 256 ];
 	char * pAddr;
 	struct hostent * pHE;
-	unsigned long ip;
+	UnsignedInt ip;
 	struct sockaddr_in sin;
 
 	if( sockfd != -1 )
@@ -1015,7 +1015,7 @@ unsigned long MyIPAddress( int sockfd )
 		i = sizeof( sin );
 		getsockname( sockfd, (struct sockaddr *)&sin, &i );
 
-		ip = sin.sin_addr.S_un.S_addr;
+		ip = sin.sin_addr.s_addr;
 	}
 	else
 	{
@@ -1044,7 +1044,7 @@ unsigned long MyIPAddress( int sockfd )
 		while( ( pAddr = pHE->h_addr_list[ i++ ] ) != NULL )
 		{
 
-			ip = *((unsigned long *)pAddr );
+			ip = *((UnsignedInt *)pAddr );
 
 			if( ( ip != 0 ) && ( ip != inet_addr( "127.0.0.1" ) ) )
 			{
@@ -1090,7 +1090,7 @@ unsigned long MyIPAddress( int sockfd )
 
 int Cftp::SendNewPort( void )
 {
-	unsigned long uTemp;
+	UnsignedInt uTemp;
 	char command[ 256 ];
 	int i, iReply;
 
@@ -1111,7 +1111,7 @@ int Cftp::SendNewPort( void )
 		uTemp = 1;
 
 		if (Use_Non_Blocking_Mode()) {
-			if( ioctlsocket( m_iCommandSocket, FIONBIO, &uTemp ) == SOCKET_ERROR )
+			if( ioctlsocket( m_iCommandSocket, FIONBIO, (u_long *)&uTemp ) == SOCKET_ERROR )
 			{
 				return( FTP_FAILED );
 			}
@@ -1142,7 +1142,7 @@ int Cftp::SendNewPort( void )
 
 
 		if (Use_Non_Blocking_Mode()) {
-			if( ioctlsocket( m_iDataSocket, FIONBIO, &uTemp ) == SOCKET_ERROR )
+			if( ioctlsocket( m_iDataSocket, FIONBIO, (u_long *)&uTemp ) == SOCKET_ERROR )
 			{
 				return( FTP_FAILED );
 			}
@@ -1711,7 +1711,7 @@ HRESULT  Cftp::FileRecoveryPosition( LPCSTR szLocalFileName, LPCSTR szRegistryRo
 	HKEY hkey;
 	unsigned char regfilename[ 256 ];
 	char regkey[ 512 ];
-	unsigned long t1, t2;
+	UnsignedInt t1, t2;
 
 	if( ( szRegistryRoot == NULL ) || ( szLocalFileName == NULL ) )
 	{
@@ -1830,7 +1830,7 @@ bool Prepare_Directories(const char *rootdir, const char *filename)
 	char newdir[256];
 
 	const char *cptr=filename;
-	while(cptr=strchr(cptr,'\\'))
+	while((cptr=strchr(cptr,'\\')) != NULL)
 	{
 		memset(tempstr,0,256);
 		strncpy(tempstr,filename,cptr-filename);

@@ -118,9 +118,9 @@ void LANAPI::init( void )
 	
 	m_lastGameopt = "";
 
-	unsigned long bufSize = UNLEN + 1;
+	UnsignedInt bufSize = UNLEN + 1;
 	char userName[UNLEN + 1];
-	if (!GetUserName(userName, &bufSize))
+	if (!GetUserName(userName, (LPDWORD)&bufSize))
 	{
 		strcpy(userName, "unknown");
 	}
@@ -128,7 +128,7 @@ void LANAPI::init( void )
 
 	bufSize = MAX_COMPUTERNAME_LENGTH + 1;
 	char computerName[MAX_COMPUTERNAME_LENGTH + 1];
-	if (!GetComputerName(computerName, &bufSize))
+	if (!GetComputerName(computerName, (LPDWORD)&bufSize))
 	{
 		strcpy(computerName, "unknown");
 	}

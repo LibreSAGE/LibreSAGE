@@ -745,13 +745,13 @@ DWORD WINAPI asyncGethostbynameThreadFunc( void * szName )
 int asyncGethostbyname(char * szName)
 {
 	static int            stat = 0;
-	static unsigned long  threadid;
+	static UnsignedInt  threadid;
 
 	if( stat == 0 )
 	{
 		/* Kick off gethostname thread */
 		s_asyncDNSThreadDone = FALSE;
-		s_asyncDNSThreadHandle = CreateThread( NULL, 0, asyncGethostbynameThreadFunc, szName, 0, &threadid );
+		s_asyncDNSThreadHandle = CreateThread( NULL, 0, asyncGethostbynameThreadFunc, szName, 0, (LPDWORD)&threadid );
 
 		if( s_asyncDNSThreadHandle == NULL )
 		{
