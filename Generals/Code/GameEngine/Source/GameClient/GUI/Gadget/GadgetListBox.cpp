@@ -2507,7 +2507,8 @@ void GadgetListBoxSetListLength( GameWindow *listbox, Int newLength )
 	// to the list box or removing from the listbox
 	if(newLength >= listboxData->listLength)
 	{
-		memcpy(newData,listboxData->listData,listboxData->listLength * sizeof( ListEntryRow ) );
+		if( listboxData->listData )
+			memcpy(newData,listboxData->listData,listboxData->listLength * sizeof( ListEntryRow ) );
 	}
 	else
 	{
