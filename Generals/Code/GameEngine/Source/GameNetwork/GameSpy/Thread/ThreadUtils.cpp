@@ -35,7 +35,7 @@ std::basic_string<WideChar> MultiByteToWideCharSingleLine( const char *orig )
 	Int len = strlen(orig);
 	WideChar *dest = NEW WideChar[len+1];
 
-	MultiByteToWideChar(CP_UTF8, 0, orig, -1, dest, len);
+	MultiByteToWideChar(CP_UTF8, 0, orig, -1, dest, len+1);
 	WideChar *c = NULL;
 	do
 	{

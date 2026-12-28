@@ -36,6 +36,7 @@
 #include "Common/File.h"
 #include "Common/GameMemory.h"
 #include "GameClient/KeyDefs.h"
+#include "GameNetwork/GameSpy/ThreadUtils.h"
 #include "SDL3Device/Common/SDL3BIGFileSystem.h"
 #include "SDL3Device/Common/SDL3LocalFileSystem.h"
 #include "SDL3Device/GameClient/SDL3AnimatedCursor.h"
@@ -442,4 +443,16 @@ TEST(SDL3Keyboard, MapsScancodesToDirectInputKeys)
 		}
 	}
 	EXPECT_EQ(mapped, 105);
+}
+
+// The names of the players in the slot list of a game (GameInfo.cpp).
+TEST(ThreadUtils, Utf8)
+{
+	const std::basic_string<WideChar> name = MultiByteToWideCharSingleLine("a-1\n\xc3\xa4");
+	ASSERT_EQ(name.size(), 5u);
+	EXPECT_EQ(name[0], WideChar('a'));
+	EXPECT_EQ(name[3], WideChar(' '));
+	EXPECT_EQ(name[4], WideChar(0xe4));
+	EXPECT_EQ(WideCharStringToMultiByte(name.c_str()), "a-1 \xc3\xa4");
+	EXPECT_TRUE(MultiByteToWideCharSingleLine("").empty());
 }
