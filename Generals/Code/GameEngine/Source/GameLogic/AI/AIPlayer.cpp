@@ -1042,7 +1042,9 @@ Bool AIPlayer::isLocationSafe(const Coord3D *pos, const ThingTemplate *tthing )
 void AIPlayer::onUnitProduced( Object *factory, Object *unit )
 {
 	Bool found = false;
-	Bool supplyTruck;
+	// Not initialized in the original game, where it was never false for units without a
+	// supply truck AI. Replays depend on that: the timers below are not reset for a dozer.
+	Bool supplyTruck = true;
 
 	// factory could be NULL at the start of the game.
 	if (factory == NULL) {
