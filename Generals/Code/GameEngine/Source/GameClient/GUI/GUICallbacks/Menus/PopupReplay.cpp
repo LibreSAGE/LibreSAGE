@@ -287,7 +287,7 @@ void reallySaveReplay(void)
 	{
 		if(DeleteFile(filename.str()) == 0)
 		{
-			wchar_t buffer[1024];
+			WideChar buffer[1024];
 			FormatMessageW ( FORMAT_MESSAGE_FROM_SYSTEM, NULL, GetLastError(), 0, buffer, sizeof(buffer), NULL);
 			UnicodeString errorStr;
 			errorStr.set(buffer);
@@ -312,7 +312,7 @@ void reallySaveReplay(void)
 	// copy the replay to the right place
 	if(CopyFile(oldFilename.str(),filename.str(), FALSE) == 0)
 	{
-		wchar_t buffer[1024];
+		WideChar buffer[1024];
 		FormatMessageW( FORMAT_MESSAGE_FROM_SYSTEM, NULL, GetLastError(), 0, buffer, sizeof(buffer), NULL);
 		UnicodeString errorStr;
 		errorStr.set(buffer);

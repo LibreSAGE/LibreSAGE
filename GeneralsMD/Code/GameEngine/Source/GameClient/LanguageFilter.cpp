@@ -58,7 +58,7 @@ void LanguageFilter::init() {
 		return;
 	}
 
-	wchar_t word[128];
+	WideChar word[128];
 	while (readWord(file1, word)) {
 		Int wordLen = wcslen(word);
 		if (wordLen == 0) {
@@ -84,7 +84,7 @@ void LanguageFilter::reset() {
 void LanguageFilter::update() {
 }
 
-wchar_t ignoredChars[] = L"-_*'\"";
+WideChar ignoredChars[] = WIDE_TEXT("-_*'\"");
 
 void LanguageFilter::filterLine(UnicodeString &line) 
 {
@@ -95,7 +95,7 @@ void LanguageFilter::filterLine(UnicodeString &line)
 	UnicodeString token(L"");
 
 	while (newLine.nextToken(&token, UnicodeString(L" ;,.!?:=\\/><`~()&^%#\n\t"))) {
-		wchar_t *pos = wcsstr(buf, token.str());
+		WideChar *pos = wcsstr(buf, token.str());
 		if (pos == NULL) {
 			DEBUG_CRASH(("Couldn't find the token in its own string."));
 			continue;
@@ -122,7 +122,7 @@ void LanguageFilter::unHaxor(UnicodeString &word) {
 	Int len = word.getLength();
 	UnicodeString newWord(L"");
 	for (Int i = 0; i < len; ++i) {
-		wchar_t c = word.getCharAt(i);
+		WideChar c = word.getCharAt(i);
 		if ((c == L'p') || (c == L'P')) {
 			if (((i + 1) < len) && ((word.getCharAt(i+1) == L'h') || (word.getCharAt(i+1) == L'H'))) {
 				newWord.concat(L'f');
@@ -177,12 +177,12 @@ Bool LanguageFilter::readWord(File *file1, WideChar *buf) {
 		++index;
 		val = file1->read(&c, sizeof(UnsignedShort));
 		if ((val == -1) || (val == 0)) {
-			c = WEOF;
+			c = (UnsignedShort)WEOF;
 		}
 
-		if ((c == WEOF) || (c == L' ')) {
+		if ((c == (UnsignedShort)WEOF) || (c == L' ')) {
 			buf[index] = 0;
-			if (c == WEOF) {
+			if (c == (UnsignedShort)WEOF) {
 				retval = FALSE;
 			}
 			break;

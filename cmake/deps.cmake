@@ -25,6 +25,11 @@ if(RTS_DXVK)
     # The port is dxvk-native, but its CMake package and targets are DXVK.
     find_package(DXVK CONFIG REQUIRED)
 endif()
+# The text of the game (see RTS_ICU).
+if(RTS_ICU)
+    find_package(ICU REQUIRED COMPONENTS io i18n uc data)
+endif()
+
 # The fonts of WW3D2 without GDI (see RTS_FREETYPE and RTS_FONTCONFIG).
 if(RTS_FREETYPE)
     find_package(Freetype REQUIRED)

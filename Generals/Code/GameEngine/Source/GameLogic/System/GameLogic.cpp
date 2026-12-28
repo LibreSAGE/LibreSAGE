@@ -2278,7 +2278,7 @@ void GameLogic::processCommandList( CommandList *list )
 			{
 				Player *player = ThePlayerList->getNthPlayer(crcIt->first);
 				DEBUG_LOG(("CRC from player %d (%ls) = %X\n", crcIt->first,
-					player?player->getPlayerDisplayName().str():L"<NONE>", crcIt->second));
+					player?player->getPlayerDisplayName().str():WIDE_TEXT("<NONE>"), crcIt->second));
 			}
 #endif DEBUG_LOGGING
 			TheNetwork->setSawCRCMismatch();

@@ -29,13 +29,11 @@
 #include <stdarg.h>
 #include <ctype.h>
 #include <strings.h>
-#include <wchar.h>
 
 inline int stricmp(const char *a, const char *b) { return strcasecmp(a, b); }
 inline int strnicmp(const char *a, const char *b, size_t n) { return strncasecmp(a, b, n); }
 inline int _stricmp(const char *a, const char *b) { return strcasecmp(a, b); }
 inline int _strnicmp(const char *a, const char *b, size_t n) { return strncasecmp(a, b, n); }
-inline int _wcsicmp(const wchar_t *a, const wchar_t *b) { return wcscasecmp(a, b); }
 inline int strcmpi(const char *a, const char *b) { return strcasecmp(a, b); }
 inline char *_strlwr(char *s) { for (char *c = s; *c; ++c) *c = (char)tolower((unsigned char)*c); return s; }
 inline char *_strupr(char *s) { for (char *c = s; *c; ++c) *c = (char)toupper((unsigned char)*c); return s; }
@@ -83,9 +81,10 @@ inline void _splitpath(const char *path, char *drive, char *dir, char *fname, ch
 }
 
 #define _snprintf snprintf
-#define _vsnwprintf vswprintf
-#define _vsnprintf vsnprintf
 
 #endif
+
+// The wide strings, and _vsnprintf.
+#include "unicode_compat.h"
 
 #endif // STRING_COMPAT_H

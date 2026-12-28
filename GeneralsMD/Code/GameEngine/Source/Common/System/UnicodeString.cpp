@@ -305,6 +305,17 @@ void UnicodeString::format(const WideChar* format, ...)
 	validate();
 }
 
+#ifdef RTS_ICU
+// -----------------------------------------------------
+void UnicodeString::format(const wchar_t* format, ...)
+{
+	va_list args;
+  va_start(args, format);
+	format_va(format, args);
+  va_end(args);
+}
+#endif
+
 // -----------------------------------------------------
 void UnicodeString::format_va(const UnicodeString& format, va_list args)
 {

@@ -309,7 +309,7 @@ StringClass::Release_Resources (void)
 // Copy_Wide
 //
 ///////////////////////////////////////////////////////////////////
-bool StringClass::Copy_Wide (const wchar_t *source)
+bool StringClass::Copy_Wide (const WideChar *source)
 {
 	if (source != NULL) {
 
@@ -319,10 +319,9 @@ bool StringClass::Copy_Wide (const wchar_t *source)
 			
 		length = WideCharToMultiByte (CP_ACP, 0 , source, -1, NULL, 0, NULL, &unmapped);
 #else
-		// The C library converts with the locale's encoding; it fails on unmappable characters.
-		size_t count = wcstombs (NULL, source, 0);
-		bool unmapped = (count == (size_t)-1);
-		length = unmapped ? 0 : (int)count + 1;
+		bool unmapped;
+		const std::string narrow = uchar_to_ansi (source, wcslen (source), &unmapped);
+		length = (int)narrow.size () + 1;
 #endif
 		if (length > 0) {
 
@@ -330,7 +329,7 @@ bool StringClass::Copy_Wide (const wchar_t *source)
 #ifdef _WINDOWS
 			WideCharToMultiByte (CP_ACP, 0, source, -1, Get_Buffer (length), length, NULL, NULL);
 #else
-			wcstombs (Get_Buffer (length), source, length);
+			strcpy (Get_Buffer (length), narrow.c_str ());
 #endif
 
 			// Update length.

@@ -17,6 +17,8 @@ option(RTS_FONTCONFIG "Use fontconfig to find the font files (with RTS_FREETYPE)
 # game with SDL3: Miles and Bink exist only for 32-bit Windows.
 option(RTS_MINIAUDIO "Use MiniAudio instead of Miles for the sound (with RTS_SDL3)." OFF)
 option(RTS_FFMPEG "Use FFmpeg instead of Bink for the videos (with RTS_SDL3)." OFF)
+# ICU's UChar (UTF-16) as the wide character of the game. Needed where wchar_t is not UTF-16.
+option(RTS_ICU "Use ICU's UChar instead of wchar_t for the text of the game." OFF)
 if(RTS_DXVK)
     list(APPEND VCPKG_MANIFEST_FEATURES dxvk)
 endif()
@@ -34,6 +36,9 @@ if(RTS_MINIAUDIO)
 endif()
 if(RTS_FFMPEG)
     list(APPEND VCPKG_MANIFEST_FEATURES ffmpeg)
+endif()
+if(RTS_ICU)
+    list(APPEND VCPKG_MANIFEST_FEATURES icu)
 endif()
 
 project(cnc_generals LANGUAGES C CXX)

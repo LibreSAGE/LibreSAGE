@@ -44,6 +44,8 @@
 #include <assert.h>
 // uintptr_t, which VC6 lacks.
 #include "stdint_compat.h"
+// WideChar
+#include "unicode_compat.h"
 
 // The spellings of Visual C++, its C runtime and the Windows functions WWLib uses, for GCC,
 // Clang and Unix. Not even included otherwise: VC6 allocates registers differently in some

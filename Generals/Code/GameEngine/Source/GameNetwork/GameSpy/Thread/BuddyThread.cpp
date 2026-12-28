@@ -521,7 +521,7 @@ void BuddyThreadClass::messageCallback( GPConnection *con, GPRecvBuddyMessageArg
 	// get info about the person asking to be our buddy
 	gpGetInfo( con, arg->profile, GP_CHECK_CACHE, GP_BLOCKING, (GPCallback)getNickForMessage, &messageResponse);
 
-	std::wstring s = MultiByteToWideCharSingleLine( arg->message );
+	std::basic_string<WideChar> s = MultiByteToWideCharSingleLine( arg->message );
 	wcsncpy(messageResponse.arg.message.text, s.c_str(), MAX_BUDDY_CHAT_LEN);
 	messageResponse.arg.message.text[MAX_BUDDY_CHAT_LEN-1] = 0;
 	messageResponse.arg.message.date = arg->date;
@@ -638,7 +638,7 @@ void BuddyThreadClass::requestCallback( GPConnection *con, GPRecvBuddyRequestArg
 	// get info about the person asking to be our buddy
 	gpGetInfo( con, arg->profile, GP_CHECK_CACHE, GP_BLOCKING, (GPCallback)getInfoResponseForRequest, &response);
 
-	std::wstring s = MultiByteToWideCharSingleLine( arg->reason );
+	std::basic_string<WideChar> s = MultiByteToWideCharSingleLine( arg->reason );
 	wcsncpy(response.arg.request.text, s.c_str(), GP_REASON_LEN);
 	response.arg.request.text[GP_REASON_LEN-1] = 0;
 

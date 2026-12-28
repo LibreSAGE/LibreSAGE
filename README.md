@@ -47,7 +47,7 @@ On Linux, the presets `linux-x64`, `linux-x64-debug` and `linux-x64-internal` bu
 cmake --preset linux-x64 && cmake --build build/linux-x64
 ```
 
-The Linux presets use DXVK, SDL3, FreeType and fontconfig (`RTS_DXVK`, `RTS_SDL3`, `RTS_FREETYPE`, `RTS_FONTCONFIG`). Some of their vcpkg ports need packages from the system; on Debian and Ubuntu:
+The Linux presets use DXVK, SDL3, FreeType and fontconfig (`RTS_DXVK`, `RTS_SDL3`, `RTS_FREETYPE`, `RTS_FONTCONFIG`). The text of the game is UTF-16, but `wchar_t` is wider there: they use the `UChar` of ICU instead (`RTS_ICU`). Some of their vcpkg ports need packages from the system; on Debian and Ubuntu:
 
 ```sh
 sudo apt install ninja-build autoconf autoconf-archive automake libtool libltdl-dev glslang-tools nasm \

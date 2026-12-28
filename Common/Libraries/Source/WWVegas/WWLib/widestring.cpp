@@ -50,8 +50,8 @@ int		WideStringClass::m_UsedTempStringCount	= 0;
 
 FastCriticalSectionClass WideStringClass::m_TempMutex;
 
-wchar_t		WideStringClass::m_NullChar				= 0;
-wchar_t *	WideStringClass::m_EmptyString			= &m_NullChar;
+WideChar		WideStringClass::m_NullChar				= 0;
+WideChar *	WideStringClass::m_EmptyString			= &m_NullChar;
 
 //
 // A trick to optimize strings that are allocated from the stack and used only temporarily
@@ -61,14 +61,14 @@ char		WideStringClass::m_TempString2[WideStringClass::MAX_TEMP_BYTES];
 char		WideStringClass::m_TempString3[WideStringClass::MAX_TEMP_BYTES];
 char		WideStringClass::m_TempString4[WideStringClass::MAX_TEMP_BYTES];
 
-wchar_t *	WideStringClass::m_FreeTempPtr[MAX_TEMP_STRING] = {
-	reinterpret_cast<wchar_t *> (m_TempString1 + sizeof (WideStringClass::_HEADER)),
-	reinterpret_cast<wchar_t *> (m_TempString2 + sizeof (WideStringClass::_HEADER)),
-	reinterpret_cast<wchar_t *> (m_TempString3 + sizeof (WideStringClass::_HEADER)),
-	reinterpret_cast<wchar_t *> (m_TempString4 + sizeof (WideStringClass::_HEADER))
+WideChar *	WideStringClass::m_FreeTempPtr[MAX_TEMP_STRING] = {
+	reinterpret_cast<WideChar *> (m_TempString1 + sizeof (WideStringClass::_HEADER)),
+	reinterpret_cast<WideChar *> (m_TempString2 + sizeof (WideStringClass::_HEADER)),
+	reinterpret_cast<WideChar *> (m_TempString3 + sizeof (WideStringClass::_HEADER)),
+	reinterpret_cast<WideChar *> (m_TempString4 + sizeof (WideStringClass::_HEADER))
 };
 
-wchar_t *	WideStringClass::m_ResTempPtr[MAX_TEMP_STRING] = {
+WideChar *	WideStringClass::m_ResTempPtr[MAX_TEMP_STRING] = {
 	NULL,
 	NULL,
 	NULL,
@@ -88,7 +88,7 @@ WideStringClass::Get_String (int length, bool is_temp)
 		m_Buffer = m_EmptyString;
 	} else {
 
-		wchar_t *string = NULL;
+		WideChar *string = NULL;
 
 		//
 		//	Should we attempt to use a temp buffer for this string?
@@ -148,7 +148,7 @@ WideStringClass::Resize (int new_len)
 		//	Allocate the new buffer and copy the contents of our current
 		// string.
 		//
-		wchar_t *new_buffer = Allocate_Buffer (new_len);
+		WideChar *new_buffer = Allocate_Buffer (new_len);
 		wcscpy (new_buffer, m_Buffer);
 
 		//
@@ -175,7 +175,7 @@ WideStringClass::Uninitialised_Grow (int new_len)
 		//
 		//	Switch to a newly allocated buffer
 		//
-		wchar_t *new_buffer = Allocate_Buffer (new_len);
+		WideChar *new_buffer = Allocate_Buffer (new_len);
 		Set_Buffer_And_Allocated_Length (new_buffer, new_len);	
 	}
 
@@ -245,7 +245,7 @@ WideStringClass::Free_String (void)
 //
 ///////////////////////////////////////////////////////////////////
 int _cdecl
-WideStringClass::Format_Args (const wchar_t *format, const va_list & arg_list )
+WideStringClass::Format_Args (const WideChar *format, const va_list & arg_list )
 {
 	if (format == NULL) {
 		return 0;
@@ -254,7 +254,7 @@ WideStringClass::Format_Args (const wchar_t *format, const va_list & arg_list )
 	//
 	// Make a guess at the maximum length of the resulting string
 	//
-	wchar_t temp_buffer[512] = { 0 };
+	WideChar temp_buffer[512] = { 0 };
 
 	//
 	//	Format the string
@@ -276,7 +276,7 @@ WideStringClass::Format_Args (const wchar_t *format, const va_list & arg_list )
 //
 ///////////////////////////////////////////////////////////////////
 int _cdecl
-WideStringClass::Format (const wchar_t *format, ...)
+WideStringClass::Format (const WideChar *format, ...)
 {
 	if (format == NULL) {
 		return 0;
@@ -288,7 +288,7 @@ WideStringClass::Format (const wchar_t *format, ...)
 	//
 	// Make a guess at the maximum length of the resulting string
 	//
-	wchar_t temp_buffer[512] = { 0 };
+	WideChar temp_buffer[512] = { 0 };
 
 	//
 	//	Format the string
@@ -328,9 +328,8 @@ bool WideStringClass::Convert_From (const char *text)
 #ifdef _WINDOWS
 		length = MultiByteToWideChar (CP_ACP, 0, text, -1, NULL, 0);
 #else
-		// The C library converts with the locale's encoding.
-		size_t count = mbstowcs (NULL, text, 0);
-		length = (count == (size_t)-1) ? 0 : (int)count + 1;
+		const std::basic_string<WideChar> wide = ansi_to_uchar (text, strlen (text));
+		length = (int)wide.size () + 1;
 #endif
 		if (length > 0) {
 
@@ -341,7 +340,7 @@ bool WideStringClass::Convert_From (const char *text)
 #ifdef _WINDOWS
 			MultiByteToWideChar (CP_ACP, 0, text, -1, m_Buffer, length);
 #else
-			mbstowcs (m_Buffer, text, length);
+			wcscpy (m_Buffer, wide.c_str ());
 #endif
 
 			// Success.

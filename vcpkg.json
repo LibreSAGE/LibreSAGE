@@ -76,6 +76,12 @@
         }
       ]
     },
+    "icu": {
+      "description": "ICU for the UTF-16 text of the game where wchar_t is wider (RTS_ICU)",
+      "dependencies": [
+        "icu"
+      ]
+    },
     "miniaudio": {
       "description": "MiniAudio instead of Miles for the sound (RTS_MINIAUDIO)",
       "dependencies": [

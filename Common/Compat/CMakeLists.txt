@@ -7,6 +7,13 @@ target_link_libraries(rts_config INTERFACE rts_compat)
 if(UNIX)
     target_include_directories(rts_compat INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/unix")
 endif()
+# The wide characters of the game (unicode_compat.h).
+if(RTS_ICU)
+    target_compile_definitions(rts_compat INTERFACE RTS_ICU)
+    target_link_libraries(rts_compat INTERFACE ICU::io ICU::i18n ICU::uc ICU::data)
+elseif(UNIX)
+    message(FATAL_ERROR "RTS_ICU is needed here: wchar_t is not UTF-16.")
+endif()
 
 # Direct3D 8: from DXVK, with our D3DX 8 (d3dx8/, as DXVK has none), or from the DirectX 8
 # SDK. The libraries that render link rts_d3d8.

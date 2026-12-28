@@ -60,6 +60,22 @@ const char *lastReplayFileName = "00000000";	// a name the user is unlikely to e
 // Newer compilers have a 64-bit time_t.
 typedef Int ReplayTime;
 
+// Writes a string and its terminating zero.
+static void writeUnicodeString(FILE *file, const UnicodeString& string)
+{
+	for (Int i = 0; i <= string.getLength(); ++i) {
+		WideChar c = string.str()[i];
+		fwrite(&c, sizeof(c), 1, file);
+	}
+}
+
+// Reads one character, or EOF.
+static Int readWideChar(FILE *file)
+{
+	WideChar c;
+	return fread(&c, sizeof(c), 1, file) == 1 ? c : EOF;
+}
+
 static time_t startTime;
 static const UnsignedInt startTimeOffset = 6;
 static const UnsignedInt endTimeOffset = startTimeOffset + sizeof(ReplayTime);
@@ -168,7 +184,9 @@ void RecorderClass::logPlayerDisconnect(UnicodeString player, Int slot)
 			time_t t;
 			time(&t);
 			struct tm *t2 = localtime(&t);
-			fprintf(logFP, "\tPlayer %ls dropped at %s", player.str(), asctime(t2));
+			AsciiString name;
+			name.translate(player);
+			fprintf(logFP, "\tPlayer %s dropped at %s", name.str(), asctime(t2));
 			fclose(logFP);
 		}
 	}
@@ -595,8 +613,7 @@ void RecorderClass::startRecording(GameDifficulty diff, Int originalGameMode, In
 	// Print out the name of the replay.
 	UnicodeString replayName;
 	replayName = TheGameText->fetch("GUI:LastReplay");
-	fwprintf(m_file, L"%ws", replayName.str());
-	fputwc(0, m_file);
+	writeUnicodeString(m_file, replayName);
 
 	// Date and Time
 	SYSTEMTIME systemTime;
@@ -607,10 +624,8 @@ void RecorderClass::startRecording(GameDifficulty diff, Int originalGameMode, In
 	UnicodeString versionString = TheVersion->getUnicodeVersion();
 	UnicodeString versionTimeString = TheVersion->getUnicodeBuildTime();
 	UnsignedInt versionNumber = TheVersion->getVersionNumber();
-	fwprintf(m_file, L"%ws", versionString.str());
-	fputwc(0, m_file);
-	fwprintf(m_file, L"%ws", versionTimeString.str());
-	fputwc(0, m_file);
+	writeUnicodeString(m_file, versionString);
+	writeUnicodeString(m_file, versionTimeString);
 	fwrite(&versionNumber, sizeof(UnsignedInt), 1, m_file);
 	fwrite(&(TheGlobalData->m_exeCRC), sizeof(UnsignedInt), 1, m_file);
 	fwrite(&(TheGlobalData->m_iniCRC), sizeof(UnsignedInt), 1, m_file);
@@ -679,11 +694,9 @@ void RecorderClass::startRecording(GameDifficulty diff, Int originalGameMode, In
 			continue;
 		}
 		UnicodeString name = player->getPlayerDisplayName();
-		fwprintf(m_file, L"%s", name.str());
-		fputwc(0, m_file);
+		writeUnicodeString(m_file, name);
 		UnicodeString faction = player->getFaction()->getFactionDisplayName();
-		fwprintf(m_file, L"%s", faction.str());
-		fputwc(0, m_file);
+		writeUnicodeString(m_file, faction);
 		Int color = player->getColor()->getAsInt();
 		fwrite(&color, sizeof(color), 1, m_file);
 		Int team = 0;
@@ -1203,10 +1216,10 @@ Bool RecorderClass::playbackFile(AsciiString filename)
  * Read a unicode string from the current file position. The string is assumed to be 0-terminated.
  */
 UnicodeString RecorderClass::readUnicodeString() {
-	WideChar str[1024] = L"";
+	WideChar str[1024] = { 0 };
 	Int index = 0;
 
-	Int c = fgetwc(m_file);
+	Int c = readWideChar(m_file);
 	if (c == EOF) {
 		str[index] = 0;
 	}
@@ -1214,7 +1227,7 @@ UnicodeString RecorderClass::readUnicodeString() {
 
 	while (index < 1024 && str[index] != 0) {
 		++index;
-		Int c = fgetwc(m_file);
+		Int c = readWideChar(m_file);
 		if (c == EOF) {
 			str[index] = 0;
 			break;

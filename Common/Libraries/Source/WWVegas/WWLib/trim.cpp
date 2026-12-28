@@ -86,11 +86,11 @@ char* strtrim(char* buffer)
 }
 
 
-wchar_t* wcstrim(wchar_t* buffer)
+WideChar* wcstrim(WideChar* buffer)
 {
 	if (buffer) {
 		/* Strip leading white space from the string. */
-		wchar_t* source = buffer;
+		WideChar* source = buffer;
 
 		while ((*source != 0) && ((unsigned int)*source <= 32)) {
 			++source;

@@ -3251,7 +3251,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 				{
 					TheWritableGlobalData->m_TiVOFastMode = 1 - TheGlobalData->m_TiVOFastMode;
 					TheInGameUI->message( UnicodeString( L"m_TiVOFastMode: %s" ),
-																TheGlobalData->m_TiVOFastMode ? L"ON" : L"OFF" );
+																TheGlobalData->m_TiVOFastMode ? WIDE_TEXT("ON") : WIDE_TEXT("OFF") );
 				}
 			}  // end if
 
@@ -3294,7 +3294,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 
 					TheWritableGlobalData->m_specialPowerUsesDelay = 1 - TheGlobalData->m_specialPowerUsesDelay;
 					TheInGameUI->message( UnicodeString( L"Special Power (Superweapon) Delay: %s" ),
-																TheGlobalData->m_specialPowerUsesDelay ? L"ON" : L"OFF" );
+																TheGlobalData->m_specialPowerUsesDelay ? WIDE_TEXT("ON") : WIDE_TEXT("OFF") );
 
 				}  // end if
 
@@ -3418,7 +3418,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 			{
 				TheWritableGlobalData->m_showObjectHealth = 1 - TheGlobalData->m_showObjectHealth;
 				TheInGameUI->message( UnicodeString( L"Object Health %s" ),
-															TheGlobalData->m_showObjectHealth ? L"ON" : L"OFF" );
+															TheGlobalData->m_showObjectHealth ? WIDE_TEXT("ON") : WIDE_TEXT("OFF") );
 			}
 			break;
 	
@@ -4639,7 +4639,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 				TheWritableGlobalData->m_debugAI=AI_DEBUG_NONE;
 			UnicodeString line;
 			line.format(L"Level %d", TheGlobalData->m_debugAI);
-			TheInGameUI->message( UnicodeString( L"Debug AI Mode is %s" ), TheGlobalData->m_debugAI ? line.str() : L"OFF" );
+			TheInGameUI->message( UnicodeString( L"Debug AI Mode is %s" ), TheGlobalData->m_debugAI ? line.str() : WIDE_TEXT("OFF") );
 			disp = DESTROY_MESSAGE;
 			break;
 		}
@@ -4650,7 +4650,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 		{
 			TheWritableGlobalData->m_debugSupplyCenterPlacement = !TheWritableGlobalData->m_debugSupplyCenterPlacement;
 
-			TheInGameUI->message( UnicodeString( L"Log SupplyCenter Placement is %s" ), TheGlobalData->m_debugSupplyCenterPlacement ? L"ON" : L"OFF" );
+			TheInGameUI->message( UnicodeString( L"Log SupplyCenter Placement is %s" ), TheGlobalData->m_debugSupplyCenterPlacement ? WIDE_TEXT("ON") : WIDE_TEXT("OFF") );
 			disp = DESTROY_MESSAGE;
 			break;
 		}
@@ -4719,7 +4719,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 		case GameMessage::MSG_META_DEMO_TOGGLE_CAMERA_DEBUG:
 		{
 			TheWritableGlobalData->m_debugCamera = !TheGlobalData->m_debugCamera;
-			TheInGameUI->message( UnicodeString( L"Debug Camera Mode is %s" ), TheGlobalData->m_debugCamera ? L"On" : L"OFF" );
+			TheInGameUI->message( UnicodeString( L"Debug Camera Mode is %s" ), TheGlobalData->m_debugCamera ? WIDE_TEXT("On") : WIDE_TEXT("OFF") );
 			disp = DESTROY_MESSAGE;
 			break;
 		}
@@ -4793,7 +4793,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 		case GameMessage::MSG_META_DEMO_TOGGLE_VISIONDEBUG:
 		{
 			TheWritableGlobalData->m_debugVisibility = !TheGlobalData->m_debugVisibility;
-			TheInGameUI->message( UnicodeString( L"Debug Vision Mode is %s" ), TheGlobalData->m_debugVisibility? L"On" : L"OFF" );
+			TheInGameUI->message( UnicodeString( L"Debug Vision Mode is %s" ), TheGlobalData->m_debugVisibility? WIDE_TEXT("On") : WIDE_TEXT("OFF") );
 			disp = DESTROY_MESSAGE;
 			break;
 		}
@@ -4803,7 +4803,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 		case GameMessage::MSG_META_DEMO_TOGGLE_PROJECTILEDEBUG:
 		{
 			TheWritableGlobalData->m_debugProjectilePath = !TheGlobalData->m_debugProjectilePath;
-			TheInGameUI->message( UnicodeString( L"Debug Projectile Path Mode is %s" ), TheGlobalData->m_debugProjectilePath? L"On" : L"OFF" );
+			TheInGameUI->message( UnicodeString( L"Debug Projectile Path Mode is %s" ), TheGlobalData->m_debugProjectilePath? WIDE_TEXT("On") : WIDE_TEXT("OFF") );
 			disp = DESTROY_MESSAGE;
 			break;
 		}
@@ -4816,7 +4816,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 			if (TheGlobalData->m_debugThreatMap) {
 				TheWritableGlobalData->m_debugCashValueMap = false;
 			}
-			TheInGameUI->message( UnicodeString( L"Debug Threat Map is %s" ), TheGlobalData->m_debugThreatMap? L"On" : L"OFF" );
+			TheInGameUI->message( UnicodeString( L"Debug Threat Map is %s" ), TheGlobalData->m_debugThreatMap? WIDE_TEXT("On") : WIDE_TEXT("OFF") );
 			disp = DESTROY_MESSAGE;
 			break;
 		}
@@ -4829,7 +4829,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 			if (TheGlobalData->m_debugCashValueMap) {
 				TheWritableGlobalData->m_debugThreatMap = false;
 			}
-			TheInGameUI->message( UnicodeString( L"Debug Cash Value Map is %s" ), TheGlobalData->m_debugCashValueMap? L"On" : L"OFF" );
+			TheInGameUI->message( UnicodeString( L"Debug Cash Value Map is %s" ), TheGlobalData->m_debugCashValueMap? WIDE_TEXT("On") : WIDE_TEXT("OFF") );
 			disp = DESTROY_MESSAGE;
 			break;
 		}
@@ -4848,7 +4848,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 		case GameMessage::MSG_META_DEBUG_SHOW_EXTENTS:
 			TheWritableGlobalData->m_showCollisionExtents = 1 - TheGlobalData->m_showCollisionExtents;
 			TheInGameUI->message( UnicodeString( L"Show Object Extents %s" ),
-				                    TheGlobalData->m_showCollisionExtents ? L"ON" : L"OFF" );
+				                    TheGlobalData->m_showCollisionExtents ? WIDE_TEXT("ON") : WIDE_TEXT("OFF") );
 			break;
 
     //------------------------------------------------------------------------------- DEMO MESSAGES
@@ -4856,7 +4856,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
     case GameMessage::MSG_META_DEBUG_SHOW_AUDIO_LOCATIONS:
       TheWritableGlobalData->m_showAudioLocations = 1 - TheGlobalData->m_showAudioLocations;
       TheInGameUI->message( UnicodeString( L"Show AudioLocations %s" ),
-                            TheGlobalData->m_showAudioLocations ? L"ON" : L"OFF" );
+                            TheGlobalData->m_showAudioLocations ? WIDE_TEXT("ON") : WIDE_TEXT("OFF") );
       break;       
 
     //------------------------------------------------------------------------------- DEMO MESSAGES
@@ -4866,7 +4866,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 
 			TheWritableGlobalData->m_showObjectHealth = 1 - TheGlobalData->m_showObjectHealth;
 			TheInGameUI->message( UnicodeString( L"Object Health %s" ),
-				                    TheGlobalData->m_showObjectHealth ? L"ON" : L"OFF" );
+				                    TheGlobalData->m_showObjectHealth ? WIDE_TEXT("ON") : WIDE_TEXT("OFF") );
 			break;
 	
 		}
@@ -4896,7 +4896,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 
 				TheTacticalView->setZoomLimited( !TheTacticalView->isZoomLimited() );
 				TheInGameUI->message( UnicodeString( L"Camera Zoom Limit: %s" ),
-				                      TheTacticalView->isZoomLimited() ? L"ON" : L"OFF" );
+				                      TheTacticalView->isZoomLimited() ? WIDE_TEXT("ON") : WIDE_TEXT("OFF") );
 
 			}  // end if
 
@@ -4915,7 +4915,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 
 				TheWritableGlobalData->m_specialPowerUsesDelay = 1 - TheGlobalData->m_specialPowerUsesDelay;
 				TheInGameUI->message( UnicodeString( L"Special Power (Superweapon) Delay: %s" ),
-															TheGlobalData->m_specialPowerUsesDelay ? L"ON" : L"OFF" );
+															TheGlobalData->m_specialPowerUsesDelay ? WIDE_TEXT("ON") : WIDE_TEXT("OFF") );
 
 			}  // end if
 

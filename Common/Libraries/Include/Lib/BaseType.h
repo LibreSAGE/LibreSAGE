@@ -40,11 +40,6 @@
 #include "stdint_compat.h"
 #include "fpu_compat.h"
 #include "intrin_compat.h"
-#ifdef _UNIX
-#include "malloc_compat.h"
-#include "system_compat.h"
-#include "time_compat.h"
-#endif
 
 /*
 **	Turn off some unneeded warnings.
@@ -149,7 +144,7 @@ typedef uintptr_t				UnsignedIntPtr;			// size of a pointer
 #include "Lib/Trig.h"
 
 //-----------------------------------------------------------------------------
-typedef wchar_t WideChar;  ///< multi-byte character representations
+// WideChar, the multi-byte character representation, comes from unicode_compat.h: wchar_t, or ICU's UChar
 
 //-----------------------------------------------------------------------------
 template <typename NUM>

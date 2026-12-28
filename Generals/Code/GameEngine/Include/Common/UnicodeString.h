@@ -288,6 +288,18 @@ public:
 
 	UnicodeString& operator=(const UnicodeString& stringSrc);	///< the same as set()
 	UnicodeString& operator=(const WideChar* s);				///< the same as set()
+
+#ifdef RTS_ICU
+	// The same for wide literals (L"..."), as WideChar is ICU's UChar and not wchar_t.
+	explicit UnicodeString(const wchar_t* s) : m_data(0) { set(s); }
+	void set(const wchar_t* s) { set(WideLiteral(s).str()); }
+	void concat(const wchar_t* s) { concat(WideLiteral(s).str()); }
+	void format(const wchar_t* format, ...);
+	void format_va(const wchar_t* format, va_list args) { format_va(WideLiteral(format).str(), args); }
+	int compare(const wchar_t* s) const { return compare(WideLiteral(s).str()); }
+	int compareNoCase(const wchar_t* s) const { return compareNoCase(WideLiteral(s).str()); }
+	UnicodeString& operator=(const wchar_t* s) { set(s); return *this; }
+#endif
 };
 
 

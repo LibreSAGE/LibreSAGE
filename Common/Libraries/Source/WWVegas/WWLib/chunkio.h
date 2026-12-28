@@ -254,7 +254,7 @@ private:
 
 #define WRITE_WIDESTRING_CHUNK(csave,id,var) { \
 	csave.Begin_Chunk(id); \
-	csave.Write((const wchar_t *)var, (var.Get_Length () + 1) * 2); \
+	csave.Write((const WideChar *)var, (var.Get_Length () + 1) * 2); \
 	csave.End_Chunk(); }
 
 
@@ -314,7 +314,7 @@ private:
 
 #define WRITE_MICRO_CHUNK_WIDESTRING(csave,id,var) { \
 	csave.Begin_Micro_Chunk(id); \
-	csave.Write((const wchar_t *)var, (var.Get_Length () + 1) * 2); \
+	csave.Write((const WideChar *)var, (var.Get_Length () + 1) * 2); \
 	csave.End_Micro_Chunk(); }
 
 

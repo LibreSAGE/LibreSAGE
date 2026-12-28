@@ -296,7 +296,7 @@ void	RegistryClass::Deleta_All_Values( void )
 }
 
 
-void	RegistryClass::Get_String( const wchar_t * name, WideStringClass &string, const wchar_t *default_string )
+void	RegistryClass::Get_String( const WideChar * name, WideStringClass &string, const WideChar *default_string )
 {
 	assert( IsValid );
 	string = (default_string == NULL) ? L"" : default_string;
@@ -320,7 +320,7 @@ void	RegistryClass::Get_String( const wchar_t * name, WideStringClass &string, c
 }
 
 
-void	RegistryClass::Set_String( const wchar_t * name, const wchar_t *value )
+void	RegistryClass::Set_String( const WideChar * name, const WideChar *value )
 {
 	assert( IsValid );
 

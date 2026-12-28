@@ -30,7 +30,7 @@
 
 //-------------------------------------------------------------------------
 
-std::wstring MultiByteToWideCharSingleLine( const char *orig )
+std::basic_string<WideChar> MultiByteToWideCharSingleLine( const char *orig )
 {
 	Int len = strlen(orig);
 	WideChar *dest = NEW WideChar[len+1];
@@ -57,7 +57,7 @@ std::wstring MultiByteToWideCharSingleLine( const char *orig )
 	while ( c != NULL );
 
 	dest[len] = 0;
-	std::wstring ret = dest;
+	std::basic_string<WideChar> ret = dest;
 	delete dest;
 	return ret;
 }

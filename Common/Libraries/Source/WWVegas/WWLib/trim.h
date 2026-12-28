@@ -44,6 +44,6 @@
 #include <wchar.h>
 
 char * strtrim(char * buffer);
-wchar_t * wcstrim(wchar_t * buffer);
+WideChar * wcstrim(WideChar * buffer);
 
 #endif
