@@ -184,7 +184,7 @@ TextureFileCache::TextureFileCache(const char *fileprefix):
 	Instances++;
 
 	// This was allocated by _Create_File_Name() and need to go away now.
-	delete _FileNamePtr;
+	delete[] _FileNamePtr;
 	_FileNamePtr = NULL;
 
 	memset(CachedSurfaces, 0, sizeof(CachedSurfaces));

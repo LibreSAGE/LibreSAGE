@@ -612,7 +612,7 @@ void MeshBuilderClass::Free(void)
 	}
 
 	if (Verts != NULL) {
-		delete Verts;
+		delete[] Verts;
 		Verts = NULL;
 	}
 

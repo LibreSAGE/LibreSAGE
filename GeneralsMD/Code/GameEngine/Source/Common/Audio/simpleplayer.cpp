@@ -382,17 +382,17 @@ HRESULT CSimplePlayer::Play( LPCWSTR pszUrl, DWORD dwSecDuration, HANDLE hComple
             break;
         }
 
-        delete pwszName;
+        delete[] pwszName;
         pwszName = NULL;
 
-        delete pValue;
+        delete[] pValue;
         pValue = NULL;
     }
 
-    delete pwszName;
+    delete[] pwszName;
     pwszName = NULL;
 
-    delete pValue;
+    delete[] pValue;
     pValue = NULL;
 
     if ( FAILED( hr ) )

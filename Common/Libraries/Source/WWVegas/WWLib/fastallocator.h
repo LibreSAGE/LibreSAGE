@@ -141,7 +141,7 @@ public:
   ~StackAllocator(){
       if(mnAllocCount != -1){ //If there is anything to do...
          if(mpTHeap)
-            delete mpTHeap;
+            delete[] mpTHeap;
          else{
             if(bConstruct){ //Since this constant, the comparison gets optimized away.
                T* pTArray = (T*)mTArray;

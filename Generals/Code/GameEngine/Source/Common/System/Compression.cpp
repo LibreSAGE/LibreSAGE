@@ -140,7 +140,7 @@ void DoCompressTest( void )
 					}
 				}
 
-				delete compressedBuf;
+				delete[] compressedBuf;
 				compressedBuf = NULL;
 			}
 

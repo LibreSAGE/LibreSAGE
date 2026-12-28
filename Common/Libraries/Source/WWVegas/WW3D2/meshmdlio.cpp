@@ -1968,7 +1968,7 @@ MeshLoadContextClass::~MeshLoadContextClass(void)
 	int i;
 
 	if (TexCoords != NULL) {
-		delete TexCoords;
+		delete[] TexCoords;
 		TexCoords = NULL;
 	}
 	for (i=0; i<Textures.Count(); i++) {

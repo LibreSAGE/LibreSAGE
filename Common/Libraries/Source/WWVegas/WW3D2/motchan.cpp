@@ -919,7 +919,7 @@ void AdaptiveDeltaMotionChannelClass::Free(void)
 	}
 
 	if (CacheData) {
-		delete CacheData;
+		delete[] CacheData;
 		CacheData = NULL;
 	}
 
