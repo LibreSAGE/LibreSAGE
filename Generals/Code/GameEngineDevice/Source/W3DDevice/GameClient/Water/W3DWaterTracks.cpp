@@ -43,6 +43,7 @@
 //			  and alpha.
 //-----------------------------------------------------------------------------
 
+#include <io.h>
 #include "W3DDevice/GameClient/HeightMap.h"
 #include "W3DDevice/GameClient/W3DWaterTracks.h"
 #include "GameClient/InGameUI.h"

@@ -41,6 +41,7 @@ class STLSpecialAlloc;
 // PLEASE DO NOT ABUSE WINDOWS OR IT WILL BE REMOVED ENTIRELY. :-)
 //--------------------------------------------------------------------------------- System Includes 
 #define WIN32_LEAN_AND_MEAN
+#ifdef _WINDOWS
 // Newer Windows headers declare an AnimateWindow() function, which would hide the
 // AnimateWindow class.
 #define AnimateWindow Win32AnimateWindow
@@ -81,6 +82,35 @@ class STLSpecialAlloc;
 #include <winerror.h>
 #include <wininet.h>
 #include <winreg.h>
+
+// io.h of Common/Compat has them for Windows paths.
+#define windows_remove remove
+#define windows_rename rename
+#else
+// The functions of these headers that the game uses, on Unix (Common/Compat).
+#include <windows.h>
+#include <direct.h>
+#include <io.h>
+#include <mmsystem.h>
+#include <process.h>
+#include <winsock.h>
+
+#include <assert.h>
+#include <ctype.h>
+#include <float.h>
+#include <limits.h>
+#include <math.h>
+#include <memory.h>
+#include <stdarg.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <time.h>
+#include <wctype.h>
+#endif
 
 #ifndef DIRECTINPUT_VERSION
 #	define DIRECTINPUT_VERSION	0x800

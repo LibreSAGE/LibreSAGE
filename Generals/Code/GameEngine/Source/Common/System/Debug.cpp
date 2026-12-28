@@ -366,8 +366,8 @@ void DebugInit(int flags)
 		strcat(curbuf, gAppPrefix);
 		strcat(curbuf, DEBUG_FILE_NAME);
 
- 		remove(prevbuf);
-		rename(curbuf, prevbuf);
+ 		windows_remove(prevbuf);
+		windows_rename(curbuf, prevbuf);
 		theLogFile = fopen(curbuf, "w");
 		if (theLogFile != NULL)
 		{
@@ -664,8 +664,8 @@ void ReleaseCrash(const char *reason)
 	strcpy(curbuf, TheGlobalData->getPath_UserData().str());
 	strcat(curbuf, RELEASECRASH_FILE_NAME);
 
- 	remove(prevbuf);
-	rename(curbuf, prevbuf);
+ 	windows_remove(prevbuf);
+	windows_rename(curbuf, prevbuf);
 
 	theReleaseCrashLogFile = fopen(curbuf, "w");
 	if (theReleaseCrashLogFile)
@@ -756,8 +756,8 @@ void ReleaseCrashLocalized(const AsciiString& p, const AsciiString& m)
 	strcpy(curbuf, TheGlobalData->getPath_UserData().str());
 	strcat(curbuf, RELEASECRASH_FILE_NAME);
 
- 	remove(prevbuf);
-	rename(curbuf, prevbuf);
+ 	windows_remove(prevbuf);
+	windows_rename(curbuf, prevbuf);
 
 	theReleaseCrashLogFile = fopen(curbuf, "w");
 	if (theReleaseCrashLogFile)

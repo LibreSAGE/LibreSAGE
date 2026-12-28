@@ -137,7 +137,11 @@ DECLARE_PERF_TIMER(MemoryPoolInitFilling)
 
 #ifdef MEMORYPOOL_BOUNDINGWALL
 
+#if defined(_WIN64) || defined(_UNIX)
+	#define WALLCOUNT (4)	// a multiple of MEM_BOUND_ALIGNMENT
+#else
 	#define WALLCOUNT (2)	// default setting of 8 requires 4*4*2==32 extra bytes PER BLOCK
+#endif
 	#define WALLSIZE	(WALLCOUNT * sizeof(Int))
 
 #endif
@@ -204,7 +208,12 @@ static Bool theMainInitFlag = false;
 // ----------------------------------------------------------------------------
 
 /// @todo srj -- make this work for 8
-#define MEM_BOUND_ALIGNMENT 4
+#if defined(_WIN64) || defined(_UNIX)
+	// 64-bit compilers rely on operator new returning memory for any type, SSE types included.
+	#define MEM_BOUND_ALIGNMENT 16
+#else
+	#define MEM_BOUND_ALIGNMENT 4
+#endif
 
 static Int roundUpMemBound(Int i);
 static void *sysAllocate(Int numBytes);
@@ -558,7 +567,7 @@ inline void **BlockCheckpointInfo::getStacktraceInfo() { return m_stacktrace; }
 */
 inline void* MemoryPoolSingleBlock::getUserDataNoDbg()
 {
-	char* p = ((char*)this) + sizeof(MemoryPoolSingleBlock);
+	char* p = ((char*)this) + ::roundUpMemBound(sizeof(MemoryPoolSingleBlock));
 	#ifdef MEMORYPOOL_BOUNDINGWALL
 	p += WALLSIZE;
 	#endif
@@ -584,7 +593,7 @@ inline void* MemoryPoolSingleBlock::getUserData()
 */
 inline /*static*/ Int MemoryPoolSingleBlock::calcRawBlockSize(Int logicalSize) 
 { 
-	Int s = ::roundUpMemBound(logicalSize) + sizeof(MemoryPoolSingleBlock);
+	Int s = ::roundUpMemBound(logicalSize) + ::roundUpMemBound(sizeof(MemoryPoolSingleBlock));
 	#ifdef MEMORYPOOL_BOUNDINGWALL
 	s += WALLSIZE*2;
 	#endif
@@ -928,7 +937,7 @@ void MemoryPoolSingleBlock::initBlock(Int logicalSize, MemoryPoolBlob *owningBlo
 	DEBUG_ASSERTCRASH(pUserData, ("null pUserData"));
 	if (!pUserData)
 		return NULL;
-	char* p = ((char*)pUserData) - sizeof(MemoryPoolSingleBlock);
+	char* p = ((char*)pUserData) - ::roundUpMemBound(sizeof(MemoryPoolSingleBlock));
 	#ifdef MEMORYPOOL_BOUNDINGWALL
 	p -= WALLSIZE;
 	#endif
@@ -1577,7 +1586,7 @@ MemoryPool::~MemoryPool()
 */
 MemoryPoolBlob* MemoryPool::createBlob(Int allocationCount)
 {
-	DEBUG_ASSERTCRASH(allocationCount > 0 && allocationCount%MEM_BOUND_ALIGNMENT==0, ("bad allocationCount (must be >0 and evenly divisible by %d)",MEM_BOUND_ALIGNMENT));
+	DEBUG_ASSERTCRASH(allocationCount > 0 && allocationCount%4==0, ("bad allocationCount (must be >0 and evenly divisible by %d)",4));
 
 	MemoryPoolBlob* blob = new (::sysAllocate(sizeof(MemoryPoolBlob))) MemoryPoolBlob;	// will throw on failure
 
@@ -3457,6 +3466,17 @@ void initMemoryManager()
 	
 	theLinkTester = 0; 
 
+#ifdef _UNIX
+	// Compilers may drop a new expression whose memory is not used, but not these calls.
+	linktest = (char *)::operator new(1);
+	::operator delete(linktest);
+
+	linktest = (char *)::operator new[](8);
+	::operator delete[](linktest);
+
+	linktest = (char *)::operator new(1, "", 1);
+	::operator delete(linktest);
+#else
 	linktest = new char;
 	delete linktest;
 
@@ -3465,6 +3485,7 @@ void initMemoryManager()
 
 	linktest = new ("",1) char;
 	delete linktest;
+#endif
 
 #ifdef MEMORYPOOL_OVERRIDE_MALLOC
 	linktest = (char*)malloc(1);
@@ -3476,6 +3497,9 @@ void initMemoryManager()
 
 #ifdef MEMORYPOOL_OVERRIDE_MALLOC
 	if (theLinkTester != 10)
+#elif defined(_UNIX)
+	// All libraries of the process use these operators, so other threads may count, too.
+	if (theLinkTester < 6)
 #else
 	if (theLinkTester != 6)
 #endif
@@ -3519,6 +3543,15 @@ static void preMainInitMemoryManager()
 	}
 }
 
+#ifdef _UNIX
+// AsciiString uses TheDynamicMemoryAllocator directly. A static constructor can create one
+// before the first operator new sets the allocator up, so this runs before all of them.
+__attribute__((constructor(101))) static void initMemoryManagerBeforeStatics()
+{
+	preMainInitMemoryManager();
+}
+#endif
+
 //-----------------------------------------------------------------------------
 /**
 	shutdown the memory manager and discard all memory. Note: if preMainInitMemoryManager()
@@ -3526,6 +3559,13 @@ static void preMainInitMemoryManager()
 */
 void shutdownMemoryManager()
 {
+#ifdef _UNIX
+	// The graphics driver and other libraries have memory from here, too (there is one operator
+	// new for the whole process), and free it when the process ends. So does the system with ours.
+	theMainInitFlag = false;
+	return;
+#endif
+
 	if (thePreMainInitFlag)
 	{
 	#ifdef MEMORYPOOL_DEBUG

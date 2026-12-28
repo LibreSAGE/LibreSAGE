@@ -74,6 +74,34 @@ GameSpyGameSlot::GameSpyGameSlot()
 }
 
 // Helper Functions ----------------------------------------
+#ifndef _WINDOWS
+/** Which of our addresses do we use to talk to the chat server?  The system answers that for a
+	* datagram socket without sending anything. */
+Bool GetLocalChatConnectionAddress(AsciiString serverName, UnsignedShort serverPort, UnsignedInt& localIP)
+{
+	struct hostent *host_info = gethostbyname(serverName.str());
+	if (!host_info || host_info->h_addrtype != AF_INET)
+		return FALSE;
+
+	struct sockaddr_in address;
+	memset(&address, 0, sizeof(address));
+	address.sin_family = AF_INET;
+	address.sin_port = htons(serverPort ? serverPort : 80);
+	memcpy(&address.sin_addr, host_info->h_addr_list[0], sizeof(address.sin_addr));
+
+	SOCKET sock = socket(AF_INET, SOCK_DGRAM, 0);
+	if (sock == INVALID_SOCKET)
+		return FALSE;
+
+	socklen_t length = sizeof(address);
+	Bool found = connect(sock, (struct sockaddr *)&address, sizeof(address)) == 0 &&
+		getsockname(sock, (struct sockaddr *)&address, &length) == 0;
+	closesocket(sock);
+	if (found)
+		localIP = ntohl(address.sin_addr.s_addr);
+	return found;
+}
+#else
 /*
 ** Function definitions for the MIB-II entry points.
 */
@@ -443,6 +471,7 @@ Bool GetLocalChatConnectionAddress(AsciiString serverName, UnsignedShort serverP
 	FreeLibrary(mib_ii_dll);
 	return(found);
 }
+#endif // _WINDOWS
 
 // GameSpyGameSlot ----------------------------------------
 

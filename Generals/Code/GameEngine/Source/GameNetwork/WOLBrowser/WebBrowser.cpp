@@ -52,6 +52,7 @@
 //#pragma MESSAGE("************************************** WARNING, optimization disabled for debugging purposes")
 #endif
 
+#ifdef _WINDOWS
 /**
 	* OLEInitializer class - Init and shutdown OLE & COM as a global
 	* object.  Scary, nasty stuff, COM.  /me shivers.
@@ -131,6 +132,8 @@ WebBrowser::~WebBrowser()
 	}
 }
 
+#endif // _WINDOWS
+
 //-------------------------------------------------------------------------------------------------
 /** The INI data fields for Webpage URL's */
 //-------------------------------------------------------------------------------------------------
@@ -152,6 +155,8 @@ WebBrowserURL::WebBrowserURL()
 WebBrowserURL::~WebBrowserURL() 
 {
 }
+
+#ifdef _WINDOWS
 /******************************************************************************
 *
 * NAME
@@ -313,3 +318,20 @@ STDMETHODIMP WebBrowser::TestMethod(Int num1)
 	DEBUG_LOG(("WebBrowser::TestMethod - num1 = %d\n", num1));
 	return S_OK;
 }
+
+#else
+
+// No embedded browser (see WebBrowser.h): nothing creates one.
+WebBrowser *TheWebBrowser = NULL;
+
+WebBrowserURL * WebBrowser::findURL(AsciiString tag)
+{
+	return NULL;
+}
+
+WebBrowserURL * WebBrowser::makeNewURL(AsciiString tag)
+{
+	return newInstance(WebBrowserURL);
+}
+
+#endif // _WINDOWS

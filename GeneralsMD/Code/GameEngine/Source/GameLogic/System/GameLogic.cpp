@@ -29,6 +29,10 @@
 
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
+#if !defined(_WINDOWS) || defined(_WIN64)
+#include <fenv.h>
+#endif
+
 #include "Common/AudioAffect.h"
 #include "Common/AudioHandleSpecialValues.h"
 #include "Common/BuildAssistant.h"
@@ -110,7 +114,9 @@
 #include "GameNetwork/NetworkInterface.h"
 #include "GameNetwork/GameSpy/PersistentStorageThread.h"
 
+#ifdef _PROFILE
 #include <rts/profile.h>
+#endif
 
 DECLARE_PERF_TIMER(SleepyMaintenance)
 
@@ -206,6 +212,7 @@ void setFPMode( void )
 	// anything as long as it is consistent, really, but this
 	// is in the (vain?) hope of any slight speed boost.
 	//
+#if defined(_WINDOWS) && !defined(_WIN64)
 	_fpreset();
 
 	UnsignedInt curVal = _statusfp();
@@ -215,6 +222,10 @@ void setFPMode( void )
 	newVal = (newVal & ~_MCW_PC) | (_PC_24   & _MCW_PC);
 
 	_controlfp(newVal, _MCW_PC | _MCW_RC);
+#else
+	// SSE has the precision of the type.
+	fesetround(FE_TONEAREST);
+#endif
 }
 
 // ------------------------------------------------------------------------------------------------

@@ -59,7 +59,9 @@
 SDL_Window *ApplicationWindow = NULL;  ///< our application window
 HINSTANCE ApplicationHInstance = NULL;  ///< our application instance
 HWND ApplicationHWnd = NULL;  ///< the handle of ApplicationWindow, for the renderer and the engine
+#ifdef W3D_GAME_CLIENT_WIN32_DEVICES
 Win32Mouse *TheWin32Mouse = NULL;  ///< W3DGameClient names it; the mouse is TheSDL3Mouse
+#endif
 
 const Char *g_strFile = "data\\Generals.str";
 const Char *g_csfFile = "data\\%s\\Generals.csf";

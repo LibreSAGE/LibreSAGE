@@ -46,11 +46,15 @@
 #define __WEBBROWSER_H__
 
 #include "Common/SubsystemInterface.h"
+#ifdef _WINDOWS
 #include <atlbase.h>
+#endif
 #include <windows.h>
 #include <Common/GameMemory.h>
+#ifdef _WINDOWS
 #include "EABrowserDispatch/BrowserDispatch.h"
 #include "FEBDispatch.h"
+#endif
 
 class GameWindow;
 
@@ -76,6 +80,7 @@ public:
 
 
 
+#ifdef _WINDOWS
 class WebBrowser :
 		public FEBDispatch<WebBrowser, IBrowserDispatch, &IID_IBrowserDispatch>,
 		public SubsystemInterface
@@ -124,4 +129,18 @@ class WebBrowser :
 	};
 
 extern CComObject<WebBrowser> *TheWebBrowser;
+#else
+// The embedded browser is Internet Explorer's: there is none on Unix. TheWebBrowser stays NULL.
+class WebBrowser : public SubsystemInterface
+	{
+	public:
+		virtual Bool createBrowserWindow(char *tag, GameWindow *win) = 0;
+		virtual void closeBrowserWindow(GameWindow *win) = 0;
+
+		WebBrowserURL *makeNewURL(AsciiString tag);
+		WebBrowserURL *findURL(AsciiString tag);
+	};
+
+extern WebBrowser *TheWebBrowser;
+#endif
 #endif // __WEBBROWSER_H__

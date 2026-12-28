@@ -37,12 +37,17 @@
 #include <windows.h>
 
 // USER INCLUDES //////////////////////////////////////////////////////////////
+// DirectInput and the mouse built on it exist only for 32-bit Windows.
+#if defined(_WINDOWS) && !defined(_WIN64)
 #include "Win32Device/GameClient/Win32Mouse.h"
+#endif
 
 // EXTERNAL ///////////////////////////////////////////////////////////////////
 extern HINSTANCE ApplicationHInstance;  ///< our application instance
 extern HWND ApplicationHWnd;  ///< our application window handle
+#if defined(_WINDOWS) && !defined(_WIN64)
 extern Win32Mouse *TheWin32Mouse;  ///< global for win32 mouse only!
+#endif
 
 #endif  // end __WINMAIN_H_
 

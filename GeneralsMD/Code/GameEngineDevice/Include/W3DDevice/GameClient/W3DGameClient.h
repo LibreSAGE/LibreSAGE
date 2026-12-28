@@ -48,16 +48,22 @@
 #include "W3DDevice/GameClient/W3DGameWindowManager.h"
 #include "W3DDevice/GameClient/W3DGameFont.h"
 #include "W3DDevice/GameClient/W3DDisplayStringManager.h"
+// Bink and DirectInput exist only for 32-bit Windows; elsewhere SDL3GameClient has the devices.
+#if defined(_WINDOWS) && !defined(_WIN64)
+#define W3D_GAME_CLIENT_WIN32_DEVICES
 #include "VideoDevice/Bink/BinkVideoPlayer.h"
 #include "Win32Device/GameClient/Win32DIKeyboard.h"
 #include "Win32Device/GameClient/Win32DIMouse.h"
 #include "Win32Device/GameClient/Win32Mouse.h"
 #include "W3DDevice/GameClient/W3DMouse.h"
+#endif
 #include "W3DDevice/GameClient/W3DSnow.h"
 
 class ThingTemplate;
 
+#ifdef W3D_GAME_CLIENT_WIN32_DEVICES
 extern Win32Mouse *TheWin32Mouse;
+#endif
 
 ///////////////////////////////////////////////////////////////////////////////
 // PROTOTYPES /////////////////////////////////////////////////////////////////
@@ -94,8 +100,13 @@ public:
 
 protected:
 
+#ifdef W3D_GAME_CLIENT_WIN32_DEVICES
 	virtual Keyboard *createKeyboard( void );								///< factory for the keyboard
 	virtual Mouse *createMouse( void );											///< factory for the mouse
+#else
+	virtual Keyboard *createKeyboard( void ) = 0;						///< factory for the keyboard
+	virtual Mouse *createMouse( void ) = 0;									///< factory for the mouse
+#endif
 
 	/// factory for creating TheDisplay
 	virtual Display *createGameDisplay( void ) { return NEW W3DDisplay; }
@@ -112,7 +123,11 @@ protected:
   /// Manager for display strings
 	virtual DisplayStringManager *createDisplayStringManager( void ) { return NEW W3DDisplayStringManager; }
 
+#ifdef W3D_GAME_CLIENT_WIN32_DEVICES
 	virtual VideoPlayerInterface *createVideoPlayer( void ) { return NEW BinkVideoPlayer; }
+#else
+	virtual VideoPlayerInterface *createVideoPlayer( void ) = 0;
+#endif
 	/// factory for creating the TerrainVisual
 	virtual TerrainVisual *createTerrainVisual( void ) { return NEW W3DTerrainVisual; }
 
@@ -123,6 +138,7 @@ protected:
 
 };  // end class W3DGameClient
 
+#ifdef W3D_GAME_CLIENT_WIN32_DEVICES
 inline Keyboard *W3DGameClient::createKeyboard( void ) { return NEW DirectInputKeyboard; }
 inline Mouse *W3DGameClient::createMouse( void )
 {
@@ -131,5 +147,6 @@ inline Mouse *W3DGameClient::createMouse( void )
 	TheWin32Mouse = mouse;   ///< global cheat for the WndProc()
 	return mouse;
 }
+#endif
 
 #endif  // end __W3DGAMEINTERFACE_H_
