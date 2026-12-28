@@ -18,6 +18,8 @@ function(rts_add_test target)
     if(arg_RESOURCE_LOCK)
         set(properties PROPERTIES RESOURCE_LOCK ${arg_RESOURCE_LOCK})
     endif()
+    # The first start of a large Debug program can take longer than the default of 5 seconds.
     gtest_discover_tests(${target} TEST_PREFIX "${target}." DISCOVERY_MODE PRE_TEST NO_PRETTY_VALUES
+        DISCOVERY_TIMEOUT 60
         ${properties})
 endfunction()
