@@ -30,9 +30,11 @@
 #ifndef _AUDIOAFFECT_H_
 #define _AUDIOAFFECT_H_
 
+#include "compiler_compat.h"
+
 // if it is set by the options panel, use the system setting parameter. Otherwise, this will be 
 // appended to whatever the current system volume is.
-enum AudioAffect
+enum AudioAffect ENUM_INT
 {
 	AudioAffect_Music		= 0x01,
 	AudioAffect_Sound		= 0x02,

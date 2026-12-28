@@ -42,12 +42,12 @@
 
 // FORWARD DECLARATIONS ///////////////////////////////////////////////////////////////////////////
 struct FieldParse;
-typedef enum _TerrainLOD;
+enum _TerrainLOD ENUM_INT;
 class GlobalData;
 class INI;
 class WeaponBonusSet;
-enum BodyDamageType;
-enum AIDebugOptions;
+enum BodyDamageType ENUM_INT;
+enum AIDebugOptions ENUM_INT;
 
 // PUBLIC /////////////////////////////////////////////////////////////////////////////////////////
 

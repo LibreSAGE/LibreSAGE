@@ -110,7 +110,7 @@ class ThingTemplate;
 class Waypoint;
 class PlayerRelationMap;
 
-enum AttitudeType;
+enum AttitudeType ENUM_INT;
 
 typedef struct {
 	Int	minUnits;

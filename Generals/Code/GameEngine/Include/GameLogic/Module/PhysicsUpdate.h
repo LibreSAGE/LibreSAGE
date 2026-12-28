@@ -37,9 +37,9 @@
 #include "GameLogic/Module/UpdateModule.h"
 #include "GameLogic/Module/CollideModule.h"
 
-enum ObjectID;
+enum ObjectID ENUM_INT;
 
-enum PhysicsTurningType
+enum PhysicsTurningType ENUM_INT
 {
 	TURN_NEGATIVE = -1,
 	TURN_NONE = 0,

@@ -43,10 +43,10 @@
 // FORWARD REFERENCES /////////////////////////////////////////////////////////////////////////////
 class Snapshot;
 typedef Int Color;
-enum ObjectID;
-enum DrawableID;
-enum KindOfType;
-enum ScienceType;
+enum ObjectID ENUM_INT;
+enum DrawableID ENUM_INT;
+enum KindOfType ENUM_INT;
+enum ScienceType ENUM_INT;
 class Matrix3D;
 
 // ------------------------------------------------------------------------------------------------

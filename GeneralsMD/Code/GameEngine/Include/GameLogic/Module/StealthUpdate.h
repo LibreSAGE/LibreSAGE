@@ -37,8 +37,8 @@
 
 // FORWARD REFERENCES /////////////////////////////////////////////////////////////////////////////
 class Thing;
-enum StealthLookType;
-enum EvaMessage;
+enum StealthLookType ENUM_INT;
+enum EvaMessage ENUM_INT;
 class FXList;
 
 enum

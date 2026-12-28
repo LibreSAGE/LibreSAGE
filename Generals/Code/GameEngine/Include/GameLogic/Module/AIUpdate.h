@@ -58,8 +58,8 @@ class WorkerAIInterface;
 class HackInternetAIInterface;
 class AssaultTransportAIInterface;
 
-enum AIStateType;
-enum ObjectID;
+enum AIStateType ENUM_INT;
+enum ObjectID ENUM_INT;
 
 
 //-------------------------------------------------------------------------------------------------

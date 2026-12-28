@@ -40,7 +40,7 @@
 class Player;
 
 //-------------------------------------------------------------------------------------------------
-enum ScienceType
+enum ScienceType ENUM_INT
 {
 	SCIENCE_INVALID = -1
 };

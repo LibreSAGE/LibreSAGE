@@ -52,7 +52,7 @@
 class Object;
 class SpecialPowerTemplate;
 struct FieldParse;
-enum ScienceType;
+enum ScienceType ENUM_INT;
 
 class FireWeaponPowerModuleData : public SpecialPowerModuleData
 {

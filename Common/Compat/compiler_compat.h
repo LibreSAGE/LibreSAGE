@@ -41,4 +41,13 @@
 
 #endif
 
+// The underlying type of an enum that is declared before its definition (enum X ENUM_INT;),
+// at both places. Standard C++ needs it for the declaration. Visual C++ 6.0 does not know the
+// syntax; its enums are ints anyway.
+#if defined(_MSC_VER) && _MSC_VER < 1300
+#define ENUM_INT
+#else
+#define ENUM_INT : int
+#endif
+
 #endif // COMPILER_COMPAT_H

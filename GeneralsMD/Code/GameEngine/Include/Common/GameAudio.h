@@ -61,8 +61,8 @@ class Object;
 class SoundManager;
 
 
-enum AudioAffect;
-enum AudioType;
+enum AudioAffect ENUM_INT;
+enum AudioType ENUM_INT;
 
 struct AudioEventInfo;
 struct AudioRequest;

@@ -55,8 +55,8 @@ class TracerDrawInterface;
 class RopeDrawInterface;
 class LaserDrawInterface;
 class FXList;
-enum TerrainDecalType;
-enum ShadowType;
+enum TerrainDecalType ENUM_INT;
+enum ShadowType ENUM_INT;
 
 //class ModelConditionFlags;
 

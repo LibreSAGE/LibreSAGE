@@ -63,7 +63,7 @@
 class AsciiString;
 class playerTemplate;
 class Image;
-enum TimeOfDay;
+enum TimeOfDay ENUM_INT;
 
 //-----------------------------------------------------------------------------
 // TYPE DEFINES ///////////////////////////////////////////////////////////////

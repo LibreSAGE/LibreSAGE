@@ -59,8 +59,8 @@ class HackInternetAIInterface;
 class AssaultTransportAIInterface;
 class JetAIUpdate;
 
-enum AIStateType;
-enum ObjectID;
+enum AIStateType ENUM_INT;
+enum ObjectID ENUM_INT;
 
 
 //-------------------------------------------------------------------------------------------------
@@ -71,7 +71,7 @@ const Real FAST_AS_POSSIBLE = 999999.0f;
 // Note: these values are saved in save files, so you MUST NOT REMOVE OR CHANGE
 // existing values!
 //
-enum LocomotorSetType
+enum LocomotorSetType ENUM_INT
 {
 	LOCOMOTORSET_INVALID = -1,
 

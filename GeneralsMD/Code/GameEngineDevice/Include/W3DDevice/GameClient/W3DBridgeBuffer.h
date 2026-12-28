@@ -80,6 +80,7 @@ typedef enum {
 } TBridgeType;
 
 class BridgeInfo;
+enum BodyDamageType ENUM_INT;
 /// The individual data for a bridge.
 class W3DBridge 
 {

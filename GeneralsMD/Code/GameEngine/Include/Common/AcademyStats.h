@@ -68,7 +68,7 @@ struct AcademyAdviceInfo
 	UnsignedInt numTips;
 };
 
-enum AcademyClassificationType
+enum AcademyClassificationType ENUM_INT
 {
 	//Don't forget to update the strings too!
 	ACT_NONE,

@@ -109,18 +109,18 @@ class TempWeaponBonusHelper;
 class ObjectWeaponStatusHelper;
 class ObjectDefectionHelper;
 
-enum CommandSourceType;
-enum HackerAttackMode;
-enum NameKeyType;
-enum SpecialPowerType;
-enum WeaponBonusConditionType;
-enum WeaponChoiceCriteria;
-enum WeaponSetConditionType;
-enum WeaponSetType;
-enum ArmorSetType;
-enum WeaponStatus;
-enum RadarPriorityType;
-enum CanAttackResult;
+enum CommandSourceType ENUM_INT;
+enum HackerAttackMode ENUM_INT;
+enum NameKeyType ENUM_INT;
+enum SpecialPowerType ENUM_INT;
+enum WeaponBonusConditionType ENUM_INT;
+enum WeaponChoiceCriteria ENUM_INT;
+enum WeaponSetConditionType ENUM_INT;
+enum WeaponSetType ENUM_INT;
+enum ArmorSetType ENUM_INT;
+enum WeaponStatus ENUM_INT;
+enum RadarPriorityType ENUM_INT;
+enum CanAttackResult ENUM_INT;
 
 // For ObjectStatusTypes
 #include "Common/ObjectStatusTypes.h"

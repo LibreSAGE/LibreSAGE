@@ -45,9 +45,9 @@
 // FORWARD REFERENCES /////////////////////////////////////////////////////////////////////////////
 class ObjectCreationList;
 class Object;
-enum ScienceType;
+enum ScienceType ENUM_INT;
 struct FieldParse;
-enum AcademyClassificationType;
+enum AcademyClassificationType ENUM_INT;
 
 // For SpecialPowerType and SpecialPowerMaskType::s_bitNameList. Part of detangling.
 #include "Common/SpecialPowerType.h"

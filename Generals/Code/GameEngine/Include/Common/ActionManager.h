@@ -44,10 +44,10 @@
 class Object;
 class Player;
 class SpecialPowerTemplate;
-enum SpecialPowerType;
-enum WeaponSlotType;
-enum CommandSourceType;
-enum CanAttackResult;
+enum SpecialPowerType ENUM_INT;
+enum WeaponSlotType ENUM_INT;
+enum CommandSourceType ENUM_INT;
+enum CanAttackResult ENUM_INT;
 
 enum CanEnterType
 {

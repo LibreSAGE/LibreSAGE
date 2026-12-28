@@ -85,9 +85,9 @@ class SpecialPowerModule;
 
 class BattlePlanBonuses;
 
-enum BattlePlanStatus;
-enum UpgradeStatusType;
-enum CommandSourceType;
+enum BattlePlanStatus ENUM_INT;
+enum UpgradeStatusType ENUM_INT;
+enum CommandSourceType ENUM_INT;
 
 enum ScienceAvailabilityType
 {

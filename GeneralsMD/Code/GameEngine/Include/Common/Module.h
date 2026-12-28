@@ -41,8 +41,8 @@
 #include "Common/Snapshot.h"
 
 // FORWARD REFERENCES /////////////////////////////////////////////////////////////////////////////
-enum TimeOfDay;
-enum StaticGameLODLevel;
+enum TimeOfDay ENUM_INT;
+enum StaticGameLODLevel ENUM_INT;
 class Drawable;
 class Object;
 class Player;

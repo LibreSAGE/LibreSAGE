@@ -64,9 +64,9 @@ class STLSpecialAlloc;
 
 // FORWARD DECLARATIONS
 class Object;
-enum NameKeyType;
-enum ObjectID;
-enum DrawableID;
+enum NameKeyType ENUM_INT;
+enum ObjectID ENUM_INT;
+enum DrawableID ENUM_INT;
 
 #include <algorithm>
 #include <bitset>

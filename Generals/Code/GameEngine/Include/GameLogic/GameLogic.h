@@ -65,8 +65,8 @@ class WindowLayout;
 class TerrainLogic;
 class GhostObjectManager;
 class CommandButton;
-enum BuildableStatus;
-enum ObjectStatusBits;
+enum BuildableStatus ENUM_INT;
+enum ObjectStatusBits ENUM_INT;
 
 typedef const CommandButton* ConstCommandButtonPtr;
 

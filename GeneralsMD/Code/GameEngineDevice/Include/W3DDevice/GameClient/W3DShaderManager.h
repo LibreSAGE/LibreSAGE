@@ -37,14 +37,16 @@
 #define __W3DSHADERMANAGER_H_
 
 #include "WW3D2/texture.h"
-enum FilterTypes;
-enum CustomScenePassModes;
-enum StaticGameLODLevel;
-enum ChipsetType;
-enum CpuType;
-enum GraphicsVenderID;
+enum FilterTypes ENUM_INT;
+enum CustomScenePassModes ENUM_INT;
+enum StaticGameLODLevel ENUM_INT;
+enum ChipsetType ENUM_INT;
+enum CpuType ENUM_INT;
+enum GraphicsVenderID ENUM_INT;
 
 class TextureClass;	///forward reference
+enum FilterModes ENUM_INT;
+enum FilterTypes ENUM_INT;
 /** System for managing complex rendering settings which are either not handled by
 	WW3D2 or need custom paths depending on the video card.  This system will determine
 	the proper shader given video card limitations and also allow the app to query the

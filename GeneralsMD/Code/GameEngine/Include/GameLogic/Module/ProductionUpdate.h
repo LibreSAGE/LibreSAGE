@@ -43,12 +43,12 @@ class ThingTemplate;
 class UpgradeTemplate;
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
-enum ProductionID
+enum ProductionID ENUM_INT
 {
 	PRODUCTIONID_INVALID = 0
 };
 
-enum ProductionType
+enum ProductionType ENUM_INT
 {
 	PRODUCTION_INVALID = 0,
 	PRODUCTION_UNIT,
@@ -141,7 +141,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-enum CanMakeType;
+enum CanMakeType ENUM_INT;
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------

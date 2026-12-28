@@ -95,7 +95,7 @@ class ThingTemplate;
 class GhostObject;
 class CommandButton;
 
-enum CommandSourceType;
+enum CommandSourceType ENUM_INT;
 
 // ----------------------------------------------------------------------------------------------
 enum ValueOrThreat

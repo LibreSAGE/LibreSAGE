@@ -48,6 +48,8 @@ class Drawable;
 class ViewLocation;
 class Thing;
 class Waypoint;
+enum FilterModes ENUM_INT;
+enum FilterTypes ENUM_INT;
 class LookAtTranslator;
 
 // ------------------------------------------------------------------------------------------------

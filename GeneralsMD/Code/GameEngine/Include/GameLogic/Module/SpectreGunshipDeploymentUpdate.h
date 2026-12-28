@@ -41,8 +41,8 @@ class SpecialPowerModule;
 class ParticleSystem;
 class FXList;
 class AudioEventRTS;
-enum ParticleSystemID;
-enum ScienceType;
+enum ParticleSystemID ENUM_INT;
+enum ScienceType ENUM_INT;
 
 //#define MAX_OUTER_NODES 16
 

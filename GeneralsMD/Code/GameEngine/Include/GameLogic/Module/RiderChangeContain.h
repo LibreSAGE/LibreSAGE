@@ -37,9 +37,9 @@
 
 #define MAX_RIDERS 8 //***NOTE: If you change this, make sure you update the parsing section!
 
-enum WeaponSetType;
-enum ObjectStatusType;
-enum LocomotorSetType;
+enum WeaponSetType ENUM_INT;
+enum ObjectStatusType ENUM_INT;
+enum LocomotorSetType ENUM_INT;
 
 struct RiderInfo
 {

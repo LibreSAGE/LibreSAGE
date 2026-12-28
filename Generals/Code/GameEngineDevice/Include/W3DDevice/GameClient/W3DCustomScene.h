@@ -27,7 +27,7 @@
 #ifndef __W3DCUSTOMSCENE_H_
 #define __W3DCUSTOMSCENE_H_
 
-enum CustomScenePassModes
+enum CustomScenePassModes ENUM_INT
 {
 	SCENE_PASS_DEFAULT,
 	SCENE_PASS_ALPHA_MASK

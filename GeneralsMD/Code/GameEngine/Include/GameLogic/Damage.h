@@ -47,7 +47,7 @@ class ThingTemplate;
 //-------------------------------------------------------------------------------------------------
 /** Damage types, keep this in sync with DamageTypeFlags::s_bitNameList[] */
 //-------------------------------------------------------------------------------------------------
-enum DamageType
+enum DamageType ENUM_INT
 {	
 	DAMAGE_EXPLOSION							= 0,			
 	DAMAGE_CRUSH									= 1,					

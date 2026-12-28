@@ -38,7 +38,7 @@
 #include "Common/INI.h"
 #include "WWMath/matrix3d.h"
 
-enum ParticleSystemID;
+enum ParticleSystemID ENUM_INT;
 class FXList;
 
 

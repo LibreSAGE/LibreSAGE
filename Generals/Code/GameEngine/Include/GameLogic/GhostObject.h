@@ -43,8 +43,8 @@
 
 class Object;
 class PartitionData;
-enum GeometryType;
-enum ObjectID;
+enum GeometryType ENUM_INT;
+enum ObjectID ENUM_INT;
 
 class GhostObject : public Snapshot
 {
