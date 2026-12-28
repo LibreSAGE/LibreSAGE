@@ -295,7 +295,7 @@ Int UDP::Read(unsigned char *msg,UnsignedInt len,sockaddr_in *from)
   }
   else
   {
-    retval=recvfrom(fd,(char *)msg,len,0,NULL,NULL);
+    retval=recvfrom(fd,(char *)msg,len,0,NULL,(int *)NULL);
     #ifdef _WINDOWS
     if (retval==SOCKET_ERROR)
 		{

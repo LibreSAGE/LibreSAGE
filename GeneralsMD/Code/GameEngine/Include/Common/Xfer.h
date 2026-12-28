@@ -36,7 +36,6 @@
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "Common/STLTypedefs.h"
-#include "Common/ModelState.h"
 #include "Common/Science.h"
 #include "Common/Upgrade.h"
 
@@ -185,6 +184,9 @@ protected:
 	AsciiString m_identifier;				///< the string identifier
 			
 };
+
+// ModelState.h includes BitFlagsIO.h, whose templates use the class above.
+#include "Common/ModelState.h"
 
 #endif // __XFER_H_
 

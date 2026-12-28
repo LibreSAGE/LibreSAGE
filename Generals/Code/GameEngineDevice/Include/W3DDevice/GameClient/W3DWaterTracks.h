@@ -49,8 +49,8 @@ public:
     virtual void					Get_Obj_Space_Bounding_Box(AABoxClass & aabox) const;		///<bounding box of this object
 
 	Int freeWaterTracksResources(void);	///<free W3D assets used for this track
-	void init( Real width, Real length, Vector2 &start, Vector2 &end, Char *texturename, Int waveTimeOffset);	///<allocate W3D resources and set size
-	void init( Real width, Vector2 &start, Vector2 &end, Char *texturename);	///<allocate W3D resources and set size
+	void init( Real width, Real length, const Vector2 &start, const Vector2 &end, Char *texturename, Int waveTimeOffset);	///<allocate W3D resources and set size
+	void init( Real width, const Vector2 &start, const Vector2 &end, Char *texturename);	///<allocate W3D resources and set size
 	Int	update(Int msElapsed);	///< update animation state
 	Int render(DX8VertexBufferClass	*vertexBuffer, Int batchStart);	///<draw this object
 
@@ -125,7 +125,7 @@ public:
 	void unbindTrack( WaterTracksObj *mod );	///<releases control of track object
 	void saveTracks(void);									///<save all used tracks to disk
 	void loadTracks(void);									///<load tracks from disk
-	WaterTracksObj *findTrack(Vector2 &start, Vector2 &end, waveType type);
+	WaterTracksObj *findTrack(const Vector2 &start, const Vector2 &end, waveType type);
 
 protected:
 	DX8VertexBufferClass		*m_vertexBuffer;	///<vertex buffer used to draw all tracks

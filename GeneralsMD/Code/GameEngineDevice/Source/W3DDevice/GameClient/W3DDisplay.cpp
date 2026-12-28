@@ -107,6 +107,8 @@ static void drawFramerateBar(void);
 #include "GameLogic/PartitionManager.h"
 #endif
 
+#include "GameClient/Keyboard.h"
+
 #include "WinMain.h"
 
 #ifdef _INTERNAL
