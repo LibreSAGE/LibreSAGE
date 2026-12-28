@@ -355,10 +355,9 @@ void DX8Wrapper::Shutdown(void)
 		D3DInterface=NULL;
 	}
 
-	if (D3D8Lib) {
-		FreeLibrary(D3D8Lib);
-		D3D8Lib = NULL;
-	}
+	// The library stays loaded until the process ends: some textures (of the particles, the snow
+	// or a movie) are released after this, and that calls into it.
+	D3D8Lib = NULL;
 
 	_RenderDeviceNameTable.Clear();		 // note - Delete_All() resizes the vector, causing a reallocation.  Clear is better. jba.
 	_RenderDeviceShortNameTable.Clear();
