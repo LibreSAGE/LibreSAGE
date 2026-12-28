@@ -94,7 +94,12 @@
 
 
 
-#define dont_ALLOW_ALT_F4
+#ifdef _UNIX
+	// closing the window and Ctrl+C in the terminal
+	#define ALLOW_ALT_F4
+#else
+	#define dont_ALLOW_ALT_F4
+#endif
 
 
 #if defined(_DEBUG) || defined(_INTERNAL)
