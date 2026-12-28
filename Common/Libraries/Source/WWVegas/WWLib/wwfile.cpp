@@ -40,7 +40,7 @@
 #include <memory.h>
 #include "wwfile.h"
 #ifdef _UNIX
-#include "string_compat.h"
+#include "always.h"
 #endif
 
 #pragma warning(disable : 4514)

@@ -40,6 +40,11 @@
 #include "stdint_compat.h"
 #include "fpu_compat.h"
 #include "intrin_compat.h"
+#ifdef _UNIX
+#include "malloc_compat.h"
+#include "system_compat.h"
+#include "time_compat.h"
+#endif
 
 /*
 **	Turn off some unneeded warnings.

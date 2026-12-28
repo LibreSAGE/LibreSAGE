@@ -31,8 +31,6 @@
 #include <stdlib.h>
 #ifdef _WINDOWS
 #include <windows.h>
-#else
-#include "system_compat.h"
 #endif
 
 void * __cdecl operator new(size_t size)
