@@ -69,7 +69,7 @@ char* strtrim(char* buffer)
 		}
 
 		if (source != buffer) {
-			strcpy(buffer, source);
+			memmove(buffer, source, strlen(source) + 1);	// they overlap
 		}
 
 		/* Clip trailing white space from the string. */
@@ -97,7 +97,7 @@ WideChar* wcstrim(WideChar* buffer)
 		}
 		
 		if (source != buffer) {
-			wcscpy(buffer, source);
+			memmove(buffer, source, (wcslen(source) + 1) * sizeof(WideChar));	// they overlap
 		}
 
 		/* Clip trailing white space from the string. */
