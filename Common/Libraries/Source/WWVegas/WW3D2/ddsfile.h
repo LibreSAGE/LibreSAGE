@@ -144,7 +144,7 @@ struct LegacyDDSURFACEDESC2 {
 	};
 	unsigned AlphaBitDepth;
 	unsigned Reserved;
-	void* Surface;
+	unsigned Surface;			// a pointer in DX7, but always 32 bits in files
 	union
 	{
 		LegacyDDCOLORKEY CKDestOverlay;
