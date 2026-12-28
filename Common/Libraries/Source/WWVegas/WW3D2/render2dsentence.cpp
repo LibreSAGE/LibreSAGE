@@ -1255,7 +1255,7 @@ FontCharsClass::FontCharsClass (void) :
 FontCharsClass::~FontCharsClass (void) 
 {
 	while ( BufferList.Count() ) {
-		delete [] BufferList[0];
+		delete BufferList[0];	// one object, from its memory pool
 		BufferList.Delete(0);
 	}
 
