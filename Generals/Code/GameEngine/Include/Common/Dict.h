@@ -269,7 +269,8 @@ private:
 	
 	enum DictPairKeyType
 	{
-		DICTPAIRKEY_ILLEGAL = 0
+		DICTPAIRKEY_ILLEGAL = 0,
+		DICTPAIRKEY_MAX = 0x7fffffff		// so that every key is a valid value
 	};
 
 	// danger... this is Plain Old Data and allocated in a skanky way;
@@ -315,6 +316,7 @@ private:
 		unsigned short	m_refCount;						// reference count
 		unsigned short	m_numPairsAllocated;  // length of data allocated
 		unsigned short	m_numPairsUsed;				// length of data allocated
+		unsigned short	m_padding;						// for the alignment of the pairs
 		//DictPair m_pairs[];
 
 		inline DictPair* peek() { return (DictPair*)(this+1); }
