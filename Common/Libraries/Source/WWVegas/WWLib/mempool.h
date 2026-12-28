@@ -92,6 +92,8 @@ public:
 protected:
 
 	T	*		FreeListHead;			
+	// A block starts with the pointer to the next one. The objects follow, aligned for any type.
+	enum { BLOCK_HEADER_SIZE = 16 };
 	uint32 *	BlockListHead;			
 	int		FreeObjectCount;
 	int		TotalObjectCount;
@@ -284,12 +286,12 @@ T * ObjectPoolClass<T,BLOCK_SIZE>::Allocate_Object_Memory(void)
 
 		// No free objects, allocate another block
 		uint32 * tmp_block_head = BlockListHead;
-		BlockListHead = (uint32*)::operator new( sizeof(T) * BLOCK_SIZE + sizeof(uint32 *));
+		BlockListHead = (uint32*)::operator new( sizeof(T) * BLOCK_SIZE + BLOCK_HEADER_SIZE);
 		// Link this block into the block list
 		*(void **)BlockListHead = tmp_block_head;
 
 		// Link the objects in the block into the free object list
-		FreeListHead = (T*)(BlockListHead + 1);
+		FreeListHead = (T*)((char *)BlockListHead + BLOCK_HEADER_SIZE);
 		for ( int i = 0; i < BLOCK_SIZE; i++ ) {	
 			*(T**)(&(FreeListHead[i])) = &(FreeListHead[i+1]);	// link up the elements
 		}
