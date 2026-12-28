@@ -1,3 +1,140 @@
+# The part of the engine devices that the games share, compiled by each game like
+# Common/GameEngine.
+set(sources
+    Source/W3DDevice/GameLogic/W3DGameLogic.cpp
+    Source/W3DDevice/Common/Thing/W3DThingFactory.cpp
+    Source/W3DDevice/Common/System/W3DFunctionLexicon.cpp
+    Source/W3DDevice/Common/W3DConvert.cpp
+    Source/W3DDevice/GameClient/Drawable/Draw/W3DDebrisDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/Draw/W3DDefaultDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/Draw/W3DOverlordTankDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/Draw/W3DPoliceCarDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/Draw/W3DProjectileStreamDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/Draw/W3DRopeDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/Draw/W3DScienceModelDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/Draw/W3DSupplyDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/Draw/W3DTankDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/Draw/W3DTankTruckDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/Draw/W3DTracerDraw.cpp
+    Source/W3DDevice/GameClient/GUI/Gadget/W3DCheckBox.cpp
+    Source/W3DDevice/GameClient/GUI/Gadget/W3DComboBox.cpp
+    Source/W3DDevice/GameClient/GUI/Gadget/W3DHorizontalSlider.cpp
+    Source/W3DDevice/GameClient/GUI/Gadget/W3DListBox.cpp
+    Source/W3DDevice/GameClient/GUI/Gadget/W3DProgressBar.cpp
+    Source/W3DDevice/GameClient/GUI/Gadget/W3DRadioButton.cpp
+    Source/W3DDevice/GameClient/GUI/Gadget/W3DTabControl.cpp
+    Source/W3DDevice/GameClient/GUI/Gadget/W3DTextEntry.cpp
+    Source/W3DDevice/GameClient/GUI/Gadget/W3DVerticalSlider.cpp
+    Source/W3DDevice/GameClient/GUI/GUICallbacks/W3DMainMenu.cpp
+    Source/W3DDevice/GameClient/GUI/GUICallbacks/W3DControlBar.cpp
+    Source/W3DDevice/GameClient/GUI/GUICallbacks/W3DMOTD.cpp
+    Source/W3DDevice/GameClient/GUI/W3DGameFont.cpp
+    Source/W3DDevice/GameClient/GUI/W3DGameWindow.cpp
+    Source/W3DDevice/GameClient/GUI/W3DGameWindowManager.cpp
+    Source/W3DDevice/GameClient/Shadow/W3DShadow.cpp
+    Source/W3DDevice/GameClient/TileData.cpp
+    Source/W3DDevice/GameClient/W3DAssetManagerExposed.cpp
+    Source/W3DDevice/GameClient/W3DDebugDisplay.cpp
+    Source/W3DDevice/GameClient/W3DDisplayString.cpp
+    Source/W3DDevice/GameClient/W3DDynamicLight.cpp
+    Source/W3DDevice/GameClient/W3DGranny.cpp
+    Source/W3DDevice/GameClient/W3DInGameUI.cpp
+    Source/W3DDevice/GameClient/W3DMouse.cpp
+    Source/W3DDevice/GameClient/W3DPoly.cpp
+    Source/W3DDevice/GameClient/W3DStatusCircle.cpp
+    Source/W3DDevice/GameClient/W3DTerrainTracks.cpp
+    Source/W3DDevice/GameClient/W3DVideoBuffer.cpp
+    Source/W3DDevice/GameClient/W3DWebBrowser.cpp
+    Source/Win32Device/Common/Win32BIGFile.cpp
+    Source/Win32Device/Common/Win32CDManager.cpp
+    Source/Win32Device/Common/Win32LocalFile.cpp
+    Source/Win32Device/Common/Win32OSDisplay.cpp
+    Source/Win32Device/GameClient/Win32DIKeyboard.cpp
+    Source/VideoDevice/Bink/BinkVideoPlayer.cpp
+    Include/W3DDevice/GameLogic/W3DGameLogic.h
+    Include/W3DDevice/GameLogic/W3DGhostObject.h
+    Include/W3DDevice/GameLogic/W3DTerrainLogic.h
+    Include/W3DDevice/Common/W3DConvert.h
+    Include/W3DDevice/Common/W3DFunctionLexicon.h
+    Include/W3DDevice/Common/W3DModuleFactory.h
+    Include/W3DDevice/Common/W3DThingFactory.h
+    Include/W3DDevice/GameClient/W3DAssetManagerExposed.h
+    Include/W3DDevice/GameClient/Module/W3DDebrisDraw.h
+    Include/W3DDevice/GameClient/Module/W3DDefaultDraw.h
+    Include/W3DDevice/GameClient/Module/W3DDependencyModelDraw.h
+    Include/W3DDevice/GameClient/Module/W3DLaserDraw.h
+    Include/W3DDevice/GameClient/Module/W3DOverlordTankDraw.h
+    Include/W3DDevice/GameClient/Module/W3DPoliceCarDraw.h
+    Include/W3DDevice/GameClient/Module/W3DProjectileStreamDraw.h
+    Include/W3DDevice/GameClient/Module/W3DRopeDraw.h
+    Include/W3DDevice/GameClient/Module/W3DScienceModelDraw.h
+    Include/W3DDevice/GameClient/Module/W3DSupplyDraw.h
+    Include/W3DDevice/GameClient/Module/W3DTankDraw.h
+    Include/W3DDevice/GameClient/Module/W3DTankTruckDraw.h
+    Include/W3DDevice/GameClient/Module/W3DTracerDraw.h
+    Include/W3DDevice/GameClient/Module/W3DTruckDraw.h
+    Include/W3DDevice/GameClient/TileData.h
+    Include/W3DDevice/GameClient/W3DBufferManager.h
+    Include/W3DDevice/GameClient/W3DCustomEdging.h
+    Include/W3DDevice/GameClient/W3DCustomScene.h
+    Include/W3DDevice/GameClient/W3DDebugDisplay.h
+    Include/W3DDevice/GameClient/W3DDebugIcons.h
+    Include/W3DDevice/GameClient/W3DDisplayString.h
+    Include/W3DDevice/GameClient/W3DFileSystem.h
+    Include/W3DDevice/GameClient/W3DGadget.h
+    Include/W3DDevice/GameClient/W3DGameFont.h
+    Include/W3DDevice/GameClient/W3DGameWindow.h
+    Include/W3DDevice/GameClient/W3DGameWindowManager.h
+    Include/W3DDevice/GameClient/W3DGranny.h
+    Include/W3DDevice/GameClient/W3DGUICallbacks.h
+    Include/W3DDevice/GameClient/W3DInGameUI.h
+    Include/W3DDevice/GameClient/W3DMirror.h
+    Include/W3DDevice/GameClient/W3DMouse.h
+    Include/W3DDevice/GameClient/W3DParticleSys.h
+    Include/W3DDevice/GameClient/W3DPoly.h
+    Include/W3DDevice/GameClient/W3DShadow.h
+    Include/W3DDevice/GameClient/W3DShroud.h
+    Include/W3DDevice/GameClient/W3DStatusCircle.h
+    Include/W3DDevice/GameClient/W3DTerrainTracks.h
+    Include/W3DDevice/GameClient/W3DVideoBuffer.h
+    Include/W3DDevice/GameClient/W3DVolumetricShadow.h
+    Include/W3DDevice/GameClient/W3DWaterTracks.h
+    Include/W3DDevice/GameClient/W3DWebBrowser.h
+    Include/Win32Device/Common/Win32BIGFile.h
+    Include/Win32Device/Common/Win32CDManager.h
+    Include/Win32Device/Common/Win32GameEngine.h
+    Include/Win32Device/Common/Win32LocalFile.h
+    Include/Win32Device/Common/Win32LocalFileSystem.h
+    Include/Win32Device/GameClient/Win32DIKeyboard.h
+    Include/Win32Device/GameClient/Win32Mouse.h
+    Include/VideoDevice/Bink/BinkVideoPlayer.h
+)
+
+rts_add_shared_library(c_gameenginedevice ${sources})
+
+# The devices with SDL3 (RTS_SDL3).
+set(sources
+    Source/SDL3Device/Common/SDL3BIGFile.cpp
+    Source/SDL3Device/Common/SDL3CDManager.cpp
+    Source/SDL3Device/Common/SDL3LocalFile.cpp
+    Source/SDL3Device/Common/SDL3LocalFileSystem.cpp
+    Source/SDL3Device/Common/SDL3OSDisplay.cpp
+    Source/SDL3Device/GameClient/SDL3AnimatedCursor.cpp
+    Source/SDL3Device/GameClient/SDL3Keyboard.cpp
+    Source/SDL3Device/GameClient/SDL3Mouse.cpp
+    Include/SDL3Device/Common/SDL3BIGFile.h
+    Include/SDL3Device/Common/SDL3CDManager.h
+    Include/SDL3Device/Common/SDL3GameEngine.h
+    Include/SDL3Device/Common/SDL3LocalFile.h
+    Include/SDL3Device/Common/SDL3LocalFileSystem.h
+    Include/SDL3Device/GameClient/SDL3AnimatedCursor.h
+    Include/SDL3Device/GameClient/SDL3GameClient.h
+    Include/SDL3Device/GameClient/SDL3Keyboard.h
+    Include/SDL3Device/GameClient/SDL3Mouse.h
+)
+
+rts_add_shared_library(c_sdl3device ${sources})
+
 # Engine devices shared by the games with SDL3. The library with MiniAudio itself is here; the
 # devices use the headers of the engine, so each game compiles them (rts_add_common_devices).
 if(RTS_MINIAUDIO)

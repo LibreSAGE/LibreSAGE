@@ -33,7 +33,7 @@
 
 #include <stdio.h>
 #include "Common/SubsystemInterface.h"
-#include "View.h"
+#include "GameClient/View.h"
 #include "GameClient/Color.h"
 #include "GameClient/GameFont.h"
 

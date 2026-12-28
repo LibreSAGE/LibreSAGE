@@ -77,6 +77,7 @@ endif()
 add_subdirectory(resources/placeholders)
 add_subdirectory(Common/Compat)
 add_subdirectory(Common/Libraries)
+add_subdirectory(Common/GameEngine)
 add_subdirectory(Common/GameEngineDevice)
 
 if(RTS_BUILD_ZEROHOUR)
