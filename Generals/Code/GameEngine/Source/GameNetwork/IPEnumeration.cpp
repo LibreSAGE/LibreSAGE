@@ -26,6 +26,42 @@
 
 #include "GameNetwork/IPEnumeration.h"
 
+#ifdef _UNIX
+#include <ifaddrs.h>
+#include <net/if.h>
+
+// The IPv4 addresses of the network interfaces that are up. The name of the machine, which
+// Windows resolves to them, is often only a loopback address in /etc/hosts here.
+static HOSTENT *getHostOfInterfaces( void )
+{
+	enum { MAX_ADDRESSES = 32 };
+	static in_addr addresses[MAX_ADDRESSES];
+	static char *addressList[MAX_ADDRESSES + 1];
+	static HOSTENT host;
+
+	struct ifaddrs *interfaces = NULL;
+	if (getifaddrs(&interfaces) != 0)
+		return NULL;
+
+	Int count = 0;
+	for (struct ifaddrs *i = interfaces; i && count < MAX_ADDRESSES; i = i->ifa_next)
+	{
+		if (!i->ifa_addr || i->ifa_addr->sa_family != AF_INET || !(i->ifa_flags & IFF_UP) || (i->ifa_flags & IFF_LOOPBACK))
+			continue;
+		addresses[count] = ((const sockaddr_in *)i->ifa_addr)->sin_addr;
+		addressList[count] = (char *)&addresses[count];
+		++count;
+	}
+	freeifaddrs(interfaces);
+	addressList[count] = NULL;
+
+	host.h_addrtype = AF_INET;
+	host.h_length = sizeof(in_addr);
+	host.h_addr_list = addressList;
+	return count ? &host : NULL;
+}
+#endif // _UNIX
+
 IPEnumeration::IPEnumeration( void )
 {
 	m_IPlist = NULL;
@@ -81,7 +117,13 @@ EnumeratedIP * IPEnumeration::getAddresses( void )
 	DEBUG_LOG(("Hostname is '%s'\n", hostname));
 	
 	// get host information from the host name
+#ifdef _UNIX
+	HOSTENT* hostEnt = getHostOfInterfaces();
+	if (hostEnt == NULL)
+		hostEnt = gethostbyname(hostname);
+#else
 	HOSTENT* hostEnt = gethostbyname(hostname);
+#endif
 	if (hostEnt == NULL)
 	{
 		DEBUG_LOG(("Failed call to gethostnyname; WSAGetLastError returned %d\n", WSAGetLastError()));
