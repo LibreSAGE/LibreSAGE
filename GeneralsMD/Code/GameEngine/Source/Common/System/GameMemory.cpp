@@ -1501,6 +1501,25 @@ void Checkpointable::debugResetCheckpoints()
 // METHODS for MemoryPool
 //-----------------------------------------------------------------------------
 
+#ifdef RTS_ASAN
+// AddressSanitizer only knows the memory that it hands out itself. So the pools leave each block
+// to it, and the global operators new and delete are its own.
+static void *asanAllocate(Int numBytes)
+{
+	void *p = ::malloc(numBytes);
+	if (!p)
+		throw ERROR_OUT_OF_MEMORY;
+	return p;
+}
+
+// The game relies on operator new clearing the memory. It never frees some of it at exit.
+// The environment variable ASAN_OPTIONS overrides these.
+extern "C" const char *__asan_default_options()
+{
+	return "max_malloc_fill_size=2147483647:malloc_fill_byte=0:detect_leaks=0";
+}
+#endif
+
 //-----------------------------------------------------------------------------
 /**
 	init to safe values.
@@ -1638,6 +1657,9 @@ Int MemoryPool::freeBlob(MemoryPoolBlob* blob)
 */
 void* MemoryPool::allocateBlockDoNotZeroImplementation(DECLARE_LITERALSTRING_ARG1)
 {
+#ifdef RTS_ASAN
+	return asanAllocate(getAllocationSize());
+#else
 	ScopedCriticalSection scopedCriticalSection(TheMemoryPoolCriticalSection);
 
 	if (m_firstBlobWithFreeBlocks != NULL && !m_firstBlobWithFreeBlocks->hasAnyFreeBlocks()) 
@@ -1699,6 +1721,7 @@ void* MemoryPool::allocateBlockDoNotZeroImplementation(DECLARE_LITERALSTRING_ARG
 #endif
 
 	return block->getUserData();
+#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -1720,6 +1743,9 @@ void* MemoryPool::allocateBlockImplementation(DECLARE_LITERALSTRING_ARG1)
 */
 void MemoryPool::freeBlock(void* pBlockPtr)
 {
+#ifdef RTS_ASAN
+	::free(pBlockPtr);
+#else
 	if (!pBlockPtr)
 		return;	// my, that was easy
 
@@ -1759,6 +1785,7 @@ void MemoryPool::freeBlock(void* pBlockPtr)
 
 #ifdef MEMORYPOOL_DEBUG
 	m_factory->adjustTotals(tagString, -1*getAllocationSize(), 0);
+#endif
 #endif
 }
 
@@ -2171,6 +2198,9 @@ void DynamicMemoryAllocator::debugIgnoreLeaksForThisBlock(void* pBlockPtr)
 */
 void *DynamicMemoryAllocator::allocateBytesDoNotZeroImplementation(Int numBytes DECLARE_LITERALSTRING_ARG2)
 {
+#ifdef RTS_ASAN
+	return asanAllocate(numBytes);
+#else
 	ScopedCriticalSection scopedCriticalSection(TheDmaCriticalSection);
 
 	void *result = NULL;
@@ -2263,6 +2293,7 @@ void *DynamicMemoryAllocator::allocateBytesDoNotZeroImplementation(Int numBytes 
 #endif
 
 	return result;
+#endif // RTS_ASAN
 }
 
 //-----------------------------------------------------------------------------
@@ -2284,6 +2315,9 @@ void *DynamicMemoryAllocator::allocateBytesImplementation(Int numBytes DECLARE_L
 */
 void DynamicMemoryAllocator::freeBytes(void* pBlockPtr)
 {
+#ifdef RTS_ASAN
+	::free(pBlockPtr);
+#else
 	if (!pBlockPtr)
 		return;
 
@@ -2369,13 +2403,18 @@ void DynamicMemoryAllocator::freeBytes(void* pBlockPtr)
 	}
 #endif
 
+#endif
 }
 
 //-----------------------------------------------------------------------------
 Int DynamicMemoryAllocator::getActualAllocationSize(Int numBytes)
 {
+#ifdef RTS_ASAN
+	return numBytes;
+#else
 	MemoryPool *pool = findPoolForSize(numBytes);
 	return pool ? pool->getAllocationSize() : numBytes;
+#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -3276,6 +3315,12 @@ void STLSpecialAlloc::deallocate(void* __p, size_t)
 	TheDynamicMemoryAllocator->freeBytes(__p); 
 }
 
+#ifdef RTS_ASAN
+void* operator new(size_t size, const char *, int) { return ::operator new(size); }
+void operator delete(void * p, const char *, int) { ::operator delete(p); }
+void* operator new[](size_t size, const char *, int) { return ::operator new[](size); }
+void operator delete[](void * p, const char *, int) { ::operator delete[](p); }
+#else
 //-----------------------------------------------------------------------------
 /**
 	overload for global operator new; send requests to TheDynamicMemoryAllocator.
@@ -3379,6 +3424,8 @@ void operator delete[](void * p, const char *, int)
 	DEBUG_ASSERTCRASH(TheDynamicMemoryAllocator != NULL, ("must init memory manager before calling global operator delete"));
 	TheDynamicMemoryAllocator->freeBytes(p);
 }
+
+#endif // RTS_ASAN
 
 //-----------------------------------------------------------------------------
 #ifdef MEMORYPOOL_OVERRIDE_MALLOC
@@ -3486,6 +3533,8 @@ void initMemoryManager()
 
 #ifdef MEMORYPOOL_OVERRIDE_MALLOC
 	if (theLinkTester != 10)
+#elif defined(RTS_ASAN)
+	if (false)
 #elif defined(_UNIX)
 	// All libraries of the process use these operators, so other threads may count, too.
 	if (theLinkTester < 6)

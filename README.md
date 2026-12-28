@@ -56,6 +56,14 @@ sudo apt install ninja-build autoconf autoconf-archive automake libtool libltdl-
 
 Install the X11 and Wayland headers before the first build: without them vcpkg builds, and caches, an SDL3 that cannot open windows.
 
+To find bugs at run time, `linux-x64-asan` builds with AddressSanitizer and `linux-x64-ubsan` with UndefinedBehaviorSanitizer (CMake options `RTS_ASAN` and `RTS_UBSAN`, for GCC and Clang; they can be combined). With AddressSanitizer, the memory pools of the game take each block from its heap. Both can go on after an error:
+
+```sh
+cmake --preset linux-x64-asan && cmake --build build/linux-x64-asan
+ASAN_OPTIONS=halt_on_error=0 <repository>/build/linux-x64-asan/GeneralsMD/Code/Run/RTS_SDL3 -win       # in the folder of the game
+UBSAN_OPTIONS=print_stacktrace=1 <repository>/build/linux-x64-ubsan/GeneralsMD/Code/Run/RTS_SDL3 -win
+```
+
 On Windows, the presets `windows-x86`, `windows-x86-debug` and `windows-x86-internal` build with Visual Studio 2026 from a Developer Command Prompt for x86.
 
 With `RTS_SDL3` (on in the `msvc` and `windows-x86` presets) each game is also built as `RTS_SDL3.exe`, next to `RTS.exe`: the same engine with the window, the input and the files of SDL3 (`Common/Main/SDL3Main.cpp` and the `SDL3Device` of each game) instead of Win32 and DirectInput. On Linux it is the only one, without the embedded browser. Replays of the 32-bit game go out of sync in it.

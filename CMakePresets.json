@@ -123,6 +123,18 @@
             "displayName": "Linux x64, Internal",
             "inherits": "linux-x64",
             "cacheVariables": { "CMAKE_BUILD_TYPE": "Internal" }
+        },
+        {
+            "name": "linux-x64-asan",
+            "displayName": "Linux x64, Release with AddressSanitizer",
+            "inherits": "linux-x64",
+            "cacheVariables": { "RTS_ASAN": "ON" }
+        },
+        {
+            "name": "linux-x64-ubsan",
+            "displayName": "Linux x64, Release with UndefinedBehaviorSanitizer",
+            "inherits": "linux-x64",
+            "cacheVariables": { "RTS_UBSAN": "ON" }
         }
     ],
     "buildPresets": [
@@ -137,7 +149,9 @@
         { "name": "windows-x86-internal", "configurePreset": "windows-x86-internal" },
         { "name": "linux-x64", "configurePreset": "linux-x64" },
         { "name": "linux-x64-debug", "configurePreset": "linux-x64-debug" },
-        { "name": "linux-x64-internal", "configurePreset": "linux-x64-internal" }
+        { "name": "linux-x64-internal", "configurePreset": "linux-x64-internal" },
+        { "name": "linux-x64-asan", "configurePreset": "linux-x64-asan" },
+        { "name": "linux-x64-ubsan", "configurePreset": "linux-x64-ubsan" }
     ],
     "testPresets": [
         {
@@ -183,6 +197,16 @@
         {
             "name": "linux-x64-internal",
             "configurePreset": "linux-x64-internal",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "linux-x64-asan",
+            "configurePreset": "linux-x64-asan",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "linux-x64-ubsan",
+            "configurePreset": "linux-x64-ubsan",
             "output": { "outputOnFailure": true }
         }
     ]

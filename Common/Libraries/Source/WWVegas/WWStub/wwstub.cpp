@@ -33,6 +33,13 @@
 #include <windows.h>
 #endif
 
+#ifdef RTS_ASAN
+// AddressSanitizer has its own, which find memory that is freed in another way than allocated.
+void * __cdecl operator new(size_t size, const char *, int) { return ::operator new(size); }
+void __cdecl operator delete(void *p, const char *, int) { ::operator delete(p); }
+void * __cdecl operator new[](size_t size, const char *, int) { return ::operator new[](size); }
+void __cdecl operator delete[](void *p, const char *, int) { ::operator delete[](p); }
+#else
 void * __cdecl operator new(size_t size)
 {
 	return malloc(size != 0 ? size : 1);
@@ -73,6 +80,8 @@ void __cdecl operator delete[](void *p, const char *, int)
 {
 	free(p);
 }
+
+#endif // RTS_ASAN
 
 // The memory pools of the W3D classes (W3DMPO_GLUE in always.h). The game's are
 // GameMemory.cpp's pools; here every block comes from the C runtime's heap, and a pool is

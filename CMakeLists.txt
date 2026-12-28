@@ -53,6 +53,10 @@ endif()
 
 list(APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 include(config)
+# Finding bugs at run time, with GCC and Clang. Both can be on at the same time.
+option(RTS_ASAN "Build with AddressSanitizer; the memory pools of the game then use its heap." OFF)
+option(RTS_UBSAN "Build with UndefinedBehaviorSanitizer." OFF)
+
 include(compilers)
 include(deps)
 include(version)

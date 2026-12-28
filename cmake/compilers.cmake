@@ -49,6 +49,27 @@ if(NOT MSVC)
     set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 endif()
 
+# Sanitizers.
+if(RTS_ASAN OR RTS_UBSAN)
+    if(MSVC)
+        message(FATAL_ERROR "RTS_ASAN and RTS_UBSAN need GCC or Clang.")
+    endif()
+    # Line numbers and complete call stacks in the reports.
+    target_compile_options(rts_config INTERFACE -g -fno-omit-frame-pointer)
+endif()
+if(RTS_ASAN)
+    # ASAN_OPTIONS=halt_on_error=0 goes on after an error.
+    target_compile_options(rts_config INTERFACE -fsanitize=address -fsanitize-recover=address)
+    target_link_options(rts_config INTERFACE -fsanitize=address)
+    # GameMemory.cpp: no pools, which would hide the errors, nor their own debug information.
+    target_compile_definitions(rts_config INTERFACE RTS_ASAN DISABLE_MEMORYPOOL_DEBUG)
+endif()
+if(RTS_UBSAN)
+    # Without the check for NULL: the game calls member functions on it (see above).
+    target_compile_options(rts_config INTERFACE -fsanitize=undefined -fno-sanitize=null)
+    target_link_options(rts_config INTERFACE -fsanitize=undefined)
+endif()
+
 # Language standard of the modern compilers (VC6 knows only its own dialect).
 # MSVC gets the switch directly instead of through cxx_std_20, as /permissive has to come
 # after it (CMake adds the standard switch last):
