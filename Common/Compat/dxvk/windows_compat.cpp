@@ -30,6 +30,8 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#include <string>
+
 HMODULE LoadLibraryA(LPCSTR lpLibFileName)
 {
 	if (!lpLibFileName)
@@ -67,21 +69,16 @@ DWORD GetCurrentDirectoryA(DWORD nBufferLength, LPSTR lpBuffer)
 DWORD GetFileAttributesA(LPCSTR lpFileName)
 {
 	struct stat info;
-	if (!lpFileName || stat(lpFileName, &info) != 0)
+	if (!lpFileName)
+		return INVALID_FILE_ATTRIBUTES;
+	char path[4096];
+	windows_path_to_unix(path, sizeof(path), lpFileName);
+	if (stat(path, &info) != 0)
 		return INVALID_FILE_ATTRIBUTES;
 	DWORD attributes = S_ISDIR(info.st_mode) ? FILE_ATTRIBUTE_DIRECTORY : 0;
-	if (access(lpFileName, W_OK) != 0)
+	if (access(path, W_OK) != 0)
 		attributes |= FILE_ATTRIBUTE_READONLY;
 	return attributes ? attributes : FILE_ATTRIBUTE_NORMAL;
-}
-
-// Windows paths to Unix paths: backslashes become slashes.
-static void To_Unix_Path(char *path, size_t size, const char *windows_path)
-{
-	size_t i = 0;
-	for (; windows_path[i] && i + 1 < size; ++i)
-		path[i] = windows_path[i] == '\\' ? '/' : windows_path[i];
-	path[i] = '\0';
 }
 
 BOOL SetCurrentDirectoryA(LPCSTR lpPathName)
@@ -89,7 +86,7 @@ BOOL SetCurrentDirectoryA(LPCSTR lpPathName)
 	if (!lpPathName)
 		return FALSE;
 	char path[4096];
-	To_Unix_Path(path, sizeof(path), lpPathName);
+	windows_path_to_unix(path, sizeof(path), lpPathName);
 	return chdir(path) == 0;
 }
 
@@ -98,7 +95,7 @@ BOOL DeleteFileA(LPCSTR lpFileName)
 	if (!lpFileName)
 		return FALSE;
 	char path[4096];
-	To_Unix_Path(path, sizeof(path), lpFileName);
+	windows_path_to_unix(path, sizeof(path), lpFileName);
 	return unlink(path) == 0;
 }
 
@@ -170,7 +167,7 @@ HANDLE FindFirstFileA(LPCSTR lpFileName, LPWIN32_FIND_DATAA lpFindFileData)
 	if (!lpFileName || !lpFindFileData)
 		return INVALID_HANDLE_VALUE;
 	char pattern[4096];
-	To_Unix_Path(pattern, sizeof(pattern), lpFileName);
+	windows_path_to_unix(pattern, sizeof(pattern), lpFileName);
 	FindFileSearch *search = new FindFileSearch;
 	search->Next = 0;
 	if (glob(pattern, 0, NULL, &search->Matches) != 0) {
@@ -211,12 +208,17 @@ int MessageBoxA(HWND hWnd, LPCSTR lpText, LPCSTR lpCaption, UINT uType)
 		case MB_ICONWARNING: flags = SDL_MESSAGEBOX_WARNING; break;
 	}
 
-	SDL_MessageBoxButtonData buttons[2];
+	SDL_MessageBoxButtonData buttons[3];
 	int count = 0;
 	switch (uType & 0x0F) {
 		case MB_OKCANCEL:
 			buttons[count++] = { SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, IDOK, "OK" };
 			buttons[count++] = { SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT, IDCANCEL, "Cancel" };
+			break;
+		case MB_ABORTRETRYIGNORE:
+			buttons[count++] = { 0, IDABORT, "Abort" };
+			buttons[count++] = { 0, IDRETRY, "Retry" };
+			buttons[count++] = { SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT | SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT, IDIGNORE, "Ignore" };
 			break;
 		case MB_YESNO:
 			buttons[count++] = { SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, IDYES, "Yes" };
@@ -237,9 +239,100 @@ int MessageBoxA(HWND hWnd, LPCSTR lpText, LPCSTR lpCaption, UINT uType)
 	int button = buttons[0].buttonID;
 	if (!SDL_ShowMessageBox(&data, &button)) {
 		fprintf(stderr, "%s: %s\n", data.title, data.message);
-		return buttons[0].buttonID;
+		return (uType & 0x0F) == MB_ABORTRETRYIGNORE ? IDIGNORE : buttons[0].buttonID;
 	}
 	return button;
+}
+
+static std::string To_UTF8(const WideChar *text)
+{
+	const int size = text ? WideCharToMultiByte(CP_UTF8, 0, text, -1, NULL, 0, NULL, NULL) : 0;
+	if (size <= 0)
+		return std::string();
+	std::string utf8(size, 0);
+	WideCharToMultiByte(CP_UTF8, 0, text, -1, &utf8[0], size, NULL, NULL);
+	utf8.resize(size - 1);
+	return utf8;
+}
+
+int MessageBoxW(HWND hWnd, const WideChar *lpText, const WideChar *lpCaption, UINT uType)
+{
+	return MessageBoxA(hWnd, To_UTF8(lpText).c_str(), To_UTF8(lpCaption).c_str(), uType);
+}
+
+BOOL ShowWindow(HWND hWnd, int nCmdShow)
+{
+	if (!hWnd)
+		return FALSE;
+	return nCmdShow == SW_HIDE ? SDL_HideWindow((SDL_Window *)hWnd) : SDL_ShowWindow((SDL_Window *)hWnd);
+}
+
+BOOL IsIconic(HWND hWnd)
+{
+	return hWnd && (SDL_GetWindowFlags((SDL_Window *)hWnd) & SDL_WINDOW_MINIMIZED) != 0;
+}
+
+BOOL ClientToScreen(HWND hWnd, LPPOINT lpPoint)
+{
+	int x = 0, y = 0;
+	if (!hWnd || !lpPoint || !SDL_GetWindowPosition((SDL_Window *)hWnd, &x, &y))
+		return FALSE;
+	lpPoint->x += x;
+	lpPoint->y += y;
+	return TRUE;
+}
+
+BOOL ScreenToClient(HWND hWnd, LPPOINT lpPoint)
+{
+	int x = 0, y = 0;
+	if (!hWnd || !lpPoint || !SDL_GetWindowPosition((SDL_Window *)hWnd, &x, &y))
+		return FALSE;
+	lpPoint->x -= x;
+	lpPoint->y -= y;
+	return TRUE;
+}
+
+BOOL GetCursorPos(LPPOINT lpPoint)
+{
+	if (!lpPoint)
+		return FALSE;
+	float x = 0.0f, y = 0.0f;
+	SDL_GetGlobalMouseState(&x, &y);
+	lpPoint->x = (LONG)x;
+	lpPoint->y = (LONG)y;
+	return TRUE;
+}
+
+SHORT GetAsyncKeyState(int vKey)
+{
+	SDL_Scancode scancode;
+	switch (vKey) {
+		case VK_RETURN: scancode = SDL_SCANCODE_RETURN; break;
+		case VK_INSERT: scancode = SDL_SCANCODE_INSERT; break;
+		case VK_DELETE: scancode = SDL_SCANCODE_DELETE; break;
+		case VK_F5: scancode = SDL_SCANCODE_F5; break;
+		case VK_F6: scancode = SDL_SCANCODE_F6; break;
+		case VK_F7: scancode = SDL_SCANCODE_F7; break;
+		case VK_F8: scancode = SDL_SCANCODE_F8; break;
+		default: return 0;
+	}
+	return SDL_GetKeyboardState(NULL)[scancode] ? (SHORT)0x8000 : 0;
+}
+
+BOOL SetWindowTextA(HWND hWnd, LPCSTR lpString)
+{
+	return hWnd && lpString && SDL_SetWindowTitle((SDL_Window *)hWnd, lpString);
+}
+
+BOOL SetWindowTextW(HWND hWnd, const WideChar *lpString)
+{
+	return SetWindowTextA(hWnd, To_UTF8(lpString).c_str());
+}
+
+HKL GetKeyboardLayout(DWORD idThread)
+{
+	const bool azerty = SDL_GetKeyFromScancode(SDL_SCANCODE_Q, SDL_KMOD_NONE, false) == SDLK_A;
+	return (HKL)(uintptr_t)(azerty ? 0x040C : 0x0409);
 }
 
 BOOL GetClientRect(HWND hWnd, LPRECT lpRect)

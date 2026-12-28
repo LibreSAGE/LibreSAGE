@@ -39,6 +39,10 @@
 #define _cdecl __cdecl
 #define _stdcall __stdcall
 
+// stdlib.h of Visual C++
+#define __min(a, b) (((a) < (b)) ? (a) : (b))
+#define __max(a, b) (((a) > (b)) ? (a) : (b))
+
 #endif
 
 // The underlying type of an enum that is declared before its definition (enum X ENUM_INT;),

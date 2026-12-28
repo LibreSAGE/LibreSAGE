@@ -40,6 +40,11 @@
 #include "stdint_compat.h"
 #include "fpu_compat.h"
 #include "intrin_compat.h"
+#ifdef _UNIX
+#include "malloc_compat.h"
+#include "system_compat.h"
+#include "time_compat.h"
+#endif
 
 /*
 **	Turn off some unneeded warnings.
@@ -103,12 +108,23 @@
 //#define abs(x) (((x) < 0) ? -(x) : (x))
 //#endif
 
+#ifdef _UNIX
+// Functions, as macros would break the headers of the standard library.
+#include <type_traits>
+#undef min
+#undef max
+template <typename A, typename B>
+constexpr typename std::common_type<A, B>::type min(A x, B y) { return (x < y) ? x : y; }
+template <typename A, typename B>
+constexpr typename std::common_type<A, B>::type max(A x, B y) { return (x > y) ? x : y; }
+#else
 #ifndef min
 #define min(x,y) (((x)<(y)) ? (x) : (y))
 #endif
 
 #ifndef max
 #define max(x,y) (((x)>(y)) ? (x) : (y))
+#endif
 #endif
 
 #ifndef TRUE

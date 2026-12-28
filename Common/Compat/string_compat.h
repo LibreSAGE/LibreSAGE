@@ -35,8 +35,10 @@ inline int strnicmp(const char *a, const char *b, size_t n) { return strncasecmp
 inline int _stricmp(const char *a, const char *b) { return strcasecmp(a, b); }
 inline int _strnicmp(const char *a, const char *b, size_t n) { return strncasecmp(a, b, n); }
 inline int strcmpi(const char *a, const char *b) { return strcasecmp(a, b); }
+extern "C" {	// the GameSpy SDK declares these two as well
 inline char *_strlwr(char *s) { for (char *c = s; *c; ++c) *c = (char)tolower((unsigned char)*c); return s; }
 inline char *_strupr(char *s) { for (char *c = s; *c; ++c) *c = (char)toupper((unsigned char)*c); return s; }
+}
 inline char *strlwr(char *s) { return _strlwr(s); }
 inline char *strupr(char *s) { return _strupr(s); }
 inline char *_strdup(const char *s) { return strdup(s); }
@@ -79,6 +81,14 @@ inline void _splitpath(const char *path, char *drive, char *dir, char *fname, ch
 	if (ext)
 		strcpy(ext, dot);
 }
+
+// Numbers as text (stdlib.h of the Visual C++ runtime): bases 10 (signed) and 16.
+inline char *_itoa(int value, char *buffer, int base)
+{
+	sprintf(buffer, base == 16 ? "%x" : "%d", value);
+	return buffer;
+}
+inline char *itoa(int value, char *buffer, int base) { return _itoa(value, buffer, base); }
 
 #define _snprintf snprintf
 
