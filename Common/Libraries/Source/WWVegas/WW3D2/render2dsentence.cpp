@@ -1230,13 +1230,10 @@ FontCharsClass::FontCharsClass (void) :
 	AlternateUnicodeFont = NULL;
 	::memset( ASCIICharArray, 0, sizeof (ASCIICharArray) );
 #ifdef RTS_FONTCONFIG
-	if ( FcInit() == FcTrue ) {
-		FC = FcInitLoadConfigAndFonts();
-		if ( FC == NULL ) {
-			WWDEBUG_SAY(( "Failed to load the fontconfig configuration and fonts\n" ));
-		}
-	} else {
-		WWDEBUG_SAY(( "Failed to initialize fontconfig\n" ));
+	//	The configuration that all fonts share, with the fonts that the program added itself
+	FC = FcConfigReference( NULL );
+	if ( FC == NULL ) {
+		WWDEBUG_SAY(( "Failed to load the fontconfig configuration and fonts\n" ));
 	}
 #endif
 #ifdef RTS_FREETYPE
@@ -1275,7 +1272,6 @@ FontCharsClass::~FontCharsClass (void)
 	if ( FC != NULL ) {
 		FcConfigDestroy( FC );
 	}
-	FcFini();
 #endif
 	return ;
 }
