@@ -22,7 +22,8 @@ endif()
 
 # The platform layers (see RTS_DXVK and RTS_SDL3 in the top CMakeLists.txt).
 if(RTS_DXVK)
-    find_package(dxvk-native CONFIG REQUIRED)
+    # The port is dxvk-native, but its CMake package and targets are DXVK.
+    find_package(DXVK CONFIG REQUIRED)
 endif()
 # The fonts of WW3D2 without GDI (see RTS_FREETYPE and RTS_FONTCONFIG).
 if(RTS_FREETYPE)

@@ -47,6 +47,15 @@ On Linux, the presets `linux-x64`, `linux-x64-debug` and `linux-x64-internal` bu
 cmake --preset linux-x64 && cmake --build build/linux-x64
 ```
 
+The Linux presets use DXVK, SDL3, FreeType and fontconfig (`RTS_DXVK`, `RTS_SDL3`, `RTS_FREETYPE`, `RTS_FONTCONFIG`). Some of their vcpkg ports need packages from the system; on Debian and Ubuntu:
+
+```sh
+sudo apt install ninja-build autoconf autoconf-archive automake libtool libltdl-dev glslang-tools \
+  libx11-dev libxext-dev libwayland-dev libxkbcommon-dev libegl1-mesa-dev libibus-1.0-dev libvulkan-dev
+```
+
+Install the X11 and Wayland headers before the first build: without them vcpkg builds, and caches, an SDL3 that cannot open windows.
+
 On Windows, the presets `windows-x86`, `windows-x86-debug` and `windows-x86-internal` build with Visual Studio 2026 from a Developer Command Prompt for x86.
 
 The code tells the platforms apart with `_WINDOWS` (Windows) and `_UNIX` (every Unix system), which the build defines.

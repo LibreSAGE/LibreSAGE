@@ -32,8 +32,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install Ninja
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ninja-build
+      # Besides Ninja, what the vcpkg ports of the platform layers take from the system: the
+      # autotools (libxcrypt, for SDL3's D-Bus), glslang and Vulkan (DXVK), and the X11, Wayland
+      # and IBus headers. Without the headers SDL3 builds all the same, but has no windows, and
+      # vcpkg would cache it like that.
+      - name: Install the build tools and system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ninja-build \
+            autoconf autoconf-archive automake libtool libltdl-dev glslang-tools \
+            libx11-dev libxext-dev libwayland-dev libxkbcommon-dev libegl1-mesa-dev libibus-1.0-dev libvulkan-dev
 
       - name: Restore the vcpkg cache
         uses: actions/cache@v6
