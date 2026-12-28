@@ -65,8 +65,9 @@ if(RTS_ASAN)
     target_compile_definitions(rts_config INTERFACE RTS_ASAN DISABLE_MEMORYPOOL_DEBUG)
 endif()
 if(RTS_UBSAN)
-    # Without the check for NULL: the game calls member functions on it (see above).
-    target_compile_options(rts_config INTERFACE -fsanitize=undefined -fno-sanitize=null)
+    # Without the checks for NULL and of the vtable, which reads it from NULL, too: the game calls
+    # member functions on NULL (see above).
+    target_compile_options(rts_config INTERFACE -fsanitize=undefined -fno-sanitize=null,vptr)
     target_link_options(rts_config INTERFACE -fsanitize=undefined)
 endif()
 
