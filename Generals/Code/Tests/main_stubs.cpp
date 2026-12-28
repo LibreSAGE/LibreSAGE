@@ -23,7 +23,12 @@
 
 #include "Lib/BaseType.h"
 
+HINSTANCE ApplicationHInstance = NULL;
 HWND ApplicationHWnd = NULL;
+
+// The debug log of the Debug and Internal builds has it in its name.
+static char noAppPrefix[] = "";
+char *gAppPrefix = noAppPrefix;
 
 const Char *g_strFile = "data\\Generals.str";
 const Char *g_csfFile = "data\\%s\\Generals.csf";
