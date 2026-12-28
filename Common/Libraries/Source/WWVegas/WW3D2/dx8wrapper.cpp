@@ -781,6 +781,16 @@ void DX8Wrapper::Enumerate_Devices()
 				}
 			}
 
+#ifdef _UNIX
+			// Virtual displays (Xvfb, some remote ones) have no list of modes, only the current one.
+			if (mode_count == 0) {
+				D3DDISPLAYMODE d3dmode;
+				if (D3DInterface->GetAdapterDisplayMode(adapter_index,&d3dmode) == D3D_OK) {
+					desc.add_resolution(d3dmode.Width,d3dmode.Height,32);
+				}
+			}
+#endif
+
 			// IML: If the device has one or more valid resolutions add it to the device list.
 			// NOTE: Testing has shown that there are drivers with zero resolutions.
 			if (desc.Enumerate_Resolutions().Count() > 0) {
