@@ -1824,18 +1824,23 @@ FontCharsClass::Locate_Font_FontConfig (const char *font_name, StringClass &font
 	FcDefaultSubstitute( pattern );
 
 	//
-	//	Find the font
+	//	Find the font: the best one that has a name. The caches of other programs can list
+	//	fonts with nothing but their file, and these match any pattern.
 	//
 	bool found = false;
 	FcResult result;
-	FcPattern *font = FcFontMatch( FC, pattern, &result );
-	if ( font != NULL ) {
-		FcChar8 *file = NULL;
-		if ( FcPatternGetString( font, FC_FILE, 0, &file ) == FcResultMatch ) {
-			font_file_path = (const char *)file;
-			found = true;
+	FcFontSet *fonts = FcFontSort( FC, pattern, FcFalse, NULL, &result );
+	if ( fonts != NULL ) {
+		for ( int index = 0; index < fonts->nfont && !found; index ++ ) {
+			FcChar8 *family = NULL;
+			FcChar8 *file = NULL;
+			if ( FcPatternGetString( fonts->fonts[index], FC_FAMILY, 0, &family ) == FcResultMatch &&
+				  FcPatternGetString( fonts->fonts[index], FC_FILE, 0, &file ) == FcResultMatch ) {
+				font_file_path = (const char *)file;
+				found = true;
+			}
 		}
-		FcPatternDestroy( font );
+		FcFontSetDestroy( fonts );
 	}
 
 	FcPatternDestroy( pattern );
