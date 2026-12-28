@@ -40,7 +40,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ninja-build \
-            autoconf autoconf-archive automake libtool libltdl-dev glslang-tools \
+            autoconf autoconf-archive automake libtool libltdl-dev glslang-tools nasm \
             libx11-dev libxext-dev libwayland-dev libxkbcommon-dev libegl1-mesa-dev libibus-1.0-dev libvulkan-dev
 
       - name: Restore the vcpkg cache

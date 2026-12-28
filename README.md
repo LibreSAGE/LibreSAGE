@@ -50,7 +50,7 @@ cmake --preset linux-x64 && cmake --build build/linux-x64
 The Linux presets use DXVK, SDL3, FreeType and fontconfig (`RTS_DXVK`, `RTS_SDL3`, `RTS_FREETYPE`, `RTS_FONTCONFIG`). Some of their vcpkg ports need packages from the system; on Debian and Ubuntu:
 
 ```sh
-sudo apt install ninja-build autoconf autoconf-archive automake libtool libltdl-dev glslang-tools \
+sudo apt install ninja-build autoconf autoconf-archive automake libtool libltdl-dev glslang-tools nasm \
   libx11-dev libxext-dev libwayland-dev libxkbcommon-dev libegl1-mesa-dev libibus-1.0-dev libvulkan-dev
 ```
 
@@ -60,7 +60,7 @@ On Windows, the presets `windows-x86`, `windows-x86-debug` and `windows-x86-inte
 
 With `RTS_SDL3` (on in the `msvc` and `windows-x86` presets) each game is also built as `RTS_SDL3.exe`, next to `RTS.exe`: the same engine with the window, the input and the files of SDL3 (`Common/Main/SDL3Main.cpp` and the `SDL3Device` of each game) instead of Win32 and DirectInput. The engine itself is not ported to Unix yet, so there is no Linux build of the games.
 
-Miles exists only for 32-bit Windows. Instead of it, `RTS_SDL3.exe` can use [miniaudio](https://miniaud.io) for the sound (`RTS_MINIAUDIO`). It is on in the Linux presets and off in the others.
+Miles and Bink exist only for 32-bit Windows. Instead of them, `RTS_SDL3.exe` can use [miniaudio](https://miniaud.io) for the sound (`RTS_MINIAUDIO`) and FFmpeg for the videos (`RTS_FFMPEG`). Both are on in the Linux presets and off in the others.
 
 The code tells the platforms apart with `_WINDOWS` (Windows) and `_UNIX` (every Unix system), which the build defines.
 

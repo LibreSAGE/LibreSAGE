@@ -46,6 +46,21 @@
         }
       ]
     },
+    "ffmpeg": {
+      "description": "FFmpeg instead of Bink for the videos (RTS_FFMPEG)",
+      "dependencies": [
+        {
+          "name": "ffmpeg",
+          "default-features": false,
+          "features": [
+            "avcodec",
+            "avformat",
+            "swresample",
+            "swscale"
+          ]
+        }
+      ]
+    },
     "fontconfig": {
       "description": "fontconfig to find the font files (RTS_FONTCONFIG)",
       "dependencies": [

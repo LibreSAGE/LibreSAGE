@@ -13,9 +13,10 @@ option(RTS_SDL3 "Use SDL3 instead of Win32 for the window, input and main loop."
 # FreeType instead of GDI for the fonts, and fontconfig to find the font files.
 option(RTS_FREETYPE "Use FreeType instead of GDI for the fonts." OFF)
 option(RTS_FONTCONFIG "Use fontconfig to find the font files (with RTS_FREETYPE)." OFF)
-# MiniAudio instead of Miles for the sound in the game with SDL3: Miles exists only for 32-bit
-# Windows.
+# MiniAudio instead of Miles for the sound, and FFmpeg instead of Bink for the videos, in the
+# game with SDL3: Miles and Bink exist only for 32-bit Windows.
 option(RTS_MINIAUDIO "Use MiniAudio instead of Miles for the sound (with RTS_SDL3)." OFF)
+option(RTS_FFMPEG "Use FFmpeg instead of Bink for the videos (with RTS_SDL3)." OFF)
 if(RTS_DXVK)
     list(APPEND VCPKG_MANIFEST_FEATURES dxvk)
 endif()
@@ -30,6 +31,9 @@ if(RTS_FONTCONFIG)
 endif()
 if(RTS_MINIAUDIO)
     list(APPEND VCPKG_MANIFEST_FEATURES miniaudio)
+endif()
+if(RTS_FFMPEG)
+    list(APPEND VCPKG_MANIFEST_FEATURES ffmpeg)
 endif()
 
 project(cnc_generals LANGUAGES C CXX)
