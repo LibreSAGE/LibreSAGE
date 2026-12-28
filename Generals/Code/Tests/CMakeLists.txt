@@ -18,7 +18,8 @@ rts_add_test(g_wlib_tests
     INCLUDES ../Tools/mangler/wlib
 )
 
-# The SDL3 device (RTS_SDL3): the file systems, the animated cursors and the keys.
+# The SDL3 device (RTS_SDL3): the file systems, the animated cursors and the keys. And bit masks
+# of the engine, which it links.
 if(TARGET g_sdl3device)
     set(libraries g_sdl3device c_wwdownload c_compression_lib)
     if(UNIX)
@@ -29,6 +30,7 @@ if(TARGET g_sdl3device)
     rts_add_test(g_sdl3device_tests
         SOURCES
             sdl3device_test.cpp
+            flags_test.cpp
             main_stubs.cpp
         # what RTS.exe links besides the engine (see Main/CMakeLists.txt)
         LIBRARIES ${libraries} $<$<BOOL:${WIN32}>:vfw32>

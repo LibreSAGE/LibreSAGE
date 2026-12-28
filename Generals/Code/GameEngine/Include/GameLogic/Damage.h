@@ -148,19 +148,21 @@ typedef UnsignedInt DamageTypeFlags;
 const DamageTypeFlags DAMAGE_TYPE_FLAGS_ALL = 0xffffffff;
 const DamageTypeFlags DAMAGE_TYPE_FLAGS_NONE = 0x00000000;
 
+// The first value is 0 and has the last bit. It needs the mask: a shift by -1 is undefined, and
+// with a 64-bit long it never gives one of these 32 bits.
 inline Bool getDamageTypeFlag(DamageTypeFlags flags, DamageType dt)
 {
-	return (flags & (1UL << (dt - 1))) != 0;
+	return (flags & (1U << ((dt - 1) & 31))) != 0;
 }
 
 inline DamageTypeFlags setDamageTypeFlag(DamageTypeFlags flags, DamageType dt)
 {
-	return (flags | (1UL << (dt - 1)));
+	return (flags | (1U << ((dt - 1) & 31)));
 }
 
 inline DamageTypeFlags clearDamageTypeFlag(DamageTypeFlags flags, DamageType dt)
 {
-	return (flags & ~(1UL << (dt - 1)));
+	return (flags & ~(1U << ((dt - 1) & 31)));
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -237,19 +239,21 @@ typedef UnsignedInt DeathTypeFlags;
 const DeathTypeFlags DEATH_TYPE_FLAGS_ALL = 0xffffffff;
 const DeathTypeFlags DEATH_TYPE_FLAGS_NONE = 0x00000000;
 
+// The first value is 0 and has the last bit. It needs the mask: a shift by -1 is undefined, and
+// with a 64-bit long it never gives one of these 32 bits.
 inline Bool getDeathTypeFlag(DeathTypeFlags flags, DeathType dt)
 {
-	return (flags & (1UL << (dt - 1))) != 0;
+	return (flags & (1U << ((dt - 1) & 31))) != 0;
 }
 
 inline DeathTypeFlags setDeathTypeFlag(DeathTypeFlags flags, DeathType dt)
 {
-	return (flags | (1UL << (dt - 1)));
+	return (flags | (1U << ((dt - 1) & 31)));
 }
 
 inline DeathTypeFlags clearDeathTypeFlag(DeathTypeFlags flags, DeathType dt)
 {
-	return (flags & ~(1UL << (dt - 1)));
+	return (flags & ~(1U << ((dt - 1) & 31)));
 }
 
 //-------------------------------------------------------------------------------------------------
