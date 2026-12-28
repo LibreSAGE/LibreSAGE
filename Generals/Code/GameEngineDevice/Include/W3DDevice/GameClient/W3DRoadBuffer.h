@@ -88,6 +88,8 @@ struct TRoadPt
 	Bool		multi;
 	Bool		isAngled;
 	Bool		isJoin;
+
+	TRoadPt(void) : count(0), last(FALSE), multi(FALSE), isAngled(FALSE), isJoin(FALSE) {}
 };
 
 struct TRoadSegInfo 

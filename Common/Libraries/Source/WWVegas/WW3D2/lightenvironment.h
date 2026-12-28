@@ -139,6 +139,8 @@ protected:
 
 	struct InputLightStruct
 	{
+		InputLightStruct(void) : DiffuseRejected(false), m_point(false) {}
+
 		void				Init(const LightClass & light,const Vector3 & object_center);
 		void				Init_From_Point_Or_Spot_Light(const LightClass & light,const Vector3 & object_center);
 		void				Init_From_Directional_Light(const LightClass & light,const Vector3 & object_center);
