@@ -69,6 +69,7 @@
 #include "Common/Science.h"
 #include "Common/ThingFactory.h"
 #include "Common/INI.h"
+#include "Common/INIBlockParsers.h"
 #include "Common/GameAudio.h"
 #include "Common/SpecialPower.h"
 #include "Common/TerrainTypes.h"
@@ -297,6 +298,7 @@ Int APIENTRY WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance,
 
 	initSubsystem(TheLocalFileSystem, (LocalFileSystem*)new Win32LocalFileSystem);
 	initSubsystem(TheArchiveFileSystem, (ArchiveFileSystem*)new Win32BIGFileSystem);
+	registerINIBlockParsers();
 	INI ini;
 	initSubsystem(TheWritableGlobalData, new GlobalData(), "Data\\INI\\Default\\GameData.ini", "Data\\INI\\GameData.ini");
 	initSubsystem(TheGameText, CreateGameTextInterface());

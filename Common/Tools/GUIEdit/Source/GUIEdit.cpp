@@ -58,6 +58,7 @@
 #include "Common/PlayerList.h"
 #include "GameLogic/RankInfo.h"
 #include "Common/FileSystem.h"
+#include "Common/INIBlockParsers.h"
 #include "Common/LocalFileSystem.h"
 #include "Common/ArchiveFileSystem.h"
 #include "GameClient/GadgetTextEntry.h"
@@ -492,6 +493,9 @@ void GUIEdit::init( void )
 	// create the name key generator
 	TheNameKeyGenerator = new NameKeyGenerator;
 	TheNameKeyGenerator->init();
+
+	// the blocks of the INI files that are loaded below
+	registerINIBlockParsers();
 
 	// create file system
 	TheFileSystem = new FileSystem;

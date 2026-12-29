@@ -18,6 +18,7 @@ add_subdirectory(Source/WWVegas/WWLib)
 add_subdirectory(Source/WWVegas/WWStub)
 add_subdirectory(Source/WWVegas/WWMath)
 add_subdirectory(Source/WWVegas/WWSaveLoad)
+add_subdirectory(Source/ini)
 add_subdirectory(Source/xfer)
 
 # The renderer: with the DirectX 8 SDK on Windows, or with DXVK (RTS_DXVK).

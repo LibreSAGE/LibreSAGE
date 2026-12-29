@@ -39,6 +39,7 @@
 #include "Common/GameAudio.h"
 #include "Common/GameEngine.h"
 #include "Common/INI.h"
+#include "Common/INIBlockParsers.h"
 #include "Common/INIException.h"
 #include "Common/MessageStream.h"
 #include "Common/ThingFactory.h"
@@ -256,6 +257,8 @@ void GameEngine::init( void ) {} /// @todo: I changed this to take argc & argv s
 void GameEngine::init( int argc, char *argv[] )
 {
 	try {
+		registerINIBlockParsers();
+
 		//create an INI object to use for loading stuff
 		INI ini;
 

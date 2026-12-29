@@ -1,5 +1,5 @@
 /*
-**	Command & Conquer Generals(tm)
+**	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
 **
 **	This program is free software: you can redistribute it and/or modify
@@ -28,35 +28,26 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
-#include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
-#define DEFINE_DEATH_NAMES
+#include <ctype.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "Lib/BaseType.h"
+#include "Common/STLTypedefs.h"
+#include "Common/Debug.h"
+#include "Common/Errors.h"
 
 #include "Common/INI.h"
+#include "Common/INIBlockParsers.h"
 #include "Common/INIException.h"
 
-#include "Common/DamageFX.h"
 #include "Common/File.h"
 #include "Common/FileSystem.h"
-#include "Common/GameAudio.h"
-#include "Common/Science.h"
-#include "Common/SpecialPower.h"
-#include "Common/ThingFactory.h"
-#include "Common/ThingTemplate.h"
-#include "Common/Upgrade.h"
 #include "Common/Xfer.h"
-#include "Common/XferCRC.h"
 
-#include "GameClient/Anim2D.h"
 #include "GameClient/Color.h"
-#include "GameClient/FXList.h"
-#include "GameClient/GameText.h"
-#include "GameClient/Image.h"
-#include "GameClient/ParticleSys.h"
-#include "GameLogic/Armor.h"
-#include "GameLogic/ExperienceTracker.h"
 #include "GameLogic/FPUControl.h"
-#include "GameLogic/ObjectCreationList.h"
-#include "GameLogic/Weapon.h"
 
 #ifdef _INTERNAL
 // for occasional debugging...
@@ -70,78 +61,10 @@
 
 static Xfer *s_xfer = NULL;
 
-//-------------------------------------------------------------------------------------------------
-/** This is the table of data types we can have in INI files.  To add a new data type
-	* block make a new entry in this table and add an appropriate parsing function */
-//-------------------------------------------------------------------------------------------------
-extern void parseReallyLowMHz( INI* ini);		// yeah, so sue me (srj)
-struct BlockParse
-{
-	const char *token;
-	INIBlockParse parse;
-};
-static const BlockParse theTypeTable[] =
-{
-	{ "AIData",							INI::parseAIDataDefinition },
-	{ "Animation",					INI::parseAnim2DDefinition },
-	{ "Armor",							INI::parseArmorDefinition },
-	{ "AudioEvent",					INI::parseAudioEventDefinition },
-	{ "AudioSettings",			INI::parseAudioSettingsDefinition },
-	{ "Bridge",							INI::parseTerrainBridgeDefinition },
-	{ "Campaign",						INI::parseCampaignDefinition },
-	{ "CommandButton",			INI::parseCommandButtonDefinition },
-	{ "CommandMap",					INI::parseMetaMapDefinition },
-	{ "CommandSet",					INI::parseCommandSetDefinition },
-	{ "ControlBarScheme",		INI::parseControlBarSchemeDefinition },
-	{ "ControlBarResizer",	INI::parseControlBarResizerDefinition },
-	{ "CrateData",					INI::parseCrateTemplateDefinition },
-	{ "Credits",						INI::parseCredits},
-	{ "WindowTransition",		INI::parseWindowTransitions},
-	{ "DamageFX",						INI::parseDamageFXDefinition },
-	{ "DialogEvent",				INI::parseDialogDefinition },
-	{ "DrawGroupInfo",		INI::parseDrawGroupNumberDefinition },
-	{ "EvaEvent",						INI::parseEvaEvent },
-	{ "FXList",							INI::parseFXListDefinition },
-	{ "GameData",						INI::parseGameDataDefinition },
-	{ "InGameUI",						INI::parseInGameUIDefinition },
-	{ "Locomotor",					INI::parseLocomotorTemplateDefinition },
-	{ "Language",						INI::parseLanguageDefinition },
-	{ "MapCache",						INI::parseMapCacheDefinition },
-	{ "MapData",						INI::parseMapDataDefinition },
-	{ "MappedImage",				INI::parseMappedImageDefinition },
-	{ "MiscAudio",					INI::parseMiscAudio},
-	{ "Mouse",							INI::parseMouseDefinition },
-	{ "MouseCursor",				INI::parseMouseCursorDefinition },
-	{ "MultiplayerColor",		INI::parseMultiplayerColorDefinition },
-	{ "OnlineChatColors",		INI::parseOnlineChatColorDefinition },
-	{ "MultiplayerSettings",INI::parseMultiplayerSettingsDefinition },
-	{ "MusicTrack",					INI::parseMusicTrackDefinition },
-	{ "Object",							INI::parseObjectDefinition },
-	{ "ObjectCreationList",	INI::parseObjectCreationListDefinition },
-	{ "ObjectReskin",				INI::parseObjectReskinDefinition },
-	{ "ParticleSystem",			INI::parseParticleSystemDefinition },
-	{ "PlayerTemplate",			INI::parsePlayerTemplateDefinition },
-	{ "Road",								INI::parseTerrainRoadDefinition },
-	{ "Science",						INI::parseScienceDefinition },
-	{ "Rank",								INI::parseRankDefinition },
-	{ "SpecialPower",				INI::parseSpecialPowerDefinition },
-	{ "ShellMenuScheme",		INI::parseShellMenuSchemeDefinition },
-	{ "Terrain",						INI::parseTerrainDefinition },
-	{ "Upgrade",						INI::parseUpgradeDefinition },
-	{ "Video",							INI::parseVideoDefinition },
-	{ "WaterSet",						INI::parseWaterSettingDefinition },
-	{ "WaterTransparency",	INI::parseWaterTransparencyDefinition},
-	{ "Weapon",							INI::parseWeaponTemplateDefinition },
-	{ "WebpageURL",					INI::parseWebpageURLDefinition },
-	{ "HeaderTemplate",			INI::parseHeaderTemplateDefinition },
-	{ "StaticGameLOD",			INI::parseStaticGameLODDefinition },
-	{ "DynamicGameLOD",			INI::parseDynamicGameLODDefinition },
-	{ "LODPreset",					INI::parseLODPreset },
-	{	"BenchProfile",				INI::parseBenchProfile },
-	{	"ReallyLowMHz",				parseReallyLowMHz },
-	
-	{ NULL,									NULL },		// keep this last!
-};
+/// the blocks we can have in INI files, see registerBlockParses
+BlockParse *theBlockParseList = NULL;
+
+Bool theINILinesEndWithSpace = FALSE;
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -179,6 +102,7 @@ INI::INI( void )
 {
 
 	m_file							= NULL;
+  m_readBufferNext=m_readBufferUsed=0;
 	m_filename					= "None";
 	m_loadType					= INI_LOAD_INVALID;
 	m_lineNum						= 0;
@@ -292,6 +216,7 @@ void INI::unPrepFile()
 	// close the file
 	m_file->close();
 	m_file = NULL;
+  m_readBufferUsed=m_readBufferNext=0;
 	m_filename = "None";
 	m_loadType = INI_LOAD_INVALID;
 	m_lineNum = 0;
@@ -302,14 +227,30 @@ void INI::unPrepFile()
 //-------------------------------------------------------------------------------------------------
 static INIBlockParse findBlockParse(const char* token)
 {
-	for (const BlockParse* parse = theTypeTable; parse->token; ++parse)
+	for (const BlockParse* parser = theBlockParseList; parser; parser = parser->next)
 	{
-		if (strcmp( parse->token, token ) == 0)
+		if (strcmp( parser->token, token ) == 0)
 		{
-			return parse->parse;
+			return parser->parse;
 		}
 	}
 	return NULL;
+}
+
+//-------------------------------------------------------------------------------------------------
+void registerBlockParses( BlockParse *parsers )
+{
+	for (BlockParse* parser = parsers; parser->token; ++parser)
+	{
+		// tokens are unique, and linking an entry twice would make the list endless
+		if (findBlockParse( parser->token ))
+		{
+			DEBUG_CRASH(( "INI block '%s' is registered twice\n", parser->token ));
+			continue;
+		}
+		parser->next = theBlockParseList;
+		theBlockParseList = parser;
+	}
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -413,79 +354,67 @@ void INI::load( AsciiString filename, INILoadType loadType, Xfer *pXfer )
 //-------------------------------------------------------------------------------------------------
 void INI::readLine( void )
 {
-	Bool isComment = FALSE;
-
 	// sanity
 	DEBUG_ASSERTCRASH( m_file, ("readLine(), file pointer is NULL\n") );
 
-	// if we've reached end of file we'll just keep returning empty string in our buffer
-	if( m_endOfFile )
-	{
-		m_buffer[ 0 ] = '\0';	
-	}
-	else
-	{
-		// read up till the newline character or until out of space
-		Int i = 0;
-		Bool done = FALSE;
-		while( !done )
-		{
+  if (m_endOfFile)
+    *m_buffer=0;
+  else
+  {
+    char *p=m_buffer;
+    while (p!=m_buffer+INI_MAX_CHARS_PER_LINE)
+    {
+      // get next character
+      if (m_readBufferNext==m_readBufferUsed)
+      {
+        // refill buffer
+        m_readBufferNext=0;
+        m_readBufferUsed=m_file->read(m_readBuffer,INI_READ_BUFFER);
 
-			// read character
-			m_endOfFile = (m_file->read(m_buffer + i, 1) == 0);
+        // EOF?
+        if (!m_readBufferUsed)
+        {
+          m_endOfFile=true;
+          *p=0;
+          break;
+        }
+      }
+      *p=m_readBuffer[m_readBufferNext++];
 
-			// check for end of file
-			if( m_endOfFile )
-			{
-		
-				done = TRUE;
-				m_buffer[ i ] = '\0';
+      // CR?
+      if (*p=='\n')
+      {
+        // Generals' reader left a space here, and the checksum of the INI files contains it
+        if (theINILinesEndWithSpace)
+          *p++=' ';
+        *p=0;
+        break;
+      }
 
-			}  // end if
+      DEBUG_ASSERTCRASH(*p != '\t', ("tab characters are not allowed in INI files (%s). please check your editor settings. Line Number %d\n",m_filename.str(), getLineNum()));
 
-			// check for new line
-			if( m_buffer[ i ] == '\n' )
-				done = TRUE;
-
-			DEBUG_ASSERTCRASH(m_buffer[ i ] != '\t', ("tab characters are not allowed in INI files (%s). please check your editor settings. Line Number %d\n",m_filename.str(), getLineNum()));
-
-			// make all whitespace characters actual spaces
-			if( isspace( m_buffer[ i ] ) )
-				m_buffer[ i ] = ' ';
-
-			// if this is a semicolon, that represents the start of a comment
-			if( m_buffer[ i ] == ';' )
-				isComment = TRUE;
-
-			// if we've set the comment flag, just insert terminators in the place of each character read
-			if( isComment == TRUE )
-				m_buffer[ i ] = '\0';
-
-			//
-			// when we've become done, as the last thing just set the current index position + 1
-			// to the string terminator
-			//
-			if( done == TRUE && i + 1 < INI_MAX_CHARS_PER_LINE )
-				m_buffer[ i + 1 ] = '\0';
-
-			// increase our buffer index, but watch out for the max
-			if( ++i == INI_MAX_CHARS_PER_LINE )
-				done = TRUE;
-
-		}  // end while
+      // comment?
+      if (*p==';')
+        *p=0;
+      // whitespace?
+      else if (*p>0&&*p<32)
+        *p=' ';
+      p++;
+    }
+    *p=0;
 
 		// increase our line count
 		m_lineNum++;
 
 		// check for at the max
-		if( i == INI_MAX_CHARS_PER_LINE )
+		if ( p == m_buffer+INI_MAX_CHARS_PER_LINE )
 		{
 
 			DEBUG_ASSERTCRASH( 0, ("Buffer too small (%d) and was truncated, increase INI_MAX_CHARS_PER_LINE\n", 
 														 INI_MAX_CHARS_PER_LINE) );
 
 		}  // end if
-	}
+  }
 
 	if (s_xfer)
 	{
@@ -600,20 +529,6 @@ void INI::parseAngleReal( INI *ini, void * /*instance*/,
 }
 
 //-------------------------------------------------------------------------------------------------
-/** Parse an angular velocity in degrees-per-sec and store the rads-per-frame value of that degree
-	* in a Real */
-//-------------------------------------------------------------------------------------------------
-void INI::parseAngularVelocityReal( INI *ini, void * /*instance*/, 
-																			void *store, const void *userData )
-{
-	const char *token = ini->getNextToken();
-
-	// scan the int and convert to radian and store as a real
-	*(Real *)store = ConvertAngularVelocityInDegreesPerSecToRadsPerFrame(scanReal( token ));
-
-}
-
-//-------------------------------------------------------------------------------------------------
 /** Parse Bool from buffer and assign at location 'store'.  The buffer token must
 	* be in the form of a string "Yes" or "No" (case is ignored) */
 //-------------------------------------------------------------------------------------------------
@@ -703,23 +618,6 @@ void INI::parseAsciiStringVectorAppend( INI* ini, void * /*instance*/, void *sto
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-/* static */void INI::parseScienceVector( INI *ini, void * /*instance*/, void *store, const void *userData )
-{
-	ScienceVec* asv = (ScienceVec*)store;
-	asv->clear();
-	for (const char *token = ini->getNextTokenOrNull(); token != NULL; token = ini->getNextTokenOrNull())
-	{
-		if (stricmp(token, "None") == 0)
-		{
-			asv->clear();
-			return;
-		}
-		asv->push_back(INI::scanScience( token ));
-	}
-}
-
-//-------------------------------------------------------------------------------------------------
-//-------------------------------------------------------------------------------------------------
 AsciiString INI::getNextQuotedAsciiString()
 {
 	AsciiString result;
@@ -784,88 +682,31 @@ AsciiString INI::getNextAsciiString()
 		else
 		{
 			static char buff[INI_MAX_CHARS_PER_LINE];
-
+			buff[0] = 0;
 			if (strlen(token) > 1)
 			{
 				strcpy(buff, &token[1]);
 			} 
 
-			token = getNextToken(getSepsQuote());
-			
-			if (strlen(token) > 1 && token[1] != '\t')
-			{
-				strcat(buff, " ");
+			token = getNextTokenOrNull(getSepsQuote());
+			if (token) {
+				if (strlen(token) > 1 && token[1] != '\t')
+				{
+					strcat(buff, " ");
+				}
+				strcat(buff, token);
+				result.set(buff);
+			} else {
+				Int len = strlen(buff);
+				if (len && buff[len-1] == '"') { // strip off trailing quote jba. [2/12/2003]
+					buff[len-1] = 0;
+				}
+				result.set(buff);
 			}
-			strcat(buff, token);
-			result.set(buff);
 		}
 	}
 	return result;
 }
-
-//-------------------------------------------------------------------------------------------------
-/** Parse a string label, get the *translated* actual text from the label and store
-	* into a *UNICODE* string. */
-//-------------------------------------------------------------------------------------------------
-void INI::parseAndTranslateLabel( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-
-	// translate
-	UnicodeString translated = TheGameText->fetch( token );
-	if( translated.isEmpty() )
-		throw INI_INVALID_DATA;
-
-	// save the translated text
-	UnicodeString *theString = (UnicodeString *)store;
-	theString->set( translated.str() );
-
-}  // end parseAndTranslateLabel
-
-//-------------------------------------------------------------------------------------------------
-/** Parse a string label assumed as an image as part of the image collection.  Translate
-	* to an image pointer for storage */
-//-------------------------------------------------------------------------------------------------
-void INI::parseMappedImage( INI *ini, void * /*instance*/, void *store, const void *userData )
-{
-	const char *token = ini->getNextToken();
-
-	if( TheMappedImageCollection )
-	{
-		typedef const Image* ConstImagePtr;
-		*(ConstImagePtr*)store = TheMappedImageCollection->findImageByName( AsciiString( token ) );
-	}
-	
-	//KM: If we are in the worldbuilder, we want to parse commandbuttons for informational purposes,
-	//but we don't care about the images -- because we never access them. In RTS/GUIEdit, they always
-	//exist -- and in those cases, it will never call this code anyways because it'll throw long before.
-	//else
-	//	throw INI_UNKNOWN_ERROR;
-
-}  // end parseMappedImage
-
-// ------------------------------------------------------------------------------------------------
-/** Parse a string label assumed as a Anim2D template name.  Translate that name to an 
-	* actual template pointer for storage */
-// ------------------------------------------------------------------------------------------------
-/*static*/ void INI::parseAnim2DTemplate( INI *ini, void *instance, void *store, const void *userData )
-{
-	const char *token = ini->getNextToken();
-
-	if( TheAnim2DCollection )
-	{
-		Anim2DTemplate **anim2DTemplate = (Anim2DTemplate **)store;
-		*anim2DTemplate = TheAnim2DCollection->findTemplate( AsciiString( token ) );
-	}  // end if
-	else
-	{
-
-		DEBUG_CRASH(( "INI::parseAnim2DTemplate - TheAnim2DCollection is NULL\n" ));
-		throw INI_UNKNOWN_ERROR;
-
-	}  // end else
-
-}  // end parseAnim2DTemplate
 
 //-------------------------------------------------------------------------------------------------
 /** Parse a percent in int or real form such as "23%" or "95.4%" and assign
@@ -1138,256 +979,6 @@ void INI::parseICoord2D( INI* ini, void * /*instance*/, void *store, const void*
 }  // end parseICoord2D
 
 //-------------------------------------------------------------------------------------------------
-/** Parse an audio event and assign to the 'AudioEventRTS*' at store */
-//-------------------------------------------------------------------------------------------------
-void INI::parseDynamicAudioEventRTS( INI *ini, void * /*instance*/, void *store, const void* userData )
-{
-	const char *token = ini->getNextToken();
-	DynamicAudioEventRTS** theSound = (DynamicAudioEventRTS**)store;
-	
-	// translate the string into a sound
-	if (stricmp(token, "NoSound") == 0) 
-	{
-		if (*theSound)
-		{
-			(*theSound)->deleteInstance();
-			*theSound = NULL;
-		}
-	}
-	else
-	{
-		if (*theSound == NULL)
-			*theSound = newInstance(DynamicAudioEventRTS);
-		(*theSound)->m_event.setEventName(AsciiString(token));
-	}
-	
-	if (*theSound)
-		TheAudio->getInfoForAudioEvent(&(*theSound)->m_event);
-}
-
-//-------------------------------------------------------------------------------------------------
-/** Parse an audio event and assign to the 'AudioEventRTS*' at store */
-//-------------------------------------------------------------------------------------------------
-void INI::parseAudioEventRTS( INI *ini, void * /*instance*/, void *store, const void* userData )
-{
-	const char *token = ini->getNextToken();
-
-	AudioEventRTS *theSound = (AudioEventRTS*)store;
-	
-	// translate the string into a sound
-	if (stricmp(token, "NoSound") != 0) {
-		theSound->setEventName(AsciiString(token));
-	}
-
-	TheAudio->getInfoForAudioEvent(theSound);
-}
-
-//-------------------------------------------------------------------------------------------------
-/** Parse an ThingTemplate and assign to the 'ThingTemplate *' at store */
-//-------------------------------------------------------------------------------------------------
-void INI::parseThingTemplate( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-
-	if (!TheThingFactory)
-	{
-		DEBUG_CRASH(("TheThingFactory not inited yet"));
-		throw ERROR_BUG;
-	}
-
-	typedef const ThingTemplate *ConstThingTemplatePtr;
-	ConstThingTemplatePtr* theThingTemplate = (ConstThingTemplatePtr*)store;		
-
-	if (stricmp(token, "None") == 0)
-	{
-		*theThingTemplate = NULL;
-	}
-	else
-	{
-		const ThingTemplate *tt = TheThingFactory->findTemplate(token);	// could be null!
-		DEBUG_ASSERTCRASH(tt, ("ThingTemplate %s not found!\n",token));
-		// assign it, even if null!
-		*theThingTemplate = tt;
-	}
-
-} 
-
-//-------------------------------------------------------------------------------------------------
-/** Parse an ArmorTemplate and assign to the 'ArmorTemplate *' at store */
-//-------------------------------------------------------------------------------------------------
-void INI::parseArmorTemplate( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-
-	typedef const ArmorTemplate *ConstArmorTemplatePtr;
-	ConstArmorTemplatePtr* theArmorTemplate = (ConstArmorTemplatePtr*)store;		
-
-	if (stricmp(token, "None") == 0)
-	{
-		*theArmorTemplate = NULL;
-	}
-	else
-	{
-		const ArmorTemplate *tt = TheArmorStore->findArmorTemplate(token);	// could be null!
-		DEBUG_ASSERTCRASH(tt, ("ArmorTemplate %s not found!\n",token));
-		// assign it, even if null!
-		*theArmorTemplate = tt;
-	}
-
-} 
-
-//-------------------------------------------------------------------------------------------------
-/** Parse an WeaponTemplate and assign to the 'WeaponTemplate *' at store */
-//-------------------------------------------------------------------------------------------------
-void INI::parseWeaponTemplate( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-
-	typedef const WeaponTemplate *ConstWeaponTemplatePtr;
-	ConstWeaponTemplatePtr* theWeaponTemplate = (ConstWeaponTemplatePtr*)store;		
-
-	const WeaponTemplate *tt = TheWeaponStore->findWeaponTemplate(token);	// could be null!
-	DEBUG_ASSERTCRASH(tt || stricmp(token, "None") == 0, ("WeaponTemplate %s not found!\n",token));
-	// assign it, even if null!
-	*theWeaponTemplate = tt;
-
-} 
-
-//-------------------------------------------------------------------------------------------------
-/** Parse an FXList and assign to the 'FXList *' at store */
-//-------------------------------------------------------------------------------------------------
-void INI::parseFXList( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-
-	typedef const FXList *ConstFXListPtr;
-	ConstFXListPtr* theFXList = (ConstFXListPtr*)store;		
-
-	const FXList *fxl = TheFXListStore->findFXList(token);	// could be null!
-	DEBUG_ASSERTCRASH(fxl != NULL || stricmp(token, "None") == 0, ("FXList %s not found!\n",token));
-	// assign it, even if null!
-	*theFXList = fxl;
-
-} 
-
-//-------------------------------------------------------------------------------------------------
-/** Parse a particle system and assign to 'ParticleSystemTemplate *' at store */
-//-------------------------------------------------------------------------------------------------
-void INI::parseParticleSystemTemplate( INI *ini, void * /*instance*/, void *store, const void *userData )
-{
-	const char *token = ini->getNextToken();
-
-	const ParticleSystemTemplate *pSystemT = TheParticleSystemManager->findTemplate( AsciiString( token ) );
-	DEBUG_ASSERTCRASH( pSystemT || stricmp( token, "None" ) == 0, ("ParticleSystem %s not found!\n",token) );
-
-	typedef const ParticleSystemTemplate* ConstParticleSystemTemplatePtr;
-	ConstParticleSystemTemplatePtr* theParticleSystemTemplate = (ConstParticleSystemTemplatePtr*)store;		
-
-	*theParticleSystemTemplate = pSystemT;
-
-}  // end parseParticleSystemTemplate
-
-//-------------------------------------------------------------------------------------------------
-/** Parse an DamageFX and assign to the 'DamageFX *' at store */
-//-------------------------------------------------------------------------------------------------
-void INI::parseDamageFX( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-
-	typedef const DamageFX *ConstDamageFXPtr;
-	ConstDamageFXPtr* theDamageFX = (ConstDamageFXPtr*)store;		
-
-	if (stricmp(token, "None") == 0)
-	{
-		*theDamageFX = NULL;
-	}
-	else
-	{
-		const DamageFX *fxl = TheDamageFXStore->findDamageFX(token);	// could be null!
-		DEBUG_ASSERTCRASH(fxl, ("DamageFX %s not found!\n",token));
-		// assign it, even if null!
-		*theDamageFX = fxl;
-	}
-
-} 
-
-//-------------------------------------------------------------------------------------------------
-/** Parse an ObjectCreationList and assign to the 'ObjectCreationList *' at store */
-//-------------------------------------------------------------------------------------------------
-void INI::parseObjectCreationList( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-
-	typedef const ObjectCreationList *ConstObjectCreationListPtr;
-	ConstObjectCreationListPtr* theObjectCreationList = (ConstObjectCreationListPtr*)store;		
-
-	const ObjectCreationList *ocl = TheObjectCreationListStore->findObjectCreationList(token);	// could be null!
-	DEBUG_ASSERTCRASH(ocl || stricmp(token, "None") == 0, ("ObjectCreationList %s not found!\n",token));
-	// assign it, even if null!
-	*theObjectCreationList = ocl;
-
-} 
-
-//-------------------------------------------------------------------------------------------------
-/** Parse a upgrade template string and store as template pointer */
-//-------------------------------------------------------------------------------------------------
-void INI::parseUpgradeTemplate( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-
-	if (!TheUpgradeCenter)
-	{
-		DEBUG_CRASH(("TheUpgradeCenter not inited yet"));
-		throw ERROR_BUG;
-	}
-
-	const UpgradeTemplate *uu = TheUpgradeCenter->findUpgrade( AsciiString( token ) );
-	DEBUG_ASSERTCRASH( uu || stricmp( token, "None" ) == 0, ("Upgrade %s not found!\n",token) );
-
-	typedef const UpgradeTemplate* ConstUpgradeTemplatePtr;
-	ConstUpgradeTemplatePtr* theUpgradeTemplate = (ConstUpgradeTemplatePtr *)store;		
-	*theUpgradeTemplate = uu;
-} 
-
-//-------------------------------------------------------------------------------------------------
-/** Parse a special power template string and store as template pointer */
-//-------------------------------------------------------------------------------------------------
-void INI::parseSpecialPowerTemplate( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-
-	if (!TheSpecialPowerStore)
-	{
-		DEBUG_CRASH(("TheSpecialPowerStore not inited yet"));
-		throw ERROR_BUG;
-	}
-
-	const SpecialPowerTemplate *sPowerT = TheSpecialPowerStore->findSpecialPowerTemplate( AsciiString( token ) );
-	DEBUG_ASSERTCRASH( sPowerT || stricmp( token, "None" ) == 0, ("Specialpower %s not found!\n",token) );
-
-	typedef const SpecialPowerTemplate* ConstSpecialPowerTemplatePtr;
-	ConstSpecialPowerTemplatePtr* theSpecialPowerTemplate = (ConstSpecialPowerTemplatePtr *)store;		
-	*theSpecialPowerTemplate = sPowerT;
-} 
-
-//-------------------------------------------------------------------------------------------------
-/** Parse a science string and store as science type */
-//-------------------------------------------------------------------------------------------------
-/* static */void INI::parseScience( INI *ini, void * /*instance*/, void *store, const void *userData )
-{
-	const char *token = ini->getNextToken();
-
-	if (!TheScienceStore)
-	{
-		DEBUG_CRASH(("TheScienceStore not inited yet"));
-		throw ERROR_BUG;
-	}
-
-	*((ScienceType *)store) = INI::scanScience(token);
-
-}
-
-//-------------------------------------------------------------------------------------------------
 /** Parse a single string token, check for that token in the index list
 	* of names provided and store the index into that list.
 	*
@@ -1572,12 +1163,6 @@ void INI::initFromINIMulti( void *what, const MultiIniFieldParse& parseTableList
 }
 
 //-------------------------------------------------------------------------------------------------
-/*static*/ ScienceType INI::scanScience(const char* token)
-{
-	return TheScienceStore->friend_lookupScience( token );
-}
-
-//-------------------------------------------------------------------------------------------------
 /*static*/ Int INI::scanInt(const char* token)
 {
 	Int value;
@@ -1677,112 +1262,6 @@ const char* INI::getNextSubToken(const char* expected)
 }
 
 //-------------------------------------------------------------------------------------------------
-/**
- * Parse a "random variable".
- * The format is "FIELD = low high [distribution]".
- */
-void INI::parseGameClientRandomVariable( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	GameClientRandomVariable *var = static_cast<GameClientRandomVariable *>(store);
-
-	const char* token;
-
-	token = ini->getNextToken();
-	Real low = INI::scanReal(token);
-
-	token = ini->getNextToken();
-	Real high = INI::scanReal(token);
-
-	// if omitted, assume uniform
-	GameClientRandomVariable::DistributionType type = GameClientRandomVariable::UNIFORM;
-	token = ini->getNextTokenOrNull();
-	if (token)
-		type = (GameClientRandomVariable::DistributionType)INI::scanIndexList(token, GameClientRandomVariable::DistributionTypeNames);
-
-	// set the range of the random variable
-	var->setRange( low, high, type );
-}
-
-//-------------------------------------------------------------------------------------------------
-// parse a duration in msec and convert to duration in frames
-void INI::parseDurationReal( INI *ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	Real val = scanReal(ini->getNextToken());
-	*(Real *)store = ConvertDurationFromMsecsToFrames(val);
-}
-
-//-------------------------------------------------------------------------------------------------
-// parse a duration in msec and convert to duration in integral number of frames, (unsignedint) rounding UP
-void INI::parseDurationUnsignedInt( INI *ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	UnsignedInt val = scanUnsignedInt(ini->getNextToken());
-	*(UnsignedInt *)store = (UnsignedInt)ceilf(ConvertDurationFromMsecsToFrames((Real)val));
-}
-
-// ------------------------------------------------------------------------------------------------
-// parse a duration in msec and convert to duration in integral number of frames, (unsignedshort) rounding UP
-void INI::parseDurationUnsignedShort( INI *ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	UnsignedInt val = scanUnsignedInt(ini->getNextToken());
-	*(UnsignedShort *)store = (UnsignedShort)ceilf(ConvertDurationFromMsecsToFrames((Real)val));
-}
-
-//-------------------------------------------------------------------------------------------------
-// parse acceleration in (dist/sec) and convert to (dist/frame)
-void INI::parseVelocityReal( INI *ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-	Real val = scanReal(token);
-	*(Real *)store = ConvertVelocityInSecsToFrames(val);
-}
-
-//-------------------------------------------------------------------------------------------------
-// parse acceleration in (dist/sec^2) and convert to (dist/frame^2)
-void INI::parseAccelerationReal( INI *ini, void * /*instance*/, void *store, const void* /*userData*/ )
-{
-	const char *token = ini->getNextToken();
-	Real val = scanReal(token);
-	*(Real *)store = ConvertAccelerationInSecsToFrames(val);
-}
-
-//-------------------------------------------------------------------------------------------------
-//-------------------------------------------------------------------------------------------------
-void INI::parseVeterancyLevelFlags(INI* ini, void* /*instance*/, void* store, const void* /*userData*/)
-{
-	VeterancyLevelFlags flags = VETERANCY_LEVEL_FLAGS_ALL;
-	for (const char* token = ini->getNextToken(); token; token = ini->getNextTokenOrNull())
-	{
-		if (stricmp(token, "ALL") == 0)
-		{
-			flags = VETERANCY_LEVEL_FLAGS_ALL;
-			continue;
-		}
-		else if (stricmp(token, "NONE") == 0)
-		{
-			flags = VETERANCY_LEVEL_FLAGS_NONE;
-			continue;
-		}
-		else if (token[0] == '+')
-		{
-			VeterancyLevel dt = (VeterancyLevel)INI::scanIndexList(token+1, TheVeterancyNames);
-			flags = setVeterancyLevelFlag(flags, dt);
-			continue;
-		}
-		else if (token[0] == '-')
-		{
-			VeterancyLevel dt = (VeterancyLevel)INI::scanIndexList(token+1, TheVeterancyNames);
-			flags = clearVeterancyLevelFlag(flags, dt);
-			continue;
-		}
-		else
-		{
-			throw INI_UNKNOWN_TOKEN;
-		}
-	}
-	*(VeterancyLevelFlags*)store = flags;
-}
-
-//-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 void INI::parseSoundsList( INI* ini, void *instance, void *store, const void* /*userData*/ )
 {
@@ -1796,74 +1275,6 @@ void INI::parseSoundsList( INI* ini, void *instance, void *store, const void* /*
 		vec->push_back( c );
 		c = ini->getNextTokenOrNull(SEPS);
 	}
-}
-
-//-------------------------------------------------------------------------------------------------
-//-------------------------------------------------------------------------------------------------
-void INI::parseDamageTypeFlags(INI* ini, void* /*instance*/, void* store, const void* /*userData*/)
-{
-	DamageTypeFlags flags = DAMAGE_TYPE_FLAGS_ALL;
-	for (const char* token = ini->getNextToken(); token; token = ini->getNextTokenOrNull())
-	{
-		if (stricmp(token, "ALL") == 0)
-		{
-			flags = DAMAGE_TYPE_FLAGS_ALL;
-			continue;
-		}
-		if (stricmp(token, "NONE") == 0)
-		{
-			flags = DAMAGE_TYPE_FLAGS_NONE;
-			continue;
-		}
-		if (token[0] == '+')
-		{
-			DamageType dt = (DamageType)DamageTypeFlags::getSingleBitFromName(token+1);
-			flags = setDamageTypeFlag(flags, dt);
-			continue;
-		}
-		if (token[0] == '-')
-		{
-			DamageType dt = (DamageType)DamageTypeFlags::getSingleBitFromName(token+1);
-			flags = clearDamageTypeFlag(flags, dt);
-			continue;
-		}
-		throw INI_UNKNOWN_TOKEN;
-	}
-	*(DamageTypeFlags*)store = flags;
-}
-
-//-------------------------------------------------------------------------------------------------
-//-------------------------------------------------------------------------------------------------
-void INI::parseDeathTypeFlags(INI* ini, void* /*instance*/, void* store, const void* /*userData*/)
-{
-	DeathTypeFlags flags = DEATH_TYPE_FLAGS_ALL;
-	for (const char* token = ini->getNextToken(); token; token = ini->getNextTokenOrNull())
-	{
-		if (stricmp(token, "ALL") == 0)
-		{
-			flags = DEATH_TYPE_FLAGS_ALL;
-			continue;
-		}
-		if (stricmp(token, "NONE") == 0)
-		{
-			flags = DEATH_TYPE_FLAGS_NONE;
-			continue;
-		}
-		if (token[0] == '+')
-		{
-			DeathType dt = (DeathType)INI::scanIndexList(token+1, TheDeathNames);
-			flags = setDeathTypeFlag(flags, dt);
-			continue;
-		}
-		if (token[0] == '-')
-		{
-			DeathType dt = (DeathType)INI::scanIndexList(token+1, TheDeathNames);
-			flags = clearDeathTypeFlag(flags, dt);
-			continue;
-		}
-		throw INI_UNKNOWN_TOKEN;
-	}
-	*(DeathTypeFlags*)store = flags;
 }
 
 //-------------------------------------------------------------------------------------------------

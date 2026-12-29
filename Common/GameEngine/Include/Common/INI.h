@@ -36,7 +36,6 @@
 #include <stddef.h>	// for offsetof, which we don't use but everyone who includes us does
 #include "Common/STLTypedefs.h"
 #include "Common/AsciiString.h"
-#include "Common/GameCommon.h"
 
 //-------------------------------------------------------------------------------------------------
 class INI;

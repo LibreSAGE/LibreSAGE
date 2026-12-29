@@ -55,6 +55,8 @@ set(sources
     Source/Common/INI/INIAiData.cpp
     Source/Common/INI/INIAnimation.cpp
     Source/Common/INI/INIAudioEventInfo.cpp
+    Source/Common/INI/INIBlockParsers.cpp
+    Source/Common/INI/inihelp.cpp
     Source/Common/INI/INICommandSet.cpp
     Source/Common/INI/INIControlBarScheme.cpp
     Source/Common/INI/INICrate.cpp
@@ -120,6 +122,7 @@ set(sources
     Include/Common/GameStateMap.h
     Include/Common/Handicap.h
     Include/Common/IgnorePreferences.h
+    Include/Common/INIBlockParsers.h
     Include/Common/INIException.h
     Include/Common/LadderPreferences.h
     Include/Common/Language.h
@@ -800,6 +803,7 @@ set(sources
     Include/Common/ObjectStatusTypes.h
     Include/Common/ThingFactory.h
     Include/Common/Upgrade.h
+    Include/Common/INI.h
     Include/Common/Xfer.h
     Include/Common/xferhelp.h
     Include/GameLogic/Damage.h

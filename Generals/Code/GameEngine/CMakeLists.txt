@@ -15,7 +15,6 @@ target_sources(g_gameengine PRIVATE
     Source/Common/System/MemoryInit.cpp
     Source/Common/System/Radar.cpp
     Source/Common/System/registry.cpp
-    Source/Common/INI/INI.cpp
     Source/Common/INI/INICommandButton.cpp
     Source/Common/INI/INIMapCache.cpp
     Source/Common/INI/INIMultiplayer.cpp
@@ -188,7 +187,6 @@ target_sources(g_gameengine PRIVATE
     Include/Common/Energy.h
     Include/Common/GameCommon.h
     Include/Common/GlobalData.h
-    Include/Common/INI.h
     Include/Common/KindOf.h
     Include/Common/MessageStream.h
     Include/Common/ModelState.h
@@ -286,6 +284,7 @@ target_compile_definitions(g_gameengine PRIVATE
 
 target_link_libraries(g_gameengine
     PUBLIC
+        c_ini
         c_xfer
         c_wwlib
         gamespy-sdk::gamespy

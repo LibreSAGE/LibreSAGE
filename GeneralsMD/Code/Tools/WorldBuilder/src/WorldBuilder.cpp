@@ -47,6 +47,7 @@
 #include "Common/Science.h"
 #include "Common/ThingFactory.h"
 #include "Common/INI.h"
+#include "Common/INIBlockParsers.h"
 #include "Common/GameAudio.h"
 #include "Common/SpecialPower.h"
 #include "Common/TerrainTypes.h"
@@ -389,6 +390,7 @@ BOOL CWorldBuilderApp::InitInstance()
 	// if we were going to use it, which we aren't.
 	ApplicationHInstance = AfxGetInstanceHandle();
 
+	registerINIBlockParsers();
 	INI ini;
 
 	initSubsystem(TheWritableGlobalData, new GlobalData(), "Data\\INI\\Default\\GameData.ini", "Data\\INI\\GameData.ini");
