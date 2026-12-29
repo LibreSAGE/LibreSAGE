@@ -300,9 +300,6 @@ int main( int argc, char **argv )
 		_set_se_translator( DumpExceptionInfo ); // Hook that allows stack trace.
 #endif
 
-#ifdef RTS_GAME_GENERALS
-		TheAsciiStringCriticalSection = &critSec1;
-#endif
 		TheUnicodeStringCriticalSection = &critSec2;
 		TheDmaCriticalSection = &critSec3;
 		TheMemoryPoolCriticalSection = &critSec4;
@@ -323,9 +320,6 @@ int main( int argc, char **argv )
 	}
 	SDL_Quit();
 
-#ifdef RTS_GAME_GENERALS
-	TheAsciiStringCriticalSection = NULL;
-#endif
 	TheUnicodeStringCriticalSection = NULL;
 	TheDmaCriticalSection = NULL;
 	TheMemoryPoolCriticalSection = NULL;

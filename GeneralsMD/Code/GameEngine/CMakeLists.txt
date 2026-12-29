@@ -8,15 +8,9 @@ target_sources(z_gameengine PRIVATE
     Source/Common/Thing/ThingTemplate.cpp
     Source/Common/System/SaveGame/GameState.cpp
     Source/Common/System/SaveGame/GameStateMap.cpp
-    Source/Common/System/ArchiveFile.cpp
-    Source/Common/System/ArchiveFileSystem.cpp
-    Source/Common/System/AsciiString.cpp
     Source/Common/System/BuildAssistant.cpp
-    Source/Common/System/CriticalSection.cpp
     Source/Common/System/DataChunk.cpp
     Source/Common/System/Debug.cpp
-    Source/Common/System/DisabledTypes.cpp
-    Source/Common/System/FileSystem.cpp
     Source/Common/System/FunctionLexicon.cpp
     Source/Common/System/GameMemory.cpp
     Source/Common/System/Geometry.cpp
@@ -25,50 +19,34 @@ target_sources(z_gameengine PRIVATE
     Source/Common/System/ObjectStatusTypes.cpp
     Source/Common/System/Radar.cpp
     Source/Common/System/registry.cpp
-    Source/Common/System/SubsystemInterface.cpp
-    Source/Common/System/UnicodeString.cpp
     Source/Common/System/Upgrade.cpp
     Source/Common/System/Xfer.cpp
     Source/Common/INI/INI.cpp
     Source/Common/INI/INICommandButton.cpp
     Source/Common/INI/INIMapCache.cpp
-    Source/Common/INI/INIMappedImage.cpp
-    Source/Common/INI/INIMiscAudio.cpp
     Source/Common/INI/INIMultiplayer.cpp
     Source/Common/Audio/AudioEventRTS.cpp
     Source/Common/Audio/DynamicAudioEventInfo.cpp
     Source/Common/Audio/GameAudio.cpp
-    Source/Common/Audio/GameMusic.cpp
     Source/Common/RTS/AcademyStats.cpp
     Source/Common/RTS/ActionManager.cpp
     Source/Common/RTS/Energy.cpp
     Source/Common/RTS/Money.cpp
     Source/Common/RTS/Player.cpp
-    Source/Common/RTS/PlayerList.cpp
     Source/Common/RTS/PlayerTemplate.cpp
-    Source/Common/RTS/ProductionPrerequisite.cpp
-    Source/Common/RTS/Science.cpp
     Source/Common/RTS/SpecialPower.cpp
     Source/Common/RTS/Team.cpp
     Source/Common/RTS/TunnelTracker.cpp
     Source/Common/BitFlags.cpp
     Source/Common/CommandLine.cpp
-    Source/Common/crc.cpp
-    Source/Common/CRCDebug.cpp
-    Source/Common/DamageFX.cpp
     Source/Common/GameEngine.cpp
-    Source/Common/GameLOD.cpp
     Source/Common/GlobalData.cpp
     Source/Common/MessageStream.cpp
-    Source/Common/MiniLog.cpp
     Source/Common/MultiplayerSettings.cpp
     Source/Common/NameKeyGenerator.cpp
     Source/Common/PerfTimer.cpp
-    Source/Common/RandomValue.cpp
-    Source/Common/Recorder.cpp
     Source/Common/SkirmishBattleHonors.cpp
     Source/Common/StateMachine.cpp
-    Source/Common/StatsCollector.cpp
     Source/Common/UserPreferences.cpp
     Source/GameLogic/AI/AI.cpp
     Source/GameLogic/AI/AIGroup.cpp
@@ -90,19 +68,15 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/Object/Behavior/FlightDeckBehavior.cpp
     Source/GameLogic/Object/Behavior/GenerateMinefieldBehavior.cpp
     Source/GameLogic/Object/Behavior/GrantStealthBehavior.cpp
-    Source/GameLogic/Object/Update/HelicopterSlowDeathUpdate.cpp
-    Source/GameLogic/Object/Behavior/JetSlowDeathBehavior.cpp
     Source/GameLogic/Object/Behavior/MinefieldBehavior.cpp
     Source/GameLogic/Object/Behavior/NeutonBlastBehavior.cpp
     Source/GameLogic/Object/Behavior/ParkingPlaceBehavior.cpp
     Source/GameLogic/Object/Update/PhysicsUpdate.cpp
-    Source/GameLogic/Object/Behavior/PoisonedBehavior.cpp
     Source/GameLogic/Object/Behavior/PrisonBehavior.cpp
     Source/GameLogic/Object/Behavior/PropagandaTowerBehavior.cpp
     Source/GameLogic/Object/Behavior/RebuildHoleBehavior.cpp
     Source/GameLogic/Object/Behavior/SlowDeathBehavior.cpp
     Source/GameLogic/Object/Behavior/SpawnBehavior.cpp
-    Source/GameLogic/Object/Behavior/TechBuildingBehavior.cpp
     Source/GameLogic/Object/Body/ActiveBody.cpp
     Source/GameLogic/Object/Body/HiveStructureBody.cpp
     Source/GameLogic/Object/Body/UndeadBody.cpp
@@ -135,14 +109,9 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/Object/Create/LockWeaponCreate.cpp
     Source/GameLogic/Object/Damage/TransitionDamageFX.cpp
     Source/GameLogic/Object/Die/CreateObjectDie.cpp
-    Source/GameLogic/Object/Die/DestroyDie.cpp
     Source/GameLogic/Object/Die/DieModule.cpp
     Source/GameLogic/Object/Die/FXListDie.cpp
     Source/GameLogic/Object/Die/RebuildHoleExposeDie.cpp
-    Source/GameLogic/Object/SpecialPower/BaikonurLaunchPower.cpp
-    Source/GameLogic/Object/SpecialPower/CashHackSpecialPower.cpp
-    Source/GameLogic/Object/SpecialPower/CleanupAreaPower.cpp
-    Source/GameLogic/Object/SpecialPower/DefectorSpecialPower.cpp
     Source/GameLogic/Object/SpecialPower/DemoralizeSpecialPower.cpp
     Source/GameLogic/Object/SpecialPower/FireWeaponPower.cpp
     Source/GameLogic/Object/SpecialPower/OCLSpecialPower.cpp
@@ -152,7 +121,6 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/Object/Update/DockUpdate/DockUpdate.cpp
     Source/GameLogic/Object/Update/DockUpdate/RailedTransportDockUpdate.cpp
     Source/GameLogic/Object/Update/DockUpdate/SupplyCenterDockUpdate.cpp
-    Source/GameLogic/Object/Update/AIUpdate/AssaultTransportAIUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate/ChinookAIUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate/DeliverPayloadAIUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate/DeployStyleAIUpdate.cpp
@@ -163,7 +131,6 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/Object/Update/AIUpdate/MissileAIUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate/RailroadGuideAIUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate/SupplyTruckAIUpdate.cpp
-    Source/GameLogic/Object/Update/AIUpdate/TransportAIUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate/WorkerAIUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate.cpp
     Source/GameLogic/Object/Update/AnimationSteeringUpdate.cpp
@@ -174,21 +141,14 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/Object/Update/CommandButtonHuntUpdate.cpp
     Source/GameLogic/Object/Update/DemoTrapUpdate.cpp
     Source/GameLogic/Object/Update/FireOCLAfterWeaponCooldownUpdate.cpp
-    Source/GameLogic/Object/Update/FireSpreadUpdate.cpp
-    Source/GameLogic/Object/Update/FirestormDynamicGeometryInfoUpdate.cpp
     Source/GameLogic/Object/Update/FireWeaponUpdate.cpp
     Source/GameLogic/Object/Update/FlammableUpdate.cpp
-    Source/GameLogic/Object/Update/HijackerUpdate.cpp
     Source/GameLogic/Object/Update/HordeUpdate.cpp
     Source/GameLogic/Object/Update/MissileLauncherBuildingUpdate.cpp
-    Source/GameLogic/Object/Update/MobMemberSlavedUpdate.cpp
-    Source/GameLogic/Object/Update/NeutronMissileUpdate.cpp
     Source/GameLogic/Object/Update/OCLUpdate.cpp
     Source/GameLogic/Object/Update/ParticleUplinkCannonUpdate.cpp
-    Source/GameLogic/Object/Update/PointDefenseLaserUpdate.cpp
     Source/GameLogic/Object/Update/ProductionUpdate.cpp
     Source/GameLogic/Object/Update/ProjectileStreamUpdate.cpp
-    Source/GameLogic/Object/Update/ProneUpdate.cpp
     Source/GameLogic/Object/Update/SlavedUpdate.cpp
     Source/GameLogic/Object/Update/SmartBombTargetHomingUpdate.cpp
     Source/GameLogic/Object/Update/SpecialAbilityUpdate.cpp
@@ -199,9 +159,6 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/Object/Update/StealthDetectorUpdate.cpp
     Source/GameLogic/Object/Update/StealthUpdate.cpp
     Source/GameLogic/Object/Update/StickyBombUpdate.cpp
-    Source/GameLogic/Object/Update/StructureCollapseUpdate.cpp
-    Source/GameLogic/Object/Update/StructureToppleUpdate.cpp
-    Source/GameLogic/Object/Update/WaveGuideUpdate.cpp
     Source/GameLogic/Object/Update/WeaponBonusUpdate.cpp
     Source/GameLogic/Object/Upgrade/ArmorUpgrade.cpp
     Source/GameLogic/Object/Upgrade/CommandSetUpgrade.cpp
@@ -213,13 +170,9 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/Object/Upgrade/StealthUpgrade.cpp
     Source/GameLogic/Object/Upgrade/SubObjectsUpgrade.cpp
     Source/GameLogic/Object/Upgrade/UpgradeModule.cpp
-    Source/GameLogic/Object/Helper/ObjectDefectionHelper.cpp
-    Source/GameLogic/Object/Helper/ObjectHelper.cpp
-    Source/GameLogic/Object/Helper/ObjectRepulsorHelper.cpp
     Source/GameLogic/Object/Helper/StatusDamageHelper.cpp
     Source/GameLogic/Object/Helper/SubdualDamageHelper.cpp
     Source/GameLogic/Object/Helper/TempWeaponBonusHelper.cpp
-    Source/GameLogic/Object/Armor.cpp
     Source/GameLogic/Object/ExperienceTracker.cpp
     Source/GameLogic/Object/FiringTracker.cpp
     Source/GameLogic/Object/Locomotor.cpp
@@ -231,7 +184,6 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/System/Damage.cpp
     Source/GameLogic/System/GameLogic.cpp
     Source/GameLogic/System/GameLogicDispatch.cpp
-    Source/GameLogic/System/RankInfo.cpp
     Source/GameLogic/Map/PolygonTrigger.cpp
     Source/GameLogic/Map/SidesList.cpp
     Source/GameLogic/Map/TerrainLogic.cpp
@@ -239,40 +191,29 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/ScriptEngine/ScriptConditions.cpp
     Source/GameLogic/ScriptEngine/ScriptEngine.cpp
     Source/GameLogic/ScriptEngine/Scripts.cpp
-    Source/GameLogic/ScriptEngine/VictoryConditions.cpp
     Source/GameClient/MessageStream/CommandXlat.cpp
-    Source/GameClient/MessageStream/GUICommandTranslator.cpp
-    Source/GameClient/MessageStream/HintSpy.cpp
-    Source/GameClient/MessageStream/HotKey.cpp
     Source/GameClient/MessageStream/LookAtXlat.cpp
     Source/GameClient/MessageStream/MetaEvent.cpp
     Source/GameClient/MessageStream/PlaceEventTranslator.cpp
     Source/GameClient/MessageStream/SelectionXlat.cpp
     Source/GameClient/MessageStream/WindowXlat.cpp
     Source/GameLogic/Object/Update/LaserUpdate.cpp
-    Source/GameClient/Drawable/Update/SwayClientUpdate.cpp
     Source/GameClient/System/CampaignManager.cpp
-    Source/GameClient/System/Image.cpp
     Source/GameClient/System/ParticleSys.cpp
     Source/GameClient/System/Smudge.cpp
     Source/GameClient/GUI/Gadget/GadgetCheckBox.cpp
     Source/GameClient/GUI/Gadget/GadgetPushButton.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/ChallengeMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/DisconnectWindow.cpp
-    Source/GameClient/GUI/GUICallbacks/Menus/GameInfoWindow.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/LanGameOptionsMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/LanLobbyMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/MainMenu.cpp
-    Source/GameClient/GUI/GUICallbacks/Menus/MapSelectMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/OptionsMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/PopupHostGame.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/PopupPlayerInfo.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/PopupSaveLoad.cpp
-    Source/GameClient/GUI/GUICallbacks/Menus/QuitMenu.cpp
-    Source/GameClient/GUI/GUICallbacks/Menus/ReplayMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/ScoreScreen.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/SkirmishGameOptionsMenu.cpp
-    Source/GameClient/GUI/GUICallbacks/Menus/SkirmishMapSelectMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/WOLGameSetupMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/WOLLobbyMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/WOLMapSelectMenu.cpp
@@ -280,8 +221,6 @@ target_sources(z_gameengine PRIVATE
     Source/GameClient/GUI/GUICallbacks/Menus/WOLWelcomeMenu.cpp
     Source/GameClient/GUI/GUICallbacks/ControlBarCallback.cpp
     Source/GameClient/GUI/GUICallbacks/ControlBarPopupDescription.cpp
-    Source/GameClient/GUI/GUICallbacks/Diplomacy.cpp
-    Source/GameClient/GUI/GUICallbacks/InGameChat.cpp
     Source/GameClient/GUI/Shell/Shell.cpp
     Source/GameClient/GUI/ControlBar/ControlBar.cpp
     Source/GameClient/GUI/ControlBar/ControlBarCommand.cpp
@@ -290,112 +229,64 @@ target_sources(z_gameengine PRIVATE
     Source/GameClient/GUI/ControlBar/ControlBarOCLTimer.cpp
     Source/GameClient/GUI/ControlBar/ControlBarScheme.cpp
     Source/GameClient/GUI/ControlBar/ControlBarStructureInventory.cpp
-    Source/GameClient/GUI/ControlBar/ControlBarUnderConstruction.cpp
     Source/GameClient/GUI/DisconnectMenu/DisconnectMenu.cpp
     Source/GameClient/GUI/ChallengeGenerals.cpp
-    Source/GameClient/GUI/GameWindow.cpp
-    Source/GameClient/GUI/GameWindowManager.cpp
     Source/GameClient/GUI/GameWindowManagerScript.cpp
-    Source/GameClient/GUI/GameWindowTransitions.cpp
     Source/GameClient/GUI/GameWindowTransitionsStyles.cpp
     Source/GameClient/GUI/LoadScreen.cpp
-    Source/GameClient/Input/Mouse.cpp
     Source/GameClient/Terrain/TerrainVisual.cpp
-    Source/GameClient/Color.cpp
     Source/GameClient/Drawable.cpp
     Source/GameClient/Eva.cpp
     Source/GameClient/GameClient.cpp
-    Source/GameClient/GameText.cpp
-    Source/GameClient/GlobalLanguage.cpp
     Source/GameClient/InGameUI.cpp
-    Source/GameClient/LanguageFilter.cpp
     Source/GameClient/MapUtil.cpp
     Source/GameClient/ParabolicEase.cpp
     Source/GameClient/SelectionInfo.cpp
     Source/GameClient/Snow.cpp
-    Source/GameClient/Water.cpp
-    Source/GameNetwork/GameSpy/Thread/BuddyThread.cpp
     Source/GameNetwork/GameSpy/Thread/GameResultsThread.cpp
     Source/GameNetwork/GameSpy/Thread/PeerThread.cpp
     Source/GameNetwork/GameSpy/Thread/PersistentStorageThread.cpp
     Source/GameNetwork/GameSpy/Chat.cpp
-    Source/GameNetwork/GameSpy/GSConfig.cpp
     Source/GameNetwork/GameSpy/LadderDefs.cpp
     Source/GameNetwork/GameSpy/LobbyUtils.cpp
     Source/GameNetwork/GameSpy/MainMenuUtils.cpp
     Source/GameNetwork/GameSpy/PeerDefs.cpp
     Source/GameNetwork/GameSpy/StagingRoomGameInfo.cpp
     Source/GameNetwork/ConnectionManager.cpp
-    Source/GameNetwork/DisconnectManager.cpp
-    Source/GameNetwork/FileTransfer.cpp
-    Source/GameNetwork/FrameDataManager.cpp
-    Source/GameNetwork/NetCommandWrapperList.cpp
     Source/GameNetwork/NetPacket.cpp
-    Source/GameNetwork/Network.cpp
-    Source/GameNetwork/udp.cpp
     Source/GameNetwork/LANAPI.cpp
     Source/GameNetwork/LANAPICallbacks.cpp
     Source/GameNetwork/LANAPIhandlers.cpp
     Source/GameNetwork/GameInfo.cpp
     Source/GameNetwork/GUIUtil.cpp
     Include/Common/AcademyStats.h
-    Include/Common/ActionManager.h
-    Include/Common/ArchiveFileSystem.h
-    Include/Common/AsciiString.h
-    Include/Common/AudioEventInfo.h
     Include/Common/BattleHonors.h
     Include/Common/BitFlags.h
     Include/Common/BitFlagsIO.h
     Include/Common/BuildAssistant.h
-    Include/Common/CRC.h
-    Include/Common/CriticalSection.h
     Include/Common/CustomMatchPreferences.h
-    Include/Common/DataChunk.h
     Include/Common/DisabledTypes.h
-    Include/Common/DrawModule.h
     Include/Common/DynamicAudioEventInfo.h
     Include/Common/Energy.h
-    Include/Common/FileSystem.h
     Include/Common/GameAudio.h
     Include/Common/GameCommon.h
-    Include/Common/GameEngine.h
-    Include/Common/GameLOD.h
-    Include/Common/GameType.h
-    Include/Common/Geometry.h
     Include/Common/GlobalData.h
     Include/Common/INI.h
     Include/Common/KindOf.h
     Include/Common/MapObject.h
-    Include/Common/MapReaderWriterInfo.h
     Include/Common/MessageStream.h
-    Include/Common/MiscAudio.h
     Include/Common/ModelState.h
-    Include/Common/Module.h
-    Include/Common/Money.h
     Include/Common/MultiplayerSettings.h
-    Include/Common/NameKeyGenerator.h
     Include/Common/ObjectStatusTypes.h
     Include/Common/PerfTimer.h
     Include/Common/Player.h
     Include/Common/PlayerTemplate.h
-    Include/Common/Radar.h
-    Include/Common/Recorder.h
-    Include/Common/Registry.h
-    Include/Common/Science.h
     Include/Common/SkirmishBattleHonors.h
-    Include/Common/SkirmishPreferences.h
     Include/Common/SparseMatchFinder.h
-    Include/Common/SpecialPower.h
-    Include/Common/SpecialPowerMaskType.h
     Include/Common/SpecialPowerType.h
-    Include/Common/StateMachine.h
-    Include/Common/SubsystemInterface.h
-    Include/Common/Team.h
     Include/Common/TerrainTypes.h
     Include/Common/ThingFactory.h
     Include/Common/ThingTemplate.h
-    Include/Common/TunnelTracker.h
-    Include/Common/UnitTimings.h
     Include/Common/Upgrade.h
     Include/Common/UserPreferences.h
     Include/Common/WellKnownKeys.h
@@ -406,34 +297,20 @@ target_sources(z_gameengine PRIVATE
     Include/GameLogic/Module/AssistedTargetingUpdate.h
     Include/GameLogic/Module/AutoDepositUpdate.h
     Include/GameLogic/Module/AutoHealBehavior.h
-    Include/GameLogic/Module/BaikonurLaunchPower.h
     Include/GameLogic/Module/BattleBusSlowDeathBehavior.h
     Include/GameLogic/Module/BattlePlanUpdate.h
     Include/GameLogic/Module/BehaviorModule.h
     Include/GameLogic/Module/BodyModule.h
     Include/GameLogic/Module/BunkerBusterBehavior.h
-    Include/GameLogic/Module/CashHackSpecialPower.h
-    Include/GameLogic/Module/CaveContain.h
     Include/GameLogic/Module/ChinookAIUpdate.h
-    Include/GameLogic/Module/CleanupAreaPower.h
-    Include/GameLogic/Module/CollideModule.h
-    Include/GameLogic/Module/CommandButtonHuntUpdate.h
-    Include/GameLogic/Module/CommandSetUpgrade.h
     Include/GameLogic/Module/ContainModule.h
     Include/GameLogic/Module/CountermeasuresBehavior.h
     Include/GameLogic/Module/CrateCollide.h
-    Include/GameLogic/Module/CreateObjectDie.h
     Include/GameLogic/Module/DefaultProductionExitUpdate.h
-    Include/GameLogic/Module/DefectorSpecialPower.h
-    Include/GameLogic/Module/DeliverPayloadAIUpdate.h
-    Include/GameLogic/Module/DemoralizeSpecialPower.h
     Include/GameLogic/Module/DeployStyleAIUpdate.h
-    Include/GameLogic/Module/DieModule.h
-    Include/GameLogic/Module/DumbProjectileBehavior.h
     Include/GameLogic/Module/EMPUpdate.h
     Include/GameLogic/Module/FireOCLAfterWeaponCooldownUpdate.h
     Include/GameLogic/Module/FireWeaponCollide.h
-    Include/GameLogic/Module/FireWeaponUpdate.h
     Include/GameLogic/Module/FireWeaponWhenDamagedBehavior.h
     Include/GameLogic/Module/FireWeaponWhenDeadBehavior.h
     Include/GameLogic/Module/FlightDeckBehavior.h
@@ -442,37 +319,22 @@ target_sources(z_gameengine PRIVATE
     Include/GameLogic/Module/GenerateMinefieldBehavior.h
     Include/GameLogic/Module/GrantScienceUpgrade.h
     Include/GameLogic/Module/GrantStealthBehavior.h
-    Include/GameLogic/Module/GrantUpgradeCreate.h
     Include/GameLogic/Module/HackInternetAIUpdate.h
-    Include/GameLogic/Module/HealContain.h
     Include/GameLogic/Module/HelixContain.h
-    Include/GameLogic/Module/HordeUpdate.h
-    Include/GameLogic/Module/InactiveBody.h
     Include/GameLogic/Module/InternetHackContain.h
     Include/GameLogic/Module/JetAIUpdate.h
     Include/GameLogic/Module/LockWeaponCreate.h
-    Include/GameLogic/Module/MinefieldBehavior.h
     Include/GameLogic/Module/MissileAIUpdate.h
     Include/GameLogic/Module/MissileLauncherBuildingUpdate.h
-    Include/GameLogic/Module/MobNexusContain.h
     Include/GameLogic/Module/ModelConditionUpgrade.h
-    Include/GameLogic/Module/MoneyCrateCollide.h
     Include/GameLogic/Module/NeutronBlastBehavior.h
-    Include/GameLogic/Module/NeutronMissileUpdate.h
-    Include/GameLogic/Module/OCLSpecialPower.h
     Include/GameLogic/Module/OCLUpdate.h
     Include/GameLogic/Module/OpenContain.h
     Include/GameLogic/Module/OverlordContain.h
-    Include/GameLogic/Module/ParachuteContain.h
     Include/GameLogic/Module/ParkingPlaceBehavior.h
     Include/GameLogic/Module/ParticleUplinkCannonUpdate.h
     Include/GameLogic/Module/PassengersFireUpgrade.h
     Include/GameLogic/Module/PhysicsUpdate.h
-    Include/GameLogic/Module/PrisonBehavior.h
-    Include/GameLogic/Module/ProductionUpdate.h
-    Include/GameLogic/Module/ProjectileStreamUpdate.h
-    Include/GameLogic/Module/PropagandaTowerBehavior.h
-    Include/GameLogic/Module/RailedTransportDockUpdate.h
     Include/GameLogic/Module/RailroadGuideAIUpdate.h
     Include/GameLogic/Module/ReplaceObjectUpgrade.h
     Include/GameLogic/Module/RiderChangeContain.h
@@ -484,10 +346,8 @@ target_sources(z_gameengine PRIVATE
     Include/GameLogic/Module/SabotageSuperweaponCrateCollide.h
     Include/GameLogic/Module/SabotageSupplyCenterCrateCollide.h
     Include/GameLogic/Module/SabotageSupplyDropzoneCrateCollide.h
-    Include/GameLogic/Module/SalvageCrateCollide.h
     Include/GameLogic/Module/SmartBombTargetHomingUpdate.h
     Include/GameLogic/Module/SpawnBehavior.h
-    Include/GameLogic/Module/SpecialAbility.h
     Include/GameLogic/Module/SpecialAbilityUpdate.h
     Include/GameLogic/Module/SpecialPowerModule.h
     Include/GameLogic/Module/SpecialPowerUpdateModule.h
@@ -498,86 +358,51 @@ target_sources(z_gameengine PRIVATE
     Include/GameLogic/Module/StatusDamageHelper.h
     Include/GameLogic/Module/StealthUpdate.h
     Include/GameLogic/Module/StickyBombUpdate.h
-    Include/GameLogic/Module/StructureToppleUpdate.h
     Include/GameLogic/Module/SubdualDamageHelper.h
-    Include/GameLogic/Module/SupplyCenterDockUpdate.h
-    Include/GameLogic/Module/SupplyCenterProductionExitUpdate.h
-    Include/GameLogic/Module/SupplyTruckAIUpdate.h
     Include/GameLogic/Module/TempWeaponBonusHelper.h
-    Include/GameLogic/Module/ToppleUpdate.h
     Include/GameLogic/Module/TransportContain.h
     Include/GameLogic/Module/TunnelContain.h
     Include/GameLogic/Module/UndeadBody.h
     Include/GameLogic/Module/UpdateModule.h
     Include/GameLogic/Module/UpgradeModule.h
     Include/GameLogic/Module/WeaponBonusUpdate.h
-    Include/GameLogic/Module/WorkerAIUpdate.h
     Include/GameLogic/AI.h
     Include/GameLogic/AIGuard.h
     Include/GameLogic/AIGuardRetaliate.h
     Include/GameLogic/AIPathfind.h
     Include/GameLogic/AIPlayer.h
-    Include/GameLogic/AISkirmishPlayer.h
     Include/GameLogic/AIStateMachine.h
-    Include/GameLogic/ArmorSet.h
     Include/GameLogic/Damage.h
-    Include/GameLogic/ExperienceTracker.h
     Include/GameLogic/GameLogic.h
     Include/GameLogic/Locomotor.h
     Include/GameLogic/Object.h
     Include/GameLogic/ObjectCreationList.h
     Include/GameLogic/PartitionManager.h
     Include/GameLogic/PolygonTrigger.h
-    Include/GameLogic/RankInfo.h
     Include/GameLogic/ScriptActions.h
-    Include/GameLogic/ScriptConditions.h
-    Include/GameLogic/ScriptEngine.h
     Include/GameLogic/Scripts.h
-    Include/GameLogic/TerrainLogic.h
-    Include/GameLogic/TurretAI.h
     Include/GameLogic/Weapon.h
     Include/GameLogic/WeaponSet.h
     Include/GameLogic/WeaponSetType.h
     Include/GameLogic/Module/LaserUpdate.h
     Include/GameClient/CampaignManager.h
     Include/GameClient/ChallengeGenerals.h
-    Include/GameClient/CommandXlat.h
     Include/GameClient/ControlBar.h
-    Include/GameClient/ControlBarScheme.h
-    Include/GameClient/Display.h
     Include/GameClient/Drawable.h
     Include/GameClient/Eva.h
-    Include/GameClient/Gadget.h
-    Include/GameClient/GadgetCheckBox.h
     Include/GameClient/GameClient.h
-    Include/GameClient/GameWindow.h
-    Include/GameClient/GameWindowManager.h
-    Include/GameClient/GameWindowTransitions.h
-    Include/GameClient/GlobalLanguage.h
     Include/GameClient/GUICallbacks.h
-    Include/GameClient/Image.h
     Include/GameClient/InGameUI.h
-    Include/GameClient/LanguageFilter.h
     Include/GameClient/LoadScreen.h
-    Include/GameClient/MapUtil.h
     Include/GameClient/ParabolicEase.h
     Include/GameClient/ParticleSys.h
-    Include/GameClient/SelectionXlat.h
-    Include/GameClient/Shell.h
     Include/GameClient/Smudge.h
     Include/GameClient/Snow.h
     Include/GameClient/TerrainVisual.h
     Include/GameClient/View.h
-    Include/GameClient/Water.h
-    Include/GameNetwork/GameSpy/PeerThread.h
     Include/GameNetwork/GameSpy/GSConfig.h
-    Include/GameNetwork/GameSpy/LobbyUtils.h
     Include/GameNetwork/GameSpy/MainMenuUtils.h
     Include/GameNetwork/GameInfo.h
-    Include/GameNetwork/GUIUtil.h
-    Include/GameNetwork/NetworkUtil.h
-    Include/GameNetwork/udp.h
-    Include/Precompiled/PreRTS.h
 )
 
 # The sources and headers both games share (Common/GameEngine).
@@ -585,7 +410,6 @@ rts_add_shared_sources(z_gameengine c_gameengine)
 
 target_include_directories(z_gameengine PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/Include
-    ${CMAKE_CURRENT_SOURCE_DIR}/Include/Precompiled
     # wwshade/... of this game; WW3D2/..., WWLib/..., WWMath/... come from Common (below).
     ${CMAKE_CURRENT_SOURCE_DIR}/../Libraries/Source/WWVegas
 )
@@ -630,7 +454,7 @@ set_target_properties(z_gameengine PROPERTIES
     OUTPUT_NAME_INTERNAL GameEngineInternal
 )
 
-target_precompile_headers(z_gameengine PRIVATE Include/Precompiled/PreRTS.h)
+target_precompile_headers(z_gameengine PRIVATE ${PROJECT_SOURCE_DIR}/Common/GameEngine/Include/Precompiled/PreRTS.h)
 
 # GameMemory.cpp links the library by name (#pragma comment(lib, ...)), to have its
 # operator new/delete linked ahead of the C runtime's.

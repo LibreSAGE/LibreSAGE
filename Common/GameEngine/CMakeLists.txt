@@ -1,6 +1,6 @@
 # The part of the engine that the games share: Include and Source mirror the GameEngine folder
-# of each game. The sources use headers that differ between the games (Precompiled/PreRTS.h,
-# to begin with), so there is no common library: each game compiles them into its own, with
+# of each game. The sources use headers that differ between the games, so there is no
+# common library: each game compiles them into its own, with
 # rts_add_shared_sources(<game>_gameengine c_gameengine).
 #
 # A game can have its own version of a shared file:
@@ -576,6 +576,181 @@ set(sources
     Include/GameLogic/WeaponSetFlags.h
     Include/GameLogic/WeaponStatus.h
     Source/Precompiled/PreRTS.cpp
+    Source/Common/System/ArchiveFile.cpp
+    Source/Common/System/ArchiveFileSystem.cpp
+    Source/Common/System/CriticalSection.cpp
+    Source/Common/System/DisabledTypes.cpp
+    Source/Common/System/UnicodeString.cpp
+    Source/Common/INI/INIMappedImage.cpp
+    Source/Common/INI/INIMiscAudio.cpp
+    Source/Common/Audio/GameMusic.cpp
+    Source/Common/RTS/PlayerList.cpp
+    Source/Common/RTS/ProductionPrerequisite.cpp
+    Source/Common/crc.cpp
+    Source/Common/CRCDebug.cpp
+    Source/Common/DamageFX.cpp
+    Source/Common/GameLOD.cpp
+    Source/Common/MiniLog.cpp
+    Source/Common/RandomValue.cpp
+    Source/Common/Recorder.cpp
+    Source/Common/StatsCollector.cpp
+    Source/GameLogic/Object/Update/HelicopterSlowDeathUpdate.cpp
+    Source/GameLogic/Object/Behavior/JetSlowDeathBehavior.cpp
+    Source/GameLogic/Object/Behavior/PoisonedBehavior.cpp
+    Source/GameLogic/Object/Behavior/TechBuildingBehavior.cpp
+    Source/GameLogic/Object/Die/DestroyDie.cpp
+    Source/GameLogic/Object/SpecialPower/BaikonurLaunchPower.cpp
+    Source/GameLogic/Object/SpecialPower/CashHackSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/CleanupAreaPower.cpp
+    Source/GameLogic/Object/SpecialPower/DefectorSpecialPower.cpp
+    Source/GameLogic/Object/Update/AIUpdate/AssaultTransportAIUpdate.cpp
+    Source/GameLogic/Object/Update/AIUpdate/TransportAIUpdate.cpp
+    Source/GameLogic/Object/Update/FireSpreadUpdate.cpp
+    Source/GameLogic/Object/Update/FirestormDynamicGeometryInfoUpdate.cpp
+    Source/GameLogic/Object/Update/HijackerUpdate.cpp
+    Source/GameLogic/Object/Update/MobMemberSlavedUpdate.cpp
+    Source/GameLogic/Object/Update/NeutronMissileUpdate.cpp
+    Source/GameLogic/Object/Update/PointDefenseLaserUpdate.cpp
+    Source/GameLogic/Object/Update/ProneUpdate.cpp
+    Source/GameLogic/Object/Update/StructureCollapseUpdate.cpp
+    Source/GameLogic/Object/Update/StructureToppleUpdate.cpp
+    Source/GameLogic/Object/Update/WaveGuideUpdate.cpp
+    Source/GameLogic/Object/Helper/ObjectDefectionHelper.cpp
+    Source/GameLogic/Object/Helper/ObjectHelper.cpp
+    Source/GameLogic/Object/Helper/ObjectRepulsorHelper.cpp
+    Source/GameLogic/Object/Armor.cpp
+    Source/GameLogic/ScriptEngine/VictoryConditions.cpp
+    Source/GameClient/MessageStream/GUICommandTranslator.cpp
+    Source/GameClient/MessageStream/HintSpy.cpp
+    Source/GameClient/MessageStream/HotKey.cpp
+    Source/GameClient/Drawable/Update/SwayClientUpdate.cpp
+    Source/GameClient/GUI/GUICallbacks/Menus/GameInfoWindow.cpp
+    Source/GameClient/GUI/GUICallbacks/Menus/MapSelectMenu.cpp
+    Source/GameClient/GUI/GUICallbacks/Menus/QuitMenu.cpp
+    Source/GameClient/GUI/GUICallbacks/Menus/ReplayMenu.cpp
+    Source/GameClient/GUI/GUICallbacks/Menus/SkirmishMapSelectMenu.cpp
+    Source/GameClient/GUI/GUICallbacks/Diplomacy.cpp
+    Source/GameClient/GUI/GUICallbacks/InGameChat.cpp
+    Source/GameClient/GUI/ControlBar/ControlBarUnderConstruction.cpp
+    Source/GameClient/GUI/GameWindow.cpp
+    Source/GameClient/GUI/GameWindowManager.cpp
+    Source/GameClient/GUI/GameWindowTransitions.cpp
+    Source/GameClient/Input/Mouse.cpp
+    Source/GameClient/Color.cpp
+    Source/GameClient/GameText.cpp
+    Source/GameClient/GlobalLanguage.cpp
+    Source/GameClient/LanguageFilter.cpp
+    Source/GameClient/Water.cpp
+    Source/GameNetwork/GameSpy/Thread/BuddyThread.cpp
+    Source/GameNetwork/GameSpy/GSConfig.cpp
+    Source/GameNetwork/DisconnectManager.cpp
+    Source/GameNetwork/FileTransfer.cpp
+    Source/GameNetwork/FrameDataManager.cpp
+    Source/GameNetwork/NetCommandWrapperList.cpp
+    Source/GameNetwork/Network.cpp
+    Source/GameNetwork/udp.cpp
+    Include/Common/ActionManager.h
+    Include/Common/ArchiveFileSystem.h
+    Include/Common/AudioEventInfo.h
+    Include/Common/CriticalSection.h
+    Include/Common/DataChunk.h
+    Include/Common/DrawModule.h
+    Include/Common/FileSystem.h
+    Include/Common/GameEngine.h
+    Include/Common/GameLOD.h
+    Include/Common/GameType.h
+    Include/Common/Geometry.h
+    Include/Common/MapReaderWriterInfo.h
+    Include/Common/MiscAudio.h
+    Include/Common/Module.h
+    Include/Common/Money.h
+    Include/Common/NameKeyGenerator.h
+    Include/Common/Radar.h
+    Include/Common/Recorder.h
+    Include/Common/CRC.h
+    Include/Common/Registry.h
+    Include/Common/Science.h
+    Include/Common/SkirmishPreferences.h
+    Include/Common/SpecialPower.h
+    Include/Common/SpecialPowerMaskType.h
+    Include/Common/StateMachine.h
+    Include/Common/SubsystemInterface.h
+    Include/Common/Team.h
+    Include/Common/TunnelTracker.h
+    Include/Common/UnitTimings.h
+    Include/GameLogic/Module/BaikonurLaunchPower.h
+    Include/GameLogic/Module/CashHackSpecialPower.h
+    Include/GameLogic/Module/CaveContain.h
+    Include/GameLogic/Module/CleanupAreaPower.h
+    Include/GameLogic/Module/CollideModule.h
+    Include/GameLogic/Module/CommandButtonHuntUpdate.h
+    Include/GameLogic/Module/CommandSetUpgrade.h
+    Include/GameLogic/Module/CreateObjectDie.h
+    Include/GameLogic/Module/DefectorSpecialPower.h
+    Include/GameLogic/Module/DeliverPayloadAIUpdate.h
+    Include/GameLogic/Module/DemoralizeSpecialPower.h
+    Include/GameLogic/Module/DieModule.h
+    Include/GameLogic/Module/DumbProjectileBehavior.h
+    Include/GameLogic/Module/FireWeaponUpdate.h
+    Include/GameLogic/Module/GrantUpgradeCreate.h
+    Include/GameLogic/Module/HealContain.h
+    Include/GameLogic/Module/HordeUpdate.h
+    Include/GameLogic/Module/InactiveBody.h
+    Include/GameLogic/Module/MinefieldBehavior.h
+    Include/GameLogic/Module/MobNexusContain.h
+    Include/GameLogic/Module/MoneyCrateCollide.h
+    Include/GameLogic/Module/NeutronMissileUpdate.h
+    Include/GameLogic/Module/OCLSpecialPower.h
+    Include/GameLogic/Module/ParachuteContain.h
+    Include/GameLogic/Module/PrisonBehavior.h
+    Include/GameLogic/Module/ProductionUpdate.h
+    Include/GameLogic/Module/ProjectileStreamUpdate.h
+    Include/GameLogic/Module/PropagandaTowerBehavior.h
+    Include/GameLogic/Module/RailedTransportDockUpdate.h
+    Include/GameLogic/Module/SalvageCrateCollide.h
+    Include/GameLogic/Module/SpecialAbility.h
+    Include/GameLogic/Module/StructureToppleUpdate.h
+    Include/GameLogic/Module/SupplyCenterDockUpdate.h
+    Include/GameLogic/Module/SupplyCenterProductionExitUpdate.h
+    Include/GameLogic/Module/SupplyTruckAIUpdate.h
+    Include/GameLogic/Module/ToppleUpdate.h
+    Include/GameLogic/Module/WorkerAIUpdate.h
+    Include/GameLogic/AISkirmishPlayer.h
+    Include/GameLogic/ArmorSet.h
+    Include/GameLogic/ExperienceTracker.h
+    Include/GameLogic/RankInfo.h
+    Include/GameLogic/ScriptConditions.h
+    Include/GameLogic/ScriptEngine.h
+    Include/GameLogic/TerrainLogic.h
+    Include/GameLogic/TurretAI.h
+    Include/GameClient/CommandXlat.h
+    Include/GameClient/ControlBarScheme.h
+    Include/GameClient/Display.h
+    Include/GameClient/Gadget.h
+    Include/GameClient/GadgetCheckBox.h
+    Include/GameClient/GameWindow.h
+    Include/GameClient/GameWindowManager.h
+    Include/GameClient/GameWindowTransitions.h
+    Include/GameClient/GlobalLanguage.h
+    Include/GameClient/LanguageFilter.h
+    Include/GameClient/MapUtil.h
+    Include/GameClient/SelectionXlat.h
+    Include/GameClient/Shell.h
+    Include/GameNetwork/GameSpy/PeerThread.h
+    Include/GameNetwork/GameSpy/LobbyUtils.h
+    Include/GameNetwork/GUIUtil.h
+    Include/GameNetwork/NetworkUtil.h
+    Include/GameNetwork/udp.h
+    Include/Precompiled/PreRTS.h
+    Source/Common/System/AsciiString.cpp
+    Source/Common/System/FileSystem.cpp
+    Source/Common/System/SubsystemInterface.cpp
+    Source/Common/RTS/Science.cpp
+    Source/GameLogic/System/RankInfo.cpp
+    Source/GameClient/System/Image.cpp
+    Include/Common/AsciiString.h
+    Include/GameClient/Image.h
+    Include/GameClient/Water.h
 )
 
 # Unix has neither DbgHelp nor the input method editors of Windows.
@@ -592,3 +767,5 @@ else()
 endif()
 
 rts_add_shared_library(c_gameengine ${sources})
+# PreRTS.h is included without its folder.
+target_include_directories(c_gameengine INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/Include/Precompiled")

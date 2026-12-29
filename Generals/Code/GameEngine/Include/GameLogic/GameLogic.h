@@ -173,7 +173,7 @@ public:
 	Bool isInInternetGame( void );
 	Bool isInShellGame( void );
 	Bool isInMultiplayerGame( void );
-	Bool isLoadingGame();
+	Bool isLoadingMap();
 	void enableScoring(Bool score) { m_isScoringEnabled = score; }
 	Bool isScoringEnabled() const { return m_isScoringEnabled; }
 
@@ -389,7 +389,7 @@ inline Bool GameLogic::isInMultiplayerGame( void ) { return ((m_gameMode == GAME
 inline Bool GameLogic::isInInternetGame( void ) { return (m_gameMode == GAME_INTERNET); }
 inline Bool GameLogic::isInShellGame( void ) { return (m_gameMode == GAME_SHELL); }
 //Check for loading scene
-inline Bool GameLogic::isLoadingGame(){ return m_loadingScene;}
+inline Bool GameLogic::isLoadingMap(){ return m_loadingScene;}
 
 inline Object* GameLogic::findObjectByID( ObjectID id )
 {

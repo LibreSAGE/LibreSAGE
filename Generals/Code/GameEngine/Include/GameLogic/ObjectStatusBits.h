@@ -68,6 +68,13 @@ enum ObjectStatusBits ENUM_INT
 	// add more status bits here ... don't forget to add to the string table below!!!
 
 };
+
+// Zero Hour has more status bits than fit into an integer and keeps them in a class. These are
+// its names for the code that both games share.
+typedef UnsignedInt ObjectStatusMaskType;
+#define MAKE_OBJECT_STATUS_MASK(k) (k)
+#define MAKE_OBJECT_STATUS_MASK3(k,a,b) ((ObjectStatusBits)((k) | (a) | (b)))
+
 #ifdef DEFINE_OBJECT_STATUS_NAMES
 static const char *TheObjectStatusBitNames[] = 
 {

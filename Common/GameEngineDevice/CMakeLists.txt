@@ -108,6 +108,23 @@ set(sources
     Include/Win32Device/GameClient/Win32DIKeyboard.h
     Include/Win32Device/GameClient/Win32Mouse.h
     Include/VideoDevice/Bink/BinkVideoPlayer.h
+    Source/W3DDevice/GameLogic/W3DGhostObject.cpp
+    Source/W3DDevice/GameLogic/W3DTerrainLogic.cpp
+    Source/W3DDevice/GameClient/Drawable/Draw/W3DLaserDraw.cpp
+    Source/W3DDevice/GameClient/Shadow/W3DBufferManager.cpp
+    Source/W3DDevice/GameClient/W3DCustomEdging.cpp
+    Source/W3DDevice/GameClient/W3DDebugIcons.cpp
+    Source/Win32Device/Common/Win32GameEngine.cpp
+    Source/Win32Device/Common/Win32LocalFileSystem.cpp
+    Include/W3DDevice/Common/W3DRadar.h
+    Include/W3DDevice/GameClient/W3DBibBuffer.h
+    Include/W3DDevice/GameClient/W3DDisplay.h
+    Include/W3DDevice/GameClient/W3DDynamicLight.h
+    Include/W3DDevice/GameClient/W3DGameClient.h
+    Include/W3DDevice/GameClient/W3DScene.h
+    Include/W3DDevice/GameClient/W3DWater.h
+    Include/W3DDevice/GameClient/W3DWaypointBuffer.h
+    Include/Win32Device/Common/Win32BIGFileSystem.h
 )
 
 rts_add_shared_library(c_gameenginedevice ${sources})
@@ -131,6 +148,7 @@ set(sources
     Include/SDL3Device/GameClient/SDL3GameClient.h
     Include/SDL3Device/GameClient/SDL3Keyboard.h
     Include/SDL3Device/GameClient/SDL3Mouse.h
+    Include/SDL3Device/Common/SDL3BIGFileSystem.h
 )
 
 rts_add_shared_library(c_sdl3device ${sources})
