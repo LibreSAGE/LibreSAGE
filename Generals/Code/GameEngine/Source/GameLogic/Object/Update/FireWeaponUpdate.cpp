@@ -31,6 +31,7 @@
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "Common/Xfer.h"
+#include "GameLogic/GameLogic.h"
 #include "GameLogic/Object.h"
 #include "GameLogic/Module/FireWeaponUpdate.h"
 #include "GameLogic/WeaponStatus.h"
@@ -45,6 +46,8 @@
 FireWeaponUpdateModuleData::FireWeaponUpdateModuleData()
 {
 	m_weaponTemplate = NULL;
+	m_initialDelayFrames = 0;
+	m_exclusiveWeaponDelay = 0;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -55,6 +58,8 @@ FireWeaponUpdateModuleData::FireWeaponUpdateModuleData()
 	static const FieldParse dataFieldParse[] = 
 	{
 		{ "Weapon",	INI::parseWeaponTemplate,	NULL, offsetof( FireWeaponUpdateModuleData, m_weaponTemplate ) },
+		{ "InitialDelay",					INI::parseDurationUnsignedInt,	NULL, offsetof( FireWeaponUpdateModuleData, m_initialDelayFrames ) },
+		{ "ExclusiveWeaponDelay",	INI::parseDurationUnsignedInt,	NULL, offsetof( FireWeaponUpdateModuleData, m_exclusiveWeaponDelay ) },
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);
@@ -72,6 +77,8 @@ FireWeaponUpdate::FireWeaponUpdate( Thing *thing, const ModuleData* moduleData )
 		m_weapon = TheWeaponStore->allocateNewWeapon(tmpl, PRIMARY_WEAPON);
 		m_weapon->loadAmmoNow( getObject() );
 	}
+
+	m_initialDelayFrame = TheGameLogic->getFrame() + getFireWeaponUpdateModuleData()->m_initialDelayFrames;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -86,12 +93,32 @@ FireWeaponUpdate::~FireWeaponUpdate( void )
 //-------------------------------------------------------------------------------------------------
 UpdateSleepTime FireWeaponUpdate::update( void )
 {
+	if( TheGameLogic->getFrame() < m_initialDelayFrame )
+		return UPDATE_SLEEP_NONE;
+
 	// If my weapon is ready, shoot it.
-	if( m_weapon && m_weapon->getStatus() == READY_TO_FIRE )
+	if( isOkayToFire() )
 	{
 		m_weapon->forceFireWeapon( getObject(), getObject()->getPosition() );
 	}
 	return UPDATE_SLEEP_NONE;
+}
+
+//-------------------------------------------------------------------------------------------------
+/** Zero Hour also stops buildings under construction here, which would change the game. */
+//-------------------------------------------------------------------------------------------------
+Bool FireWeaponUpdate::isOkayToFire()
+{
+	// Weapon is reloading
+	if( m_weapon == NULL || m_weapon->getStatus() != READY_TO_FIRE )
+		return FALSE;
+
+	// Firing a real weapon surpresses this module
+	UnsignedInt delay = getFireWeaponUpdateModuleData()->m_exclusiveWeaponDelay;
+	if( delay > 0  &&  TheGameLogic->getFrame() < getObject()->getLastShotFiredFrame() + delay )
+		return FALSE;
+
+	return TRUE;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -107,13 +134,14 @@ void FireWeaponUpdate::crc( Xfer *xfer )
 // ------------------------------------------------------------------------------------------------
 /** Xfer method
 	* Version Info:
-	* 1: Initial version */
+	* 1: Initial version
+	* 2: The initial delay */
 // ------------------------------------------------------------------------------------------------
 void FireWeaponUpdate::xfer( Xfer *xfer )
 {
 
 	// version
-	XferVersion currentVersion = 1;
+	XferVersion currentVersion = 2;
 	XferVersion version = currentVersion;
 	xfer->xferVersion( &version, currentVersion );
 
@@ -122,6 +150,9 @@ void FireWeaponUpdate::xfer( Xfer *xfer )
 
 	// weapon
 	xfer->xferSnapshot( m_weapon );
+
+	if( version >= 2 )
+		xfer->xferUnsignedInt( &m_initialDelayFrame );
 
 }  // end xfer
 

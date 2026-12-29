@@ -45,6 +45,8 @@
 // TYPES //////////////////////////////////////////////////////////////////////////////////////////
 enum { UNLOAD_ALL = -1 };
 
+static const Real NO_TOLERANCE_LIMIT = 1.0e10f;
+
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 RailedTransportDockUpdateModuleData::RailedTransportDockUpdateModuleData( void )
@@ -52,6 +54,7 @@ RailedTransportDockUpdateModuleData::RailedTransportDockUpdateModuleData( void )
 
 	m_pullInsideDurationInFrames = 0;
 	m_pushOutsideDurationInFrames = 0;
+	m_toleranceDistance = NO_TOLERANCE_LIMIT;	// no limit, as in the original game (50 in Zero Hour)
 
 }  // end RailedTransportDockUpdateModuleData
 
@@ -66,6 +69,7 @@ RailedTransportDockUpdateModuleData::RailedTransportDockUpdateModuleData( void )
 
 		{ "PullInsideDuration", INI::parseDurationUnsignedInt, NULL, offsetof( RailedTransportDockUpdateModuleData, m_pullInsideDurationInFrames ) },	
 		{ "PushOutsideDuration",INI::parseDurationUnsignedInt, NULL, offsetof( RailedTransportDockUpdateModuleData, m_pushOutsideDurationInFrames ) },
+		{ "ToleranceDistance",  INI::parseReal,								 NULL, offsetof( RailedTransportDockUpdateModuleData, m_toleranceDistance ) },
 		{ 0, 0, 0, 0 }
 
 	};
@@ -132,6 +136,16 @@ Bool RailedTransportDockUpdate::action( Object *docker, Object *drone )
 	// set this object as docking with us if not already done so
 	if( m_dockingObjectID != docker->getID() )
 	{
+
+		//Are we close enough to even be able to get sucked in?
+		Real tolerance = getRailedTransportDockUpdateModuleData()->m_toleranceDistance;
+		if( tolerance < NO_TOLERANCE_LIMIT )
+		{
+			Coord3D toDock = *us->getPosition();
+			toDock.sub( docker->getPosition() );
+			if( toDock.length() > tolerance )
+				return TRUE;
+		}
 
 		m_dockingObjectID = docker->getID();
 

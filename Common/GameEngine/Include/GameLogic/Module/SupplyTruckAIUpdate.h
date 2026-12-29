@@ -50,9 +50,7 @@ public:
 	static Bool ownerNotDockingOrIdle( State *thisState, void* userData );
 	static Bool isForcedIntoWantingState( State *thisState, void* userData );
 	static Bool isForcedIntoBusyState( State *thisState, void* userData );
-#ifdef RTS_GAME_ZEROHOUR
 	static Bool ownerPlayerCommanded( State *thisState, void* userData );
-#endif
 
 protected:
 	// snapshot interface
@@ -186,9 +184,7 @@ public:
 	virtual Bool isForcedIntoBusyState() const = 0;
 	virtual ObjectID getPreferredDockID() const = 0;
 	virtual UnsignedInt getActionDelayForDock( Object *dock ) = 0;
-#ifdef RTS_GAME_ZEROHOUR
 	virtual Int getUpgradedSupplyBoost() const = 0;
-#endif
 };
 
 //-------------------------------------------------------------------------------------------------
@@ -226,9 +222,7 @@ public:
 
 	virtual ObjectID getPreferredDockID() const { return m_preferredDock; }
 	virtual UnsignedInt getActionDelayForDock( Object *dock );
-#ifdef RTS_GAME_ZEROHOUR
 	virtual Int getUpgradedSupplyBoost() const { return 0; }
-#endif
 	
 	virtual UpdateSleepTime update();
 

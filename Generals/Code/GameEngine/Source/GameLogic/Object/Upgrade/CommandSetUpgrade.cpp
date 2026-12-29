@@ -28,6 +28,8 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
+#include "Common/Player.h"
+#include "Common/Upgrade.h"
 #include "Common/Xfer.h"
 #include "GameClient/ControlBar.h"
 #include "GameLogic/Module/CommandSetUpgrade.h"
@@ -42,6 +44,8 @@ void CommandSetUpgradeModuleData::buildFieldParse(MultiIniFieldParse& p)
 	static const FieldParse dataFieldParse[] = 
 	{
 		{ "CommandSet",	INI::parseAsciiString,	NULL, offsetof( CommandSetUpgradeModuleData, m_newCommandSet ) },
+		{ "CommandSetAlt",	INI::parseAsciiString,	NULL, offsetof( CommandSetUpgradeModuleData, m_newCommandSetAlt ) },
+		{ "TriggerAlt",			INI::parseAsciiString,	NULL, offsetof( CommandSetUpgradeModuleData, m_triggerAlt ) },
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);
@@ -64,7 +68,22 @@ CommandSetUpgrade::~CommandSetUpgrade( void )
 void CommandSetUpgrade::upgradeImplementation( )
 {
 	Object *obj = getObject();	
-	obj->setCommandSetStringOverride( getCommandSetUpgradeModuleData()->m_newCommandSet );
+	const CommandSetUpgradeModuleData *data = getCommandSetUpgradeModuleData();
+	Bool useAlt = FALSE;
+
+	// Zero Hour also looks up the default "none". Here that would add a name key, and the keys
+	// after it would no longer be those of the original game.
+	if( data->m_triggerAlt.compareNoCase( "none" ) != 0 )
+	{
+		const UpgradeTemplate *upgradeTemplate = TheUpgradeCenter->findUpgrade( data->m_triggerAlt );
+		if( upgradeTemplate )
+		{
+			Player *player = obj->getControllingPlayer();
+			useAlt = ( player && player->hasUpgradeComplete( upgradeTemplate ) ) || obj->hasUpgrade( upgradeTemplate );
+		}
+	}
+
+	obj->setCommandSetStringOverride( useAlt ? data->m_newCommandSetAlt : data->m_newCommandSet );
 
 	TheControlBar->markUIDirty();// Refresh the UI in case we are selected
 }

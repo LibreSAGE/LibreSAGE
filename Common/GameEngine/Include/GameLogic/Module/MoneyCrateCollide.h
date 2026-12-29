@@ -36,9 +36,7 @@
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "Common/Module.h"
 #include "GameLogic/Module/CrateCollide.h"
-#ifdef RTS_GAME_ZEROHOUR
 #include "GameLogic/Module/AutoDepositUpdate.h"
-#endif
 
 // FORWARD REFERENCES /////////////////////////////////////////////////////////////////////////////
 class Thing;
@@ -48,16 +46,12 @@ class MoneyCrateCollideModuleData : public CrateCollideModuleData
 {
 public:
 	UnsignedInt m_moneyProvided;
-#ifdef RTS_GAME_ZEROHOUR
 	std::list<upgradePair> m_upgradeBoost;
-#endif
 
 	MoneyCrateCollideModuleData()
 	{
 		m_moneyProvided = 0;
-#ifdef RTS_GAME_ZEROHOUR
 		m_upgradeBoost.clear();
-#endif
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p) 
@@ -67,9 +61,7 @@ public:
 		static const FieldParse dataFieldParse[] = 
 		{
 			{ "MoneyProvided",	INI::parseUnsignedInt,	NULL, offsetof( MoneyCrateCollideModuleData, m_moneyProvided ) },
-#ifdef RTS_GAME_ZEROHOUR
 			{ "UpgradedBoost",	parseUpgradePair,		NULL, offsetof( MoneyCrateCollideModuleData, m_upgradeBoost ) },
-#endif
 
 			{ 0, 0, 0, 0 }
 		};
@@ -95,9 +87,7 @@ protected:
 	/// This is the game logic execution function that all real CrateCollides will implement
 	virtual Bool executeCrateBehavior( Object *other );
 
-#ifdef RTS_GAME_ZEROHOUR
 	Int getUpgradedSupplyBoost( Object *other ) const;
-#endif
 
 };
 

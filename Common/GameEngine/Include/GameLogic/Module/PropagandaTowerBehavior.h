@@ -62,9 +62,7 @@ public:
 	AsciiString m_upgradeRequired;							///< Upgrade required to use the upgraded pulse FX
 	Real m_upgradedAutoHealPercentPerSecond;		///< Different percent to use for healing if upgraded too
 	const FXList *m_upgradedPulseFX;						///< FXList to play for pulse when upgraded
-#ifdef RTS_GAME_ZEROHOUR
 	Bool m_affectsSelf;													///< Allow effect to affect ourselves
-#endif
 
 };
 

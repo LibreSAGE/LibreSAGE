@@ -11,10 +11,12 @@ if(WIN32)
 
     target_sources(z_rts PRIVATE
         WinMain.cpp
-        WinMain.h
+        "${PROJECT_SOURCE_DIR}/Common/Main/WinMain.h"
         resource.h
         RTS.RC
     )
+
+    target_include_directories(z_rts PRIVATE "${PROJECT_SOURCE_DIR}/Common/Main")
 
     rts_add_version_headers(z_rts)
 

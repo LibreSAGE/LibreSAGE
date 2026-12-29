@@ -150,6 +150,11 @@ const DamageTypeFlags DAMAGE_TYPE_FLAGS_NONE = 0x00000000;
 
 // The first value is 0 and has the last bit. It needs the mask: a shift by -1 is undefined, and
 // with a 64-bit long it never gives one of these 32 bits.
+inline void SET_ALL_DAMAGE_TYPE_BITS(DamageTypeFlags& m)
+{
+	m = DAMAGE_TYPE_FLAGS_ALL;
+}
+
 inline Bool getDamageTypeFlag(DamageTypeFlags flags, DamageType dt)
 {
 	return (flags & (1U << ((dt - 1) & 31))) != 0;

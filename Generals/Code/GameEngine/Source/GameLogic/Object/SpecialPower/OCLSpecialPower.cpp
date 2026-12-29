@@ -31,11 +31,11 @@
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "Common/Player.h"
+#include "Common/ThingFactory.h"
 #include "Common/RandomValue.h"
 #include "Common/Xfer.h"
 #include "GameLogic/Object.h"
 #include "GameLogic/ObjectCreationList.h"
-#include "GameLogic/PartitionManager.h"
 #include "GameLogic/TerrainLogic.h"
 #include "GameLogic/Module/OCLSpecialPower.h"
 
@@ -72,6 +72,7 @@ OCLSpecialPowerModuleData::OCLSpecialPowerModuleData( void )
 	m_defaultOCL = NULL;
 	m_upgradeOCL.clear();
 	m_createLoc = CREATE_AT_EDGE_NEAR_SOURCE;
+	m_isOCLAdjustPositionToPassable = FALSE;	// only the pathfinding of Zero Hour can do that
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -98,6 +99,7 @@ static void parseOCLUpgradePair( INI* ini, void * /*instance*/, void *store, con
 		{ "UpgradeOCL", parseOCLUpgradePair, NULL, offsetof( OCLSpecialPowerModuleData, m_upgradeOCL ) },
 		{ "OCL", INI::parseObjectCreationList, NULL, offsetof( OCLSpecialPowerModuleData, m_defaultOCL ) },
 		{ "CreateLocation", INI::parseIndexList, TheOCLCreateLocTypeNames, offsetof( OCLSpecialPowerModuleData, m_createLoc ) },
+		{ "ReferenceObject", INI::parseAsciiString, NULL, offsetof( OCLSpecialPowerModuleData, m_referenceThingName ) },
 		{ 0, 0, 0, 0 }
 	};
 	p.add(dataFieldParse);
@@ -154,13 +156,13 @@ void OCLSpecialPower::doSpecialPowerAtLocation( const Coord3D *loc, Real angle, 
 	if( loc == NULL )
 		return;
 
+	// get the module data
+	const OCLSpecialPowerModuleData *modData = getOCLSpecialPowerModuleData();
+
 	// call the base class action cause we are *EXTENDING* functionality
 	SpecialPowerModule::doSpecialPowerAtLocation( loc, angle, commandOptions );
 
 	const ObjectCreationList* ocl = findOCL();
-
-	// get the module data
-	const OCLSpecialPowerModuleData *modData = getOCLSpecialPowerModuleData();
 
 	// at what point will the "deliverer" come in
 	Coord3D creationCoord;
@@ -224,6 +226,12 @@ void OCLSpecialPower::doSpecialPower( UnsignedInt commandOptions )
 
 	const ObjectCreationList* ocl = findOCL();
 	ObjectCreationList::create( ocl, getObject(), &creationCoord, &creationCoord, false );
+}
+
+// ------------------------------------------------------------------------------------------------
+const ThingTemplate* OCLSpecialPower::getReferenceThingTemplate() const
+{
+	return TheThingFactory->findTemplate( getOCLSpecialPowerModuleData()->m_referenceThingName );
 }
 
 // ------------------------------------------------------------------------------------------------

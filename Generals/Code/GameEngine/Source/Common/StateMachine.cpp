@@ -89,6 +89,24 @@ public:
 		--num;
 	}
 };
+#ifdef STATE_MACHINE_DEBUG
+//-----------------------------------------------------------------------------
+std::vector<StateID> * State::getTransitions( void ) 
+{ 
+	std::vector<StateID> *ids = new std::vector<StateID>;
+	ids->push_back(m_successStateID);
+	ids->push_back(m_failureStateID);
+	// check transition condition list
+	if (!m_transitions.empty())
+	{
+		for(std::vector<TransitionInfo>::const_iterator it = m_transitions.begin(); it != m_transitions.end(); ++it)
+		{
+			ids->push_back(it->toStateID);
+		}
+	}
+	return ids;
+}
+#endif
 
 //-----------------------------------------------------------------------------
 /**

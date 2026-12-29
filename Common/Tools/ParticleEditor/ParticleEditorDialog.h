@@ -293,6 +293,7 @@ class DebugWindowDialog : public CDialog
 		
 		// if true, updates the UI from the Particle System. 
 		// if false, updates the Particle System from the UI
+		void updateXYRange( CWnd *pWnd, IN Bool toUI, GameClientRandomVariable *range, IN Bool maximum );
 		void performUpdate( IN Bool toUI );	
 
 

@@ -59,7 +59,7 @@ target_include_directories(g_gameenginedevice PUBLIC
 )
 
 target_include_directories(g_gameenginedevice PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/../Main
+    "${PROJECT_SOURCE_DIR}/Common/Main"
 )
 
 # WIN32_LEAN_AND_MEAN: <windows.h> without the parts nothing here uses, which takes half the

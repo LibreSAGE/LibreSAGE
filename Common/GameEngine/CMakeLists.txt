@@ -106,6 +106,7 @@ set(sources
     Include/Common/DamageFX.h
     Include/Common/Dict.h
     Include/Common/Directory.h
+    Include/Common/DisabledTypes.h
     Include/Common/DiscreteCircle.h
     Include/Common/encrypt.h
     Include/Common/Errors.h
@@ -159,6 +160,8 @@ set(sources
     Include/Common/XferDeepCRC.h
     Include/Common/XferLoad.h
     Include/Common/XferSave.h
+    Source/GameLogic/Object/Collide/CrateCollide/MoneyCrateCollide.cpp
+    Source/GameLogic/Object/Update/AutoDepositUpdate.cpp
     Source/GameNetwork/WOLBrowser/WebBrowser.cpp
     Source/GameNetwork/GameSpy/Thread/PingThread.cpp
     Source/GameNetwork/GameSpy/Thread/ThreadUtils.cpp
@@ -179,6 +182,7 @@ set(sources
     Source/GameNetwork/LANGameInfo.cpp
     Source/GameNetwork/GameMessageParser.cpp
     Source/GameNetwork/IPEnumeration.cpp
+    Include/GameLogic/Module/AutoDepositUpdate.h
     Include/GameNetwork/WOLBrowser/FEBDispatch.h
     Include/GameNetwork/WOLBrowser/WebBrowser.h
     Include/GameNetwork/GameSpy/BuddyThread.h
@@ -202,9 +206,7 @@ set(sources
     Include/GameNetwork/FrameDataManager.h
     Include/GameNetwork/FrameMetrics.h
     Include/GameNetwork/GameMessageParser.h
-    Include/GameNetwork/GameSpyChat.h
     Include/GameNetwork/GameSpyGameInfo.h
-    Include/GameNetwork/GameSpyGP.h
     Include/GameNetwork/GameSpyOverlay.h
     Include/GameNetwork/GameSpyThread.h
     Include/GameNetwork/IPEnumeration.h
@@ -361,6 +363,7 @@ set(sources
     Source/GameLogic/AI/AIDock.cpp
     Source/GameLogic/AI/Squad.cpp
     Source/GameLogic/Object/Behavior/BehaviorModule.cpp
+    Source/GameLogic/Object/Behavior/BridgeBehavior.cpp
     Source/GameLogic/Object/Behavior/BridgeScaffoldBehavior.cpp
     Source/GameLogic/Object/Behavior/BridgeTowerBehavior.cpp
     Source/GameLogic/Object/Behavior/FireWeaponWhenDamagedBehavior.cpp
@@ -368,6 +371,7 @@ set(sources
     Source/GameLogic/Object/Update/NeutronMissileSlowDeathUpdate.cpp
     Source/GameLogic/Object/Behavior/OverchargeBehavior.cpp
     Source/GameLogic/Object/Behavior/POWTruckBehavior.cpp
+    Source/GameLogic/Object/Behavior/PrisonBehavior.cpp
     Source/GameLogic/Object/Behavior/PropagandaCenterBehavior.cpp
     Source/GameLogic/Object/Behavior/SupplyWarehouseCripplingBehavior.cpp
     Source/GameLogic/Object/Body/BodyModule.cpp
@@ -441,6 +445,7 @@ set(sources
     Source/GameLogic/Object/Helper/ObjectSMCHelper.cpp
     Source/GameLogic/Object/Helper/ObjectWeaponStatusHelper.cpp
     Source/GameLogic/Object/Destroy/DestroyModule.cpp
+    Source/GameLogic/Object/ExperienceTracker.cpp
     Source/GameLogic/Object/GhostObject.cpp
     Source/GameLogic/Object/ObjectTypes.cpp
     Source/GameLogic/Object/SimpleObjectIterator.cpp

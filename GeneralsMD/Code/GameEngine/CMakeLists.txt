@@ -60,7 +60,6 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/AI/TurretAI.cpp
     Source/GameLogic/Object/Behavior/AutoHealBehavior.cpp
     Source/GameLogic/Object/Behavior/BattleBusSlowDeathBehavior.cpp
-    Source/GameLogic/Object/Behavior/BridgeBehavior.cpp
     Source/GameLogic/Object/Behavior/BunkerBusterBehavior.cpp
     Source/GameLogic/Object/Behavior/CountermeasuresBehavior.cpp
     Source/GameLogic/Object/Behavior/DumbProjectileBehavior.cpp
@@ -72,7 +71,6 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/Object/Behavior/NeutonBlastBehavior.cpp
     Source/GameLogic/Object/Behavior/ParkingPlaceBehavior.cpp
     Source/GameLogic/Object/Update/PhysicsUpdate.cpp
-    Source/GameLogic/Object/Behavior/PrisonBehavior.cpp
     Source/GameLogic/Object/Behavior/PropagandaTowerBehavior.cpp
     Source/GameLogic/Object/Behavior/RebuildHoleBehavior.cpp
     Source/GameLogic/Object/Behavior/SlowDeathBehavior.cpp
@@ -83,7 +81,6 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/Object/Collide/CrateCollide/ConvertToCarBombCrateCollide.cpp
     Source/GameLogic/Object/Collide/CrateCollide/ConvertToHijackedVehicleCrateCollide.cpp
     Source/GameLogic/Object/Collide/CrateCollide/CrateCollide.cpp
-    Source/GameLogic/Object/Collide/CrateCollide/MoneyCrateCollide.cpp
     Source/GameLogic/Object/Collide/CrateCollide/SabotageCommandCenterCrateCollide.cpp
     Source/GameLogic/Object/Collide/CrateCollide/SabotageFakeBuilding.cpp
     Source/GameLogic/Object/Collide/CrateCollide/SabotageInternetCenterCrateCollide.cpp
@@ -135,7 +132,6 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/Object/Update/AIUpdate.cpp
     Source/GameLogic/Object/Update/AnimationSteeringUpdate.cpp
     Source/GameLogic/Object/Update/AssistedTargetingUpdate.cpp
-    Source/GameLogic/Object/Update/AutoDepositUpdate.cpp
     Source/GameLogic/Object/Update/BattlePlanUpdate.cpp
     Source/GameLogic/Object/Update/BoneFXUpdate.cpp
     Source/GameLogic/Object/Update/CommandButtonHuntUpdate.cpp
@@ -173,7 +169,6 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/Object/Helper/StatusDamageHelper.cpp
     Source/GameLogic/Object/Helper/SubdualDamageHelper.cpp
     Source/GameLogic/Object/Helper/TempWeaponBonusHelper.cpp
-    Source/GameLogic/Object/ExperienceTracker.cpp
     Source/GameLogic/Object/FiringTracker.cpp
     Source/GameLogic/Object/Locomotor.cpp
     Source/GameLogic/Object/Object.cpp
@@ -265,7 +260,6 @@ target_sources(z_gameengine PRIVATE
     Include/Common/BitFlagsIO.h
     Include/Common/BuildAssistant.h
     Include/Common/CustomMatchPreferences.h
-    Include/Common/DisabledTypes.h
     Include/Common/DynamicAudioEventInfo.h
     Include/Common/Energy.h
     Include/Common/GameAudio.h
@@ -295,7 +289,6 @@ target_sources(z_gameengine PRIVATE
     Include/GameLogic/Module/AIUpdate.h
     Include/GameLogic/Module/AnimationSteeringUpdate.h
     Include/GameLogic/Module/AssistedTargetingUpdate.h
-    Include/GameLogic/Module/AutoDepositUpdate.h
     Include/GameLogic/Module/AutoHealBehavior.h
     Include/GameLogic/Module/BattleBusSlowDeathBehavior.h
     Include/GameLogic/Module/BattlePlanUpdate.h

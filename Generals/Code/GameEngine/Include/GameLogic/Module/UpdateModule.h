@@ -281,6 +281,8 @@ public:
 	virtual Bool projectileIsArmed() const = 0;													///< return true if the projectile is armed and ready to explode
 	virtual ObjectID projectileGetLauncherID() const = 0;								///< All projectiles need to keep track of their firer
 	virtual Bool projectileHandleCollision(Object *other) = 0;
+	virtual void setFramesTillCountermeasureDiversionOccurs( UnsignedInt frames ) = 0;	///< Zero Hour has countermeasures, nothing here calls these two
+	virtual void projectileNowJammed() = 0;
 };
 
 //-------------------------------------------------------------------------------------------------

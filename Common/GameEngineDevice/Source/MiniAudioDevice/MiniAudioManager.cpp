@@ -190,7 +190,6 @@ void MiniAudioManager::reset( void )
 	AudioManager::reset();
 	stopAllAudioImmediately();
 
-#ifdef RTS_GAME_ZEROHOUR
 	for (std::list<AudioRequest *>::iterator it = m_audioRequests.begin(); it != m_audioRequests.end(); ++it) {
 		deleteRequest(*it);
 	}
@@ -198,7 +197,6 @@ void MiniAudioManager::reset( void )
 
 	// After everything that could still use one of these is gone.
 	removeLevelSpecificAudioEventInfos();
-#endif
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -343,20 +341,6 @@ void MiniAudioManager::pauseAmbient( Bool shouldPause )
 {
 	// Nor does MilesAudioManager.
 }
-
-#ifndef RTS_GAME_ZEROHOUR
-//-------------------------------------------------------------------------------------------------
-void MiniAudioManager::stopAllAmbientsBy( Object *obj )
-{
-	// Nor does MilesAudioManager.
-}
-
-//-------------------------------------------------------------------------------------------------
-void MiniAudioManager::stopAllAmbientsBy( Drawable *draw )
-{
-	// Nor does MilesAudioManager.
-}
-#endif
 
 //-------------------------------------------------------------------------------------------------
 /** Release the audio of a type with a handle at once. */
@@ -1078,7 +1062,6 @@ void MiniAudioManager::removeAllDisabledAudio( void )
 	}
 }
 
-#ifdef RTS_GAME_ZEROHOUR
 //-------------------------------------------------------------------------------------------------
 /** GameAudio keeps the 3D volume as it is while this is TRUE, which was the way around a hang of
 	* Miles. MiniAudio needs no such thing. */
@@ -1087,7 +1070,6 @@ Bool MiniAudioManager::has3DSensitiveStreamsPlaying( void ) const
 {
 	return FALSE;
 }
-#endif
 
 //-------------------------------------------------------------------------------------------------
 void MiniAudioManager::deleteRequest( AudioRequest *req )

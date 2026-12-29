@@ -515,7 +515,7 @@ Bool TurretAI::isWeaponSlotOnTurret(WeaponSlotType wslot) const
 }
 
 //----------------------------------------------------------------------------------------------------------
-TurretTargetType TurretAI::friend_getTurretTarget(Object*& obj, Coord3D& pos) const
+TurretTargetType TurretAI::friend_getTurretTarget( Object*& obj, Coord3D& pos, Bool clearDeadTargets ) const
 {
 	obj = NULL;
 	pos.zero();
@@ -525,7 +525,7 @@ TurretTargetType TurretAI::friend_getTurretTarget(Object*& obj, Coord3D& pos) co
 		obj = m_turretStateMachine->getGoalObject();
 		// clear it explicitly if null -- could be deceased but holding the
 		// old (bogus) objectid internally
-		if (obj == NULL || obj->isEffectivelyDead())
+		if (clearDeadTargets && (obj == NULL || obj->isEffectivelyDead()))
 		{
 			m_turretStateMachine->setGoalObject(NULL);
 			m_target = TARGET_NONE;

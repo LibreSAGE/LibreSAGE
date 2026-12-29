@@ -236,9 +236,7 @@ public:
 
 	Image *m_commandMarkerImage;
 
-#ifdef RTS_GAME_ZEROHOUR
 	Image *m_powerPurchaseImage;
-#endif
 
 	typedef std::list< ControlBarSchemeImage* > ControlBarSchemeImageList;
 	ControlBarSchemeImageList m_layer[MAX_CONTROL_BAR_SCHEME_IMAGE_LAYERS];

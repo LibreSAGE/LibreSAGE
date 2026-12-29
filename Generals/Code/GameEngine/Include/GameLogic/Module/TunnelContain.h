@@ -91,10 +91,12 @@ public:
 
 	virtual OpenContain *asOpenContain() { return this; }  ///< treat as open container
 	virtual Bool isGarrisonable() const { return false; }	///< can this unit be Garrisoned? (ick)
+	virtual Bool isBustable() const { return TRUE; }	///< can this container get busted by a bunkerbuster
 	virtual Bool isHealContain() const { return false; } ///< true when container only contains units while healing (not a transport!)
+	virtual Bool isTunnelContain() const { return TRUE; }
 	virtual Bool isImmuneToClearBuildingAttacks() const { return true; }
 
-	virtual void onContaining( Object *obj );		///< object now contains 'obj'
+	virtual void onContaining( Object *obj, Bool wasSelected );		///< object now contains 'obj'
 	virtual void onRemoving( Object *obj );			///< object no longer contains 'obj'
 	virtual void onSelling();///< Container is being sold.  Tunnel responds by kicking people out if this is the last tunnel.
 

@@ -83,11 +83,7 @@ public:
 																																								// lorenzen add a MobMemberInterface
 	virtual Bool isValidContainerFor( const Object* obj, Bool checkCapacity) const;
 
-#ifdef RTS_GAME_ZEROHOUR
 	virtual void onContaining( Object *obj, Bool wasSelected );		///< object now contains 'obj'
-#else
-	virtual void onContaining( Object *obj );		///< object now contains 'obj'
-#endif
 	virtual void onRemoving( Object *obj );			///< object no longer contains 'obj'
 	virtual UpdateSleepTime update();							///< called once per frame
 

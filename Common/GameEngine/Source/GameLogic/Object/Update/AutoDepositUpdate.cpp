@@ -1,5 +1,6 @@
 /*
 **	Command & Conquer Generals(tm)
+**	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
 **
 **	This program is free software: you can redistribute it and/or modify
@@ -55,6 +56,7 @@
 #include "Common/BuildAssistant.h"
 #include "Common/Thing.h"
 #include "Common/ThingTemplate.h"
+#include "Common/Upgrade.h"
 #include "Common/INI.h"
 #include "Common/RandomValue.h"
 #include "Common/Player.h"
@@ -66,9 +68,38 @@
 #include "GameClient/InGameUI.h"
 #include "GameClient/Color.h"
 #include "GameClient/GameText.h"
-//-----------------------------------------------------------------------------
-// DEFINES ////////////////////////////////////////////////////////////////////
-//-----------------------------------------------------------------------------
+
+//-------------------------------------------------------------------------------------------------
+void parseUpgradePair( INI *ini, void *instance, void *store, const void *userData )
+{
+	upgradePair info;
+	info.type = "";
+	info.amount = 0;
+
+	const char *token = ini->getNextToken( ini->getSepsColon() );
+
+	if ( stricmp(token, "UpgradeType") == 0 )
+	{
+		token = ini->getNextTokenOrNull( ini->getSepsColon() );
+		if (!token)	throw INI_INVALID_DATA;
+
+		info.type = token;
+	}
+	else
+		throw INI_INVALID_DATA;
+
+
+	token = ini->getNextTokenOrNull( ini->getSepsColon() );
+	if ( stricmp(token, "Boost") == 0 )
+		info.amount = INI::scanInt(ini->getNextToken( ini->getSepsColon() ));
+	else
+		throw INI_INVALID_DATA;
+
+	// Insert the info into the upgrade list
+	std::list<upgradePair> * theList = (std::list<upgradePair>*)store;
+	theList->push_back(info);
+	
+}  // end parseFactionObjectCreationList
 
 //-----------------------------------------------------------------------------
 // PUBLIC FUNCTIONS ///////////////////////////////////////////////////////////
@@ -116,6 +147,7 @@ void AutoDepositUpdate::awardInitialCaptureBonus( Player *player )
 //-------------------------------------------------------------------------------------------------
 UpdateSleepTime AutoDepositUpdate::update( void )
 {
+	const AutoDepositUpdateModuleData *modData = getAutoDepositUpdateModuleData();
 /// @todo srj use SLEEPY_UPDATE here
 	if( TheGameLogic->getFrame() >= m_depositOnFrame)
 	{
@@ -125,33 +157,90 @@ UpdateSleepTime AutoDepositUpdate::update( void )
 			m_awardInitialCaptureBonus = TRUE;
 			m_initialized = TRUE;
 		}
-		m_depositOnFrame = TheGameLogic->getFrame() + getAutoDepositUpdateModuleData()->m_depositFrame;
+		m_depositOnFrame = TheGameLogic->getFrame() + modData->m_depositFrame;
 		
-		if(getObject()->isNeutralControlled() || getAutoDepositUpdateModuleData()->m_depositAmount <= 0 )
+		if(getObject()->isNeutralControlled() || modData->m_depositAmount <= 0 )
 			return UPDATE_SLEEP_NONE;
 
 		// makes sure that buildings under construction do not get a bonus CCB
 		if( getObject()->getConstructionPercent() != CONSTRUCTION_COMPLETE )
 			return UPDATE_SLEEP_NONE;
 		
-		getObject()->getControllingPlayer()->getMoney()->deposit( getAutoDepositUpdateModuleData()->m_depositAmount);
-		getObject()->getControllingPlayer()->getScoreKeeper()->addMoneyEarned( getAutoDepositUpdateModuleData()->m_depositAmount);
-		
-		//Display cash income floating over the blacklotus
-		if(getAutoDepositUpdateModuleData()->m_depositAmount > 0)
+		int moneyAmount = modData->m_depositAmount + getUpgradedSupplyBoost();
+
+		if( modData->m_isActualMoney )
 		{
-			UnicodeString moneyString;
-			moneyString.format( TheGameText->fetch( "GUI:AddCash" ), getAutoDepositUpdateModuleData()->m_depositAmount );
-			Coord3D pos;
-			pos.set( getObject()->getPosition() );
-			pos.z += 10.0f; //add a little z to make it show up above the unit.
-			Color color = getObject()->getControllingPlayer()->getPlayerColor() | GameMakeColor( 0, 0, 0, 230 );
-			TheInGameUI->addFloatingText( moneyString, &pos, color );
+			getObject()->getControllingPlayer()->getMoney()->deposit( moneyAmount );
+			getObject()->getControllingPlayer()->getScoreKeeper()->addMoneyEarned( modData->m_depositAmount);
 		}
 		
+		Bool displayMoney = moneyAmount > 0 ? TRUE : FALSE;
+		if( getObject()->testStatus(OBJECT_STATUS_STEALTHED) )
+		{
+			// OY LOOK!  I AM USING LOCAL PLAYER.  Do not put anything other than TheInGameUI->addFloatingText in the block this controls!!!
+			if( !getObject()->isLocallyControlled() && !getObject()->testStatus(OBJECT_STATUS_DETECTED) )
+			{
+				displayMoney = FALSE;
+			}
+
+		}
+		
+		if( displayMoney )
+		{
+
+      const Object *owner = getObject();
+      if ( owner )
+      {
+
+			  // OY LOOK!  I AM USING LOCAL PLAYER.  Do not put anything other than TheInGameUI->addFloatingText in the block this controls!!!
+			  UnicodeString moneyString;
+			  moneyString.format( TheGameText->fetch( "GUI:AddCash" ), moneyAmount );
+			  Coord3D pos;
+			  pos.set( getObject()->getPosition() );
+			  pos.z += 10.0f; //add a little z to make it show up above the unit.
+		  
+        if ( owner->isKindOf( KINDOF_STRUCTURE ) )
+        {
+          Real width = owner->getGeometryInfo().getMajorRadius() * 0.3f;
+          Real depth = owner->getGeometryInfo().getMinorRadius() * 0.3f;
+          pos.x += GameClientRandomValue(-width,width);
+          pos.y += GameClientRandomValue(-depth,depth);
+        }
+      
+      
+        Color color = getObject()->getControllingPlayer()->getPlayerColor() | GameMakeColor( 0, 0, 0, 230 );
+			  TheInGameUI->addFloatingText( moneyString, &pos, color );
+      }
+		}		
 	}
 
 	return UPDATE_SLEEP_NONE;
+}
+
+//------------------------------------------------------------------------------------------------
+Int AutoDepositUpdate::getUpgradedSupplyBoost() const
+{
+	Player *player = getObject()->getControllingPlayer();
+	if (!player) return 0;
+
+	// Loop through the upgrade pairs and see if an upgrade is present that adds supply boost
+	std::list<upgradePair>::const_iterator it = getAutoDepositUpdateModuleData()->m_upgradeBoost.begin();
+	while (it != getAutoDepositUpdateModuleData()->m_upgradeBoost.end())
+	{
+		upgradePair info = *it;
+
+		// Check if the player has the desired upgrade. If so return the boost
+		static const UpgradeTemplate *upgradeTemplate = TheUpgradeCenter->findUpgrade( info.type.c_str() );
+		if (player && upgradeTemplate && player->hasUpgradeComplete(upgradeTemplate))
+		{
+			return info.amount;
+		}
+
+		// check next
+		++it;
+	}
+
+	return 0;
 }
 
 // ------------------------------------------------------------------------------------------------

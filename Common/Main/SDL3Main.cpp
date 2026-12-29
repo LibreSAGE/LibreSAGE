@@ -51,7 +51,7 @@
 #include "BuildVersion.h"
 #include "GeneratedVersion.h"
 
-#if defined(RTS_GAME_ZEROHOUR) && defined(_PROFILE)
+#ifdef _PROFILE
 #include <rts/profile.h>
 #endif
 
@@ -99,7 +99,7 @@ static void drawLoadingScreen( void )
 	SDL_Surface *image = NULL;
 
 	// Force "splash image" to be loaded from a file, not a resource so same exe can be used in different localizations.
-#if defined(RTS_GAME_ZEROHOUR) && (defined(_DEBUG) || defined(_INTERNAL) || defined(_PROFILE))
+#if defined(_DEBUG) || defined(_INTERNAL) || defined(_PROFILE)
 	// check both localized directory and root dir; in release, the file only ever lives in the root dir
 	char filePath[_MAX_PATH];
 	SDL_snprintf(filePath, sizeof(filePath), "Data/%s/Install_Final.bmp", GetRegistryLanguage().str());
@@ -290,7 +290,7 @@ int main( int argc, char **argv )
 {
 	int exitCode = 0;
 
-#if defined(RTS_GAME_ZEROHOUR) && defined(_PROFILE)
+#ifdef _PROFILE
 	Profile::StartRange("init");
 #endif
 

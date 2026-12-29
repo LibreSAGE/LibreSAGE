@@ -1,5 +1,6 @@
 /*
 **	Command & Conquer Generals(tm)
+**	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
 **
 **	This program is free software: you can redistribute it and/or modify
@@ -61,21 +62,33 @@
 //-----------------------------------------------------------------------------
 class Player;
 class Thing;
+void parseUpgradePair( INI *ini, void *instance, void *store, const void *userData );
+struct upgradePair
+{
+	std::string type;
+	Int         amount;
+};
+
 //-----------------------------------------------------------------------------
 // TYPE DEFINES ///////////////////////////////////////////////////////////////
 //-----------------------------------------------------------------------------
 class AutoDepositUpdateModuleData : public UpdateModuleData
 {
 public:
+
 	UnsignedInt m_depositFrame;
 	Int m_depositAmount;
 	Int m_initialCaptureBonus;
+	Bool m_isActualMoney;
+	std::list<upgradePair> m_upgradeBoost;
 
 	AutoDepositUpdateModuleData()
 	{
 		m_depositFrame = 0;
 		m_depositAmount = 0;
 		m_initialCaptureBonus = 0;
+		m_isActualMoney = TRUE;
+		m_upgradeBoost.clear();
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p) 
@@ -86,6 +99,8 @@ public:
 			{ "DepositTiming",					INI::parseDurationUnsignedInt,		NULL, offsetof( AutoDepositUpdateModuleData, m_depositFrame ) },
 			{ "DepositAmount",					INI::parseInt,		NULL, offsetof( AutoDepositUpdateModuleData, m_depositAmount ) },
 			{ "InitialCaptureBonus",		INI::parseInt,		NULL, offsetof( AutoDepositUpdateModuleData, m_initialCaptureBonus ) },
+			{ "ActualMoney",						INI::parseBool,		NULL, offsetof( AutoDepositUpdateModuleData, m_isActualMoney ) },
+			{ "UpgradedBoost",					parseUpgradePair,		NULL, offsetof( AutoDepositUpdateModuleData, m_upgradeBoost ) },
 			{ 0, 0, 0, 0 }
 		};
     p.add(dataFieldParse);
@@ -109,6 +124,8 @@ public:
 	virtual UpdateSleepTime update( void );
 
 protected:
+
+	Int getUpgradedSupplyBoost() const;
 
 	UnsignedInt m_depositOnFrame;
 	Bool m_awardInitialCaptureBonus;

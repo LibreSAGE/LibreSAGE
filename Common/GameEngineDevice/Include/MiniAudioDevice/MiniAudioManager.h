@@ -67,10 +67,6 @@ public:
 	virtual void pauseAudio( AudioAffect which );
 	virtual void resumeAudio( AudioAffect which );
 	virtual void pauseAmbient( Bool shouldPause );
-#ifndef RTS_GAME_ZEROHOUR
-	virtual void stopAllAmbientsBy( Object *obj );
-	virtual void stopAllAmbientsBy( Drawable *draw );
-#endif
 
 	virtual void killAudioEventImmediately( AudioHandle audioEvent );
 
@@ -112,9 +108,7 @@ public:
 	virtual void removePlayingAudio( AsciiString eventName );
 	virtual void removeAllDisabledAudio( void );
 
-#ifdef RTS_GAME_ZEROHOUR
 	virtual Bool has3DSensitiveStreamsPlaying( void ) const;
-#endif
 
 	virtual void *getHandleForBink( void );				///< the MiniAudioStream for the videos
 	virtual void releaseHandleForBink( void );

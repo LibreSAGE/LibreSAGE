@@ -41,6 +41,7 @@
 // ------------------------------------------------------------------------------------------------
 SupplyCenterDockUpdateModuleData::SupplyCenterDockUpdateModuleData( void )
 {
+	m_grantTemporaryStealthFrames = 0;	// only Zero Hour can do that
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -93,6 +94,10 @@ Bool SupplyCenterDockUpdate::action( Object* docker, Object *drone )
 	Player *ownerPlayer = getObject()->getControllingPlayer();
 	while( supplyTruckAI->loseOneBox() )
 		value += ownerPlayer->getSupplyBoxValue();
+
+	// Add money boost from upgrades that give extra money
+	if( value > 0 )
+		value += supplyTruckAI->getUpgradedSupplyBoost();
 	
 	if( value > 0 )
 	{

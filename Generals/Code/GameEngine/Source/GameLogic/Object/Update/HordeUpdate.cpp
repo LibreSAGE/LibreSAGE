@@ -125,6 +125,7 @@ HordeUpdateModuleData::HordeUpdateModuleData() :
 	m_rubOffRadius(20.0f),
 	m_alliesOnly(true),
 	m_exactMatch(false),
+	m_allowedNationalism(TRUE),
 	m_action(HORDEACTION_HORDE)
 {
 }
@@ -143,6 +144,7 @@ HordeUpdateModuleData::HordeUpdateModuleData() :
 		{ "RubOffRadius", INI::parseReal, NULL, offsetof(HordeUpdateModuleData, m_rubOffRadius) },
 		{ "AlliesOnly", INI::parseBool, NULL, offsetof(HordeUpdateModuleData, m_alliesOnly) },
 		{ "ExactMatch", INI::parseBool, NULL, offsetof(HordeUpdateModuleData, m_exactMatch) },
+		{ "AllowedNationalism", INI::parseBool, NULL, offsetof(HordeUpdateModuleData, m_allowedNationalism) },
 		{ "Action", INI::parseIndexList, TheHordeActionTypeNames, offsetof(HordeUpdateModuleData, m_action) },
 		{ "FlagSubObjectNames", INI::parseAsciiStringVector, NULL, offsetof(HordeUpdateModuleData, m_flagSubObjNames) },
 		{ 0, 0, 0, 0 }
@@ -153,6 +155,12 @@ HordeUpdateModuleData::HordeUpdateModuleData() :
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
+
+//-------------------------------------------------------------------------------------------------
+Bool HordeUpdate::isAllowedNationalism() const
+{
+	return getHordeUpdateModuleData()->m_allowedNationalism;
+}
 
 //-------------------------------------------------------------------------------------------------
 HordeUpdate::HordeUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )

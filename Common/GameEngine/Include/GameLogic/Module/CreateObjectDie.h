@@ -48,9 +48,7 @@ class CreateObjectDieModuleData : public DieModuleData
 public:
 
 	const ObjectCreationList* m_ocl;			///< object creaton list to make
-#ifdef RTS_GAME_ZEROHOUR
 	Bool m_transferPreviousHealth; ///< Transfers previous health before death to the new object created.
-#endif
 
 	CreateObjectDieModuleData();
 

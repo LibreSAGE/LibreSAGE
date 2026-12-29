@@ -171,9 +171,7 @@ public:
 
 #ifdef STATE_MACHINE_DEBUG
 	virtual AsciiString getName() const {return m_name;}
-#ifdef RTS_GAME_ZEROHOUR
 	std::vector<StateID> *getTransitions(void);
-#endif
 #endif
 
 	// for internal use by the StateMachine class ---------------------------------------------------------

@@ -50,9 +50,7 @@ public:
 	UnsignedInt m_pushOutsideDurationInFrames;	/**< how long it takes to push object outside
 																									 when we're unloading */
 
-#ifdef RTS_GAME_ZEROHOUR
 	Real m_toleranceDistance;	///< The maximum distance the docking unit must be within in order to cheat and dock.
-#endif
 };
 
 // ------------------------------------------------------------------------------------------------

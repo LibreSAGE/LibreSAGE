@@ -52,11 +52,9 @@ enum ArmorSetType ENUM_INT
 	ARMORSET_HERO				= 2,
 	ARMORSET_PLAYER_UPGRADE = 3,
 	ARMORSET_WEAK_VERSUS_BASEDEFENSES = 4,
-#ifdef RTS_GAME_ZEROHOUR
 	ARMORSET_SECOND_LIFE = 5,	///< Body Module has marked us as on our second life
 	ARMORSET_CRATE_UPGRADE_ONE, ///< Just like weaponset type from salvage.
 	ARMORSET_CRATE_UPGRADE_TWO, 
-#endif
 
 	ARMORSET_COUNT			///< keep last, please
 };

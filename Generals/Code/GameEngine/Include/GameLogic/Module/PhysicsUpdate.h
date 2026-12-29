@@ -96,6 +96,7 @@ public:
 	virtual Bool wouldLikeToCollideWith(const Object* other) const { return false; }
 	virtual Bool isCarBombCrateCollide() const { return false; }
 	virtual Bool isHijackedVehicleCrateCollide() const { return false; }
+	virtual Bool isSabotageBuildingCrateCollide() const { return FALSE; }
 	virtual Bool isRailroad() const { return false;}
 	virtual Bool isSalvageCrateCollide() const { return false; }
 

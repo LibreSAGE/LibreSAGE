@@ -159,6 +159,7 @@ const FieldParse ControlBarSchemeManager::m_controlBarSchemeFieldParseTable[] =
 
 	{ "CommandMarkerImage",		INI::parseMappedImage,				NULL, offsetof( ControlBarScheme, m_commandMarkerImage) },
 	{ "ExpBarForegroundImage",		INI::parseMappedImage,				NULL, offsetof( ControlBarScheme, m_expBarForeground) },
+	{ "PowerPurchaseImage",			INI::parseMappedImage,				NULL, offsetof( ControlBarScheme, m_powerPurchaseImage) },
 
 	{ NULL,										NULL,													NULL, 0 }  // keep this last
 
@@ -283,6 +284,7 @@ void ControlBarScheme::reset(void)
 
 	m_commandMarkerImage = NULL;
 	m_expBarForeground = NULL;
+	m_powerPurchaseImage = NULL;
 		
 }
 
@@ -346,6 +348,7 @@ ControlBarScheme::ControlBarScheme(void)
 
 	m_commandMarkerImage = NULL;
 	m_expBarForeground = NULL;
+	m_powerPurchaseImage = NULL;
 
 	m_generalButtonEnable = NULL;
 	m_generalButtonHightlited = NULL;
@@ -669,6 +672,14 @@ void ControlBarScheme::init(void)
 		}
 		win->winSetPosition(x,y );
 		win->winSetSize((m_uAttackLR.x - m_uAttackUL.x)*resMultiplier.x+ COMMAND_BAR_SIZE_OFFSET,(m_uAttackLR.y - m_uAttackUL.y)*resMultiplier.y+ COMMAND_BAR_SIZE_OFFSET);
+	}
+
+	// The schemes of the original game have no such image and keep the one of the window.
+	win = m_powerPurchaseImage ? TheWindowManager->winGetWindowFromId( NULL, TheNameKeyGenerator->nameToKey( "GeneralsExpPoints.wnd:GenExpParent" ) ) : NULL;
+	if(win)
+	{
+		win->winSetEnabledImage(0,m_powerPurchaseImage);
+		win->winSetSize(m_powerPurchaseImage->getImageWidth() * resMultiplier.x, m_powerPurchaseImage->getImageHeight() * resMultiplier.y);
 	}
 }
 

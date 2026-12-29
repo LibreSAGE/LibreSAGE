@@ -154,6 +154,10 @@ template<> const char* ArmorSetFlags::s_bitNameList[] =
 	"ELITE",
 	"HERO",
 	"PLAYER_UPGRADE",
+	"WEAK_VERSUS_BASEDEFENSES",
+	"SECOND_LIFE",
+	"CRATE_UPGRADE_ONE",
+	"CRATE_UPGRADE_TWO",
 
 	NULL
 };

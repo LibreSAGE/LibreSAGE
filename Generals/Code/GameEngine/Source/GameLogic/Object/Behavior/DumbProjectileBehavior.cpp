@@ -123,6 +123,7 @@ DumbProjectileBehavior::DumbProjectileBehavior( Thing *thing, const ModuleData* 
 	m_flightPathEnd.zero();
 	m_currentFlightPathStep = 0;
 	m_extraBonusFlags = 0;
+	m_hasDetonated = FALSE;	// only Zero Hour checks it
 } 
 
 //-------------------------------------------------------------------------------------------------

@@ -195,6 +195,10 @@ SpecialPowerTemplate::SpecialPowerTemplate()
 	m_viewObjectRange = 0;
 	m_radiusCursorRadius = 0;
 
+	// Zero Hour has the side panel and the academy that use these.
+	m_shortcutPower = FALSE;
+	m_academyClassificationType = (AcademyClassificationType)0;
+
 }  // end SpecialPowerTemplate
 
 //-------------------------------------------------------------------------------------------------

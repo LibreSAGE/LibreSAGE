@@ -1239,6 +1239,28 @@ void DebugWindowDialog::updateWindMotionToSystem( IN const ParticleSystemInfo::W
 // The reason I'm using this function is to prohibit me from forgetting to add an update
 // one way or the other. The idea is that when you implement one, you might as well implement
 // the other, and this way they're in one place.
+// The angles around X and Y, and their rates: only the particles of Generals have them.
+#ifdef RTS_GAME_GENERALS
+#define XY_RANGE(member) (&m_particleSystem->member)
+#else
+#define XY_RANGE(member) NULL
+#endif
+
+/// The minimum or maximum of a range (NULL shows 0) and its text field.
+void DebugWindowDialog::updateXYRange( CWnd *pWnd, IN Bool toUI, GameClientRandomVariable *range, IN Bool maximum )
+{
+	char buff[ARBITRARY_BUFF_SIZE];
+	if (!pWnd)
+		return;
+	if (toUI) {
+		sprintf(buff, FORMAT_STRING, !range ? 0.0f : maximum ? range->getMaximumValue() : range->getMinimumValue());
+		pWnd->SetWindowText(buff);
+	} else if (range) {
+		pWnd->GetWindowText(buff, ARBITRARY_BUFF_SIZE - 1);
+		(maximum ? range->m_high : range->m_low) = atof(buff);
+	}
+}
+
 void DebugWindowDialog::performUpdate( IN Bool toUI )
 {
 	if (!m_particleSystem) {
@@ -1338,42 +1360,11 @@ void DebugWindowDialog::performUpdate( IN Bool toUI )
 	}
 
 	{	// update the minimum and maximum for Angle X, Y and Z, and Angular X, Y, and Z
-		// (the particles of Zero Hour only turn around Z)
 
 		CWnd *pWnd;
-		pWnd = GetDlgItem(IDC_PSEd_AngleXMin);
-		if (pWnd) {
-			if (toUI) {
-#ifdef RTS_GAME_GENERALS
-				sprintf(buff, FORMAT_STRING, m_particleSystem->m_angleX.getMinimumValue());
-#else
-				sprintf(buff, FORMAT_STRING, 0.0f);
-#endif
-				pWnd->SetWindowText(buff);
-#ifdef RTS_GAME_GENERALS
-			} else {
-				pWnd->GetWindowText(buff, ARBITRARY_BUFF_SIZE - 1);
-				m_particleSystem->m_angleX.m_low = atof(buff);
-#endif
-			}
-		}
+		updateXYRange(GetDlgItem(IDC_PSEd_AngleXMin), toUI, XY_RANGE(m_angleX), FALSE);
 
-		pWnd = GetDlgItem(IDC_PSEd_AngleYMin);
-		if (pWnd) {
-			if (toUI) {
-#ifdef RTS_GAME_GENERALS
-				sprintf(buff, FORMAT_STRING, m_particleSystem->m_angleY.getMinimumValue());
-#else
-				sprintf(buff, FORMAT_STRING, 0.0f);
-#endif
-				pWnd->SetWindowText(buff);
-#ifdef RTS_GAME_GENERALS
-			} else {
-				pWnd->GetWindowText(buff, ARBITRARY_BUFF_SIZE - 1);
-				m_particleSystem->m_angleY.m_low = atof(buff);	
-#endif
-			}
-		}
+		updateXYRange(GetDlgItem(IDC_PSEd_AngleYMin), toUI, XY_RANGE(m_angleY), FALSE);
 
 		pWnd = GetDlgItem(IDC_PSEd_AngleZMin);
 		if (pWnd) {
@@ -1386,39 +1377,9 @@ void DebugWindowDialog::performUpdate( IN Bool toUI )
 			}
 		}
 
-		pWnd = GetDlgItem(IDC_PSEd_AngleXMax);
-		if (pWnd) {
-			if (toUI) {
-#ifdef RTS_GAME_GENERALS
-				sprintf(buff, FORMAT_STRING, m_particleSystem->m_angleX.getMaximumValue());
-#else
-				sprintf(buff, FORMAT_STRING, 0.0f);
-#endif
-				pWnd->SetWindowText(buff);
-#ifdef RTS_GAME_GENERALS
-			} else {
-				pWnd->GetWindowText(buff, ARBITRARY_BUFF_SIZE - 1);
-				m_particleSystem->m_angleX.m_high = atof(buff);	
-#endif
-			}
-		}
+		updateXYRange(GetDlgItem(IDC_PSEd_AngleXMax), toUI, XY_RANGE(m_angleX), TRUE);
 
-		pWnd = GetDlgItem(IDC_PSEd_AngleYMax);
-		if (pWnd) {
-			if (toUI) {
-#ifdef RTS_GAME_GENERALS
-				sprintf(buff, FORMAT_STRING, m_particleSystem->m_angleY.getMaximumValue());
-#else
-				sprintf(buff, FORMAT_STRING, 0.0f);
-#endif
-				pWnd->SetWindowText(buff);
-#ifdef RTS_GAME_GENERALS
-			} else {
-				pWnd->GetWindowText(buff, ARBITRARY_BUFF_SIZE - 1);
-				m_particleSystem->m_angleY.m_high = atof(buff);	
-#endif
-			}
-		}
+		updateXYRange(GetDlgItem(IDC_PSEd_AngleYMax), toUI, XY_RANGE(m_angleY), TRUE);
 
 		pWnd = GetDlgItem(IDC_PSEd_AngleZMax);
 		if (pWnd) {
@@ -1431,39 +1392,9 @@ void DebugWindowDialog::performUpdate( IN Bool toUI )
 			}
 		}
 
-		pWnd = GetDlgItem(IDC_PSEd_AngularRateXMin);
-		if (pWnd) {
-			if (toUI) {
-#ifdef RTS_GAME_GENERALS
-				sprintf(buff, FORMAT_STRING, m_particleSystem->m_angularRateX.getMinimumValue());
-#else
-				sprintf(buff, FORMAT_STRING, 0.0f);
-#endif
-				pWnd->SetWindowText(buff);
-#ifdef RTS_GAME_GENERALS
-			} else {
-				pWnd->GetWindowText(buff, ARBITRARY_BUFF_SIZE - 1);
-				m_particleSystem->m_angularRateX.m_low = atof(buff);	
-#endif
-			}
-		}
+		updateXYRange(GetDlgItem(IDC_PSEd_AngularRateXMin), toUI, XY_RANGE(m_angularRateX), FALSE);
 
-		pWnd = GetDlgItem(IDC_PSEd_AngularRateYMin);
-		if (pWnd) {
-			if (toUI) {
-#ifdef RTS_GAME_GENERALS
-				sprintf(buff, FORMAT_STRING, m_particleSystem->m_angularRateY.getMinimumValue());
-#else
-				sprintf(buff, FORMAT_STRING, 0.0f);
-#endif
-				pWnd->SetWindowText(buff);
-#ifdef RTS_GAME_GENERALS
-			} else {
-				pWnd->GetWindowText(buff, ARBITRARY_BUFF_SIZE - 1);
-				m_particleSystem->m_angularRateY.m_low = atof(buff);	
-#endif
-			}
-		}
+		updateXYRange(GetDlgItem(IDC_PSEd_AngularRateYMin), toUI, XY_RANGE(m_angularRateY), FALSE);
 
 		pWnd = GetDlgItem(IDC_PSEd_AngularRateZMin);
 		if (pWnd) {
@@ -1476,39 +1407,9 @@ void DebugWindowDialog::performUpdate( IN Bool toUI )
 			}
 		}
 
-		pWnd = GetDlgItem(IDC_PSEd_AngularRateXMax);
-		if (pWnd) {
-			if (toUI) {
-#ifdef RTS_GAME_GENERALS
-				sprintf(buff, FORMAT_STRING, m_particleSystem->m_angularRateX.getMaximumValue());
-#else
-				sprintf(buff, FORMAT_STRING, 0.0f);
-#endif
-				pWnd->SetWindowText(buff);
-#ifdef RTS_GAME_GENERALS
-			} else {
-				pWnd->GetWindowText(buff, ARBITRARY_BUFF_SIZE - 1);
-				m_particleSystem->m_angularRateX.m_high = atof(buff);	
-#endif
-			}
-		}
+		updateXYRange(GetDlgItem(IDC_PSEd_AngularRateXMax), toUI, XY_RANGE(m_angularRateX), TRUE);
 
-		pWnd = GetDlgItem(IDC_PSEd_AngularRateYMax);
-		if (pWnd) {
-			if (toUI) {
-#ifdef RTS_GAME_GENERALS
-				sprintf(buff, FORMAT_STRING, m_particleSystem->m_angularRateY.getMaximumValue());
-#else
-				sprintf(buff, FORMAT_STRING, 0.0f);
-#endif
-				pWnd->SetWindowText(buff);
-#ifdef RTS_GAME_GENERALS
-			} else {
-				pWnd->GetWindowText(buff, ARBITRARY_BUFF_SIZE - 1);
-				m_particleSystem->m_angularRateY.m_high = atof(buff);	
-#endif
-			}
-		}
+		updateXYRange(GetDlgItem(IDC_PSEd_AngularRateYMax), toUI, XY_RANGE(m_angularRateY), TRUE);
 
 		pWnd = GetDlgItem(IDC_PSEd_AngularRateZMax);
 		if (pWnd) {

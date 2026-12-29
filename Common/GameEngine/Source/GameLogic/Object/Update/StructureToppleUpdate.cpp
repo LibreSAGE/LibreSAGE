@@ -563,11 +563,7 @@ void StructureToppleUpdate::doPhaseStuff(StructureTopplePhaseType stphase, const
 			const OCLVec& v = d->m_ocls[stphase];
 			DEBUG_ASSERTCRASH(idx>=0&&idx<v.size(),("bad idx"));
 			const ObjectCreationList* ocl = v[idx];
-#ifdef RTS_GAME_ZEROHOUR
 			ObjectCreationList::create(ocl, getObject(), target, NULL, INVALID_ANGLE );
-#else
-			ObjectCreationList::create(ocl, getObject(), target, NULL);
-#endif
 		}
 	}
 }

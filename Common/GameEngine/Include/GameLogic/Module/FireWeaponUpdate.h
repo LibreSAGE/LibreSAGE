@@ -42,10 +42,8 @@ class FireWeaponUpdateModuleData : public UpdateModuleData
 {
 public:
 	const WeaponTemplate* m_weaponTemplate;
-#ifdef RTS_GAME_ZEROHOUR
   UnsignedInt m_initialDelayFrames;
 	UnsignedInt m_exclusiveWeaponDelay;	///< If non-zero, any other weapon having fired this recently will keep us from doing anything
-#endif
 	
 	FireWeaponUpdateModuleData();
 
@@ -72,14 +70,10 @@ public:
 
 protected:
 
-#ifdef RTS_GAME_ZEROHOUR
 	Bool isOkayToFire();
-#endif
 	
 	Weapon* m_weapon;
-#ifdef RTS_GAME_ZEROHOUR
   UnsignedInt m_initialDelayFrame;
-#endif
 
 };
 

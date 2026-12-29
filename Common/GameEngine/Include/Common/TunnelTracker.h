@@ -50,9 +50,7 @@ public:
 	UnsignedInt getContainCount() const { return m_containListSize; }
 	Int getContainMax() const;
 	const ContainedItemsList* getContainedItemsList() const { return &m_containList; }	
-#ifdef RTS_GAME_ZEROHOUR
 	void swapContainedItemsList(ContainedItemsList& newList);
-#endif
 
 	Bool isValidContainerFor(const Object* obj, Bool checkCapacity) const;
 	void addToContainList( Object *obj );				///< add 'obj' to contain list

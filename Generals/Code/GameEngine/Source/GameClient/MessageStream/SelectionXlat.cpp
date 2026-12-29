@@ -67,7 +67,6 @@
 //-----------------------------------------------------------------------------
 #if defined(_DEBUG) || defined(_INTERNAL)
 static Bool TheHurtSelectionMode = false;
-static Bool TheHandOfGodSelectionMode = false;
 static Bool TheDebugSelectionMode = false;
 #endif
 
@@ -276,6 +275,10 @@ SelectionTranslator::SelectionTranslator()
 	m_displayedMaxWarning = FALSE;
 	//
 	m_selectCountMap.clear();
+
+#if defined(_DEBUG) || defined(_INTERNAL) || defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)
+	m_HandOfGodSelectionMode = FALSE;
+#endif
 
 	TheSelectionTranslator = this;
 }
@@ -784,7 +787,7 @@ GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessa
 				if (newDrawablesSelected == 1 && draw) 
 				{
 #if defined(_DEBUG) || defined(_INTERNAL)
-					if (TheHandOfGodSelectionMode && draw)
+					if (m_HandOfGodSelectionMode && draw)
 					{
 						Object* obj = draw->getObject();
 						if (obj)
@@ -1179,8 +1182,8 @@ GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessa
 		//-----------------------------------------------------------------------------------------
 		case GameMessage::MSG_META_DEMO_TOGGLE_HAND_OF_GOD_MODE:
 		{
-			TheHandOfGodSelectionMode = !TheHandOfGodSelectionMode;
-			TheInGameUI->message( UnicodeString( L"Hand-Of-God Mode is %s" ), TheHandOfGodSelectionMode ? WIDE_TEXT("ON") : WIDE_TEXT("OFF") );
+			m_HandOfGodSelectionMode = !m_HandOfGodSelectionMode;
+			TheInGameUI->message( UnicodeString( L"Hand-Of-God Mode is %s" ), m_HandOfGodSelectionMode ? WIDE_TEXT("ON") : WIDE_TEXT("OFF") );
 			disp = DESTROY_MESSAGE;
 			break;
 		}

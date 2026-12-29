@@ -107,6 +107,7 @@ public:
 
 	virtual Bool isValidContainerFor( const Object* obj, Bool checkCapacity) const; // Garrison has an extra check forbidding any containment if ReallyDamaged
 	virtual Bool isGarrisonable() const { return true; }	///< can this unit be Garrisoned? (ick)
+	virtual Bool isBustable() const { return TRUE; }	///< can this container get busted by a bunkerbuster
 	virtual Bool isImmuneToClearBuildingAttacks() const { return getGarrisonContainModuleData()->m_immuneToClearBuildingAttacks; }
 	virtual Bool isHealContain() const { return false; } ///< true when container only contains units while healing (not a transport!)
 	virtual Bool isPassengerAllowedToFire( void ) const;	///< Hey, can I shoot out of this container?
@@ -115,7 +116,7 @@ public:
 
 	virtual void exitObjectViaDoor( Object *exitObj, ExitDoorType exitDoor );	///< exit one of our content items from us
 	virtual void exitObjectByBudding( Object *newObj, Object *budHost ) { return; };
-	virtual void onContaining( Object *obj );				///< object now contains 'obj'
+	virtual void onContaining( Object *obj, Bool wasSelected );				///< object now contains 'obj'
 	virtual void onRemoving( Object *obj );					///< object no longer contains 'obj'
 
 	// A Garrison Contain must eject all passengers when it crosses the ReallyDamaged threshold.

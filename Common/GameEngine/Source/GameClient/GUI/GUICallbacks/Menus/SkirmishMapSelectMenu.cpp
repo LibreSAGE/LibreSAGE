@@ -112,11 +112,9 @@ static void mapListTooltipFunc(GameWindow *window,
 			break;
 		case 3:
 			tooltip = TheGameText->fetch("TOOLTIP:MapHardSuccess");
-#ifdef RTS_GAME_ZEROHOUR
 			break;
 		case 4:
 			tooltip = TheGameText->fetch("TOOLTIP:MapMaxBrutalSuccess");
-#endif
 			break;
 	}
 

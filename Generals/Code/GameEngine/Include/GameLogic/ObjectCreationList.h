@@ -143,6 +143,13 @@ public:
 		if (ocl) ocl->create( primaryObj, primary, secondary, lifetimeFrames );
 	}
 
+	/// The same for the callers that both games share. Only Zero Hour can give the objects an angle, so it has to be INVALID_ANGLE.
+	inline static void create(const ObjectCreationList* ocl, const Object* primaryObj, const Coord3D *primary, const Coord3D *secondary, Real angle, UnsignedInt lifetimeFrames = 0 )
+	{
+		DEBUG_ASSERTCRASH( angle == INVALID_ANGLE, ("ObjectCreationList::create: Generals cannot turn the objects") );
+		if (ocl) ocl->create( primaryObj, primary, secondary, lifetimeFrames );
+	}
+
 	/// inline convenience method to avoid having to check for null.
 	inline static void create( const ObjectCreationList* ocl, const Object* primary, const Object* secondary, UnsignedInt lifetimeFrames = 0 )
 	{

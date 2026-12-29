@@ -72,11 +72,7 @@ public:
 	virtual void onDelete( void );
 
 	// contain methods
-#ifdef RTS_GAME_ZEROHOUR
 	virtual void onContaining( Object *obj, Bool wasSelected );
-#else
-	virtual void onContaining( Object *obj );
-#endif
 	virtual void onRemoving( Object *obj );
 
 protected:

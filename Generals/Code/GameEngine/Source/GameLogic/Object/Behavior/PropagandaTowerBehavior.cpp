@@ -80,6 +80,7 @@ PropagandaTowerBehaviorModuleData::PropagandaTowerBehaviorModuleData( void )
 	m_pulseFX = NULL;
 	m_upgradeRequired = NULL;
 	m_upgradedPulseFX = NULL;
+	m_affectsSelf = FALSE;
 
 }  // end PropagandaTowerBehaviorModuleData
 
@@ -98,6 +99,7 @@ PropagandaTowerBehaviorModuleData::PropagandaTowerBehaviorModuleData( void )
 		{ "PulseFX",								INI::parseFXList,								NULL,	offsetof( PropagandaTowerBehaviorModuleData, m_pulseFX ) },
 		{ "UpgradeRequired",				INI::parseAsciiString,					NULL, offsetof( PropagandaTowerBehaviorModuleData, m_upgradeRequired ) },
 		{ "UpgradedPulseFX",				INI::parseFXList,								NULL, offsetof( PropagandaTowerBehaviorModuleData, m_upgradedPulseFX ) },
+		{ "AffectsSelf",						INI::parseBool,									NULL, offsetof( PropagandaTowerBehaviorModuleData, m_affectsSelf ) },
 		{ 0, 0, 0, 0 }
 	};
 
@@ -450,8 +452,8 @@ void PropagandaTowerBehavior::doScan( void )
 	for( obj = iter->first(); obj; obj = iter->next() )
 	{
 
-		// ignore ourselves, as a tower we're not interesting anyway
-		if( obj == us )
+		// ignore ourselves, unless Design wants us to affect ourselves
+		if( obj == us  &&  !modData->m_affectsSelf)
 			continue;
 
 		// record this object as being in the new "in list"

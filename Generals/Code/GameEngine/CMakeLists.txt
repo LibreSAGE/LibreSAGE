@@ -55,14 +55,12 @@ target_sources(g_gameengine PRIVATE
     Source/GameLogic/AI/AITNGuard.cpp
     Source/GameLogic/AI/TurretAI.cpp
     Source/GameLogic/Object/Behavior/AutoHealBehavior.cpp
-    Source/GameLogic/Object/Behavior/BridgeBehavior.cpp
     Source/GameLogic/Object/Behavior/DumbProjectileBehavior.cpp
     Source/GameLogic/Object/Behavior/FireWeaponWhenDeadBehavior.cpp
     Source/GameLogic/Object/Behavior/GenerateMinefieldBehavior.cpp
     Source/GameLogic/Object/Behavior/MinefieldBehavior.cpp
     Source/GameLogic/Object/Behavior/ParkingPlaceBehavior.cpp
     Source/GameLogic/Object/Update/PhysicsUpdate.cpp
-    Source/GameLogic/Object/Behavior/PrisonBehavior.cpp
     Source/GameLogic/Object/Behavior/PropagandaTowerBehavior.cpp
     Source/GameLogic/Object/Behavior/RebuildHoleBehavior.cpp
     Source/GameLogic/Object/Behavior/SlowDeathBehavior.cpp
@@ -72,7 +70,6 @@ target_sources(g_gameengine PRIVATE
     Source/GameLogic/Object/Collide/CrateCollide/ConvertToCarBombCrateCollide.cpp
     Source/GameLogic/Object/Collide/CrateCollide/ConvertToHijackedVehicleCrateCollide.cpp
     Source/GameLogic/Object/Collide/CrateCollide/CrateCollide.cpp
-    Source/GameLogic/Object/Collide/CrateCollide/MoneyCrateCollide.cpp
     Source/GameLogic/Object/Collide/CrateCollide/SalvageCrateCollide.cpp
     Source/GameLogic/Object/Collide/FireWeaponCollide.cpp
     Source/GameLogic/Object/Contain/CaveContain.cpp
@@ -110,7 +107,6 @@ target_sources(g_gameengine PRIVATE
     Source/GameLogic/Object/Update/AIUpdate/WorkerAIUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate.cpp
     Source/GameLogic/Object/Update/AssistedTargetingUpdate.cpp
-    Source/GameLogic/Object/Update/AutoDepositUpdate.cpp
     Source/GameLogic/Object/Update/BattlePlanUpdate.cpp
     Source/GameLogic/Object/Update/BoneFXUpdate.cpp
     Source/GameLogic/Object/Update/CommandButtonHuntUpdate.cpp
@@ -138,7 +134,6 @@ target_sources(g_gameengine PRIVATE
     Source/GameLogic/Object/Upgrade/StealthUpgrade.cpp
     Source/GameLogic/Object/Upgrade/SubObjectsUpgrade.cpp
     Source/GameLogic/Object/Upgrade/UpgradeModule.cpp
-    Source/GameLogic/Object/ExperienceTracker.cpp
     Source/GameLogic/Object/FiringTracker.cpp
     Source/GameLogic/Object/Locomotor.cpp
     Source/GameLogic/Object/Object.cpp
@@ -224,7 +219,6 @@ target_sources(g_gameengine PRIVATE
     Include/Common/BitFlagsIO.h
     Include/Common/BuildAssistant.h
     Include/Common/CustomMatchPreferences.h
-    Include/Common/DisabledTypes.h
     Include/Common/Energy.h
     Include/Common/GameAudio.h
     Include/Common/GameCommon.h
@@ -251,7 +245,6 @@ target_sources(g_gameengine PRIVATE
     Include/GameLogic/Module/ActiveBody.h
     Include/GameLogic/Module/AIUpdate.h
     Include/GameLogic/Module/AssistedTargetingUpdate.h
-    Include/GameLogic/Module/AutoDepositUpdate.h
     Include/GameLogic/Module/AutoHealBehavior.h
     Include/GameLogic/Module/BattlePlanUpdate.h
     Include/GameLogic/Module/BehaviorModule.h
@@ -327,8 +320,6 @@ target_sources(g_gameengine PRIVATE
     Include/GameNetwork/GameSpy/GSConfig.h
     Include/GameNetwork/GameSpy/MainMenuUtils.h
     Include/GameNetwork/GameInfo.h
-    Include/GameNetwork/GameSpy.h
-    Include/GameNetwork/GameSpyPersistentStorage.h
 )
 
 # The sources and headers both games share (Common/GameEngine).

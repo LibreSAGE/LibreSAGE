@@ -43,6 +43,7 @@ CreateObjectDieModuleData::CreateObjectDieModuleData()
 {
 
 	m_ocl = NULL;
+	m_transferPreviousHealth = FALSE;	// only Zero Hour can do that
 
 }
 

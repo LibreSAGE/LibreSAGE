@@ -46,9 +46,7 @@ public:
   SupplyCenterDockUpdateModuleData( void );
 	static void buildFieldParse(MultiIniFieldParse& p);
 
-#ifdef RTS_GAME_ZEROHOUR
 	UnsignedInt m_grantTemporaryStealthFrames;
-#endif
 };
 
 // ------------------------------------------------------------------------------------------------

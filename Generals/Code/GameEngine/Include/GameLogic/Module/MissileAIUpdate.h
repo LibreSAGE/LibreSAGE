@@ -95,6 +95,8 @@ public:
 	virtual Bool projectileHandleCollision( Object *other );
 	virtual Bool projectileIsArmed() const { return m_isArmed; }
 	virtual ObjectID projectileGetLauncherID() const { return m_launcherID; }
+	virtual void setFramesTillCountermeasureDiversionOccurs( UnsignedInt frames ) {}
+	virtual void projectileNowJammed() {}
 
 	virtual Bool processCollision(PhysicsBehavior *physics, Object *other); ///< Returns true if the physics collide should apply the force.  Normally not.  jba.
 

@@ -1137,7 +1137,7 @@ void AIPlayer::onUnitProduced( Object *factory, Object *unit )
 /**
  * Find a good spot to fire a superweapon.
  */
-void AIPlayer::computeSuperweaponTarget(const SpecialPowerTemplate *power, Coord3D *retPos, Int playerNdx, Real weaponRadius)
+Bool AIPlayer::computeSuperweaponTarget(const SpecialPowerTemplate *power, Coord3D *retPos, Int playerNdx, Real weaponRadius)
 {
 
 	Region2D bounds;
@@ -1209,6 +1209,7 @@ void AIPlayer::computeSuperweaponTarget(const SpecialPowerTemplate *power, Coord
 	}
 	veryBestPos.z = TheTerrainLogic->getGroundHeight(veryBestPos.x, veryBestPos.y);
 	*retPos = veryBestPos;
+	return TRUE;
 }
 
 //----------------------------------------------------------------------------------------------------------

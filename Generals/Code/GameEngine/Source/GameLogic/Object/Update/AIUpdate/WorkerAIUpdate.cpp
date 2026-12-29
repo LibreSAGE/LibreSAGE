@@ -31,6 +31,7 @@
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "Common/ActionManager.h"
+#include "Common/Upgrade.h"
 #include "Common/Team.h"
 #include "Common/StateMachine.h"
 #include "Common/BuildAssistant.h"
@@ -1391,6 +1392,20 @@ void WorkerAIUpdate::startBuildingSound( const AudioEventRTS *sound, ObjectID co
 void WorkerAIUpdate::finishBuildingSound()
 {
 	TheAudio->removeAudioEvent( m_buildingSound.getPlayingHandle() );
+}
+
+//------------------------------------------------------------------------------------------------
+Int WorkerAIUpdate::getUpgradedSupplyBoost() const
+{
+	// Generals has no such upgrade of its own. Looking it up would add a name key, and the keys
+	// after it would no longer be those of the original game.
+	Int boost = getWorkerAIUpdateModuleData()->m_upgradedSupplyBoost;
+	if( boost == 0 )
+		return 0;
+
+	Player *player = getObject()->getControllingPlayer();
+	static const UpgradeTemplate *workerShoeTemplate = TheUpgradeCenter->findUpgrade( "Upgrade_GLAWorkerShoes" );
+	return ( player && workerShoeTemplate && player->hasUpgradeComplete( workerShoeTemplate ) ) ? boost : 0;
 }
 
 

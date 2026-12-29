@@ -68,6 +68,7 @@ MinefieldBehaviorModuleData::MinefieldBehaviorModuleData()
 	m_repeatDetonateMoveThresh = 1.0f;
 	m_numVirtualMines = 1;
 	m_healthPercentToDrainPerSecond = 0.0f;
+	m_ocl = NULL;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -89,6 +90,7 @@ MinefieldBehaviorModuleData::MinefieldBehaviorModuleData()
 		{ "NumVirtualMines", INI::parseUnsignedInt, NULL, offsetof( MinefieldBehaviorModuleData, m_numVirtualMines ) },
 		{ "RepeatDetonateMoveThresh", INI::parseReal, NULL, offsetof( MinefieldBehaviorModuleData, m_repeatDetonateMoveThresh ) },
 		{ "DegenPercentPerSecondAfterCreatorDies", INI::parsePercentToReal,	NULL, offsetof( MinefieldBehaviorModuleData, m_healthPercentToDrainPerSecond ) },
+		{ "CreationList",	INI::parseObjectCreationList,	NULL,	offsetof( MinefieldBehaviorModuleData, m_ocl ) },
 		{ 0, 0, 0, 0 }
 	};
 
@@ -324,6 +326,10 @@ void MinefieldBehavior::detonateOnce(const Coord3D& position)
 		getObject()->clearModelConditionState(MODELCONDITION_RUBBLE);
 		getObject()->clearStatus(OBJECT_STATUS_MASKED);
 	}
+
+	const ObjectCreationList *creationList = getMinefieldBehaviorModuleData()->m_ocl;
+	if( creationList )
+		ObjectCreationList::create( creationList, getObject(), getObject() );
 }
 
 //-----------------------------------------------------------------------------

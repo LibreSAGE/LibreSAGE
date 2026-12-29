@@ -11,7 +11,7 @@ if(WIN32)
 
     target_sources(g_rts PRIVATE
         WinMain.cpp
-        WinMain.h
+        "${PROJECT_SOURCE_DIR}/Common/Main/WinMain.h"
         resource.h
         RTS.RC
     )
@@ -25,6 +25,8 @@ if(WIN32)
     set_property(SOURCE RTS.RC APPEND PROPERTY INCLUDE_DIRECTORIES "${PROJECT_BINARY_DIR}/Common/Libraries")
     get_filename_component(rts_browser_tlb "${PROJECT_BINARY_DIR}/Common/Libraries/Include/EABrowserDispatch/BrowserDispatch.tlb" ABSOLUTE)
     set_property(SOURCE RTS.RC APPEND PROPERTY OBJECT_DEPENDS "${rts_browser_tlb}")
+
+    target_include_directories(g_rts PRIVATE "${PROJECT_SOURCE_DIR}/Common/Main")
 
     rts_add_version_headers(g_rts)
 

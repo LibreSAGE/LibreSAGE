@@ -136,9 +136,9 @@ void CaveContain::iterateContained( ContainIterateFunc func, void *userData, Boo
 }
 
 //-------------------------------------------------------------------------------------------------
-void CaveContain::onContaining( Object *obj )
+void CaveContain::onContaining( Object *obj, Bool wasSelected )
 {
-	OpenContain::onContaining(obj);
+	OpenContain::onContaining( obj, wasSelected );
 	// objects inside a building are held
 	obj->setDisabled( DISABLED_HELD );
 
