@@ -33,6 +33,11 @@
 #ifndef __SUBSYSTEMINTERFACE_H_
 #define __SUBSYSTEMINTERFACE_H_
 
+// The ini library, which is built without a game, has no GameCommon.h. It only calls functions of
+// subsystems, which are the same with and without DUMP_PERF_STATS.
+#if defined(RTS_GAME_GENERALS) || defined(RTS_GAME_ZEROHOUR)
+#include "Common/GameCommon.h"	// ensure we get DUMP_PERF_STATS, or not
+#endif
 #include "Common/INI.h"
 #include "Common/STLTypedefs.h"	
 
