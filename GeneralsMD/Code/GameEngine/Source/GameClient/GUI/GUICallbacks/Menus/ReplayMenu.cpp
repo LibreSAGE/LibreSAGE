@@ -104,6 +104,44 @@ UnicodeString GetReplayFilenameFromListbox(GameWindow *listbox, Int index)
 
 
 //-------------------------------------------------------------------------------------------------
+/** Text for a label that the string files of the original game do not have */
+//-------------------------------------------------------------------------------------------------
+static UnicodeString fetchOrSubstitute( const Char *label, const WideChar *substitute )
+{
+	Bool exists = FALSE;
+	UnicodeString text = TheGameText->fetch( label, &exists );
+	return exists ? text : UnicodeString( substitute );
+}
+
+//-------------------------------------------------------------------------------------------------
+/** Tells the user when the replay or its map does not exist (anymore), playing it would crash.
+	* Based on the fix by xezon in TheSuperHackers/GeneralsGameCode (#992). */
+//-------------------------------------------------------------------------------------------------
+static Bool canLoadReplay( const AsciiString& filename )
+{
+	RecorderClass::ReplayHeader header;
+	header.forPlayback = FALSE;
+	header.filename = filename;
+
+	ReplayGameInfo info;
+	if (!TheRecorder->readReplayHeader( header ) || !ParseAsciiStringToGameInfo( &info, header.gameOptions ))
+	{
+		MessageBoxOk(fetchOrSubstitute("GUI:ReplayFileNotFoundTitle", WIDE_TEXT("REPLAY NOT FOUND")),
+			fetchOrSubstitute("GUI:ReplayFileNotFound", WIDE_TEXT("This replay cannot be loaded because the file no longer exists on this device.")), NULL);
+		return FALSE;
+	}
+
+	if (TheMapCache == NULL || TheMapCache->findMap(info.getMap()) == NULL)
+	{
+		MessageBoxOk(fetchOrSubstitute("GUI:ReplayMapNotFoundTitle", WIDE_TEXT("MAP NOT FOUND")),
+			fetchOrSubstitute("GUI:ReplayMapNotFound", WIDE_TEXT("This replay cannot be loaded because the map was not found on this device.")), NULL);
+		return FALSE;
+	}
+
+	return TRUE;
+}
+
+//-------------------------------------------------------------------------------------------------
 /** Populate the listbox with the names of the available replay files */
 //-------------------------------------------------------------------------------------------------
 void PopulateReplayFileListbox(GameWindow *listbox)
@@ -556,6 +594,9 @@ WindowMsgHandledType ReplayMenuSystem( GameWindow *window, UnsignedInt msg,
 
 					AsciiString asciiFilename;
 					asciiFilename.translate(filename);
+
+					if(!canLoadReplay(asciiFilename))
+						break;
 
 					if(TheRecorder->testVersionPlayback(asciiFilename))
 					{

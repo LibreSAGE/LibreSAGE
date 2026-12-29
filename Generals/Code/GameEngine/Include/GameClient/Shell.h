@@ -159,6 +159,7 @@ public:
 
 protected:
 
+	void destroyScreens( void );														///< remove all screens without initializing the ones below them
 	void linkScreen( WindowLayout *screen );								///< link screen to list
 	void unlinkScreen( WindowLayout *screen );							///< remove screen from list
 

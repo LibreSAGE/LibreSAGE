@@ -238,6 +238,7 @@ inline State::~State() { }
 class StateMachine : public MemoryPoolObject, public Snapshot
 {
 	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE( StateMachine, "StateMachinePool" );
+	friend class StateMachineUpdateGuard;
 
 public:
 	/**
@@ -249,6 +250,10 @@ public:
 	// virtual destructor defined by MemoryPool
 
 	virtual StateReturnType updateStateMachine();				///< run one step of the machine
+
+	/** Hides the function of MemoryPoolObject. While updateStateMachine() runs, the machine is only marked
+		and deleted when the update is done. */
+	void deleteInstance();
 
 	virtual void clear();																///< clear the machine's internals to a known, initialized state
 
@@ -368,6 +373,8 @@ private:
 
 	StateID				m_defaultStateID;									///< the default state of the machine
 	State*				m_currentState;
+	Int m_updateDepth;														///< how many calls of updateStateMachine() are running
+	Bool m_deleteAfterUpdate;											///< deleteInstance() was called during an update
 
 	ObjectID			m_goalObjectID;										///< the object of interest for this state
 	Coord3D				m_goalPosition;										///< the position of interest for this state

@@ -1087,6 +1087,44 @@ enum { PATHFIND_CELLS_PER_FRAME=5000}; // Number of cells we will search pathfin
 enum {CELL_INFOS_TO_ALLOCATE = 30000};
 PathfindCellInfo *PathfindCellInfo::s_infoArray = NULL;
 PathfindCellInfo *PathfindCellInfo::s_firstFree = NULL;						
+
+// TheSuperHackers #994: This variable is here so the code will run down the retail compatible path till a failure mode is hit
+// The pathfinding will then switch over to the corrected pathfinding code
+static Bool s_useFixedPathfinding = false;
+static Bool s_forceCleanCells = false;
+
+void PathfindCellInfo::forceCleanPathFindCellInfos()
+{
+	for (Int i = 0; i < CELL_INFOS_TO_ALLOCATE - 1; i++) {
+		s_infoArray[i].m_nextOpen = NULL;
+		s_infoArray[i].m_prevOpen = NULL;
+		s_infoArray[i].m_open = FALSE;
+		s_infoArray[i].m_closed = FALSE;
+	}
+}
+
+void Pathfinder::forceCleanCells()
+{
+	PathfindCellInfo::forceCleanPathFindCellInfos();
+	m_openList = NULL;
+	m_closedList = NULL;
+
+	for (int j = 0; j <= m_extent.hi.y; ++j) {
+		for (int i = 0; i <= m_extent.hi.x; ++i) {
+			// TheSuperHackers #2140: when pathfinding resources cannot be allocated to a pathfindCell,
+			// The function to remove an obstacle returns early and PathfindCells remain flagged as obstacles.
+			// We need to make sure to reset pathfindCells with a set m_obstacleID and no m_info.
+			// The use of PathfindCellInfo data for obstacle handling also exausted them resulting in pathfinding lockups.
+			if (m_map[i][j].isObstructionInvalid()) {
+				m_map[i][j].clearObstruction();
+			}
+			if (m_map[i][j].hasInfo()) {
+				m_map[i][j].releaseInfo();
+			}
+		}
+	}
+}
+
 /**
  * Allocates a pool of pathfind cell infos.
  */
@@ -1206,6 +1244,11 @@ void PathfindCell::reset( )
 		PathfindCellInfo::releaseACellInfo(m_info);
 		m_info = NULL;
 	}
+	m_obstacleID = INVALID_ID;
+	m_blockedByAlly = false;
+	m_obstacleIsFence = false;
+	m_obstacleIsTransparent = false;
+
 	m_connectsToLayer = LAYER_INVALID;
 	m_layer = LAYER_GROUND;
 	
@@ -1225,10 +1268,38 @@ Bool PathfindCell::startPathfind( PathfindCell *goalCell  )
 	if (goalCell) {
 		m_info->m_totalCost = costToGoal( goalCell );
 	}
-	m_info->m_open = TRUE;
+	if (!s_useFixedPathfinding) {
+		m_info->m_open = TRUE;
+	} else
+	{
+		m_info->m_open = FALSE;
+	}
 	m_info->m_closed = FALSE;
 	return true;
 }
+
+/**
+ * Set the blocked by ally flag on the pathfind cell info.
+ */
+Bool PathfindCell::isBlockedByAlly(void) const
+{
+	if (s_useFixedPathfinding) {
+		return m_blockedByAlly;
+	}
+
+	return m_info->m_blockedByAlly;
+}
+
+void PathfindCell::setBlockedByAlly(Bool blocked)
+{
+	if (s_useFixedPathfinding) {
+		m_blockedByAlly = (blocked != 0);
+		return;
+	}
+
+	m_info->m_blockedByAlly = (blocked != 0);
+}
+
 /**
  * Set the parent pointer.
  */
@@ -1279,6 +1350,15 @@ Bool PathfindCell::allocateInfo( const ICoord2D &pos )
  */
 void PathfindCell::releaseInfo( void ) 
 { 
+	// TheSuperHackers #994: Parent cell links need clearing to prevent dangling pointers on starting points that can link them to an invalid parent cell.
+	// Parent cells are only cleared within Pathfinder::prependCells, so cells that do not make it onto the final path do not get their parent cell cleared.
+	// Cells with a special flags also do not get their PathfindCellInfo cleared and therefore can leave a parent cell set on a starting cell.
+	if (s_useFixedPathfinding)
+	{
+		if (m_info) {
+			m_info->m_pathParent = NULL;
+		}
+	}
 	if (m_type==PathfindCell::CELL_OBSTACLE) {
 		return;
 	}
@@ -1422,7 +1502,20 @@ void PathfindCell::setPosUnit(ObjectID unitID, const ICoord2D &pos )
 
 
 /**
- * Flag this cell as an obstacle, from the given one
+ * Return the relevant obstacle ID.
+ */
+ObjectID PathfindCell::getObstacleID(void) const
+{
+	if (s_useFixedPathfinding) {
+		return m_obstacleID;
+	}
+
+	return m_info ? m_info->m_obstacleID : INVALID_ID;
+}
+
+
+/**
+ * Flag this cell as an obstacle, from the given one.
  */
 void PathfindCell::setTypeAsObstacle( Object *obstacle, Bool isFence, const ICoord2D &pos )
 {
@@ -1438,6 +1531,9 @@ void PathfindCell::setTypeAsObstacle( Object *obstacle, Bool isFence, const ICoo
 
 	if (isRubble) {
 		m_type = PathfindCell::CELL_RUBBLE;
+		m_obstacleID = INVALID_ID;
+		m_obstacleIsFence = false;
+		m_obstacleIsTransparent = false;
 		if (m_info) {
 			m_info->m_obstacleID = INVALID_ID;
 			releaseInfo();
@@ -1445,7 +1541,16 @@ void PathfindCell::setTypeAsObstacle( Object *obstacle, Bool isFence, const ICoo
 		return;
 	}
 
-	m_type = PathfindCell::CELL_OBSTACLE ;
+	m_type = PathfindCell::CELL_OBSTACLE;
+	m_obstacleID = obstacle->getID();
+	m_obstacleIsFence = isFence;
+	m_obstacleIsTransparent = obstacle->isKindOf(KINDOF_CAN_SEE_THROUGH_STRUCTURE);
+	// TheSuperHackers #2140: In retail mode we need to track orphaned cells set as obstacles so we can cleanup and failover properly
+	// So we always make sure to set and clear the local obstacle data on the PathfindCell regardless of retail compat or not
+	if (s_useFixedPathfinding) {
+		return;
+	}
+
 	if (!m_info) {
 		m_info = PathfindCellInfo::getACellInfo(this, pos);
 		if (!m_info) {
@@ -1456,6 +1561,7 @@ void PathfindCell::setTypeAsObstacle( Object *obstacle, Bool isFence, const ICoo
 	m_info->m_obstacleID = obstacle->getID();
 	m_info->m_obstacleIsFence = isFence;
 	m_info->m_obstacleIsTransparent = obstacle->isKindOf(KINDOF_CAN_SEE_THROUGH_STRUCTURE);
+	return;
 }
 
 /**
@@ -1463,7 +1569,14 @@ void PathfindCell::setTypeAsObstacle( Object *obstacle, Bool isFence, const ICoo
  */
 void PathfindCell::setType( CellType type )
 {
-	if (m_info && (m_info->m_obstacleID != INVALID_ID)) {
+	if (s_useFixedPathfinding) {
+		if (m_obstacleID != INVALID_ID) {
+			DEBUG_ASSERTCRASH(type == PathfindCell::CELL_OBSTACLE, ("Wrong type."));
+			m_type = PathfindCell::CELL_OBSTACLE;
+			return;
+		}
+	}
+	else if (m_info && (m_info->m_obstacleID != INVALID_ID)) {
 		DEBUG_ASSERTCRASH(type==PathfindCell::CELL_OBSTACLE, ("Wrong type."));
 		m_type = PathfindCell::CELL_OBSTACLE;
 		return;
@@ -1472,20 +1585,37 @@ void PathfindCell::setType( CellType type )
 }
 
 /**
- * Flag this cell as an obstacle, from the given one
+ * Unflag this cell as an obstacle, from the given one.
  */
 void PathfindCell::removeObstacle( Object *obstacle )
 {
 	if (m_type == PathfindCell::CELL_RUBBLE) {
 		m_type = PathfindCell::CELL_CLEAR;
 	}
+	if (s_useFixedPathfinding) {
+		if (m_obstacleID != obstacle->getID()) return;
+		m_type = PathfindCell::CELL_CLEAR;
+		m_obstacleID = INVALID_ID;
+		m_obstacleIsFence = false;
+		m_obstacleIsTransparent = false;
+		if (m_info) {
+			// left from before the switch
+			m_info->m_obstacleID = INVALID_ID;
+			releaseInfo();
+		}
+		return;
+	}
+
 	if (!m_info) return;
 	if (m_info->m_obstacleID != obstacle->getID()) return;
 	m_type = PathfindCell::CELL_CLEAR;
-	if (m_info) {
-		m_info->m_obstacleID = INVALID_ID;
-		releaseInfo();
-	}
+	m_info->m_obstacleID = INVALID_ID;
+	releaseInfo();
+
+	m_obstacleID = INVALID_ID;
+	m_obstacleIsFence = false;
+	m_obstacleIsTransparent = false;
+	return;
 }
 
 /// put self on "open" list in ascending cost order, return new list
@@ -1502,11 +1632,22 @@ PathfindCell *PathfindCell::putOnSortedOpenList( PathfindCell *list )
 	else
 	{
 		// insertion sort
+		// The list can be a ring after an error that retail has too, so limit the number of steps.
 		PathfindCell *c, *lastCell = NULL;
-		for( c = list; c; c = c->getNextOpen() )
+		Int cellCount = 0;
+		for( c = list; c && cellCount < PATHFIND_CELLS_PER_FRAME; c = c->getNextOpen() )
 		{
+			cellCount++;
 			if (c->m_info->m_totalCost > m_info->m_totalCost)
 				break;
+
+			// The next cell can have lost its info, retail crashed on it. End the list here.
+			PathfindCellInfo *next = c->m_info->m_nextOpen;
+			if (next && (next->m_cell == NULL || next->m_cell->m_info == NULL))
+			{
+				next->m_cell = NULL;
+				c->m_info->m_nextOpen = NULL;
+			}
 
 			lastCell = c;
 		}
@@ -1545,7 +1686,8 @@ PathfindCell *PathfindCell::putOnSortedOpenList( PathfindCell *list )
 PathfindCell *PathfindCell::removeFromOpenList( PathfindCell *list )
 {
 	DEBUG_ASSERTCRASH(m_info, ("Has to have info."));
-	DEBUG_ASSERTCRASH(m_info->m_closed==FALSE && m_info->m_open==TRUE, ("Serious error - Invalid flags. jba"));
+	// startPathfind() does not mark the first cell as open with the fixed pathfinding
+	DEBUG_ASSERTCRASH(m_info->m_closed==FALSE && (m_info->m_open==TRUE || s_useFixedPathfinding), ("Serious error - Invalid flags. jba"));
 	if (m_info->m_nextOpen)
 		m_info->m_nextOpen->m_prevOpen = m_info->m_prevOpen;
 	
@@ -1571,9 +1713,19 @@ Int PathfindCell::releaseOpenList( PathfindCell *list )
 		DEBUG_ASSERTCRASH(list->m_info->m_closed==FALSE && list->m_info->m_open==TRUE, ("Serious error - Invalid flags. jba"));
 		PathfindCell *cur = list;
 		PathfindCellInfo *curInfo = list->m_info;
+
+		// TheSuperHackers #994: This is only here to catch a crash point in the retail compatible pathfinding
+		// One crash mode is where a cell has no PathfindCellInfo, resulting in a NULL access and a crash.
+		// Therefore we signal that we need to clean the maps cells and the PathfindCellInfos
+		if(!curInfo && !s_useFixedPathfinding) {
+			s_useFixedPathfinding = true;
+			s_forceCleanCells = true;
+			return count;
+		}
+
 		if (curInfo->m_nextOpen) {
 			list = curInfo->m_nextOpen->m_cell;
-		}	else {
+		} else {
 			list = NULL;
 		}
 		DEBUG_ASSERTCRASH(cur == curInfo->m_cell, ("Bad backpointer in PathfindCellInfo"));
@@ -1595,9 +1747,18 @@ Int PathfindCell::releaseClosedList( PathfindCell *list )
 		DEBUG_ASSERTCRASH(list->m_info->m_closed==TRUE && list->m_info->m_open==FALSE, ("Serious error - Invalid flags. jba"));
 		PathfindCell *cur = list;
 		PathfindCellInfo *curInfo = list->m_info;
+		// TheSuperHackers #994: This is only here to catch a crash point in the retail compatible pathfinding
+		// One crash mode is where a cell has no PathfindCellInfo, resulting in a NULL access and a crash.
+		// Therefore we signal that we need to clean the maps cells and the PathfindCellInfos
+		if(!curInfo && !s_useFixedPathfinding) {
+			s_useFixedPathfinding = true;
+			s_forceCleanCells = true;
+			return count;
+		}
+
 		if (curInfo->m_nextOpen) {
 			list = curInfo->m_nextOpen->m_cell;
-		}	else {
+		} else {
 			list = NULL;
 		}
 		DEBUG_ASSERTCRASH(cur == curInfo->m_cell, ("Bad backpointer in PathfindCellInfo"));
@@ -1622,7 +1783,8 @@ PathfindCell *PathfindCell::putOnClosedList( PathfindCell *list )
 
 		m_info->m_prevOpen = NULL;
 		m_info->m_nextOpen = list?list->m_info:NULL;
-		if (list)
+		// the first cell of the list can have lost its info, retail crashed on it
+		if (list && list->m_info)
 			list->m_info->m_prevOpen = this->m_info;
 		
 		list = this;
@@ -1650,6 +1812,50 @@ PathfindCell *PathfindCell::removeFromClosedList( PathfindCell *list )
 
 	return list;
 }
+
+/**
+ * Return true if the given object ID is registered as an obstacle in this cell
+ */
+Bool PathfindCell::isObstaclePresent(ObjectID objID) const
+{
+	if (objID != INVALID_ID && (getType() == PathfindCell::CELL_OBSTACLE))
+	{
+		if (s_useFixedPathfinding) {
+			return m_obstacleID == objID;
+		}
+
+		DEBUG_ASSERTCRASH(m_info, ("Should have info to be obstacle."));
+		return (m_info && m_info->m_obstacleID == objID);
+	}
+
+	return false;
+}
+
+
+/**
+ * return true if the obstacle in the cell is KINDOF_CAN_SEE_THROUGHT_STRUCTURE
+ */
+Bool PathfindCell::isObstacleTransparent() const
+{
+	if (s_useFixedPathfinding) {
+		return m_obstacleIsTransparent;
+	}
+
+	return m_info ? m_info->m_obstacleIsTransparent : false;
+}
+
+/**
+ * return true if the given obstacle in the cell is a fence.
+ */
+Bool PathfindCell::isObstacleFence(void) const
+{
+	if (s_useFixedPathfinding) {
+		return m_obstacleIsFence;
+	}
+
+	return m_info ? m_info->m_obstacleIsFence : false;
+}
+
 
 const Int COST_ORTHOGONAL = 10;
 const Int COST_DIAGONAL = 14;
@@ -1717,6 +1923,14 @@ UnsignedInt PathfindCell::costSoFar( PathfindCell *parent )
 	Int numTurns = 0;
 	PathfindCell *prevCell = parent->getParentCell();
 	if (prevCell) {
+
+		// TheSuperHackers #994: this is a possible crash point in the retail pathfinding, we just prevent the crash at this point
+		// External code should catch the issue in another block and cleanup the pathfinding before switching to the fixed pathfinding.
+		if (!prevCell->hasInfo())
+		{
+			return cost;
+		}
+
 		ICoord2D dir;
 		dir.x = prevCell->getXIndex() - parent->getXIndex();
 		dir.y = prevCell->getYIndex() - parent->getYIndex();
@@ -3460,6 +3674,9 @@ void Pathfinder::reset( void )
 		m_wallHeight = 0.0f;
 	}
 	m_zoneManager.reset();
+
+	s_useFixedPathfinding = false;
+	s_forceCleanCells = false;
 }
 
 /** 
@@ -4328,10 +4545,24 @@ void Pathfinder::cleanOpenAndClosedLists(void) {
 		count += PathfindCell::releaseOpenList(m_openList);
 		m_openList = NULL;
 	}		 
+
+	// releaseOpenList() found a cell that retail would have crashed on, start again with clean cells.
+	if (s_forceCleanCells) {
+		forceCleanCells();
+		s_forceCleanCells = false;
+	}
+
 	if (m_closedList) {
 		count += PathfindCell::releaseClosedList(m_closedList);
 		m_closedList = NULL;
 	}		 
+
+	// The same for releaseClosedList().
+	if (s_forceCleanCells) {
+		forceCleanCells();
+		s_forceCleanCells = false;
+	}
+
 	m_cumulativeCellsAllocated += count;
 //#ifdef _DEBUG
 #if 0
@@ -6043,10 +6274,20 @@ Path *Pathfinder::internalFindPath( Object *obj, const LocomotorSet& locomotorSe
 	zone2 =  m_zoneManager.getEffectiveZone(locomotorSet.getValidSurfaces(), isCrusher, goalCell->getZone());
 
 	if (layer==LAYER_WALL && zone1 == 0) {
+		if (s_useFixedPathfinding)
+		{
+			goalCell->releaseInfo();
+			parentCell->releaseInfo();
+		}
 		return NULL;
 	}
 
 	if (destinationLayer==LAYER_WALL && zone2 == 0) {
+		if (s_useFixedPathfinding)
+		{
+			goalCell->releaseInfo();
+			parentCell->releaseInfo();
+		}
 		return NULL;
 	}
 
@@ -6126,8 +6367,16 @@ Path *Pathfinder::internalFindPath( Object *obj, const LocomotorSet& locomotorSe
 			m_isTunneling = false;
 			// construct and return path
 			Path *path =  buildActualPath( obj, locomotorSet.getValidSurfaces(), from, goalCell, centerInCell, false );
-			parentCell->releaseInfo();
-			cleanOpenAndClosedLists();
+			if (!s_useFixedPathfinding)
+			{
+				parentCell->releaseInfo();
+				cleanOpenAndClosedLists();
+			}
+			else
+			{
+				cleanOpenAndClosedLists();
+				parentCell->releaseInfo();
+			}
 			return path;
 		}	
 
@@ -6197,8 +6446,17 @@ Path *Pathfinder::internalFindPath( Object *obj, const LocomotorSet& locomotorSe
 	}
 #endif
 	m_isTunneling = false;
-	goalCell->releaseInfo();
-	cleanOpenAndClosedLists();
+	if (!s_useFixedPathfinding)
+	{
+		goalCell->releaseInfo();
+		cleanOpenAndClosedLists();
+	}
+	else
+	{
+		cleanOpenAndClosedLists();
+		parentCell->releaseInfo();
+		goalCell->releaseInfo();
+	}
 	return NULL;
 }
 
@@ -6548,6 +6806,10 @@ Path *Pathfinder::findGroundPath( const Coord3D *from,
 	PathfindLayerEnum layer = TheTerrainLogic->getLayerForDestination(from);
 	PathfindCell *parentCell = getClippedCell( layer,&clipFrom );
 	if (parentCell == NULL) {
+		if (s_useFixedPathfinding)
+		{
+			goalCell->releaseInfo();
+		}
 		return NULL;
 	}
 	if (parentCell!=goalCell) {
@@ -6608,8 +6870,16 @@ Path *Pathfinder::findGroundPath( const Coord3D *from,
 			m_isTunneling = false;
 			// construct and return path
 			Path *path =  buildGroundPath(crusher, from, goalCell, centerInCell, pathDiameter );
-			parentCell->releaseInfo();
-			cleanOpenAndClosedLists();
+			if (!s_useFixedPathfinding)
+			{
+				parentCell->releaseInfo();
+				cleanOpenAndClosedLists();
+			}
+			else
+			{
+				cleanOpenAndClosedLists();
+				parentCell->releaseInfo();
+			}
 			return path;
 		}	
 
@@ -6796,8 +7066,17 @@ Path *Pathfinder::findGroundPath( const Coord3D *from,
 	TheGameLogic->incrementOverallFailedPathfinds();
 #endif
 	m_isTunneling = false;
-	goalCell->releaseInfo();
-	cleanOpenAndClosedLists();
+	if (!s_useFixedPathfinding)
+	{
+		goalCell->releaseInfo();
+		cleanOpenAndClosedLists();
+	}
+	else
+	{
+		cleanOpenAndClosedLists();
+		parentCell->releaseInfo();
+		goalCell->releaseInfo();
+	}
 	return NULL;
 }
 
@@ -6850,12 +7129,14 @@ void Pathfinder::processHierarchicalCell( const ICoord2D &scanCell, const ICoord
 			return;
 		}
 		
-		newCell->allocateInfo(scanCell);
-		if (!newCell->getClosed() && !newCell->getOpen()) {
+		// there can be no info left
+		if (newCell->allocateInfo(scanCell) && !newCell->getClosed() && !newCell->getOpen()) {
 			m_closedList = newCell->putOnClosedList(m_closedList);
 		}
 
-		adjNewCell->allocateInfo(adjacentCell);
+		if (!adjNewCell->allocateInfo(adjacentCell)) {
+			return;
+		}
 		cellCount++;
 		Int curCost = adjNewCell->costToHierGoal(parentCell);
 		Int remCost = adjNewCell->costToHierGoal(goalCell);
@@ -7005,7 +7286,20 @@ Path *Pathfinder::internal_findHierarchicalPath( Bool isHuman, const LocomotorSu
 			// Close parent cell;
 			m_openList = parentCell->removeFromOpenList(m_openList);
 			m_closedList = parentCell->putOnClosedList(m_closedList);
-			startCell->allocateInfo(ndx);
+			if (!startCell->allocateInfo(ndx)) {
+				// TheSuperHackers #994: We need to forcefully cleanup dangling pathfinding cells if this failure condition is hit in retail
+				// Retail clients will crash beyond this point, but we attempt to recover by performing a full cleanup then enabling the fixed pathfinding codepath
+				if (!s_useFixedPathfinding) {
+					s_useFixedPathfinding = true;
+					forceCleanCells();
+				}
+				else
+				{
+					cleanOpenAndClosedLists();
+					goalCell->releaseInfo();
+				}
+				return NULL;
+			}
 			startCell->setParentCellHierarchical(parentCell);
 			cellCount++;
 			Int curCost = startCell->costToHierGoal(parentCell);
@@ -7017,7 +7311,20 @@ Path *Pathfinder::internal_findHierarchicalPath( Bool isHuman, const LocomotorSu
 			m_openList = startCell->putOnSortedOpenList( m_openList );
 
 			cellCount++;
-			cell->allocateInfo(toNdx);
+			if(!cell->allocateInfo(toNdx)) {
+				// TheSuperHackers #994: We need to forcefully cleanup dangling pathfinding cells if this failure condition is hit in retail
+				// Retail clients will crash beyond this point, but we attempt to recover by performing a full cleanup then enabling the fixed pathfinding codepath
+				if (!s_useFixedPathfinding) {
+					s_useFixedPathfinding = true;
+					forceCleanCells();
+				}
+				else
+				{
+					cleanOpenAndClosedLists();
+					goalCell->releaseInfo();
+				}
+				return NULL;
+			}
 			curCost = cell->costToHierGoal(parentCell);
 			remCost = cell->costToHierGoal(goalCell);
 			cell->setCostSoFar(curCost);
@@ -7101,13 +7408,39 @@ Path *Pathfinder::internal_findHierarchicalPath( Bool isHuman, const LocomotorSu
 					PathfindCell *startCell = getCell(LAYER_GROUND, ndx.x, ndx.y); 
 					if (startCell==NULL) continue;
 					if (startCell != parentCell) {
-						startCell->allocateInfo(ndx);
+						if(!startCell->allocateInfo(ndx)) {
+							// TheSuperHackers #994: We need to forcefully cleanup dangling pathfinding cells if this failure condition is hit in retail
+							// Retail clients will crash beyond this point, but we attempt to recover by performing a full cleanup then enabling the fixed pathfinding codepath
+							if (!s_useFixedPathfinding) {
+								s_useFixedPathfinding = true;
+								forceCleanCells();
+							}
+							else
+							{
+								cleanOpenAndClosedLists();
+								goalCell->releaseInfo();
+							}
+							return NULL;
+						}
 						startCell->setParentCellHierarchical(parentCell);
 						if (!startCell->getClosed() && !startCell->getOpen()) {
 							m_closedList = startCell->putOnClosedList(m_closedList);
 						}
 					}
-					cell->allocateInfo(toNdx);
+					if(!cell->allocateInfo(toNdx)) {
+						// TheSuperHackers #994: We need to forcefully cleanup dangling pathfinding cells if this failure condition is hit in retail
+						// Retail clients will crash beyond this point, but we attempt to recover by performing a full cleanup then enabling the fixed pathfinding codepath
+						if (!s_useFixedPathfinding) {
+							s_useFixedPathfinding = true;
+							forceCleanCells();
+						}
+						else
+						{
+							cleanOpenAndClosedLists();
+							goalCell->releaseInfo();
+						}
+						return NULL;
+					}
 					cell->setParentCellHierarchical(startCell);
 
 					cellCount++;
@@ -7161,11 +7494,20 @@ Path *Pathfinder::internal_findHierarchicalPath( Bool isHuman, const LocomotorSu
 #endif
 			}
 #endif
-			if (goalCell->hasInfo() && !goalCell->getClosed() && !goalCell->getOpen()) {
+			if (!s_useFixedPathfinding)
+			{
+				if (goalCell->hasInfo() && !goalCell->getClosed() && !goalCell->getOpen()) {
+					goalCell->releaseInfo();
+				}
+				parentCell->releaseInfo();
+				cleanOpenAndClosedLists();
+			}
+			else
+			{
+				cleanOpenAndClosedLists();
+				parentCell->releaseInfo();
 				goalCell->releaseInfo();
 			}
-			parentCell->releaseInfo();
-			cleanOpenAndClosedLists();
 			return path;
 		}	
 
@@ -7362,10 +7704,19 @@ Path *Pathfinder::internal_findHierarchicalPath( Bool isHuman, const LocomotorSu
 		}
 #endif
 #endif
-		if (goalCell->hasInfo() && !goalCell->getClosed() && !goalCell->getOpen()) {
+		if (!s_useFixedPathfinding)
+		{
+			if (goalCell->hasInfo() && !goalCell->getClosed() && !goalCell->getOpen()) {
+				goalCell->releaseInfo();
+			}
+			cleanOpenAndClosedLists();
+		}
+		else
+		{
+			cleanOpenAndClosedLists();
+			parentCell->releaseInfo();
 			goalCell->releaseInfo();
 		}
-		cleanOpenAndClosedLists();
 		return path;
 	}
 
@@ -7411,8 +7762,18 @@ Path *Pathfinder::internal_findHierarchicalPath( Bool isHuman, const LocomotorSu
 	TheGameLogic->incrementOverallFailedPathfinds();
 #endif
 	m_isTunneling = false;
-	goalCell->releaseInfo();
-	cleanOpenAndClosedLists();
+	if (!s_useFixedPathfinding)
+	{
+		goalCell->releaseInfo();
+		cleanOpenAndClosedLists();
+	}
+	else
+	{
+		cleanOpenAndClosedLists();
+		parentCell->releaseInfo();
+		goalCell->releaseInfo();
+	}
+
 	return NULL;
 }
 
@@ -7614,7 +7975,9 @@ Bool Pathfinder::pathDestination( 	Object *obj, const LocomotorSet& locomotorSet
 
 	if (parentCell!=goalCell) {
 		if (!parentCell->allocateInfo(startCellNdx)) {
-			desiredCell->releaseInfo();
+			if (!s_useFixedPathfinding)	{
+				desiredCell->releaseInfo();
+			}
 			goalCell->releaseInfo();
 			return FALSE;
 		}
@@ -7729,6 +8092,11 @@ Bool Pathfinder::pathDestination( 	Object *obj, const LocomotorSet& locomotorSet
 
 			if (!newCell->allocateInfo(newCellCoord)) {
 				// Out of cells for pathing...
+				if (s_useFixedPathfinding)
+				{
+					cleanOpenAndClosedLists();
+					goalCell->releaseInfo();
+				}
  				return cellCount;
 			}								
 			cellCount++;
@@ -7785,8 +8153,17 @@ Bool Pathfinder::pathDestination( 	Object *obj, const LocomotorSet& locomotorSet
 	}
 #endif
 	m_isTunneling = false;
-	cleanOpenAndClosedLists();
-	goalCell->releaseInfo();
+	if (!s_useFixedPathfinding) {
+		cleanOpenAndClosedLists();
+		goalCell->releaseInfo();
+	}
+	else
+	{
+		cleanOpenAndClosedLists();
+		parentCell->releaseInfo();
+		goalCell->releaseInfo();
+	}
+
 	return false;
 }
 
@@ -7916,14 +8293,26 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet& locomotorSet, con
 		parentCell = m_openList;
 		m_openList = parentCell->removeFromOpenList(m_openList);
 
-		// put parent cell onto closed list - its evaluation is finished
-		m_closedList = parentCell->putOnClosedList( m_closedList );
+		// put parent cell onto closed list - its evaluation is finished - Retail compatible behaviour
+		if (!s_useFixedPathfinding) {
+			m_closedList = parentCell->putOnClosedList( m_closedList );
+		}
 
 		if (parentCell==goalCell) {	 
 			Int cost = parentCell->getTotalCost();
 			m_isTunneling = false;
 			cleanOpenAndClosedLists();
+			if (s_useFixedPathfinding)
+			{
+				parentCell->releaseInfo();
+			}
 			return cost;
+		}
+
+		// put parent cell onto closed list - its evaluation is finished - Fixed behaviour
+		if (s_useFixedPathfinding)
+		{
+			m_closedList = parentCell->putOnClosedList( m_closedList );
 		}
 
 		if (cellCount > MAX_CELL_COUNT) {
@@ -7986,6 +8375,12 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet& locomotorSet, con
 
 			if (!newCell->allocateInfo(newCellCoord)) {
 				// Out of cells for pathing...
+				if (s_useFixedPathfinding)
+				{
+					cleanOpenAndClosedLists();
+					parentCell->releaseInfo();
+					goalCell->releaseInfo();
+				}
  				return cellCount;
 			}								
 			cellCount++;
@@ -8028,16 +8423,32 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet& locomotorSet, con
 			if (newCell->getOpen())
 				m_openList = newCell->removeFromOpenList( m_openList );
 
+			// TheSuperHackers #994: This is here to catch a retail pathfinding crash point and to recover from it
+			// A cell has gotten onto the open list without pathfinding info due to a danling m_open pointer on the previous listed cell so we need to force a cleanup
+			if (!s_useFixedPathfinding && m_openList && !m_openList->hasInfo()) {
+				s_useFixedPathfinding = true;
+				forceCleanCells();
+				return MAX_COST;
+			}
+
 			// insert newCell in open list such that open list is sorted, smallest total path cost first
 			m_openList = newCell->putOnSortedOpenList( m_openList );
 		}
 	}
 
 	m_isTunneling = false;
-	if (goalCell->hasInfo() && !goalCell->getClosed() && !goalCell->getOpen()) {
+	if (!s_useFixedPathfinding) {
+		if (goalCell->hasInfo() && !goalCell->getClosed() && !goalCell->getOpen()) {
+			goalCell->releaseInfo();
+		}
+		cleanOpenAndClosedLists();
+	}
+	else
+	{
+		cleanOpenAndClosedLists();
+		parentCell->releaseInfo();
 		goalCell->releaseInfo();
 	}
-	cleanOpenAndClosedLists();
 	return MAX_COST;
 }
 
@@ -8174,6 +8585,10 @@ Path *Pathfinder::findClosestPath( Object *obj, const LocomotorSet& locomotorSet
 	if (parentCell!=goalCell) {
 		worldToCell(&clipFrom, &pos2d);
 		if (!parentCell->allocateInfo(pos2d)) {
+			if (s_useFixedPathfinding)
+			{
+				goalCell->releaseInfo();
+			}
 			return NULL;
 		}
 	}
@@ -8236,9 +8651,18 @@ Path *Pathfinder::findClosestPath( Object *obj, const LocomotorSet& locomotorSet
 			m_isTunneling = false;
 			// construct and return path
 			Path *path = buildActualPath( obj, locomotorSet.getValidSurfaces(), from, goalCell, centerInCell, blocked);
-			parentCell->releaseInfo();
-			goalCell->releaseInfo();
-			cleanOpenAndClosedLists();
+			if (!s_useFixedPathfinding) {
+				parentCell->releaseInfo();
+				goalCell->releaseInfo();
+				cleanOpenAndClosedLists();
+			}
+			else
+			{
+				cleanOpenAndClosedLists();
+				parentCell->releaseInfo();
+				goalCell->releaseInfo();
+			}
+
 			return path;
 		}	
 		// put parent cell onto closed list - its evaluation is finished
@@ -8318,8 +8742,16 @@ Path *Pathfinder::findClosestPath( Object *obj, const LocomotorSet& locomotorSet
 		rawTo->y = closesetCell->getYIndex()*PATHFIND_CELL_SIZE_F + PATHFIND_CELL_SIZE_F/2.0f;
 		// construct and return path
 		Path *path = buildActualPath( obj, locomotorSet.getValidSurfaces(), from, closesetCell, centerInCell, blocked );
-		goalCell->releaseInfo();
-		cleanOpenAndClosedLists();
+		if (!s_useFixedPathfinding) {
+			goalCell->releaseInfo();
+			cleanOpenAndClosedLists();
+		}
+		else
+		{
+			cleanOpenAndClosedLists();
+			parentCell->releaseInfo();
+			goalCell->releaseInfo();
+		}
 		return path;
 	}
 
@@ -8338,8 +8770,16 @@ Path *Pathfinder::findClosestPath( Object *obj, const LocomotorSet& locomotorSet
 	TheGameLogic->incrementOverallFailedPathfinds();
 #endif
 	m_isTunneling = false;
-	goalCell->releaseInfo();
-	cleanOpenAndClosedLists();
+	if (!s_useFixedPathfinding) {
+		goalCell->releaseInfo();
+		cleanOpenAndClosedLists();
+	}
+	else
+	{
+		cleanOpenAndClosedLists();
+		parentCell->releaseInfo();
+		goalCell->releaseInfo();
+	}
 	return NULL;
 }
 
@@ -8461,6 +8901,31 @@ void Pathfinder::prependCells( Path *path, const Coord3D *fromPos,
 		}
 		prevCell = cell;
 	}
+
+	// TheSuperHackers #994: This pathway is here for retail compatibility, it is to catch when a starting cell has a dangling parent that contains no pathing information
+	// Beyond this point a retail client will crash due to a null pointer access within cell->getXIndex()
+	// To recover from this we set the cell to the previous cell, which should be the actual starting cell then set to use the fixed pathing and perform a forced cleanup
+	if (!s_useFixedPathfinding) {
+		if (!cell->hasInfo()) {
+			cell = prevCell;
+
+			m_zoneManager.setPassable(cell->getXIndex(), cell->getYIndex(), true);
+			if (goalCellNull) {
+				// Very short path.
+				adjustCoordToCell(cell->getXIndex(), cell->getYIndex(), center, pos, cell->getLayer());
+				path->prependNode( &pos, cell->getLayer() );
+			}
+			// put actual start position as first node on the path, so it begins right at the unit's feet
+			if (fromPos->x != path->getFirstNode()->getPosition()->x || fromPos->y != path->getFirstNode()->getPosition()->y) {
+				path->prependNode( fromPos, cell->getLayer() );
+			}
+
+			s_useFixedPathfinding = true;
+			forceCleanCells();
+			return;
+		}
+	}
+
 	m_zoneManager.setPassable(cell->getXIndex(), cell->getYIndex(), true);
 	if (goalCellNull) {
 		// Very short path.
@@ -9702,8 +10167,15 @@ Path *Pathfinder::getMoveAwayFromPath(Object* obj, Object *otherObj,
 			m_isTunneling = false;
 			// construct and return path
 			Path *newPath = buildActualPath( obj, locomotorSet.getValidSurfaces(), obj->getPosition(), parentCell, centerInCell, false);
-			parentCell->releaseInfo();
-			cleanOpenAndClosedLists();
+			if (!s_useFixedPathfinding) {
+				parentCell->releaseInfo();
+				cleanOpenAndClosedLists();
+			}
+			else
+			{
+				cleanOpenAndClosedLists();
+				parentCell->releaseInfo();
+			}
 			return newPath;
 		}	
 		// put parent cell onto closed list - its evaluation is finished
@@ -9724,6 +10196,10 @@ Path *Pathfinder::getMoveAwayFromPath(Object* obj, Object *otherObj,
 #endif
 	m_isTunneling = false;
 	cleanOpenAndClosedLists();
+	if (s_useFixedPathfinding)
+	{
+		parentCell->releaseInfo();
+	}
 	return NULL;
 }
 
@@ -9839,7 +10315,13 @@ Path *Pathfinder::patchPath( const Object *obj, const LocomotorSet& locomotorSet
 
 	}	
 	if (startNode == originalPath->getLastNode()) {
-		cleanOpenAndClosedLists();
+		if (!s_useFixedPathfinding) {
+			cleanOpenAndClosedLists();
+		}
+		else
+		{
+			parentCell->releaseInfo();
+		}
 		return NULL; // no open nodes.
 	}
 	PathfindCell *candidateGoal;
@@ -9847,6 +10329,10 @@ Path *Pathfinder::patchPath( const Object *obj, const LocomotorSet& locomotorSet
 	ICoord2D goalCellNdx;
 	worldToCell(&goalPos, &goalCellNdx);
 	if (!candidateGoal->allocateInfo(goalCellNdx)) {
+		if (s_useFixedPathfinding)
+		{
+			parentCell->releaseInfo();
+		}
 		return NULL;
 	}
 
@@ -9881,9 +10367,17 @@ Path *Pathfinder::patchPath( const Object *obj, const LocomotorSet& locomotorSet
 
 			// cleanup the path by checking line of sight
 			path->optimize(obj, locomotorSet.getValidSurfaces(), blocked);
-			parentCell->releaseInfo();
-			cleanOpenAndClosedLists();
-			candidateGoal->releaseInfo();
+			if (!s_useFixedPathfinding) {
+				parentCell->releaseInfo();
+				cleanOpenAndClosedLists();
+				candidateGoal->releaseInfo();
+			}
+			else
+			{
+				cleanOpenAndClosedLists();
+				parentCell->releaseInfo();
+				candidateGoal->releaseInfo();
+			}
 
 			return path;
 		}	
@@ -9906,12 +10400,20 @@ Path *Pathfinder::patchPath( const Object *obj, const LocomotorSet& locomotorSet
 	}
 #endif
 	m_isTunneling = false;
-	if (!candidateGoal->getOpen() && !candidateGoal->getClosed())
+	if (!s_useFixedPathfinding) {
+		if (!candidateGoal->getOpen() && !candidateGoal->getClosed())
+		{
+			// Not on one of the lists 
+			candidateGoal->releaseInfo();
+		}
+		cleanOpenAndClosedLists();
+	}
+	else
 	{
-		// Not on one of the lists 
+		cleanOpenAndClosedLists();
+		parentCell->releaseInfo();
 		candidateGoal->releaseInfo();
 	}
-	cleanOpenAndClosedLists();
 	return NULL;
 }
 
@@ -10145,11 +10647,18 @@ Path *Pathfinder::findAttackPath( const Object *obj, const LocomotorSet& locomot
 	#endif
 				// construct and return path
 				Path *path = buildActualPath( obj, locomotorSet.getValidSurfaces(), obj->getPosition(), parentCell, centerInCell, false);
-				parentCell->releaseInfo();
-				if (goalCell->hasInfo() && !goalCell->getClosed() && !goalCell->getOpen()) {
+				if (!s_useFixedPathfinding) {
+					if (goalCell->hasInfo() && !goalCell->getClosed() && !goalCell->getOpen()) {
+						goalCell->releaseInfo();
+					}
+					cleanOpenAndClosedLists();
+				}
+				else
+				{
+					cleanOpenAndClosedLists();
+					parentCell->releaseInfo();
 					goalCell->releaseInfo();
 				}
-				cleanOpenAndClosedLists();
 				return path;
 			}
 		}	
@@ -10206,10 +10715,18 @@ Path *Pathfinder::findAttackPath( const Object *obj, const LocomotorSet& locomot
 	TheGameLogic->incrementOverallFailedPathfinds();
 #endif
 	m_isTunneling = false;
-	if (goalCell->hasInfo() && !goalCell->getClosed() && !goalCell->getOpen()) {
+	if (!s_useFixedPathfinding) {
+		if (goalCell->hasInfo() && !goalCell->getClosed() && !goalCell->getOpen()) {
+			goalCell->releaseInfo();
+		}
+		cleanOpenAndClosedLists();
+	}
+	else
+	{
+		cleanOpenAndClosedLists();
+		parentCell->releaseInfo();
 		goalCell->releaseInfo();
 	}
-	cleanOpenAndClosedLists();
 	return NULL;
 }
 
@@ -10331,8 +10848,15 @@ Path *Pathfinder::findSafePath( const Object *obj, const LocomotorSet& locomotor
 #endif
 			// construct and return path
 			Path *path = buildActualPath( obj, locomotorSet.getValidSurfaces(), obj->getPosition(), parentCell, centerInCell, false);
-			parentCell->releaseInfo();
-			cleanOpenAndClosedLists();
+			if (!s_useFixedPathfinding) {
+				parentCell->releaseInfo();
+				cleanOpenAndClosedLists();
+			}
+			else
+			{
+				cleanOpenAndClosedLists();
+				parentCell->releaseInfo();
+			}
 			return path;
 		}	
 
@@ -10367,7 +10891,14 @@ Path *Pathfinder::findSafePath( const Object *obj, const LocomotorSet& locomotor
 	TheGameLogic->incrementOverallFailedPathfinds();
 #endif
 	m_isTunneling = false;
-	cleanOpenAndClosedLists();
+	if (!s_useFixedPathfinding) {
+		cleanOpenAndClosedLists();
+	}
+	else
+	{
+		cleanOpenAndClosedLists();
+		parentCell->releaseInfo();
+	}
 	return NULL;
 }
 

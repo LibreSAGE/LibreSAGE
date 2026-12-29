@@ -56,13 +56,16 @@ void LANAPI::handleRequestLocations( LANMessage *msg, UnsignedInt senderIP )
 		// In game - are we a game host?
 		if (m_currentGame)
 		{
+			AsciiString gameOpts;
 			if (m_currentGame->getIP(0) == m_localIP)
+				gameOpts = GenerateGameOptionsString();
+			if (!gameOpts.isEmpty())
 			{
 				LANMessage reply;
 				fillInLANMessage( &reply );
 				reply.LANMessageType = LANMessage::MSG_GAME_ANNOUNCE;
-				AsciiString gameOpts = GenerateGameOptionsString();
 				strncpy(reply.GameInfo.options,gameOpts.str(),m_lanMaxOptionsLength);
+				reply.GameInfo.options[m_lanMaxOptionsLength] = 0;
 				wcsncpy(reply.GameInfo.gameName, m_currentGame->getName().str(), g_lanGameNameLength);
 				reply.GameInfo.gameName[g_lanGameNameLength] = 0;
 				reply.GameInfo.inProgress = m_currentGame->isGameInProgress();
@@ -189,12 +192,16 @@ void LANAPI::handleRequestGameInfo( LANMessage *msg, UnsignedInt senderIP )
 	{
 		if (m_currentGame->getIP(0) == m_localIP || (m_currentGame->isGameInProgress() && TheNetwork && TheNetwork->isPacketRouter())) // if we're in game we should reply if we're the packet router
 		{
+			AsciiString gameOpts = GameInfoToAsciiString(m_currentGame);
+			if (gameOpts.isEmpty())
+				return;
+
 			LANMessage reply;
 			fillInLANMessage( &reply );
 			reply.LANMessageType = LANMessage::MSG_GAME_ANNOUNCE;
-			
-			AsciiString gameOpts = GameInfoToAsciiString(m_currentGame);
+
 			strncpy(reply.GameInfo.options,gameOpts.str(),m_lanMaxOptionsLength);
+			reply.GameInfo.options[m_lanMaxOptionsLength] = 0;
 			wcsncpy(reply.GameInfo.gameName, m_currentGame->getName().str(), g_lanGameNameLength);
 			reply.GameInfo.gameName[g_lanGameNameLength] = 0;
 			reply.GameInfo.inProgress = m_currentGame->isGameInProgress();

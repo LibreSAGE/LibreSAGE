@@ -38,11 +38,24 @@ private:
 	GameSlot m_ReplaySlot[MAX_SLOTS];
 
 public:
-	ReplayGameInfo()
+	ReplayGameInfo() : m_localSlotNum(-1)
 	{
 		for (Int i = 0; i< MAX_SLOTS; ++i)
 			setSlotPointer(i, &m_ReplaySlot[i]);
 	}
+
+	virtual void reset( void )
+	{
+		GameInfo::reset();
+		m_localSlotNum = -1;
+	}
+
+	/// The slot in the replay, or -1 when it was recorded without a local player.
+	virtual Int getLocalSlotNum( void ) const { return isInGame() ? m_localSlotNum : -1; }
+	void setLocalSlotNum( Int slotNum ) { m_localSlotNum = slotNum; }
+
+private:
+	Int m_localSlotNum;
 };
 
 enum RecorderModeType {
@@ -140,7 +153,13 @@ protected:
 	void writeArgument(GameMessageArgumentDataType type, const GameMessageArgumentType arg);
 	void readArgument(GameMessageArgumentDataType type, GameMessage *msg);
 
-	void cullBadCommands();														///< prevent the user from giving mouse commands that he shouldn't be able to do during playback.
+	struct CullBadCommandsResult
+	{
+		CullBadCommandsResult() : hasClearGameDataMessage(false) {}
+		Bool hasClearGameDataMessage;
+	};
+
+	CullBadCommandsResult cullBadCommands(); ///< prevent the user from giving mouse commands that he shouldn't be able to do during playback.
 
 	FILE *m_file;
 	AsciiString m_fileName;

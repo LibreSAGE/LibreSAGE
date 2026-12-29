@@ -188,7 +188,7 @@ Object::Object( const ThingTemplate *tt, const ObjectStatusMaskType &objectStatu
 	m_physics(NULL),
 	m_geometryInfo(tt->getTemplateGeometryInfo()),
 	m_containedBy(NULL),
-	m_xferContainedByID(INVALID_ID),
+	m_containedByID(INVALID_ID),
 	m_containedByFrame(0),
 	m_behaviors(NULL),
 	m_body(NULL),
@@ -690,6 +690,15 @@ Object::~Object()
 }
 
 //-------------------------------------------------------------------------------------------------
+/// only sets the pointer and its ID
+//-------------------------------------------------------------------------------------------------
+void Object::friend_setContainedBy( Object *containedBy )
+{
+	m_containedBy = containedBy;
+	m_containedByID = containedBy ? containedBy->getID() : INVALID_ID;
+}
+
+//-------------------------------------------------------------------------------------------------
 /// this object now contained in "containedBy"
 //-------------------------------------------------------------------------------------------------
 void Object::onContainedBy( Object *containedBy )
@@ -699,7 +708,7 @@ void Object::onContainedBy( Object *containedBy )
 		setStatus( MAKE_OBJECT_STATUS_MASK( OBJECT_STATUS_MASKED ) );
 	else
 		clearStatus( MAKE_OBJECT_STATUS_MASK( OBJECT_STATUS_MASKED ) );
-	m_containedBy = containedBy;
+	friend_setContainedBy( containedBy );
 	m_containedByFrame = TheGameLogic->getFrame();
 
   handlePartitionCellMaintenance(); // which should unlook me now that I am contained
@@ -712,7 +721,7 @@ void Object::onContainedBy( Object *containedBy )
 void Object::onRemovedFrom( Object *removedFrom )
 {
 	clearStatus( MAKE_OBJECT_STATUS_MASK2( OBJECT_STATUS_MASKED, OBJECT_STATUS_UNSELECTABLE ) );
-	m_containedBy = NULL;
+	friend_setContainedBy( NULL );
 	m_containedByFrame = 0;
 
   handlePartitionCellMaintenance(); // get a clean look, now that I am outdoors, again
@@ -747,7 +756,13 @@ void Object::onDestroy()
 {
 
 	// This is the old cleanUpContain safeguard.  Say goodbye so they don't try to look us up.
-	if( m_containedBy && m_containedBy->getContain() )
+	// The container can already be deleted, for example when a Troop Crawler and its Reinforcement Pad are
+	// destroyed, or when a tunnel was given to another player. Its contain module must not be used then.
+	if( m_containedBy && TheGameLogic->findObjectByID( m_containedByID ) != m_containedBy )
+	{
+		onRemovedFrom( NULL );
+	}
+	else if( m_containedBy && m_containedBy->getContain() )
 	{
 		m_containedBy->getContain()->removeFromContain( this );
 	}
@@ -4209,16 +4224,7 @@ void Object::xfer( Xfer *xfer )
 		// No, the contain module is just going to friend_ reach in and set this for us.
 		// Containers more complicated than Open (like Tunnel) can't do that.  Our variable,
 		// our responsibility.
-		if( xfer->getXferMode() == XFER_SAVE )
-		{
-			if( m_containedBy != NULL )
-				m_xferContainedByID = m_containedBy->getID();
-			else
-				m_xferContainedByID = INVALID_ID;
-		}
-
-
-		xfer->xferObjectID( &m_xferContainedByID );
+		xfer->xferObjectID( &m_containedByID );
 	}
 
 	// contained by frame
@@ -4443,10 +4449,7 @@ void Object::xfer( Xfer *xfer )
 //-------------------------------------------------------------------------------------------------
 void Object::loadPostProcess()
 {
-	if( m_xferContainedByID != INVALID_ID )
-		m_containedBy = TheGameLogic->findObjectByID(m_xferContainedByID);
-	else
-		m_containedBy = NULL;
+	friend_setContainedBy( TheGameLogic->findObjectByID( m_containedByID ) );
 
 }  // end loadPostProcess
 
@@ -5457,7 +5460,8 @@ void Object::doCommandButton( const CommandButton *commandButton, CommandSourceT
 					{
 						setWeaponLock( commandButton->getWeaponSlot(), LOCKED_TEMPORARILY );
 						//LOCATION BASED FIRE WEAPON
-						ai->aiAttackPosition( NULL, commandButton->getMaxShotsToFire(), cmdSource );
+						// TheSuperHackers #1440: Position should be irrelevant, but aiAttackPosition requires a valid position pointer to avoid a crash.
+						ai->aiAttackPosition( getPosition(), commandButton->getMaxShotsToFire(), cmdSource );
 					}
 					else
 					{

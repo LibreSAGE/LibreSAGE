@@ -43,6 +43,7 @@
 #include "Common/Team.h"
 #include "Common/ThingFactory.h"
 #include "Common/ThingTemplate.h"
+#include "Common/TunnelTracker.h"
 #include "Common/Upgrade.h"
 #include "Common/WellKnownKeys.h"
 #include "Common/Xfer.h"
@@ -178,7 +179,7 @@ Object::Object( const ThingTemplate *tt, ObjectStatusBits statusBits, Team *team
 	m_physics(NULL),
 	m_geometryInfo(tt->getTemplateGeometryInfo()),
 	m_containedBy(NULL),
-	m_xferContainedByID(INVALID_ID),
+	m_containedByID(INVALID_ID),
 	m_containedByFrame(0),
 	m_behaviors(NULL),
 	m_body(NULL),
@@ -625,6 +626,15 @@ Bool Object::isHero() const
    
 
 //-------------------------------------------------------------------------------------------------
+/// only sets the pointer and its ID
+//-------------------------------------------------------------------------------------------------
+void Object::friend_setContainedBy( Object *containedBy )
+{
+	m_containedBy = containedBy;
+	m_containedByID = containedBy ? containedBy->getID() : INVALID_ID;
+}
+
+//-------------------------------------------------------------------------------------------------
 /// this object now contained in "containedBy"
 //-------------------------------------------------------------------------------------------------
 void Object::onContainedBy( Object *containedBy )
@@ -634,7 +644,7 @@ void Object::onContainedBy( Object *containedBy )
 		setStatus(OBJECT_STATUS_MASKED);
 	else
 		clearStatus(OBJECT_STATUS_MASKED);
-	m_containedBy = containedBy;
+	friend_setContainedBy( containedBy );
 	m_containedByFrame = TheGameLogic->getFrame();
 }
 
@@ -645,7 +655,7 @@ void Object::onRemovedFrom( Object *removedFrom )
 {
 	clearStatus(OBJECT_STATUS_UNSELECTABLE);
 	clearStatus(OBJECT_STATUS_MASKED);
-	m_containedBy = NULL;
+	friend_setContainedBy( NULL );
 	m_containedByFrame = 0;
 }
 
@@ -677,7 +687,23 @@ void Object::onDestroy()
 {
 
 	// This is the old cleanUpContain safeguard.  Say goodbye so they don't try to look us up.
-	if( m_containedBy && m_containedBy->getContain() )
+	// The container can already be deleted, for example when a Troop Crawler and its Reinforcement Pad are
+	// destroyed, or when a tunnel was given to another player. Its contain module must not be used then.
+	if( m_containedBy && TheGameLogic->findObjectByID( m_containedByID ) != m_containedBy )
+	{
+		// The list of a tunnel belongs to a player, so we can still be in it.
+		for( Int i = 0; i < ThePlayerList->getPlayerCount(); ++i )
+		{
+			TunnelTracker *tracker = ThePlayerList->getNthPlayer( i )->getTunnelSystem();
+			if( tracker && tracker->isInContainer( this ) )
+			{
+				tracker->removeFromContain( this );
+				break;
+			}
+		}
+		onRemovedFrom( NULL );
+	}
+	else if( m_containedBy && m_containedBy->getContain() )
 	{
 		m_containedBy->getContain()->removeFromContain( this );
 	}
@@ -3642,16 +3668,7 @@ void Object::xfer( Xfer *xfer )
 		// No, the contain module is just going to friend_ reach in and set this for us.
 		// Containers more complicated than Open (like Tunnel) can't do that.  Our variable,
 		// our responsibility.
-		if( xfer->getXferMode() == XFER_SAVE )
-		{
-			if( m_containedBy != NULL )
-				m_xferContainedByID = m_containedBy->getID();
-			else
-				m_xferContainedByID = INVALID_ID;
-		}
-
-
-		xfer->xferObjectID( &m_xferContainedByID );
+		xfer->xferObjectID( &m_containedByID );
 	}
 
 	// contained by frame
@@ -3876,10 +3893,7 @@ void Object::xfer( Xfer *xfer )
 //-------------------------------------------------------------------------------------------------
 void Object::loadPostProcess()
 {
-	if( m_xferContainedByID != INVALID_ID )
-		m_containedBy = TheGameLogic->findObjectByID(m_xferContainedByID);
-	else
-		m_containedBy = NULL;
+	friend_setContainedBy( TheGameLogic->findObjectByID( m_containedByID ) );
 
 }  // end loadPostProcess
 

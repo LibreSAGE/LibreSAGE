@@ -85,12 +85,7 @@ Shell::Shell( void )
 //-------------------------------------------------------------------------------------------------
 Shell::~Shell( void )
 {
-	WindowLayout *newTop = top();
-	while(newTop)
-	{
-		popImmediate();
-		newTop = top();
-	}
+	destroyScreens();
 
 	if(m_background)
 	{
@@ -135,6 +130,30 @@ Shell::~Shell( void )
 	}
 
 }  // end ~Shell
+
+//-------------------------------------------------------------------------------------------------
+/** Shuts down and deletes all screens. popImmediate() would initialize the next screen each time,
+	* which must not happen while the game is shut down. */
+//-------------------------------------------------------------------------------------------------
+void Shell::destroyScreens( void )
+{
+	while( WindowLayout *screen = top() )
+	{
+		// do NOT set pending pop, the screen is removed right after its shutdown
+		m_pendingPop = FALSE;
+
+		Bool immediatePop = TRUE;
+		screen->runShutdown( &immediatePop );
+
+		unlinkScreen( screen );
+		screen->destroyWindows();
+		screen->deleteInstance();
+	}
+
+	if (TheIMEManager)
+		TheIMEManager->detatch();
+
+}  // end destroyScreens
 
 //-------------------------------------------------------------------------------------------------
 /** Initialize the shell system */

@@ -52,6 +52,8 @@
 // SYSTEM INCLUDES ////////////////////////////////////////////////////////////
 
 // USER INCLUDES //////////////////////////////////////////////////////////////
+#include <vector>
+
 #include "Lib/BaseType.h"
 #include "Common/GameMemory.h"
 #include "GameClient/Image.h"
@@ -65,6 +67,7 @@
 class GameWindow;
 class WindowLayout;
 class GameFont;
+class TransitionWindow;
 struct GameWindowEditData;
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -240,6 +243,9 @@ public:
 	/// draw border for this window only, NO child windows or anything
 	virtual void winDrawBorder( void ) = 0;
 
+	void linkTransitionWindow( TransitionWindow* transitionWindow );
+	void unlinkTransitionWindow( TransitionWindow* transitionWindow );
+
 	Int winSetWindowId( Int id );  ///< set id for this window
 	Int winGetWindowId( void );  ///< return window id for this window
 	Int winSetSize( Int width, Int height );  ///< set size
@@ -248,6 +254,7 @@ public:
 	Int winBringToTop( void );  ///< bring this window to the top of the win list
 	Int winEnable( Bool enable );  /**< enable/disable a window, a disbled
 																 window can be seen but accepts no input */
+	Bool winGetEnabled( void );  ///< Is the window enabled?
 	Int winHide( Bool hide );  ///< hide/unhide a window
 	Bool winIsHidden( void );  ///< is this window hidden/
 	UnsignedInt winSetStatus( UnsignedInt status );  ///< set status bits
@@ -379,6 +386,8 @@ protected:
 	void freeImages( void ) { }
 	Bool isEnabled( void );  ///< see if we and our parents are enabled
 
+	void unlinkFromTransitionWindows( void );
+
 	void normalizeWindowRegion( void );  ///< put UL corner in window region.lo
 
 	GameWindow *findFirstLeaf( void );  ///< return first leaf of branch
@@ -420,6 +429,9 @@ protected:
 
 	// game window edit data for the GUIEditor only
 	GameWindowEditData *m_editData;
+
+	// vector of window transitions that have a relation to the current GameWindow
+	std::vector<TransitionWindow*> m_transitionWindows;
 
 };  // end class GameWindow
 

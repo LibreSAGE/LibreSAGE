@@ -275,6 +275,7 @@ public:
 	AIGroup *createGroup( void );					///< instantiate a new AI Group
 	void destroyGroup( AIGroup *group );	///< destroy the given AI Group
 	AIGroup *findGroup( UnsignedInt id );	///< return the AI Group with the given ID
+	Bool doesGroupExist( const AIGroup *group ) const;	///< tells if the group was not deleted yet, without using its memory
 
 	// Formation info
 	enum FormationID getNextFormationID(void);

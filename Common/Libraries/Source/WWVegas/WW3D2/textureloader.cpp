@@ -1536,7 +1536,7 @@ bool TextureLoadTaskClass::Begin_Compressed_Load(void)
 
 	MipLevelCount = mip_level_count;
 
-	return true;
+	return D3DTexture != NULL;	// it can fail, for example when out of memory
 }
 
 bool TextureLoadTaskClass::Begin_Uncompressed_Load(void)
@@ -1629,7 +1629,7 @@ bool TextureLoadTaskClass::Begin_Uncompressed_Load(void)
 #endif
 	);
 
-	return true;
+	return D3DTexture != NULL;	// it can fail, for example when out of memory
 }
 
 /*
@@ -2318,7 +2318,7 @@ bool CubeTextureLoadTaskClass::Begin_Compressed_Load()
 	);
 
 	MipLevelCount = mip_level_count;
-	return true;
+	return D3DTexture != NULL;	// it can fail, for example when out of memory
 }
 
 bool CubeTextureLoadTaskClass::Begin_Uncompressed_Load(void)
@@ -2386,7 +2386,7 @@ bool CubeTextureLoadTaskClass::Begin_Uncompressed_Load(void)
 #endif
 	);
 
-	return true;
+	return D3DTexture != NULL;	// it can fail, for example when out of memory
 }
 
 bool CubeTextureLoadTaskClass::Load_Compressed_Mipmap(void)
@@ -2684,7 +2684,7 @@ bool VolumeTextureLoadTaskClass::Begin_Compressed_Load()
 	);
 
 	MipLevelCount = mip_level_count;
-	return true;
+	return D3DTexture != NULL;	// it can fail, for example when out of memory
 }
 
 bool VolumeTextureLoadTaskClass::Begin_Uncompressed_Load(void)
@@ -2755,7 +2755,7 @@ bool VolumeTextureLoadTaskClass::Begin_Uncompressed_Load(void)
 #endif
 	);
 
-	return true;
+	return D3DTexture != NULL;	// it can fail, for example when out of memory
 }
 
 bool VolumeTextureLoadTaskClass::Load_Compressed_Mipmap(void)

@@ -608,10 +608,13 @@ void W3DRadar::drawEvents( Int pixelX, Int pixelY, Int width, Int height )
 void W3DRadar::drawIcons( Int pixelX, Int pixelY, Int width, Int height )
 {
 	// draw the hero icons
-	std::list<const Coord3D *>::const_iterator iter = m_cachedHeroPosList.begin();
-	while (iter != m_cachedHeroPosList.end())
+	std::list<ObjectID>::const_iterator iter = m_cachedHeroIDs.begin();
+	while (iter != m_cachedHeroIDs.end())
 	{
-		drawHeroIcon( pixelX, pixelY, width, height, (*iter) );
+		// the hero can be deleted since the list was built
+		const Object *hero = TheGameLogic->findObjectByID( *iter );
+		if (hero)
+			drawHeroIcon( pixelX, pixelY, width, height, hero->getPosition() );
 		++iter;
 	}
 }
@@ -641,7 +644,7 @@ void W3DRadar::renderObjectList( const RadarObject *listHead, TextureClass *text
 	if( calcHero )
 	{
 		// clear all entries from the cached hero object list
-		m_cachedHeroPosList.clear();
+		m_cachedHeroIDs.clear();
 	}
 
 	for( const RadarObject *rObj = listHead; rObj; rObj = rObj->friend_getNext() )
@@ -656,7 +659,7 @@ void W3DRadar::renderObjectList( const RadarObject *listHead, TextureClass *text
 		// cache hero object positions for drawing in icon layer
 		if( calcHero && obj->isHero() )
 		{
-			m_cachedHeroPosList.push_back(obj->getPosition());
+			m_cachedHeroIDs.push_back(obj->getID());
 		}
     Bool skip = FALSE;
 

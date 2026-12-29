@@ -884,11 +884,61 @@ Bool GameInfo::isSandbox(void)
 
 static const char slotListID		= 'S';
 
-AsciiString GameInfoToAsciiString( const GameInfo *game )
+// The number of bytes of a name that fit into maxLength without cutting a UTF-8 character.
+static Int truncatedNameLength( const AsciiString& name, Int maxLength )
 {
-	if (!game)
-		return AsciiString::TheEmptyString;
+	if (name.getLength() <= maxLength)
+		return name.getLength();
 
+	Int length = maxLength;
+	while (length > 0 && (name.getCharAt(length) & 0xC0) == 0x80)
+		--length;
+	return length;
+}
+
+// Shortens the names of the players until all together fit into maxLength. Each keeps at least
+// one character, without a name the others could not read the options. FALSE: that is not possible.
+static Bool truncatePlayerNames( const GameInfo *game, AsciiString *names, Int maxLength )
+{
+	Int minLength[MAX_SLOTS];
+	Int minTotal = 0;
+	Int players = 0;
+	Int i;
+	for (i=0; i<MAX_SLOTS; ++i)
+	{
+		minLength[i] = 0;
+		const GameSlot *slot = game->getConstSlot(i);
+		if (!slot || !slot->isHuman())
+			continue;
+
+		for (Int length=1; length<=names[i].getLength() && minLength[i] == 0; ++length)
+			minLength[i] = truncatedNameLength(names[i], length);
+		if (minLength[i] == 0)
+			return FALSE;
+		minTotal += minLength[i];
+		++players;
+	}
+	if (players == 0 || maxLength < minTotal)
+		return FALSE;
+
+	for (i=0; i<MAX_SLOTS; ++i)
+	{
+		if (minLength[i] == 0)
+			continue;
+
+		// share what is left with the players that follow
+		Int length = truncatedNameLength(names[i], minLength[i] + (maxLength - minTotal) / players);
+		while (names[i].getLength() > length)
+			names[i].removeLastChar();
+		maxLength -= length;
+		minTotal -= minLength[i];
+		--players;
+	}
+	return TRUE;
+}
+
+static AsciiString buildGameInfoString( const GameInfo *game, const AsciiString *names )
+{
 	AsciiString mapName = game->getMap();
 	mapName = TheGameState->realMapPathToPortableMapPath(mapName);
 	AsciiString newMapName;
@@ -924,10 +974,8 @@ AsciiString GameInfoToAsciiString( const GameInfo *game )
 		AsciiString str;
 		if (slot && slot->isHuman())
 		{
-			AsciiString name = WideCharStringToMultiByte(slot->getName().str()).c_str();
-			
 			str.format( "H%s,%X,%d,%c%c,%d,%d,%d,%d,%d:",
-				name.str(), slot->getIP(), slot->getPort(),
+				names[i].str(), slot->getIP(), slot->getPort(),
 				(slot->isAccepted()?'T':'F'),
 				(slot->hasMap()?'T':'F'),
 				slot->getColor(), slot->getPlayerTemplate(),
@@ -964,10 +1012,43 @@ AsciiString GameInfoToAsciiString( const GameInfo *game )
 	}
 	optionsString.concat(';');
 
-	DEBUG_ASSERTCRASH(!TheLAN || (optionsString.getLength() < m_lanMaxOptionsLength),
-		("WARNING: options string is longer than expected!  Length is %d, but max is %d!\n",
-		optionsString.getLength(), m_lanMaxOptionsLength));
-	
+	return optionsString;
+}
+
+AsciiString GameInfoToAsciiString( const GameInfo *game )
+{
+	if (!game)
+		return AsciiString::TheEmptyString;
+
+	AsciiString names[MAX_SLOTS];
+	Int namesLength = 0;
+	for (Int i=0; i<MAX_SLOTS; ++i)
+	{
+		const GameSlot *slot = game->getConstSlot(i);
+		if (slot && slot->isHuman())
+		{
+			names[i] = WideCharStringToMultiByte(slot->getName().str()).c_str();
+			namesLength += names[i].getLength();
+		}
+	}
+
+	// Long names of 8 players do not fit into a packet for the LAN. Then shorten them.
+	// Based on the fix by bobtista in TheSuperHackers/GeneralsGameCode (#3039).
+	AsciiString optionsString = buildGameInfoString(game, names);
+	if (TheLAN && optionsString.getLength() > m_lanMaxOptionsLength)
+	{
+		Int otherLength = optionsString.getLength() - namesLength;
+		if (truncatePlayerNames(game, names, m_lanMaxOptionsLength - otherLength))
+			optionsString = buildGameInfoString(game, names);
+
+		if (optionsString.getLength() > m_lanMaxOptionsLength)
+		{
+			DEBUG_CRASH(("The options do not fit into a packet!  Length is %d, but max is %d!\n",
+				optionsString.getLength(), m_lanMaxOptionsLength));
+			return AsciiString::TheEmptyString;
+		}
+	}
+
 	return optionsString;
 }
 

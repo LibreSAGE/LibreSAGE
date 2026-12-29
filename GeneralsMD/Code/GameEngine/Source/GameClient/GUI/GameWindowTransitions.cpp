@@ -158,6 +158,9 @@ TransitionWindow::TransitionWindow( void )
 
 TransitionWindow::~TransitionWindow( void )
 {
+	if (m_win)
+		m_win->unlinkTransitionWindow(this);
+
 	m_win = NULL;
 	if(m_transition)
 		delete m_transition;
@@ -167,6 +170,10 @@ TransitionWindow::~TransitionWindow( void )
 
 Bool TransitionWindow::init( void )
 {
+	// called again for each use of the transition
+	if (m_win)
+		m_win->unlinkTransitionWindow(this);
+
 	m_winID = TheNameKeyGenerator->nameToKey(m_winName);
 	m_win		= TheWindowManager->winGetWindowFromId(NULL, m_winID);
 	m_currentFrameDelay = m_frameDelay;
@@ -179,6 +186,10 @@ Bool TransitionWindow::init( void )
 
 	m_transition = getTransitionForStyle( m_style );
 	m_transition->init(m_win);
+
+	// The window tells us when it is destroyed.
+	if(m_win)
+		m_win->linkTransitionWindow(this);
 
 	return TRUE;
 }
@@ -216,6 +227,15 @@ void TransitionWindow::draw( void )
 {
 	if(m_transition)
 		m_transition->draw();
+}
+
+void TransitionWindow::unlinkGameWindow(GameWindow* win)
+{
+	if (m_win != win)
+		return;
+
+	m_transition->unlinkGameWindow(win);
+	m_win = NULL;
 }
 
 Int TransitionWindow::getTotalFrames( void )

@@ -477,6 +477,16 @@ void AI::destroyGroup( AIGroup *group )
 	group->deleteInstance();
 }
 
+Bool AI::doesGroupExist( const AIGroup *group ) const
+{
+	for( std::list<AIGroup *>::const_iterator i = m_groupList.begin(); i != m_groupList.end(); ++i )
+	{
+		if( *i == group )
+			return TRUE;
+	}
+	return FALSE;
+}
+
 /**
  * Given an ID, return the associated AIGroup
  */

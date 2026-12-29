@@ -252,6 +252,8 @@ StateMachine::StateMachine( Object *owner, AsciiString name )
 	m_defaultStateID = INVALID_STATE_ID;
 	m_defaultStateInited = false;
 	m_currentState = NULL;
+	m_updateDepth = 0;
+	m_deleteAfterUpdate = FALSE;
 	m_locked = false;
 #ifdef STATE_MACHINE_DEBUG
 	m_name = name;
@@ -394,6 +396,33 @@ StateReturnType StateMachine::resetToDefaultState()
 }
 
 //-----------------------------------------------------------------------------
+void StateMachine::deleteInstance()
+{
+	if (this && m_updateDepth > 0)
+		m_deleteAfterUpdate = TRUE;
+	else
+		MemoryPoolObject::deleteInstance();
+}
+
+//-----------------------------------------------------------------------------
+/**
+ * Keeps a machine alive until its update has returned.
+ */
+class StateMachineUpdateGuard
+{
+public:
+	StateMachineUpdateGuard( StateMachine *machine ) : m_machine( machine ) { ++m_machine->m_updateDepth; }
+	~StateMachineUpdateGuard()
+	{
+		if (--m_machine->m_updateDepth == 0 && m_machine->m_deleteAfterUpdate)
+			m_machine->deleteInstance();
+	}
+
+private:
+	StateMachine *m_machine;
+};
+
+//-----------------------------------------------------------------------------
 /**
  * Run one step of the machine
  */
@@ -414,6 +443,9 @@ StateReturnType StateMachine::updateStateMachine()
 
 	if (m_currentState)
 	{
+		// The update can delete this machine, for example when a state kills the owner.
+		StateMachineUpdateGuard guard( this );
+
 		// update() can change m_currentState, so save it for a moment...
 		State* stateBeforeUpdate = m_currentState;
 

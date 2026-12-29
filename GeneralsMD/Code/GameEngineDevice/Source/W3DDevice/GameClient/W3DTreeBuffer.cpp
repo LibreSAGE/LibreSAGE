@@ -717,8 +717,14 @@ void W3DTreeBuffer::loadTreesInVertexAndIndexBuffers(RefRenderObjListIterator *p
 		m_shadow = TheW3DProjectedShadowManager->createDecalShadow(&shadowInfo);
 	}
 	
+	// updateVertexBuffer() must skip the trees that are not in the buffers after this.
+	Int curTree;
+	for (curTree=0; curTree<m_numTrees; curTree++) {
+		m_trees[curTree].bufferNdx = -1;
+	}
+
 	m_anythingChanged = false;
-	Int curTree=0;
+	curTree=0;
 	Int bNdx;
 	const GlobalData::TerrainLighting *objectLighting = TheGlobalData->m_terrainObjectsLighting[TheGlobalData->m_timeOfDay];
 	for (bNdx=0; bNdx<MAX_BUFFERS; bNdx++) {
@@ -1008,6 +1014,9 @@ void W3DTreeBuffer::updateVertexBuffer(void)
 		DX8VertexBufferClass::WriteLockClass lockVtxBuffer(m_vertexTree[bNdx], D3DLOCK_DISCARD);
 	#endif
 		vb=(VertexFormatXYZNDUV1*)lockVtxBuffer.Get_Vertex_Array();
+		if (vb == NULL) {
+			continue;
+		}
 
 		VertexFormatXYZNDUV1 *curVb;
 
@@ -1029,8 +1038,8 @@ void W3DTreeBuffer::updateVertexBuffer(void)
 			Vector3 loc = m_trees[curTree].location;
 			Real theSin = m_trees[curTree].sin;
 			Real theCos = m_trees[curTree].cos;
-			if (type<0 || m_treeTypes[type].m_mesh == 0) {
-				type = 0;
+			if (m_treeTypes[type].m_mesh == 0) {
+				continue;
 			}
 
 			Int startVertex = m_trees[curTree].firstIndex;
@@ -1353,11 +1362,14 @@ Int W3DTreeBuffer::addTreeType(const W3DTreeDrawModuleData *data)
 
 	m_treeTypes[m_numTreeTypes].m_mesh = NULL;
 
+	// used when there is no model, the first type only exists after one was added
+	const Int fallbackTreeType = m_numTreeTypes > 0 ? 0 : DELETED_TREE_TYPE;
+
 	RenderObjClass *robj=WW3DAssetManager::Get_Instance()->Create_Render_Obj(data->m_modelName.str());
 
 	if (robj==NULL) {
 		DEBUG_CRASH(("Unable to find model for tree %s\n", data->m_modelName.str()));
-		return 0;
+		return fallbackTreeType;
 	}
 	AABoxClass box;
 
@@ -1376,7 +1388,7 @@ Int W3DTreeBuffer::addTreeType(const W3DTreeDrawModuleData *data)
 
 	if (m_treeTypes[m_numTreeTypes].m_mesh==NULL) {
 		DEBUG_CRASH(("Tree %s is not simple mesh. Tell artist to re-export. Don't Ignore!!!\n", data->m_modelName.str()));
-		return 0;
+		return fallbackTreeType;
 	}
 
 	Int numVertex = m_treeTypes[m_numTreeTypes].m_mesh->Peek_Model()->Get_Vertex_Count();

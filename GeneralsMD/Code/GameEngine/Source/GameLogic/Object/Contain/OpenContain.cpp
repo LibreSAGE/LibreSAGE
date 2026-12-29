@@ -299,6 +299,10 @@ void OpenContain::addToContain( Object *rider )
 	if( rider == NULL )
 		return;
 
+	// It would be deleted while it is still in the list. Based on the fix by Stubbjax in TheSuperHackers/GeneralsGameCode (#2258).
+	if( rider->isDestroyed() )
+		return;
+
 	Drawable *riderDraw = rider->getDrawable();
 	Bool wasSelected = FALSE;
 	if( riderDraw && riderDraw->isSelected() )
@@ -434,17 +438,26 @@ void OpenContain::removeAllContained( Bool exposeStealthUnits )
 //-------------------------------------------------------------------------------------------------
 void OpenContain::killAllContained( void )
 {
-	ContainedItemsList::iterator it = m_containList.begin();
+	// TheSuperHackers #921: Empty m_containList straight away
+	// to prevent a potential child call to catastrophically modify the m_containList as well.
+	// This scenario can happen if the killed occupant(s) apply deadly damage on death
+	// to the host container, which then attempts to remove all remaining occupants
+	// on the death of the host container. This is reproducible by shooting with
+	// Neutron Shells on a GLA Technical containing GLA Terrorists.
+	ContainedItemsList list;
+	list.swap(m_containList);
+	m_containListSize = 0;
 
- 	while ( it != m_containList.end() )
+	ContainedItemsList::iterator it = list.begin();
+
+ 	while ( it != list.end() )
 	{
     Object *rider = *it;
 
-
+    DEBUG_ASSERTCRASH( rider, ("Contain list must not contain NULL element"));
     if ( rider )
     {
-	    it = m_containList.erase(it);
-	    m_containListSize--;
+	    it = list.erase(it);
 
       onRemoving( rider );
 	    rider->onRemovedFrom( getObject() );
@@ -459,7 +472,7 @@ void OpenContain::killAllContained( void )
 
   DEBUG_ASSERTCRASH( m_containListSize == 0, ("killallcontain just made a booboo, list size != zero.") );
 
-}  // end removeAllContained
+}  // end killAllContained
 
 //--------------------------------------------------------------------------------------------------------
 /** Force all contained objects in the contained list to exit, and kick them in the pants on the way out*/
@@ -472,6 +485,7 @@ void OpenContain::harmAndForceExitAllContained( DamageInfo *info )
 	{
 		Object *rider = *it;
 
+		DEBUG_ASSERTCRASH( rider, ("Contain list must not contain NULL element"));
 		if ( rider )
 		{
 		  removeFromContain( rider, true );
@@ -490,7 +504,7 @@ void OpenContain::harmAndForceExitAllContained( DamageInfo *info )
 
   DEBUG_ASSERTCRASH( m_containListSize == 0, ("harmAndForceExitAllContained just made a booboo, list size != zero.") );
 
-}  // end removeAllContained
+}  // end harmAndForceExitAllContained
 
 
 //-------------------------------------------------------------------------------------------------
@@ -1445,17 +1459,12 @@ void OpenContain::processDamageToContained(Real percentDamage)
 	const ContainedItemsList* items = getContainedItemsList();
 	if( items )
 	{
-		ContainedItemsList::const_iterator it;
-		it = items->begin();
+		ContainedItemsList::const_iterator it = items->begin();
+		const size_t listSize = items->size();
 
 		while( it != items->end() )
 		{
-			Object *object = *it;
-
-			//Advance to the next iterator before we apply the damage.
-			//It's possible that the damage will kill the unit and foobar
-			//the iterator list.
-			++it;
+			Object *object = *it++;
 
 			//Calculate the damage to be inflicted on each unit.
 			Real damage = object->getBodyModule()->getMaxHealth() * percentDamage;
@@ -1468,7 +1477,24 @@ void OpenContain::processDamageToContained(Real percentDamage)
 			object->attemptDamage( &damageInfo );
 
 			if( !object->isEffectivelyDead() && percentDamage == 1.0f )
-				object->kill(); // in case we are carrying flame proof troops we have been asked to kill			
+				object->kill(); // in case we are carrying flame proof troops we have been asked to kill
+
+			// TheSuperHackers #1019: Calls to Object::attemptDamage and Object::kill will not remove
+			// the occupant from the host container straight away. Instead it will be removed when the
+			// Object deletion is finalized in a Game Logic update. This will lead to strange behavior
+			// where the occupant will be removed after death with a delay. This behavior cannot be
+			// changed without breaking retail compatibility.
+
+			// TheSuperHackers #1019: Stop iterating when the list was cleared.
+			// This scenario can happen if the killed occupant(s) apply deadly damage on death
+			// to the host container, which then attempts to remove all remaining occupants
+			// on the death of the host container. This is reproducible by destroying a
+			// GLA Battle Bus with at least 2 half damaged GLA Terrorists inside.
+			if (listSize != items->size())
+			{
+				DEBUG_ASSERTCRASH( items->empty(), ("List is expected empty\n") );
+				break;
+			}
 		}
 	}
 }

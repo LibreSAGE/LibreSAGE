@@ -1584,7 +1584,8 @@ void GameLogic::logicMessageDispatcher( GameMessage *msg, void *userData )
 		// --------------------------------------------------------------------------------------------
 		case GameMessage::MSG_PLACE_BEACON:
 		{
-			// how many does this player have active?
+			if (thisPlayer->getPlayerTemplate() == NULL)
+				break;
 			Coord3D pos = msg->getArgument( 0 )->location;
 			Region3D r;
 			TheTerrainLogic->getExtent(&r);
@@ -1593,6 +1594,7 @@ void GameLogic::logicMessageDispatcher( GameMessage *msg, void *userData )
 			const ThingTemplate *thing = TheThingFactory->findTemplate( thisPlayer->getPlayerTemplate()->getBeaconTemplate() );
 			if (thing && !TheVictoryConditions->hasSinglePlayerBeenDefeated(thisPlayer))
 			{
+				// how many does this player have active?
 				Int count;
 				thisPlayer->countObjectsByThingTemplate( 1, &thing, false, &count );
 				DEBUG_LOG(("Player already has %d beacons active\n", count));
@@ -1689,8 +1691,13 @@ void GameLogic::logicMessageDispatcher( GameMessage *msg, void *userData )
 					Object *beacon = findObjectByID(*it);
 					if (beacon)
 					{
-						const ThingTemplate *thing = TheThingFactory->findTemplate( beacon->getControllingPlayer()->getPlayerTemplate()->getBeaconTemplate() );
-						if (thing->isEquivalentTo(beacon->getTemplate()))
+						// The player of the beacon can be gone already, then there is no template.
+						const PlayerTemplate *playerTemplate = beacon->getControllingPlayer()->getPlayerTemplate();
+						if (playerTemplate == NULL)
+							continue;
+
+						const ThingTemplate *thing = TheThingFactory->findTemplate( playerTemplate->getBeaconTemplate() );
+						if (thing && thing->isEquivalentTo(beacon->getTemplate()))
 						{
 							if (beacon->getControllingPlayer() == thisPlayer)
 							{
@@ -1969,6 +1976,11 @@ void GameLogic::logicMessageDispatcher( GameMessage *msg, void *userData )
 		}  // end pick specialized science
 
 	}  // end switch
+
+	// The message can have deleted the group, for example when all of its members were sold.
+	// Based on the fixes by xezon and Caball009 in TheSuperHackers/GeneralsGameCode (#1212, #2711).
+	if (currentlySelectedGroup && !TheAI->doesGroupExist(currentlySelectedGroup))
+		return;
 
 	/**/ /// @todo: multiplayer semantics
 	if (currentlySelectedGroup && TheRecorder->getMode() == RECORDERMODETYPE_PLAYBACK && TheGlobalData->m_useCameraInReplay && TheControlBar->getObserverLookAtPlayer() == thisPlayer /*&& !TheRecorder->isMultiplayer()*/)

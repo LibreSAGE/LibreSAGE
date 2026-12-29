@@ -516,74 +516,65 @@ void SortingRendererClass::Flush_Sorting_Pool()
 
 	Sort(tis, tis + overlapping_polygon_count);
 
-/*	///@todo: Add code to break up rendering into multiple index buffer fills to allow more than 65536/3 triangles.  -MW
-	int total_overlapping_polygon_count = overlapping_polygon_count;
-	while (  > 0)
-	{
-		if ((total_overlapping_polygon_count*3) > 65535)
-		{	//overflowed the index buffer, must break into multiple batches
-			overlapping_polygon_count = 65535/3;
-		}
-		else
-			overlapping_polygon_count = total_overlapping_polygon_count;
+	// The number of indices is stored in 16 bits, so draw the triangles in parts.
+	// Based on the fix by stephanmeesters in TheSuperHackers/GeneralsGameCode (#2783).
+	const unsigned MAX_POLYGONS_PER_PART = 65535/3;
+	unsigned node_id;
+	for (unsigned part_start=0;part_start<overlapping_polygon_count;part_start+=MAX_POLYGONS_PER_PART) {
+		const TempIndexStruct* part=tis+part_start;
+		unsigned part_count=overlapping_polygon_count-part_start;
+		if (part_count > MAX_POLYGONS_PER_PART) part_count=MAX_POLYGONS_PER_PART;
 
-		//insert rendering code here!!
+		unsigned polygonAllocCount = part_count;
+		if ((unsigned)(DynamicIBAccessClass::Get_Default_Index_Count()/3) < DEFAULT_SORTING_POLY_COUNT)
+			polygonAllocCount = DEFAULT_SORTING_POLY_COUNT;	//make sure that we force the DX8 index buffer to maximum size
+		if (part_count > polygonAllocCount)
+			polygonAllocCount = part_count;
 
-		total_overlapping_polygon_count -= overlapping_polygon_count;
-	}
-*/
-	unsigned polygonAllocCount = overlapping_polygon_count;
-	if ((unsigned)(DynamicIBAccessClass::Get_Default_Index_Count()/3) < DEFAULT_SORTING_POLY_COUNT)
-		polygonAllocCount = DEFAULT_SORTING_POLY_COUNT;	//make sure that we force the DX8 index buffer to maximum size
-	if (overlapping_polygon_count > polygonAllocCount)
-		polygonAllocCount = overlapping_polygon_count;
-	WWASSERT(DEFAULT_SORTING_POLY_COUNT <= 1 || polygonAllocCount <= DEFAULT_SORTING_POLY_COUNT);
+		DynamicIBAccessClass dyn_ib_access(BUFFER_TYPE_DYNAMIC_DX8,polygonAllocCount*3);
+		{
+			DynamicIBAccessClass::WriteLockClass lock(&dyn_ib_access);
+			ShortVectorIStruct* sorted_polygon_index_array=(ShortVectorIStruct*)lock.Get_Index_Array();
 
-	DynamicIBAccessClass dyn_ib_access(BUFFER_TYPE_DYNAMIC_DX8,polygonAllocCount*3);
-	{
-		DynamicIBAccessClass::WriteLockClass lock(&dyn_ib_access);
-		ShortVectorIStruct* sorted_polygon_index_array=(ShortVectorIStruct*)lock.Get_Index_Array();
-
-		try {
-		for (unsigned a=0;a<overlapping_polygon_count;++a) {
-			sorted_polygon_index_array[a]=tis[a].tri;
-		}
-		IndexBufferExceptionFunc();
-		} catch(...) {
+			try {
+			for (unsigned a=0;a<part_count;++a) {
+				sorted_polygon_index_array[a]=part[a].tri;
+			}
 			IndexBufferExceptionFunc();
+			} catch(...) {
+				IndexBufferExceptionFunc();
+			}
 		}
-	}
 
-	// Set index buffer and render!
+		// Set index buffer and render!
 
-	DX8Wrapper::Set_Index_Buffer(dyn_ib_access,0); // Override with this buffer (do something to prevent need for this!)
-	DX8Wrapper::Set_Vertex_Buffer(dyn_vb_access); // Override with this buffer (do something to prevent need for this!)
+		DX8Wrapper::Set_Index_Buffer(dyn_ib_access,0); // Override with this buffer (do something to prevent need for this!)
+		DX8Wrapper::Set_Vertex_Buffer(dyn_vb_access); // Override with this buffer (do something to prevent need for this!)
 
-	DX8Wrapper::Apply_Render_State_Changes();
+		DX8Wrapper::Apply_Render_State_Changes();
 
-	unsigned count_to_render=1;
-	unsigned start_index=0;
-	unsigned node_id=tis[0].idx;
-	for (unsigned i=1;i<overlapping_polygon_count;++i) {
-		if (node_id!=tis[i].idx) {
-			SortingNodeStruct* state=overlapping_nodes[node_id];
-			Apply_Render_State(state->sorting_state);
+		unsigned count_to_render=1;
+		unsigned start_index=0;
+		node_id=part[0].idx;
+		for (unsigned i=1;i<part_count;++i) {
+			if (node_id!=part[i].idx) {
+				SortingNodeStruct* state=overlapping_nodes[node_id];
+				Apply_Render_State(state->sorting_state);
 
-			DX8Wrapper::Draw_Triangles(
-				start_index*3,
-				count_to_render,
-				state->min_vertex_index,
-				state->vertex_count);
+				DX8Wrapper::Draw_Triangles(
+					start_index*3,
+					count_to_render,
+					state->min_vertex_index,
+					state->vertex_count);
 
-			count_to_render=0;
-			start_index=i;
-			node_id=tis[i].idx;
+				count_to_render=0;
+				start_index=i;
+				node_id=part[i].idx;
+			}
+			count_to_render++;	//keep track of number of polygons of same kind
 		}
-		count_to_render++;	//keep track of number of polygons of same kind
-	}
 
-	// Render any remaining polygons...
-	if (count_to_render) {
+		// Render any remaining polygons...
 		SortingNodeStruct* state=overlapping_nodes[node_id];
 		Apply_Render_State(state->sorting_state);
 

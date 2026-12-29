@@ -108,8 +108,7 @@ void GameWindowManager::processDestroyList( void )
 		if( m_keyboardFocus == doDestroy )
 			winSetFocus( NULL );
 
-		if( (m_modalHead != NULL) && (doDestroy == m_modalHead->window) )
-			winUnsetModal( m_modalHead->window );
+		winUnsetModal( doDestroy );
 
 		if( m_currMouseRgn == doDestroy )
 			m_currMouseRgn = NULL;
@@ -1487,8 +1486,7 @@ Int GameWindowManager::winDestroy( GameWindow *window )
 	if( m_keyboardFocus == window )
 		winSetFocus( NULL );
 
-	if( (m_modalHead != NULL) && (window == m_modalHead->window) )
-		winUnsetModal( m_modalHead->window );
+	winUnsetModal( window );
 
 	if( m_currMouseRgn == window )
 		m_currMouseRgn = NULL;
@@ -1572,6 +1570,10 @@ Int GameWindowManager::winSetModal( GameWindow *window )
 		DEBUG_LOG(( "WinSetModal: Non Root window attempted to go modal." ));
 		return WIN_ERR_INVALID_PARAMETER;			// return error if not
 	}
+
+	// when it is modal already, move it to the top instead of adding it twice
+	winUnsetModal( window );
+
 	// Allocate new Modal Window Entry
 	modal = newInstance(ModalWindow);
 	if( modal == NULL )
@@ -1590,33 +1592,26 @@ Int GameWindowManager::winSetModal( GameWindow *window )
 }  // end WinSetModal
 
 //-------------------------------------------------------------------------------------------------
-/** pops window off of the modal stack.  If this window is not the top
-	* of the modal stack an error will occur. */
+/** takes the window off the modal stack, wherever it is in there. Otherwise the stack would keep
+	* a pointer to a window that is destroyed while another one is on top. */
 //-------------------------------------------------------------------------------------------------
 Int GameWindowManager::winUnsetModal( GameWindow *window )
 {
-	ModalWindow *next;
-
 	if( window == NULL )
 		return WIN_ERR_INVALID_WINDOW;
 
-	// verify entry is at top of list
-	if( (m_modalHead == NULL) || (m_modalHead->window != window) )
+	for( ModalWindow **link = &m_modalHead; *link; link = &(*link)->next )
 	{
+		ModalWindow *modal = *link;
+		if( modal->window == window )
+		{
+			*link = modal->next;
+			modal->deleteInstance();
+			return WIN_ERR_OK;
+		}
+	}
 
-		// return error if not
-		DEBUG_LOG(( "WinUnsetModal: Invalid window attempting to unset modal (%d)\n", 
-								window->winGetWindowId() ));
-		return WIN_ERR_GENERAL_FAILURE;
-
-	}  // end if
-
-	// remove from top of list
-	next = m_modalHead->next;
-	m_modalHead->deleteInstance();
-	m_modalHead = next;
-
-	return WIN_ERR_OK;
+	return WIN_ERR_GENERAL_FAILURE;
 
 }  // end WinUnsetModal
 

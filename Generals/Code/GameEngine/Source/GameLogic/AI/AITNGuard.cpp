@@ -401,6 +401,10 @@ StateReturnType AITNGuardInnerState::update( void )
 			}
 		}
 
+		// onEnter() does not always create it. Based on the fix by CryoTheRenegade in TheSuperHackers/GeneralsGameCode (#3806).
+		if (m_attackState == NULL)
+			return STATE_SUCCESS;
+
 		if (m_scanForEnemy) {
 			m_scanForEnemy = false; // we just do 1 scan.
 			nemesis = TunnelNetworkScan(owner);
@@ -420,6 +424,9 @@ StateReturnType AITNGuardInnerState::update( void )
 			getGuardMachine()->setNemesisID(teamVictim->getID());	
 		}
 	}
+	if (m_attackState == NULL)
+		return STATE_SUCCESS;
+
 	return m_attackState->update();
 }
 
@@ -494,6 +501,10 @@ StateReturnType AITNGuardOuterState::onEnter( void )
 //--------------------------------------------------------------------------------------
 StateReturnType AITNGuardOuterState::update( void )
 {
+	// onEnter() does not always create it. Based on the fix by CryoTheRenegade in TheSuperHackers/GeneralsGameCode (#3806).
+	if (m_attackState == NULL)
+		return STATE_SUCCESS;
+
 	Object *owner = getMachineOwner();
 	Object* goalObj = m_attackState->getMachineGoalObject();
 	if (goalObj) 
@@ -813,6 +824,10 @@ StateReturnType AITNGuardAttackAggressorState::onEnter( void )
 //-------------------------------------------------------------------------------------------------
 StateReturnType AITNGuardAttackAggressorState::update( void )
 {	
+	// onEnter() does not always create it. Based on the fix by CryoTheRenegade in TheSuperHackers/GeneralsGameCode (#3806).
+	if (m_attackState == NULL)
+		return STATE_SUCCESS;
+
 	if (m_attackState->getMachine()->getCurrentStateID() == AttackStateMachine::FIRE_WEAPON) {
 		Object *nemesis = TheGameLogic->findObjectByID(getGuardMachine()->getNemesisID());
 		Player *ownerPlayer = getMachineOwner()->getControllingPlayer();
