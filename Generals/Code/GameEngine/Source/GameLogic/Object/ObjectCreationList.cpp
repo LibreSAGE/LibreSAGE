@@ -1271,7 +1271,7 @@ protected:
 			// longer be necessary and can be taken out -- amit
 			if (m_spreadFormation) 
 			{
-				Coord3D resultPos;
+				Coord3D resultPos = *pos;	// stays there when no position is found
 				FindPositionOptions fpOptions;
 				fpOptions.minRadius = GameLogicRandomValueReal(m_minDistanceAFormation, m_minDistanceBFormation);
 				fpOptions.maxRadius = m_maxDistanceFormation;

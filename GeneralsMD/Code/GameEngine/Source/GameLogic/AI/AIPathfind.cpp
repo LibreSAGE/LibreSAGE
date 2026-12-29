@@ -6161,7 +6161,7 @@ Int Pathfinder::examineNeighboringCells(PathfindCell *parentCell, PathfindCell *
 		const Int adjacent[5] = {0, 1, 2, 3, 0};
 		Bool neighborFlags[8] = {false, false, false, false, false, false, false};
 
-		UnsignedInt newCostSoFar;
+		UnsignedInt newCostSoFar = 0;
 
 
 
@@ -7127,6 +7127,9 @@ Path *Pathfinder::findGroundPath( const Coord3D *from,
 	// Continue search until "open" list is empty, or
 	// until goal is found.
 	//
+	// This was not initialized and in the loop below. It keeps the value of the cell before when a cell
+	// is seen again, so it must stay outside. Found by helmutbuhler in TheSuperHackers/GeneralsGameCode (#1043).
+	UnsignedInt newCostSoFar = 0;
 	Int cellCount = 0;
 	while( m_openList != NULL )
 	{
@@ -7186,7 +7189,6 @@ Path *Pathfinder::findGroundPath( const Coord3D *from,
 		const Int adjacent[5] = {0, 1, 2, 3, 0};
 		Bool neighborFlags[8] = {false, false, false, false, false, false, false};
 
-		UnsignedInt newCostSoFar;
 
 		for( int i=0; i<numNeighbors; i++ )
 		{
@@ -8306,7 +8308,7 @@ Bool Pathfinder::pathDestination( 	Object *obj, const LocomotorSet& locomotorSet
 		const Int adjacent[5] = {0, 1, 2, 3, 0};
 		Bool neighborFlags[8] = {false, false, false, false, false, false, false};
 
-		UnsignedInt newCostSoFar;
+		UnsignedInt newCostSoFar = 0;
 
 		for( int i=0; i<numNeighbors; i++ )
 		{
@@ -8427,7 +8429,10 @@ struct TightenPathStruct
 	if (d->layer != to->getLayer()) {
 		return 0; // abort.
 	}
-	Coord3D pos;
+	// This was not initialized, and checkForAdjust reads it. The original game mostly got 0 here until it had
+	// found a destination, then that destination. Recorded games rely on it. Found by Caball009 in
+	// TheSuperHackers/GeneralsGameCode (#2309).
+	Coord3D pos = d->destPos;
 	if (!TheAI->pathfinder()->checkForAdjust(d->obj, *d->locomotorSet, true, to_x, to_y, to->getLayer(), d->radius, d->center, &pos, NULL)) 
 	{
 		return 0;	// bail early
@@ -8449,6 +8454,7 @@ void Pathfinder::tightenPath(Object *obj, const LocomotorSet& locomotorSet, Coor
 	info.obj = obj;
 	info.locomotorSet = &locomotorSet;
 	info.foundDest = false;
+	info.destPos.zero();
 	iterateCellsAlongLine(*from, *to, info.layer, tightenPathCallback, &info);
 	if (info.foundDest) {
 		*from = info.destPos;
@@ -8559,7 +8565,7 @@ Int Pathfinder::checkPathCost(Object *obj, const LocomotorSet& locomotorSet, con
 		const Int adjacent[5] = {0, 1, 2, 3, 0};
 		Bool neighborFlags[8] = {false, false, false, false, false, false, false};
 
-		UnsignedInt newCostSoFar;
+		UnsignedInt newCostSoFar = 0;
 
 		for( int i=0; i<numNeighbors; i++ )
 		{

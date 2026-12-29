@@ -431,7 +431,6 @@ void reallyDoStart( void )
 
   TheWritableGlobalData->m_mapName = TheSkirmishGameInfo->getMap();
   TheSkirmishGameInfo->startGame(0);
-	InitGameLogicRandom(TheSkirmishGameInfo->getSeed());
 
 		Bool isSkirmish = TRUE;
 	const MapMetaData *md = TheMapCache->findMap(TheSkirmishGameInfo->getMap());
@@ -439,6 +438,9 @@ void reallyDoStart( void )
 	{
 		isSkirmish = md->m_isMultiplayer; // we can now select solo campaign maps in Skirmish.
 	}
+
+	// the same seeds as when the game is restarted, see restartMissionMenu()
+	InitGameLogicRandom(isSkirmish ? TheSkirmishGameInfo->getSeed() : 0);
 
 	if (isSkirmish)
 	{

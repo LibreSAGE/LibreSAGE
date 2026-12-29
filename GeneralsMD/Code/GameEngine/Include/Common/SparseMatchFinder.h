@@ -188,6 +188,18 @@ private:
 	//-------------------------------------------------------------------------------------------------
 public:
 
+	SparseMatchFinder() { }
+
+	// The matches found so far point into the vector of the owner. A copy has a vector of its own, so it
+	// starts without matches. Based on the fix by Caball009 and xezon in TheSuperHackers/GeneralsGameCode (#1234).
+	SparseMatchFinder(const SparseMatchFinder&) { }
+	SparseMatchFinder& operator=(const SparseMatchFinder& other)
+	{
+		if (this != &other)
+			clear();
+		return *this;
+	}
+
 	//-------------------------------------------------------------------------------------------------
 	void clear()
 	{

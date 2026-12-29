@@ -2085,7 +2085,9 @@ void Player::killPlayer(void)
 	}
 	if (isLocalPlayer() && !TheGameLogic->isInShellGame())
 	{
-		becomingLocalPlayer(TRUE); // recalc disguises, etc
+		// Do not call becomingLocalPlayer() here. It resets the team of buildings that were garrisoned before,
+		// but only on the computer of this player, so the game went out of sync.
+		// Found by helmutbuhler in TheSuperHackers/GeneralsGameCode (#546).
 		if (TheControlBar )
 		{
 			if (isPlayerActive())

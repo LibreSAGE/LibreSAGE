@@ -75,6 +75,7 @@ void GameSlot::reset()
 	m_disconnected = FALSE;
 	m_port = 0;
 	m_isMuted = FALSE;
+	m_hasOriginalInfo = FALSE;
 	m_origPlayerTemplate = -1;
 	m_origStartPos = -1;
 	m_origColor = -1;
@@ -87,6 +88,7 @@ void GameSlot::saveOffOriginalInfo( void )
 	m_origPlayerTemplate = m_playerTemplate;
 	m_origStartPos = m_startPos;
 	m_origColor = m_color;
+	m_hasOriginalInfo = TRUE;
 	DEBUG_LOG(("GameSlot::saveOffOriginalInfo() - color=%d, pos=%d, house=%d\n",
 		m_color, m_startPos, m_playerTemplate));
 }

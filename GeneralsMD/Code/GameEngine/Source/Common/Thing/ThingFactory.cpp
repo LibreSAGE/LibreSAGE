@@ -239,6 +239,11 @@ void ThingFactory::reset( void )
 
 		t = nextT;
 	}
+
+	// The templates of the map are gone. Number the ones of the next map as in a game that was just started,
+	// or the next multiplayer game can go out of sync. Based on the fix by Caball009 in TheSuperHackers/GeneralsGameCode (#2034).
+	if (m_firstTemplate)
+		m_nextTemplateID = (UnsignedShort)(m_firstTemplate->getTemplateID() + 1);
 }  // end reset
 
 //-------------------------------------------------------------------------------------------------

@@ -1243,7 +1243,18 @@ void GameLogic::startNewGame( Bool loadingSaveGame )
 		{
 			GameSlot *slot = game->getSlot(i);
 			if (!loadingSaveGame) {
-				slot->saveOffOriginalInfo();
+				if (m_gameMode == GAME_SKIRMISH && slot->hasOriginalInfo())
+				{
+					// The game is restarted. Random colors, positions and factions are drawn with the seed of the
+					// logic, so draw them again, or the game differs from its replay.
+					slot->setColor(slot->getOriginalColor());
+					slot->setStartPos(slot->getOriginalStartPos());
+					slot->setPlayerTemplate(slot->getOriginalPlayerTemplate());
+				}
+				else
+				{
+					slot->saveOffOriginalInfo();
+				}
 			}
 			if (slot->isAI())
 			{
