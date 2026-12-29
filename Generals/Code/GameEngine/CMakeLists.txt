@@ -188,7 +188,6 @@ target_sources(g_gameengine PRIVATE
     Source/GameClient/GUI/GameWindowManagerScript.cpp
     Source/GameClient/GUI/GameWindowTransitionsStyles.cpp
     Source/GameClient/GUI/LoadScreen.cpp
-    Source/GameClient/Terrain/TerrainVisual.cpp
     Source/GameClient/Drawable.cpp
     Source/GameClient/Eva.cpp
     Source/GameClient/GameClient.cpp
@@ -222,7 +221,6 @@ target_sources(g_gameengine PRIVATE
     Include/Common/GlobalData.h
     Include/Common/INI.h
     Include/Common/KindOf.h
-    Include/Common/MapObject.h
     Include/Common/MessageStream.h
     Include/Common/ModelState.h
     Include/Common/MultiplayerSettings.h
@@ -311,7 +309,6 @@ target_sources(g_gameengine PRIVATE
     Include/GameClient/InGameUI.h
     Include/GameClient/LoadScreen.h
     Include/GameClient/ParticleSys.h
-    Include/GameClient/TerrainVisual.h
     Include/GameClient/View.h
     Include/GameNetwork/GameSpy/GSConfig.h
     Include/GameNetwork/GameSpy/MainMenuUtils.h

@@ -192,7 +192,6 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/Object/Update/LaserUpdate.cpp
     Source/GameClient/System/CampaignManager.cpp
     Source/GameClient/System/ParticleSys.cpp
-    Source/GameClient/System/Smudge.cpp
     Source/GameClient/GUI/Gadget/GadgetCheckBox.cpp
     Source/GameClient/GUI/Gadget/GadgetPushButton.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/ChallengeMenu.cpp
@@ -226,7 +225,6 @@ target_sources(z_gameengine PRIVATE
     Source/GameClient/GUI/GameWindowManagerScript.cpp
     Source/GameClient/GUI/GameWindowTransitionsStyles.cpp
     Source/GameClient/GUI/LoadScreen.cpp
-    Source/GameClient/Terrain/TerrainVisual.cpp
     Source/GameClient/Drawable.cpp
     Source/GameClient/Eva.cpp
     Source/GameClient/GameClient.cpp
@@ -264,7 +262,6 @@ target_sources(z_gameengine PRIVATE
     Include/Common/GlobalData.h
     Include/Common/INI.h
     Include/Common/KindOf.h
-    Include/Common/MapObject.h
     Include/Common/MessageStream.h
     Include/Common/ModelState.h
     Include/Common/MultiplayerSettings.h
@@ -385,9 +382,7 @@ target_sources(z_gameengine PRIVATE
     Include/GameClient/LoadScreen.h
     Include/GameClient/ParabolicEase.h
     Include/GameClient/ParticleSys.h
-    Include/GameClient/Smudge.h
     Include/GameClient/Snow.h
-    Include/GameClient/TerrainVisual.h
     Include/GameClient/View.h
     Include/GameNetwork/GameSpy/GSConfig.h
     Include/GameNetwork/GameSpy/MainMenuUtils.h

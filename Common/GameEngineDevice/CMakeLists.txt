@@ -125,6 +125,41 @@ set(sources
     Include/W3DDevice/GameClient/W3DWater.h
     Include/W3DDevice/GameClient/W3DWaypointBuffer.h
     Include/Win32Device/Common/Win32BIGFileSystem.h
+    Source/W3DDevice/GameClient/BaseHeightMap.cpp
+    Source/W3DDevice/GameClient/Drawable/Draw/W3DPropDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/Draw/W3DTreeDraw.cpp
+    Source/W3DDevice/GameClient/FlatHeightMap.cpp
+    Source/W3DDevice/GameClient/HeightMap.cpp
+    Source/W3DDevice/GameClient/Shadow/W3DProjectedShadow.cpp
+    Source/W3DDevice/GameClient/TerrainTex.cpp
+    Source/W3DDevice/GameClient/W3DBridgeBuffer.cpp
+    Source/W3DDevice/GameClient/W3DPropBuffer.cpp
+    Source/W3DDevice/GameClient/W3DRoadBuffer.cpp
+    Source/W3DDevice/GameClient/W3DShaderManager.cpp
+    Source/W3DDevice/GameClient/W3DShroud.cpp
+    Source/W3DDevice/GameClient/W3DSmudge.cpp
+    Source/W3DDevice/GameClient/W3DTerrainBackground.cpp
+    Source/W3DDevice/GameClient/W3DTerrainVisual.cpp
+    Source/W3DDevice/GameClient/W3DTreeBuffer.cpp
+    Source/W3DDevice/GameClient/Water/W3DWater.cpp
+    Source/W3DDevice/GameClient/Water/W3DWaterTracks.cpp
+    Source/W3DDevice/GameClient/WorldHeightMap.cpp
+    Include/W3DDevice/GameClient/BaseHeightMap.h
+    Include/W3DDevice/GameClient/FlatHeightMap.h
+    Include/W3DDevice/GameClient/HeightMap.h
+    Include/W3DDevice/GameClient/Module/W3DPropDraw.h
+    Include/W3DDevice/GameClient/Module/W3DTreeDraw.h
+    Include/W3DDevice/GameClient/TerrainTex.h
+    Include/W3DDevice/GameClient/W3DBridgeBuffer.h
+    Include/W3DDevice/GameClient/W3DProjectedShadow.h
+    Include/W3DDevice/GameClient/W3DPropBuffer.h
+    Include/W3DDevice/GameClient/W3DRoadBuffer.h
+    Include/W3DDevice/GameClient/W3DShaderManager.h
+    Include/W3DDevice/GameClient/W3DSmudge.h
+    Include/W3DDevice/GameClient/W3DTerrainBackground.h
+    Include/W3DDevice/GameClient/W3DTerrainVisual.h
+    Include/W3DDevice/GameClient/W3DTreeBuffer.h
+    Include/W3DDevice/GameClient/WorldHeightMap.h
 )
 
 rts_add_shared_library(c_gameenginedevice ${sources})

@@ -759,6 +759,11 @@ set(sources
     Include/Common/AsciiString.h
     Include/GameClient/Image.h
     Include/GameClient/Water.h
+    Source/GameClient/System/Smudge.cpp
+    Source/GameClient/Terrain/TerrainVisual.cpp
+    Include/Common/MapObject.h
+    Include/GameClient/Smudge.h
+    Include/GameClient/TerrainVisual.h
 )
 
 # Unix has neither DbgHelp nor the input method editors of Windows.

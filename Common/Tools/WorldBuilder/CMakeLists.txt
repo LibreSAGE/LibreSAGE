@@ -95,11 +95,11 @@ target_sources(${RTS_GAME_PREFIX}_worldbuilder PRIVATE
     src/WaypointOptions.cpp
     src/WaypointTool.cpp
     src/WBFrameWnd.cpp
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/src/WBHeightMap.cpp"
+    src/WBHeightMap.cpp
     src/WBPopupSlider.cpp
     "${RTS_GAME_DIR}/Tools/WorldBuilder/src/wbview.cpp"
     "${RTS_GAME_DIR}/Tools/WorldBuilder/src/wbview3d.cpp"
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/src/WHeightMapEdit.cpp"
+    src/WHeightMapEdit.cpp
     "${RTS_GAME_DIR}/Tools/WorldBuilder/src/WorldBuilder.cpp"
     "${RTS_GAME_DIR}/Tools/WorldBuilder/src/WorldBuilderDoc.cpp"
     src/WorldBuilderView.cpp
@@ -142,7 +142,7 @@ target_sources(${RTS_GAME_PREFIX}_worldbuilder PRIVATE
     "${RTS_GAME_DIR}/Tools/WorldBuilder/include/LayersList.h"
     include/LightOptions.h
     "${RTS_GAME_DIR}/Tools/WorldBuilder/include/MainFrm.h"
-    "${RTS_GAME_DIR}/GameEngine/Include/Common/MapObject.h"
+    "${PROJECT_SOURCE_DIR}/Common/GameEngine/Include/Common/MapObject.h"
     "${RTS_GAME_DIR}/Tools/WorldBuilder/include/mapobjectprops.h"
     include/MapPreview.h
     include/MapSettings.h
@@ -193,10 +193,10 @@ target_sources(${RTS_GAME_PREFIX}_worldbuilder PRIVATE
     include/WaypointOptions.h
     include/WaypointTool.h
     include/WBFrameWnd.h
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/include/WBHeightMap.h"
+    include/WBHeightMap.h
     "${RTS_GAME_DIR}/Tools/WorldBuilder/include/wbview.h"
     "${RTS_GAME_DIR}/Tools/WorldBuilder/include/wbview3d.h"
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/include/WHeightMapEdit.h"
+    include/WHeightMapEdit.h
     "${RTS_GAME_DIR}/Tools/WorldBuilder/include/WorldBuilder.h"
     include/WorldBuilderDoc.h
     include/WorldBuilderView.h

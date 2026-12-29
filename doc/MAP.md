@@ -620,7 +620,7 @@ The games here read the chunks of Generals and Zero Hour. Newer chunks are skipp
 | Chunk | Code |
 |---|---|
 | Container | [DataChunk.cpp](../Common/GameEngine/Source/Common/System/DataChunk.cpp) |
-| Terrain, objects, lighting | [WorldHeightMap.cpp](../GeneralsMD/Code/GameEngineDevice/Source/W3DDevice/GameClient/WorldHeightMap.cpp), written by [WHeightMapEdit.cpp](../GeneralsMD/Code/Tools/WorldBuilder/src/WHeightMapEdit.cpp) |
+| Terrain, objects, lighting | [WorldHeightMap.cpp](../Common/GameEngineDevice/Source/W3DDevice/GameClient/WorldHeightMap.cpp), written by [WHeightMapEdit.cpp](../Common/Tools/WorldBuilder/src/WHeightMapEdit.cpp) |
 | Players, teams | [SidesList.cpp](../GeneralsMD/Code/GameEngine/Source/GameLogic/Map/SidesList.cpp) |
 | Scripts | [Scripts.cpp](../Common/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp) |
 | Areas | [PolygonTrigger.cpp](../GeneralsMD/Code/GameEngine/Source/GameLogic/Map/PolygonTrigger.cpp) |
