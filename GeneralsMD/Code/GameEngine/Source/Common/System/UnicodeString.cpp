@@ -341,8 +341,13 @@ void UnicodeString::format_va(const WideChar* format, va_list args)
 //-----------------------------------------------------------------------------
 Bool UnicodeString::nextToken(UnicodeString* tok, UnicodeString delimiters)
 {
-	if (this->isEmpty() || tok == this)
+	DEBUG_ASSERTCRASH(tok != this, ("Tokenizer and Token cannot be the same object"));
+
+	if (this->isEmpty())
+	{
+		tok->clear();
 		return false;
+	}
 
 	if (delimiters.isEmpty())
 		delimiters = UnicodeString(L" \t\n\r");

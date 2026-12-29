@@ -141,10 +141,9 @@ void ArchiveFileSystem::loadIntoDirectoryTree(const ArchiveFile *archiveFile, co
 
 		ArchivedDirectoryInfo *dirInfo = &m_rootDirectory;
 
-		Bool infoInPath;
-		infoInPath = path.nextToken(&token, "\\/");
+		path.nextToken(&token, "\\/");
 
-		while (infoInPath && (!token.find('.') || path.find('.'))) {
+		while (!path.isEmpty()) {
 			ArchivedDirectoryInfoMap::iterator tempiter = dirInfo->m_directories.find(token);
 			if (tempiter == dirInfo->m_directories.end()) 
 			{
@@ -155,7 +154,7 @@ void ArchiveFileSystem::loadIntoDirectoryTree(const ArchiveFile *archiveFile, co
 			dirInfo = &(dirInfo->m_directories[token]);
 			debugpath.concat(token);
 			debugpath.concat('\\');
-			infoInPath = path.nextToken(&token, "\\/");
+			path.nextToken(&token, "\\/");
 		}
 
 		// token is the filename, and dirInfo is the directory that this file is in.
@@ -208,7 +207,7 @@ Bool ArchiveFileSystem::doesFileExist(const Char *filename) const
 
 	path.nextToken(&token, "\\/");
 
-	while (!token.find('.') || path.find('.')) 
+	while (!path.isEmpty()) 
 	{
 		ArchivedDirectoryInfoMap::const_iterator tempiter = dirInfo->m_directories.find(token);
 		if (tempiter != dirInfo->m_directories.end()) 
@@ -276,7 +275,7 @@ AsciiString ArchiveFileSystem::getArchiveFilenameForFile(const AsciiString& file
 
 	path.nextToken(&token, "\\/");
 
-	while (!token.find('.') || path.find('.')) {
+	while (!path.isEmpty()) {
 
 		ArchivedDirectoryInfoMap::const_iterator it = dirInfo->m_directories.find(token);
 		if (it != dirInfo->m_directories.end())
