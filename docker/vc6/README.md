@@ -81,4 +81,4 @@ Under Wine, three settings are needed for results that match retail Windows:
 
 Even so, a replay occasionally goes out of sync at a random frame (about 1 run in 30) and passes when run again. The cause is not known yet.
 
-The CI (job `replays` in `.github/workflows/ci.yml`) runs the check for both games with the artifact of the `vc6` build and `RETRIES=1`. It takes the game data from the private S3 bucket of the main branch (secrets `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY`, variables `SAGE_DATA_S3_BUCKET`, `SAGE_DATA_AWS_REGION`, `SAGE_DATA_VERSION`) and skips the replays without these secrets, e.g. in pull requests from forks.
+The CI (job `replays` in `.github/workflows/vc6.yml`) runs the check for both games with the artifact of the `vc6` build and `RETRIES=1`. It takes the game data from the private S3 bucket of the main branch (secrets `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY`, variables `SAGE_DATA_S3_BUCKET`, `SAGE_DATA_AWS_REGION`, `SAGE_DATA_VERSION`) and skips the replays without these secrets, e.g. in pull requests from forks.
