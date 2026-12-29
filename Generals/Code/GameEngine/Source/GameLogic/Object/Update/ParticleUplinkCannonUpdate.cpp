@@ -470,7 +470,13 @@ UpdateSleepTime ParticleUplinkCannonUpdate::update()
 				Coord3D buildingToInitialTargetVector;
 				buildingToInitialTargetVector.set( &m_initialTargetPosition );
 				buildingToInitialTargetVector.sub( me->getPosition() );
-				Real targetDistance = buildingToInitialTargetVector.length();
+				// This is buildingToInitialTargetVector.length() with a fixed order of the additions. VC6 picks one by itself,
+				// which changes with the included headers. The other orders differ in the last bit from the original game,
+				// and replays go out of sync. The volatile keeps VC6 from reordering them.
+				volatile Real sumOfSquares = buildingToInitialTargetVector.z * buildingToInitialTargetVector.z +
+					buildingToInitialTargetVector.y * buildingToInitialTargetVector.y;
+				sumOfSquares = sumOfSquares + buildingToInitialTargetVector.x * buildingToInitialTargetVector.x;
+				Real targetDistance = (Real)sqrt( sumOfSquares );
 
 				//Calculate the point position assuming the target position is on the x axis relative to the building.
 				m_currentTargetPosition.x = cxDistance + targetDistance;
