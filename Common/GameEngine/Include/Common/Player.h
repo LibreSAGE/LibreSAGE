@@ -49,6 +49,7 @@
 #define _PLAYER_H_
 
 #ifdef RTS_GAME_ZEROHOUR
+#include "Common/GameCommon.h"
 #include "Common/AcademyStats.h"
 #endif
 #include "Common/Debug.h"
@@ -61,6 +62,7 @@
 #include "Common/Science.h"
 #include "Common/UnicodeString.h"
 #include "Common/NameKeyGenerator.h"
+#include "Common/PlayerTemplate.h"
 #include "Common/Thing.h"
 #include "Common/STLTypedefs.h"
 #include "Common/ScoreKeeper.h"

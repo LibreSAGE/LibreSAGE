@@ -34,6 +34,7 @@
 #define CHECKPOINT_UPDATE_H
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+#include "Common/GameCommon.h"
 #include "GameLogic/Module/UpdateModule.h"
 #include "Common/KindOf.h"
 

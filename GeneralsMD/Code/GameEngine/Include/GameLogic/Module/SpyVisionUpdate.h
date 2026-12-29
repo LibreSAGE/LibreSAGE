@@ -35,6 +35,7 @@
 #define _SPY_VISION_UPDATE_H
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+#include "Common/Upgrade.h"
 #include "GameLogic/Module/UpdateModule.h"
 #include "GameLogic/Module/UpgradeModule.h"
 

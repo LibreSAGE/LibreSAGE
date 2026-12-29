@@ -34,6 +34,7 @@
 
 
 // INCLUDES //////////////////////////////////////////////////////////////////////////////////
+#include "Common/GameCommon.h"
 #include "Common/GameType.h"
 #include "Common/Overridable.h"
 
@@ -45,6 +46,8 @@
 
 
 // CLASS DEFINITIONS //////////////////////////////////////////////////////////////////////////////
+class Image;
+
 class GeneralPersona
 {
 	friend class ChallengeGenerals;

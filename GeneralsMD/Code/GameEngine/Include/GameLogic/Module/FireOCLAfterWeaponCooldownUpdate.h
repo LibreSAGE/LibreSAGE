@@ -35,6 +35,7 @@
 
 class UpgradeMuxData;
 
+#include "Common/Upgrade.h"
 #include "GameLogic/Module/UpdateModule.h"
 #include "GameLogic/Module/UpgradeModule.h"
 

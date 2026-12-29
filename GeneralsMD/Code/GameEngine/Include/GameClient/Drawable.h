@@ -30,6 +30,7 @@
 #ifndef _DRAWABLE_H_
 #define _DRAWABLE_H_
 
+#include "Common/GameCommon.h"
 #include "Common/AudioEventRTS.h"
 #include "Common/GameType.h"
 #include "Common/ModelState.h"

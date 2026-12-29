@@ -34,6 +34,7 @@
 #define __TUNNEL_CONTAIN_H_
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+#include "Common/GameCommon.h"
 #include "GameLogic/Module/OpenContain.h"
 #include "GameLogic/Module/HealContain.h"
 #include "GameLogic/Module/DieModule.h"

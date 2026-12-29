@@ -31,6 +31,7 @@
 #ifndef _AI_H_
 #define _AI_H_
 
+#include "Common/GameCommon.h"
 #include "Common/Snapshot.h"
 #include "Common/SubsystemInterface.h"
 #include "Common/GameMemory.h"

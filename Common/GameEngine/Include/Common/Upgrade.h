@@ -34,6 +34,7 @@
 #define __UPGRADE_H_
 
 // USER INCLUDES //////////////////////////////////////////////////////////////////////////////////
+#include "Common/GameCommon.h"
 #include "Common/AudioEventRTS.h"
 #include "Common/BitFlags.h"
 #include "Common/INI.h"

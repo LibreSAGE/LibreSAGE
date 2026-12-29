@@ -42,6 +42,7 @@
 #define _H_AIGUARD_
 
 // INCLUDES ///////////////////////////////////////////////////////////////////
+#include "Common/GameCommon.h"
 #include "Common/GameMemory.h"
 #include "GameLogic/AIStateMachine.h"
 #include "GameLogic/GameLogic.h"

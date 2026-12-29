@@ -36,6 +36,7 @@
 #define __W3DRADAR_H_
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+#include "Common/GameCommon.h"
 #include "Common/Radar.h"
 #include "WW3D2/ww3dformat.h"
 

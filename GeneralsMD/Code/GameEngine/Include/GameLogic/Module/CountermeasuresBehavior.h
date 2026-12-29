@@ -34,6 +34,7 @@
 #define __COUNTERMEASURES_BEHAVIOR_H
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+#include "Common/Upgrade.h"
 #include "GameClient/ParticleSys.h"
 #include "GameLogic/Module/BehaviorModule.h"
 #include "GameLogic/Module/UpgradeModule.h"

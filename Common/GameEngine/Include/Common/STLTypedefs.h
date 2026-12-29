@@ -57,7 +57,6 @@ class STLSpecialAlloc;
 //-----------------------------------------------------------------------------
 #include "Common/AsciiString.h"
 #include "Common/UnicodeString.h"
-#include "Common/GameCommon.h"
 #include "Common/GameMemory.h"
 
 //-----------------------------------------------------------------------------
@@ -127,7 +126,6 @@ typedef std::vector<Bool>																	BoolVector;
 typedef std::vector<Bool>::iterator												BoolVectorIterator;
 
 typedef std::map< NameKeyType, Real, std::less<NameKeyType> > ProductionChangeMap;
-typedef std::map< NameKeyType, VeterancyLevel, std::less<NameKeyType> > ProductionVeterancyMap;
 
 // Some useful, common hash and equal_to functors for use with hash_map
 namespace rts 

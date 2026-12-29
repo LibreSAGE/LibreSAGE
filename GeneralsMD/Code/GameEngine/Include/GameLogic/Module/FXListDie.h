@@ -33,6 +33,7 @@
 #define __FXListDie_H_
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+#include "Common/Upgrade.h"
 #include "Common/INI.h"
 #include "GameLogic/Module/DieModule.h"
 #include "GameLogic/Module/UpgradeModule.h"

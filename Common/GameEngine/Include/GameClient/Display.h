@@ -32,6 +32,7 @@
 #ifndef _GAME_DISPLAY_H_
 #define _GAME_DISPLAY_H_
 
+#include "Common/GameCommon.h"
 #include <stdio.h>
 #include "Common/SubsystemInterface.h"
 #include "GameClient/View.h"

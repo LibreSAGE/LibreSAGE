@@ -29,6 +29,7 @@
 #ifndef _WeaponSet_H_
 #define _WeaponSet_H_
 
+#include "Common/GameCommon.h"
 #include "Lib/BaseType.h"
 #include "Common/GameType.h"
 #include "Common/KindOf.h"

@@ -32,6 +32,7 @@
 
 #define DEFINE_VETERANCY_NAMES				// for TheVeterancyNames[]
 
+#include "Common/Science.h"
 #include "GameLogic/CrateSystem.h"
 #include "Common/BitFlagsIO.h"
 

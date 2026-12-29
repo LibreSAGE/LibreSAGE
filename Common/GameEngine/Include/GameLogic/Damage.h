@@ -34,6 +34,7 @@
 #define __DAMAGE_H_
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+#include "Common/GameCommon.h"
 #include "Common/BitFlags.h"
 #include "Common/GameType.h"
 #include "Common/ObjectStatusTypes.h" // Precompiled header anyway, no detangling possibility

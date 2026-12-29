@@ -33,6 +33,7 @@
 #ifndef __SCRIPTENGINE_H_
 #define __SCRIPTENGINE_H_
 
+#include "Common/GameCommon.h"
 #include "Common/GameType.h"
 #include "Common/GameMemory.h"
 #include "Common/STLTypedefs.h"

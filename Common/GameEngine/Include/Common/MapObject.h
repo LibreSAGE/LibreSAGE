@@ -33,6 +33,7 @@
 #ifndef MapObject_H
 #define MapObject_H
 
+#include "Common/GameCommon.h"
 #include "Common/Dict.h"
 #include "Common/GameMemory.h"
 #include "GameClient/TerrainRoads.h"

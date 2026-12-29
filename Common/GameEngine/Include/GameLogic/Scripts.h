@@ -33,6 +33,7 @@
 #ifndef SCRIPTS_H
 #define SCRIPTS_H
 
+#include "Common/GameCommon.h"
 #include "Common/Snapshot.h"
 #include "GameNetwork/NetworkDefs.h"
 #include "Common/ObjectStatusTypes.h"

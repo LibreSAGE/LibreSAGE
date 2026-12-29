@@ -34,6 +34,7 @@
 #define __DRAWMODULE_H_
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+#include "Common/GameCommon.h"
 #include "Common/GameType.h"
 #include "Common/Module.h"
 #include "Common/ModelState.h"

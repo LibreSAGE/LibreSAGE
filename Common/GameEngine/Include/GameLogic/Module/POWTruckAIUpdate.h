@@ -34,6 +34,7 @@
 #define __POW_TRUCK_AI_UPDATE_H_
 
 // USER INCLUDES //////////////////////////////////////////////////////////////////////////////////
+#include "Common/GameCommon.h"
 #include "GameLogic/Module/AIUpdate.h"
 
 #ifdef ALLOW_SURRENDER

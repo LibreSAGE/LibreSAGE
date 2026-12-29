@@ -33,6 +33,7 @@
 #define __DELAYED_WEAPON_SET_UPGRADE_UPDATE_H_
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+#include "Common/Upgrade.h"
 #include "GameLogic/Module/UpdateModule.h"
 
 //-------------------------------------------------------------------------------------------------

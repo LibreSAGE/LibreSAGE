@@ -37,6 +37,7 @@
 #define __AutoHealBehavior_H_
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+#include "Common/Upgrade.h"
 #include "GameClient/ParticleSys.h"
 #include "GameLogic/Module/BehaviorModule.h"
 #include "GameLogic/Module/UpgradeModule.h"

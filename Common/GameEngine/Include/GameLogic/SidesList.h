@@ -33,6 +33,7 @@
 #ifndef SIDESLIST_H
 #define SIDESLIST_H
 
+#include "Common/GameCommon.h"
 #include "Common/Dict.h"
 #include "Common/Errors.h"
 #include "Common/GameType.h"

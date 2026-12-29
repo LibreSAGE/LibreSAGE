@@ -32,6 +32,7 @@
 #ifndef __BODYMODULE_H_
 #define __BODYMODULE_H_
 
+#include "Common/GameCommon.h"
 #include "Common/Module.h"
 #include "GameLogic/Damage.h"
 #include "GameLogic/ArmorSet.h"

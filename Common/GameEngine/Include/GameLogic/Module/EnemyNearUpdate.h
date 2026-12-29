@@ -34,6 +34,7 @@
 #define __EnemyNearUpdate_H_
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+#include "Common/GameCommon.h"
 #include "GameLogic/Module/UpdateModule.h"
 #include "Common/KindOf.h"
 

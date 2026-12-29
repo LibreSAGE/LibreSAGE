@@ -32,6 +32,7 @@
 #ifndef _AI_UPDATE_H_
 #define _AI_UPDATE_H_
 
+#include "Common/GameCommon.h"
 #include "GameLogic/Module/UpdateModule.h"
 #include "GameLogic/AI.h"
 #include "GameLogic/AIStateMachine.h"

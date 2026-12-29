@@ -30,6 +30,7 @@
 #ifndef _ChinookAIUpdate_H_
 #define _ChinookAIUpdate_H_
 
+#include "Common/GameCommon.h"
 #include "GameLogic/AIStateMachine.h"
 #include "GameLogic/Module/SupplyTruckAIUpdate.h"
 

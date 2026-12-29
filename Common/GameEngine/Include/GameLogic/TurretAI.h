@@ -32,6 +32,7 @@
 #ifndef _TURRETAI_H_
 #define _TURRETAI_H_
 
+#include "Common/GameCommon.h"
 #include "Common/StateMachine.h"
 #include "Common/GameMemory.h"
 

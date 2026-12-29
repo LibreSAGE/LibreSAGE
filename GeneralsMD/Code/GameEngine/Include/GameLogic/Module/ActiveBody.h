@@ -33,6 +33,7 @@
 #define __ACTIVEBODY_H_
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+#include "Common/GameCommon.h"
 #include "Common/DamageFX.h"
 #include "GameLogic/Module/BodyModule.h"
 #include "GameLogic/Damage.h"

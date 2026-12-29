@@ -31,6 +31,7 @@
 #ifndef _OBJECT_H_
 #define _OBJECT_H_
 
+#include "Common/GameCommon.h"
 #include "Lib/BaseType.h"
 
 #include "Common/Geometry.h"

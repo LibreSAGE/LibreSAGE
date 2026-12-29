@@ -32,6 +32,7 @@
 #ifndef __SPECIAL_POWER_UPDATE_MODULE_H
 #define __SPECIAL_POWER_UPDATE_MODULE_H
 
+#include "Common/Science.h"
 #include "Common/Module.h"
 #include "Common/GameType.h"
 

@@ -33,6 +33,7 @@
 #ifndef CRATE_SYSTEM_H
 #define CRATE_SYSTEM_H
 
+#include "Common/GameCommon.h"
 #include "Common/INI.h"
 #include "Common/Overridable.h"
 #include "Common/Override.h"

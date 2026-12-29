@@ -57,6 +57,9 @@
 #include "Common/UnicodeString.h"
 #include "Common/NameKeyGenerator.h"
 #include "Common/STLTypedefs.h"
+#include "Common/GameCommon.h"
+
+typedef std::map< NameKeyType, VeterancyLevel, std::less<NameKeyType> > ProductionVeterancyMap;
 
 
 // ----------------------------------------------------------------------------------------------

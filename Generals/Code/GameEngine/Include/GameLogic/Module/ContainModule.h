@@ -32,6 +32,7 @@
 #ifndef __ContainModule_H_
 #define __ContainModule_H_
 
+#include "Common/GameCommon.h"
 #include "Common/Module.h"
 
 //-------------------------------------------------------------------------------------------------

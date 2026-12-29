@@ -33,6 +33,7 @@
 #define __W3DModelDraw_H_
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+#include "Common/GameCommon.h"
 #include "Common/ModelState.h"
 #include "Common/DrawModule.h" 
 #ifdef BRUTAL_TIMING_HACK // hack for collecting model timing info.  jba.

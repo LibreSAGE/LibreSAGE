@@ -32,6 +32,7 @@
 #ifndef __UPGRADE_MODULE_H_
 #define __UPGRADE_MODULE_H_
 
+#include "Common/Upgrade.h"
 #include "Common/Module.h"
 #include "Common/STLTypedefs.h"
 

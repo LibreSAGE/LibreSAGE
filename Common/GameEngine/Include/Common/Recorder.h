@@ -26,6 +26,7 @@
 
 #pragma once
 
+#include "Common/GameCommon.h"
 #include "Common/MessageStream.h"
 #include "GameNetwork/GameInfo.h"
 

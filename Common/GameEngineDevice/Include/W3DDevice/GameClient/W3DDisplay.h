@@ -37,6 +37,7 @@
 #ifndef __W3DDISPLAY_H_
 #define __W3DDISPLAY_H_
 
+#include "Common/GameCommon.h"
 #include "GameClient/Display.h"
 #include "WW3D2/lightenvironment.h"
 
