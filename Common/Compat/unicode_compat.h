@@ -236,16 +236,20 @@ inline bool has_wide_argument(const char *format)
 	return false;
 }
 
+// Returns -1 if the text does not fit, as the Visual C++ runtime.
 inline int icu_vsnprintf(char *buffer, size_t count, const char *format, va_list args)
 {
-	if (!has_wide_argument(format))
-		return vsnprintf(buffer, count, format, args);
+	if (!has_wide_argument(format)) {
+		const int written = vsnprintf(buffer, count, format, args);
+		return (written >= 0 && (size_t)written < count) ? written : -1;
+	}
 
 	std::vector<UChar> text(8192);
 	const int32_t length = u_vsnprintf_u(&text[0], (int32_t)text.size() - 1, icu_format(format, false).c_str(), args);
 	if (length < 0)
 		return -1;
-	return snprintf(buffer, count, "%s", uchar_to_utf8(&text[0]).c_str());
+	const int written = snprintf(buffer, count, "%s", uchar_to_utf8(&text[0]).c_str());
+	return (written >= 0 && (size_t)written < count) ? written : -1;
 }
 
 #define _vsnprintf icu_vsnprintf
