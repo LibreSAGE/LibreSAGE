@@ -1,0 +1,74 @@
+name: Game data for the unit tests
+description: >
+  Downloads the .big files with the maps and models of both games from the private S3 bucket, and
+  sets RTS_TEST_GENERALS and RTS_TEST_ZEROHOUR for Common/Tests/asset_test.cpp. Without access
+  (pull requests from forks get no secrets) it does nothing, and those tests are skipped.
+
+inputs:
+  access-key-id:
+    description: AWS access key, may be empty
+  secret-access-key:
+    description: AWS secret key, may be empty
+  region:
+    description: AWS region
+    default: eu-north-1
+  bucket:
+    description: S3 bucket
+    default: sage-game-files
+  version:
+    description: Part of the cache's key; another one downloads the files again
+    default: v1
+
+runs:
+  using: composite
+  steps:
+    - name: Game data available?
+      id: data
+      shell: bash
+      env:
+        AWS_ACCESS_KEY_ID: ${{ inputs.access-key-id }}
+      run: |
+        if [ -n "$AWS_ACCESS_KEY_ID" ]; then
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "::notice::No access to the game data (secrets missing), the tests that load it are skipped."
+        fi
+
+    # One cache for Linux and Windows, which needs a relative path.
+    - name: Cache the game data
+      if: steps.data.outputs.ok
+      id: cache
+      uses: actions/cache@v6
+      with:
+        path: gamefiles-tests
+        key: gamefiles-tests-${{ inputs.version }}
+        enableCrossOsArchive: true
+
+    - name: Download the game data
+      if: steps.data.outputs.ok && steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        AWS_ACCESS_KEY_ID: ${{ inputs.access-key-id }}
+        AWS_SECRET_ACCESS_KEY: ${{ inputs.secret-access-key }}
+        AWS_REGION: ${{ inputs.region }}
+        BUCKET: ${{ inputs.bucket }}
+      run: |
+        set -euo pipefail
+        # The runner images have shipped the AWS CLI so far, but the one of Ubuntu 26.04 is new.
+        if ! command -v aws >/dev/null; then
+          curl -fsSL https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip -o "$RUNNER_TEMP/awscli.zip"
+          unzip -q "$RUNNER_TEMP/awscli.zip" -d "$RUNNER_TEMP"
+          sudo "$RUNNER_TEMP/aws/install"
+        fi
+        # maps.big and W3D.big of Generals, MapsZH.big, W3DZH.big and W3DEnglishZH.big of Zero Hour,
+        # and the patches of both.
+        only=(--exclude '*' --include '*aps*.big' --include 'W3D*.big' --include 'Patch*.big')
+        aws s3 sync "s3://$BUCKET/Command and Conquer Generals/" gamefiles-tests/Generals/ --no-progress "${only[@]}"
+        aws s3 sync "s3://$BUCKET/Command and Conquer Generals Zero Hour/" gamefiles-tests/ZeroHour/ --no-progress "${only[@]}"
+
+    - name: Tell the tests
+      if: steps.data.outputs.ok
+      shell: bash
+      run: |
+        echo "RTS_TEST_GENERALS=$GITHUB_WORKSPACE/gamefiles-tests/Generals" >> "$GITHUB_ENV"
+        echo "RTS_TEST_ZEROHOUR=$GITHUB_WORKSPACE/gamefiles-tests/ZeroHour" >> "$GITHUB_ENV"

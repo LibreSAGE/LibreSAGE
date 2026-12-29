@@ -76,14 +76,20 @@ The code tells the platforms apart with `_WINDOWS` (Windows) and `_UNIX` (every 
 
 ## Tests
 
-Unit tests with [GoogleTest](https://github.com/google/googletest) live in `Common/Tests`. Those that need the engine are built once per game, by `Generals/Code/Tests` and `GeneralsMD/Code/Tests`. They cover the parts that are portable already: `BaseType.h` and the compatibility headers, the compression codecs, and helpers of the console tools. The `linux-x64`, `windows-x86` and `msvc` presets build them (CMake option `RTS_BUILD_TESTS`, vcpkg manifest feature `tests`); VC6 does not, as GoogleTest needs C++17.
+Unit tests with [GoogleTest](https://github.com/google/googletest) live in `Common/Tests`. Those that need the engine are built once per game, by `Generals/Code/Tests` and `GeneralsMD/Code/Tests`. They cover the parts that are portable already: `BaseType.h` and the compatibility headers, the compression codecs, helpers of the console tools, and the loaders of maps and models. The `linux-x64`, `windows-x86` and `msvc` presets build them (CMake option `RTS_BUILD_TESTS`, vcpkg manifest feature `tests`); VC6 does not, as GoogleTest needs C++17.
 
 ```sh
 ctest --preset linux-x64
 RUN_TESTS=1 docker/msvc/build.sh    # runs them under Wine
 ```
 
-GitHub Actions (`.github/workflows/ci.yml`) builds with GCC on Linux, Visual Studio 2026 on Windows and VC6 in its Docker image, and runs the tests of the first two.
+The data of the games is not in the repository. With the folders of the games in `RTS_TEST_GENERALS` and `RTS_TEST_ZEROHOUR`, the tests also load all of their maps and models (`asset_test.cpp`):
+
+```sh
+RTS_TEST_GENERALS=<folder of Generals> RTS_TEST_ZEROHOUR=<folder of Zero Hour> ctest --preset linux-x64
+```
+
+GitHub Actions (`.github/workflows/ci.yml`) builds with GCC on Linux, Visual Studio 2026 on Windows and VC6 in its Docker image, and runs the tests of the first two, with the maps and models of the games if it has access to them.
 
 
 ## Known Issues

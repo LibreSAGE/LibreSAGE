@@ -76,6 +76,15 @@ jobs:
           path: ${{ matrix.preset }}.tar.gz
           if-no-files-found: error
 
+      - name: Game data for the tests
+        uses: ./.github/actions/game-data
+        with:
+          access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          region: ${{ vars.SAGE_DATA_AWS_REGION || 'eu-north-1' }}
+          bucket: ${{ vars.SAGE_DATA_S3_BUCKET || 'sage-game-files' }}
+          version: ${{ vars.SAGE_DATA_VERSION || 'v1' }}
+
       - name: Test
         run: ctest --preset ${{ matrix.preset }}
 
@@ -127,6 +136,15 @@ jobs:
             build/${{ matrix.preset }}/Generals/Code/Run/
             build/${{ matrix.preset }}/GeneralsMD/Code/Run/
           if-no-files-found: error
+
+      - name: Game data for the tests
+        uses: ./.github/actions/game-data
+        with:
+          access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          region: ${{ vars.SAGE_DATA_AWS_REGION || 'eu-north-1' }}
+          bucket: ${{ vars.SAGE_DATA_S3_BUCKET || 'sage-game-files' }}
+          version: ${{ vars.SAGE_DATA_VERSION || 'v1' }}
 
       - name: Test
         run: ctest --preset ${{ matrix.preset }}

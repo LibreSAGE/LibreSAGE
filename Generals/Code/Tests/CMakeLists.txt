@@ -16,6 +16,7 @@ if(TARGET g_sdl3device)
     rts_add_test(g_sdl3device_tests
         SOURCES
             "${tests}/sdl3device_test.cpp"
+            "${tests}/asset_test.cpp"
             "${tests}/flags_test.cpp"
             "${tests}/packet_test.cpp"
             "${tests}/main_stubs.cpp"
@@ -23,5 +24,8 @@ if(TARGET g_sdl3device)
         LIBRARIES ${libraries} $<$<BOOL:${WIN32}>:vfw32>
         # They use the same folder.
         RESOURCE_LOCK g_sdl3device_test
+        UNLOCKED "MapTest.*:ModelTest.*"
     )
+    # asset_test.cpp loads models of the repository.
+    target_compile_definitions(g_sdl3device_tests PRIVATE "RTS_SOURCE_DIR=\"${PROJECT_SOURCE_DIR}\"")
 endif()
