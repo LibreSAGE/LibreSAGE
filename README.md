@@ -39,9 +39,11 @@ docker/vc6/build.sh     # -> build/vc6/GeneralsMD/Code/Run/RTS.exe and build/vc6
 docker/msvc/build.sh    # -> build/msvc/...
 ```
 
+The tools are in `Common/Tools`. Those that do not depend on a game are built once, into `Common/Run` of the build folder; the others (WorldBuilder, GUIEdit, ImagePacker, MapCacheBuilder, ParticleEditor, Launcher, Autorun, patchgrabber) once per game, into its `Run` folder.
+
 The presets use vcpkg's toolchain file, so outside the images `VCPKG_ROOT` must name a vcpkg checkout that contains the builtin baseline of `vcpkg-configuration.json`.
 
-On Linux, the presets `linux-x64`, `linux-x64-debug` and `linux-x64-internal` build 64-bit with the host compiler (GCC or Clang): both games (`RTS_SDL3`, in the `Run` folder of each game) and the console tools (Compress, CRCDiff, assetcull, timingTest, versionUpdate, buildVersionUpdate, mangler, matchbot):
+On Linux, the presets `linux-x64`, `linux-x64-debug` and `linux-x64-internal` build 64-bit with the host compiler (GCC or Clang): both games (`RTS_SDL3`, in the `Run` folder of each game) and the console tools (Compress, CRCDiff, assetcull, timingTest, versionUpdate, buildVersionUpdate, mangler, matchbot; in `Common/Run`):
 
 ```sh
 cmake --preset linux-x64 && cmake --build build/linux-x64
@@ -74,7 +76,7 @@ The code tells the platforms apart with `_WINDOWS` (Windows) and `_UNIX` (every 
 
 ## Tests
 
-Unit tests with [GoogleTest](https://github.com/google/googletest) live in `Common/Tests` for the code both games share and next to the tools of each game, in `Generals/Code/Tests` and `GeneralsMD/Code/Tests`. They cover the parts that are portable already: `BaseType.h` and the compatibility headers, the compression codecs, and helpers of the console tools. The `linux-x64`, `windows-x86` and `msvc` presets build them (CMake option `RTS_BUILD_TESTS`, vcpkg manifest feature `tests`); VC6 does not, as GoogleTest needs C++17.
+Unit tests with [GoogleTest](https://github.com/google/googletest) live in `Common/Tests`. Those that need the engine are built once per game, by `Generals/Code/Tests` and `GeneralsMD/Code/Tests`. They cover the parts that are portable already: `BaseType.h` and the compatibility headers, the compression codecs, and helpers of the console tools. The `linux-x64`, `windows-x86` and `msvc` presets build them (CMake option `RTS_BUILD_TESTS`, vcpkg manifest feature `tests`); VC6 does not, as GoogleTest needs C++17.
 
 ```sh
 ctest --preset linux-x64

@@ -67,7 +67,7 @@ jobs:
 
       # A tar keeps the executable bits, which the artifact's zip would lose.
       - name: Pack the binaries
-        run: tar -C build/${{ matrix.preset }} -czf ${{ matrix.preset }}.tar.gz Generals/Code/Run GeneralsMD/Code/Run
+        run: tar -C build/${{ matrix.preset }} -czf ${{ matrix.preset }}.tar.gz Common/Run Generals/Code/Run GeneralsMD/Code/Run
 
       - name: Upload the binaries
         uses: actions/upload-artifact@v7
@@ -123,6 +123,7 @@ jobs:
         with:
           name: ${{ matrix.preset }}
           path: |
+            build/${{ matrix.preset }}/Common/Run/
             build/${{ matrix.preset }}/Generals/Code/Run/
             build/${{ matrix.preset }}/GeneralsMD/Code/Run/
           if-no-files-found: error
@@ -177,6 +178,7 @@ jobs:
         with:
           name: ${{ matrix.preset }}
           path: |
+            build/${{ matrix.preset }}/Common/Run/
             build/${{ matrix.preset }}/Generals/Code/Run/
             build/${{ matrix.preset }}/GeneralsMD/Code/Run/
           if-no-files-found: error

@@ -98,7 +98,7 @@ endif()
 
 # Benchmark.h declares the function of the Benchmark library (nbench). Both games
 # include it as Zero Hour's copy spells it.
-target_include_directories(g_gameenginedevice PRIVATE "${PROJECT_SOURCE_DIR}/GeneralsMD/Code/Libraries/Source/Benchmark")
+target_include_directories(g_gameenginedevice PRIVATE "${PROJECT_SOURCE_DIR}/Common/Libraries/Source/Benchmark")
 
 # The library names of the original project.
 set_target_properties(g_gameenginedevice PROPERTIES

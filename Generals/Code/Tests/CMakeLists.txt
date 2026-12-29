@@ -1,22 +1,8 @@
-# Unit tests (GoogleTest) of the parts of Generals that are portable already; see
+# Unit tests (GoogleTest) that need the engine, built with that of Generals; see
 # cmake/tests.cmake.
 
-# The text expansion and key/value parsing of CRCDiff (Tools/CRCDiff).
-rts_add_test(g_crcdiff_tests
-    SOURCES
-        crcdiff_test.cpp
-        ../Tools/CRCDiff/expander.cpp
-        ../Tools/CRCDiff/KVPair.cpp
-    INCLUDES ../Tools/CRCDiff
-)
-
-# The string class of Westwood's wlib (Tools/mangler/wlib), shared by mangler and matchbot.
-rts_add_test(g_wlib_tests
-    SOURCES
-        wlib_test.cpp
-        ../Tools/mangler/wlib/wstring.cpp
-    INCLUDES ../Tools/mangler/wlib
-)
+# The sources are the same for both games.
+set(tests "${PROJECT_SOURCE_DIR}/Common/Tests")
 
 # The SDL3 device (RTS_SDL3): the file systems, the animated cursors and the keys. And bit masks
 # of the engine, which it links.
@@ -29,10 +15,10 @@ if(TARGET g_sdl3device)
     endif()
     rts_add_test(g_sdl3device_tests
         SOURCES
-            sdl3device_test.cpp
-            flags_test.cpp
-            packet_test.cpp
-            main_stubs.cpp
+            "${tests}/sdl3device_test.cpp"
+            "${tests}/flags_test.cpp"
+            "${tests}/packet_test.cpp"
+            "${tests}/main_stubs.cpp"
         # what RTS.exe links besides the engine (see Main/CMakeLists.txt)
         LIBRARIES ${libraries} $<$<BOOL:${WIN32}>:vfw32>
         # They use the same folder.

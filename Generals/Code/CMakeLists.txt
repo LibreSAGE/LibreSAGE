@@ -5,12 +5,8 @@
 set(RTS_RUN_DIR "${CMAKE_CURRENT_BINARY_DIR}/Run")
 file(MAKE_DIRECTORY "${RTS_RUN_DIR}/Shaders")
 
-# Libraries/Include: headers of this game (Granny, MSS).
 # Code that differs between the games (Lib/BaseType.h) tells them apart with this define.
 add_compile_definitions(RTS_GAME_GENERALS)
-
-add_library(g_libraries INTERFACE)
-target_include_directories(g_libraries INTERFACE Libraries/Include)
 
 # The game needs Direct3D 8: from the DirectX 8 SDK on Windows, or from DXVK.
 if(WIN32 OR RTS_DXVK)
@@ -23,8 +19,12 @@ if(WIN32 OR (RTS_DXVK AND RTS_SDL3))
     add_subdirectory(Main)
 endif()
 
+# The tools that differ between the games (Common/Tools).
 if(RTS_BUILD_TOOLS)
-    add_subdirectory(Tools)
+    set(RTS_GAME_PREFIX g)
+    set(RTS_GAME_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+    set(RTS_GAME_LIBRARIES c_compression_lib)
+    rts_add_game_tools()
 endif()
 
 if(RTS_BUILD_TESTS)

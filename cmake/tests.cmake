@@ -1,5 +1,6 @@
-# Unit tests with GoogleTest (RTS_BUILD_TESTS, the vcpkg manifest feature "tests"). Each
-# game has its tests next to its tools, in Code/Tests. ctest runs them (Windows builds made
+# Unit tests with GoogleTest (RTS_BUILD_TESTS, the vcpkg manifest feature "tests"). The
+# sources are in Common/Tests; those that need the engine are built by each game, in
+# Code/Tests. ctest runs them (Windows builds made
 # on Linux through CMAKE_CROSSCOMPILING_EMULATOR).
 
 find_package(GTest CONFIG REQUIRED)
