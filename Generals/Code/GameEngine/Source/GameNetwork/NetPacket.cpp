@@ -5087,6 +5087,11 @@ NetCommandList * NetPacket::getCommandList() {
 
 			if (msg == NULL) {
 				DEBUG_CRASH(("Didn't read a message from the packet. Things are about to go wrong."));
+				// what follows does not repeat the command before this one
+				if (lastCommand != NULL) {
+					lastCommand->deleteInstance();
+					lastCommand = NULL;
+				}
 				continue;
 			}
 
@@ -5124,8 +5129,10 @@ NetCommandList * NetPacket::getCommandList() {
 		} else if (m_packet[i] == 'Z') {
 			++i;
 			// Repeat the last command, doing some funky cool byte-saving stuff
-			if (lastCommand == NULL) {
+			// The type can have changed since the last command, which then is not of the class expected below.
+			if ((lastCommand == NULL) || (lastCommand->getCommand()->getNetCommandType() != (NetCommandType)commandType)) {
 				DEBUG_CRASH(("Got a repeat command with no command to repeat."));
+				continue;
 			}
 			NetCommandMsg *msg = NULL;
 			if (commandType == NETCOMMANDTYPE_ACKSTAGE1) {
@@ -5698,18 +5705,28 @@ NetCommandMsg * NetPacket::readWrapperMessage(UnsignedByte *data, Int &i) {
 	return msg;
 }
 
+/**
+ * Reads the null-terminated name of a file from the given position in the packet. A name that does
+ * not fit is cut off, but the position is always moved behind all of it.
+ * Based on the fix by Mauller, Jbremer and SkyAero in TheSuperHackers/GeneralsGameCode (#1981, #2005).
+ */
+static void readFilename(const UnsignedByte *data, Int &i, char *filename, Int size) {
+	Int length = 0;
+	while (data[i] != 0) {
+		if (length < size - 1) {
+			filename[length] = data[i];
+			++length;
+		}
+		++i;
+	}
+	filename[length] = 0;
+	++i;
+}
+
 NetCommandMsg * NetPacket::readFileMessage(UnsignedByte *data, Int &i) {
 	NetFileCommandMsg *msg = newInstance(NetFileCommandMsg);
 	char filename[_MAX_PATH];
-	char *c = filename;
-
-	while (data[i] != 0) {
-		*c = data[i];
-		++c;
-		++i;
-	}
-	*c = 0;
-	++i;
+	readFilename(data, i, filename, sizeof(filename));
 	msg->setPortableFilename(AsciiString(filename));	// it's transferred as a portable filename
 
 	UnsignedInt dataLength = 0;
@@ -5728,15 +5745,7 @@ NetCommandMsg * NetPacket::readFileMessage(UnsignedByte *data, Int &i) {
 NetCommandMsg * NetPacket::readFileAnnounceMessage(UnsignedByte *data, Int &i) {
 	NetFileAnnounceCommandMsg *msg = newInstance(NetFileAnnounceCommandMsg);
 	char filename[_MAX_PATH];
-	char *c = filename;
-
-	while (data[i] != 0) {
-		*c = data[i];
-		++c;
-		++i;
-	}
-	*c = 0;
-	++i;
+	readFilename(data, i, filename, sizeof(filename));
 	msg->setPortableFilename(AsciiString(filename));	// it's transferred as a portable filename
 
 	UnsignedShort fileID = 0;

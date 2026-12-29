@@ -1105,6 +1105,13 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
 		else if (key.compare("C") == 0)
 		{
 			crc = atoi(val.str());
+			if (crc <= 0)
+			{
+				// the game logic divides the number of the frame by it
+				optionsOk = FALSE;
+				DEBUG_LOG(("ParseAsciiStringToGameInfo - saw bogus CRC interval %d; quitting\n", crc));
+				break;
+			}
 			sawCRC = TRUE;
 		}
     else if (key.compare("SR") == 0 )
@@ -1519,6 +1526,11 @@ void SkirmishGameInfo::xfer( Xfer *xfer )
 
 	xfer->xferInt(&m_preorderMask);
 	xfer->xferInt(&m_crcInterval);
+	if (m_crcInterval <= 0)
+	{
+		DEBUG_CRASH(("SkirmishGameInfo::xfer - invalid CRC interval %d\n", m_crcInterval));
+		throw SC_INVALID_DATA;
+	}
 	xfer->xferBool(&m_inGame);
 	xfer->xferBool(&m_inProgress);
 	xfer->xferBool(&m_surrendered);

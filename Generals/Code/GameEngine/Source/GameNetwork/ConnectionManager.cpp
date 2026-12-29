@@ -302,6 +302,9 @@ Int ConnectionManager::getPingsRecieved()
 
 Bool ConnectionManager::isPlayerConnected( Int playerID )
 {
+	if ((playerID < 0) || (playerID >= MAX_SLOTS)) {
+		return FALSE;
+	}
 	return ( playerID == m_localSlot || (m_connections[playerID] && !m_connections[playerID]->isQuitting()) );
 }
 
@@ -423,6 +426,11 @@ void ConnectionManager::doRelay() {
  */
 Bool ConnectionManager::processNetCommand(NetCommandRef *ref) {
 	NetCommandMsg *msg = ref->getCommand();
+
+	// The player ID comes from the packet and is used as an index below.
+	if (msg->getPlayerID() >= MAX_SLOTS) {
+		return TRUE;
+	}
 
 	if ((msg->getNetCommandType() == NETCOMMANDTYPE_ACKSTAGE1) ||
 			(msg->getNetCommandType() == NETCOMMANDTYPE_ACKSTAGE2) ||
@@ -628,7 +636,10 @@ void ConnectionManager::processDisconnectChat(NetDisconnectChatCommandMsg *msg)
 {
 	UnicodeString unitext;
 	UnicodeString name;
-	UnsignedByte playerID = msg->getPlayerID();
+	UnsignedInt playerID = msg->getPlayerID();
+	if (playerID >= MAX_SLOTS) {
+		return;
+	}
 	if (playerID == m_localSlot) {
 		name = m_localUser->GetName();
 	} else if (isPlayerConnected(playerID)) {
@@ -643,7 +654,10 @@ void ConnectionManager::processChat(NetChatCommandMsg *msg)
 {
 	UnicodeString unitext;
 	UnicodeString name;
-	UnsignedByte playerID = msg->getPlayerID();
+	UnsignedInt playerID = msg->getPlayerID();
+	if (playerID >= MAX_SLOTS) {
+		return;
+	}
 	//DEBUG_LOG(("processChat(): playerID = %d\n", playerID));
 	if (playerID == m_localSlot) {
 		name = m_localUser->GetName();
@@ -786,6 +800,9 @@ void ConnectionManager::processFileProgress(NetFileProgressCommandMsg *msg)
 {
 	DEBUG_LOG(("ConnectionManager::processFileProgress() - command %d is at %d%%\n",
 		msg->getFileID(), msg->getProgress()));
+	if (msg->getPlayerID() >= MAX_SLOTS) {
+		return;
+	}
 	Int oldProgress = s_fileProgressMap[msg->getPlayerID()][msg->getFileID()];
 
 	s_fileProgressMap[msg->getPlayerID()][msg->getFileID()] = max(oldProgress, msg->getProgress());
@@ -933,11 +950,15 @@ void ConnectionManager::processAck(NetCommandMsg *msg) {
  */
 PlayerLeaveCode ConnectionManager::processPlayerLeave(NetPlayerLeaveCommandMsg *msg) {
 	UnsignedByte playerID = msg->getLeavingPlayerID();
+	if (playerID >= MAX_SLOTS) {
+		DEBUG_LOG(("ConnectionManager::processPlayerLeave() - ignoring invalid player slot %d\n", playerID));
+		return PLAYERLEAVECODE_UNKNOWN;
+	}
 	if ((playerID != m_localSlot) && (m_connections[playerID] != NULL)) {
 		DEBUG_LOG(("ConnectionManager::processPlayerLeave() - setQuitting() on player %d on frame %d\n", playerID, TheGameLogic->getFrame()));
 		m_connections[playerID]->setQuitting();
 	}
-	DEBUG_ASSERTCRASH(m_frameData[playerID]->getIsQuitting() == FALSE, ("Player %d is already quitting", playerID));
+	DEBUG_ASSERTCRASH(m_frameData[playerID] == NULL || m_frameData[playerID]->getIsQuitting() == FALSE, ("Player %d is already quitting", playerID));
 	if ((playerID != m_localSlot) && (m_frameData[playerID] != NULL) && (m_frameData[playerID]->getIsQuitting() == FALSE)) {
 		DEBUG_LOG(("ConnectionManager::processPlayerLeave - setQuitFrame on player %d for frame %d\n", playerID, TheGameLogic->getFrame()+1));
 		m_frameData[playerID]->setQuitFrame(TheGameLogic->getFrame() + FRAMES_TO_KEEP + 1);
@@ -1114,10 +1135,11 @@ void ConnectionManager::sendRemoteCommand(NetCommandRef *msg) {
 		msg->getCommand()->getID(), GetAsciiNetCommandType(msg->getCommand()->getNetCommandType()).str(), msg->getCommand()->getPlayerID(), msg->getRelay()));
 
 	UnsignedByte relay = msg->getRelay();
-	if ((relay & (1 << m_localSlot)) && (m_frameData[msg->getCommand()->getPlayerID()] != NULL)) {
+	UnsignedInt playerID = msg->getCommand()->getPlayerID();
+	if ((relay & (1 << m_localSlot)) && (playerID < MAX_SLOTS) && (m_frameData[playerID] != NULL)) {
 		if (IsCommandSynchronized(msg->getCommand()->getNetCommandType())) {
 			DEBUG_LOG_LEVEL(DEBUG_LEVEL_NET, ("ConnectionManager::sendRemoteCommand - adding net command of type %s to player %d for frame %d\n", GetAsciiNetCommandType(msg->getCommand()->getNetCommandType()).str(), msg->getCommand()->getPlayerID(), msg->getCommand()->getExecutionFrame()));
-			m_frameData[msg->getCommand()->getPlayerID()]->addNetCommandMsg(msg->getCommand());
+			m_frameData[playerID]->addNetCommandMsg(msg->getCommand());
 		}
 	}
 

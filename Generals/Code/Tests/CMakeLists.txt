@@ -31,6 +31,7 @@ if(TARGET g_sdl3device)
         SOURCES
             sdl3device_test.cpp
             flags_test.cpp
+            packet_test.cpp
             main_stubs.cpp
         # what RTS.exe links besides the engine (see Main/CMakeLists.txt)
         LIBRARIES ${libraries} $<$<BOOL:${WIN32}>:vfw32>

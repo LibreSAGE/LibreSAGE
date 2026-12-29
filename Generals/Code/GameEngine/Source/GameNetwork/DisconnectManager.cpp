@@ -345,6 +345,12 @@ void DisconnectManager::processPacketRouterAck(NetCommandMsg *msg, ConnectionMan
 void DisconnectManager::processDisconnectVote(NetCommandMsg *msg, ConnectionManager *conMgr) {
 	NetDisconnectVoteCommandMsg *cmdMsg = (NetDisconnectVoteCommandMsg *)msg;
 	DEBUG_LOG(("DisconnectManager::processDisconnectVote - Got a disconnect vote for player %d command from player %d\n", cmdMsg->getSlot(), cmdMsg->getPlayerID()));
+
+	// Both come from the packet and are used as indices.
+	if ((cmdMsg->getSlot() >= MAX_SLOTS) || (msg->getPlayerID() >= MAX_SLOTS)) {
+		return;
+	}
+
 	Int transSlot = translatedSlotPosition(msg->getPlayerID(), conMgr->getLocalPlayerID());
 
 	if (isPlayerInGame(transSlot, conMgr) == FALSE) {
@@ -358,6 +364,10 @@ void DisconnectManager::processDisconnectVote(NetCommandMsg *msg, ConnectionMana
 void DisconnectManager::processDisconnectFrame(NetCommandMsg *msg, ConnectionManager *conMgr) {
 	NetDisconnectFrameCommandMsg *cmdMsg = (NetDisconnectFrameCommandMsg *)msg;
 	UnsignedInt playerID = cmdMsg->getPlayerID();
+	if (playerID >= MAX_SLOTS) {
+		return;
+	}
+
 	if (m_disconnectFrames[playerID] >= cmdMsg->getDisconnectFrame()) {
 		// this message isn't valid, we have a disconnect frame that is later than this already.
 		return;

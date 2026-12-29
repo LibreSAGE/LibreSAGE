@@ -106,9 +106,16 @@ void NetCommandWrapperListNode::copyChunkData(NetWrapperCommandMsg *msg) {
 		return;
 	}
 
-	m_chunksPresent[msg->getChunkNumber()] = TRUE;
+	// The offset and the length come from the packet, so they can be anything.
 	UnsignedInt offset = msg->getDataOffset();
-	memcpy(m_data + offset, msg->getData(), msg->getDataLength());
+	UnsignedInt length = msg->getDataLength();
+	if (length > MAX_PACKET_SIZE || offset >= m_dataLength || length > m_dataLength - offset) {
+		DEBUG_CRASH(("Chunk with %u bytes at %u does not fit in the %u bytes of the command\n", length, offset, m_dataLength));
+		return;
+	}
+
+	m_chunksPresent[msg->getChunkNumber()] = TRUE;
+	memcpy(m_data + offset, msg->getData(), length);
 	++m_numChunksPresent;
 }
 
