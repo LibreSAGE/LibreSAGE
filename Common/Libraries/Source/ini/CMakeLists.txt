@@ -1,6 +1,6 @@
 # The INI reader (INI.h), from GameEngine.dsp.
 # It is built once, without a game's headers and without PreRTS.h. The parsers for
-# the types of the game are in inihelp.cpp of the engine, which also has strings and files.
+# the types of the game are in inihelp.cpp of the engine, which also has the files.
 add_library(c_ini STATIC)
 
 target_sources(c_ini PRIVATE

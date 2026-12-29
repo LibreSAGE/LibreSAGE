@@ -32,6 +32,7 @@
 #ifndef __CRITICALSECTION_H__
 #define __CRITICALSECTION_H__
 
+#include <windows.h>
 #include "Lib/BaseType.h"
 
 class CriticalSection

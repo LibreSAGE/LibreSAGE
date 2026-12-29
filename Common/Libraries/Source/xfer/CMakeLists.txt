@@ -1,6 +1,6 @@
 # Reads, writes and checksums the state of the game (Xfer.h), from GameEngine.dsp.
 # It is built once, without a game's headers and without PreRTS.h. The functions for
-# the types of the game are in xferhelp.cpp of the engine, which also has the strings.
+# the types of the game are in xferhelp.cpp of the engine.
 add_library(c_xfer STATIC)
 
 target_sources(c_xfer PRIVATE

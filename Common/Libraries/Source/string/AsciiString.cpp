@@ -23,7 +23,7 @@
 //																																						//
 ////////////////////////////////////////////////////////////////////////////////
 
-// FILE: UnicodeString.cpp 
+// FILE: AsciiString.cpp 
 //-----------------------------------------------------------------------------
 //                                                                          
 //                       Westwood Studios Pacific.                          
@@ -35,7 +35,7 @@
 //
 // Project:    RTS3
 //
-// File name:  UnicodeString.cpp
+// File name:  AsciiString.cpp
 //
 // Created:    Steven Johnson, October 2001
 //
@@ -43,42 +43,92 @@
 //
 //-----------------------------------------------------------------------------
 ///////////////////////////////////////////////////////////////////////////////
-#include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include <ctype.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "Lib/BaseType.h"
+#include "Common/AsciiString.h"
+#include "Common/Debug.h"
+#include "Common/Errors.h"
+#include "Common/GameMemory.h"
+#include "Common/UnicodeString.h"
 
 #include "Common/CriticalSection.h"
 
-#ifdef _INTERNAL
-// for occasional debugging...
-//#pragma optimize("", off)
-//#pragma MESSAGE("************************************** WARNING, optimization disabled for debugging purposes")
-#endif
 
 // -----------------------------------------------------
 
-/*static*/ UnicodeString UnicodeString::TheEmptyString;
+/*static*/ AsciiString AsciiString::TheEmptyString;
+
+//-----------------------------------------------------------------------------
+inline char* skipSeps(char* p, const char* seps)
+{
+	while (*p && strchr(seps, *p) != NULL)
+		++p;
+	return p;
+}
+
+//-----------------------------------------------------------------------------
+inline char* skipNonSeps(char* p, const char* seps)
+{
+	while (*p && strchr(seps, *p) == NULL)
+		++p;
+	return p;
+}
+
+//-----------------------------------------------------------------------------
+inline char* skipWhitespace(char* p)
+{
+	while (*p && isspace(*p))
+		++p;
+	return p;
+}
+
+//-----------------------------------------------------------------------------
+inline char* skipNonWhitespace(char* p)
+{
+	while (*p && !isspace(*p))
+		++p;
+	return p;
+}
+
+void AsciiString::freeBytes(void)
+{
+	TheDynamicMemoryAllocator->freeBytes(m_data);
+}
 
 // -----------------------------------------------------
 #ifdef _DEBUG
-void UnicodeString::validate() const
+void AsciiString::validate() const
 {
 	if (!m_data) return;
 	DEBUG_ASSERTCRASH(m_data->m_refCount > 0, ("m_refCount is zero"));
+	DEBUG_ASSERTCRASH(m_data->m_refCount < 32000, ("m_refCount is suspiciously large"));
 	DEBUG_ASSERTCRASH(m_data->m_numCharsAllocated > 0, ("m_numCharsAllocated is zero"));
-	DEBUG_ASSERTCRASH(wcslen(m_data->peek())+1 <= m_data->m_numCharsAllocated,("str is too long for storage"));
+//	DEBUG_ASSERTCRASH(m_data->m_numCharsAllocated < 1024, ("m_numCharsAllocated suspiciously large"));
+	DEBUG_ASSERTCRASH(strlen(m_data->peek())+1 <= m_data->m_numCharsAllocated,("str is too long (%d) for storage",strlen(m_data->peek())+1));
 }
 #endif
 
 // -----------------------------------------------------
-UnicodeString::UnicodeString(const UnicodeString& stringSrc) : m_data(stringSrc.m_data)
+void AsciiString::debugIgnoreLeaks()
 {
-	ScopedCriticalSection scopedCriticalSection(TheUnicodeStringCriticalSection);
+#ifdef MEMORYPOOL_DEBUG
 	if (m_data)
-		++m_data->m_refCount;
-	validate();
+	{
+		TheDynamicMemoryAllocator->debugIgnoreLeaksForThisBlock(m_data);
+	}
+	else
+	{
+		DEBUG_LOG(("cannot ignore the leak (no data)\n"));
+	}
+#endif
 }
 
 // -----------------------------------------------------
-void UnicodeString::ensureUniqueBufferOfSize(int numCharsNeeded, Bool preserveData, const WideChar* strToCopy, const WideChar* strToCat)
+void AsciiString::ensureUniqueBufferOfSize(int numCharsNeeded, Bool preserveData, const char* strToCopy, const char* strToCat)
 {
 	validate();
 
@@ -89,35 +139,35 @@ void UnicodeString::ensureUniqueBufferOfSize(int numCharsNeeded, Bool preserveDa
 		// no buffer manhandling is needed (it's already large enough, and unique to us)
 		// strToCopy can point into our own buffer (e.g. in nextToken), so the two may overlap
 		if (strToCopy)
-			memmove(m_data->peek(), strToCopy, (wcslen(strToCopy) + 1) * sizeof(WideChar));
+			memmove(m_data->peek(), strToCopy, strlen(strToCopy) + 1);
 		if (strToCat)
-			wcscat(m_data->peek(), strToCat);
+			strcat(m_data->peek(), strToCat);
 		return;
 	}
 
-	int minBytes = sizeof(UnicodeStringData) + numCharsNeeded*sizeof(WideChar);
+	int minBytes = sizeof(AsciiStringData) + numCharsNeeded*sizeof(char);
 	if (minBytes > MAX_LEN)
 		throw ERROR_OUT_OF_MEMORY;
 
 	int actualBytes = TheDynamicMemoryAllocator->getActualAllocationSize(minBytes);
-	UnicodeStringData* newData = (UnicodeStringData*)TheDynamicMemoryAllocator->allocateBytesDoNotZero(actualBytes, "STR_UnicodeString::ensureUniqueBufferOfSize");
+	AsciiStringData* newData = (AsciiStringData*)TheDynamicMemoryAllocator->allocateBytesDoNotZero(actualBytes, "STR_AsciiString::ensureUniqueBufferOfSize");
 	newData->m_refCount = 1;
-	newData->m_numCharsAllocated = (actualBytes - sizeof(UnicodeStringData))/sizeof(WideChar);
+	newData->m_numCharsAllocated = (actualBytes - sizeof(AsciiStringData))/sizeof(char);
 #if defined(_DEBUG) || defined(_INTERNAL)
 	newData->m_debugptr = newData->peek();	// just makes it easier to read in the debugger
 #endif
 
 	if (m_data && preserveData)
-		wcscpy(newData->peek(), m_data->peek());
+		strcpy(newData->peek(), m_data->peek());
 	else
 		newData->peek()[0] = 0;
 
 	// do these BEFORE releasing the old buffer, so that self-copies
 	// or self-cats will work correctly.
 	if (strToCopy)
-		wcscpy(newData->peek(), strToCopy);
+		strcpy(newData->peek(), strToCopy);
 	if (strToCat)
-		wcscat(newData->peek(), strToCat);
+		strcat(newData->peek(), strToCat);
 
 	releaseBuffer();
 	m_data = newData;
@@ -127,69 +177,7 @@ void UnicodeString::ensureUniqueBufferOfSize(int numCharsNeeded, Bool preserveDa
 
 
 // -----------------------------------------------------
-void UnicodeString::releaseBuffer()
-{
-	ScopedCriticalSection scopedCriticalSection(TheUnicodeStringCriticalSection);
-
-	validate();
-	if (m_data)
-	{
-		if (--m_data->m_refCount == 0)
-		{
-			TheDynamicMemoryAllocator->freeBytes(m_data);
-		}
-		m_data = 0;
-	}
-}
-
-// -----------------------------------------------------
-UnicodeString::UnicodeString(const WideChar* s) : m_data(0)
-{
-	int len = wcslen(s);
-	if (len)
-	{
-		ensureUniqueBufferOfSize(len + 1, false, s, NULL);
-	}
-	validate();
-}
-
-// -----------------------------------------------------
-void UnicodeString::set(const UnicodeString& stringSrc)
-{
-	ScopedCriticalSection scopedCriticalSection(TheUnicodeStringCriticalSection);
-
-	validate();
-	if (&stringSrc != this)
-	{
-		releaseBuffer();
-		m_data = stringSrc.m_data;
-		if (m_data)
-			++m_data->m_refCount;
-	}
-	validate();
-}
-
-// -----------------------------------------------------
-void UnicodeString::set(const WideChar* s)
-{
-	validate();
-	if (!m_data || s != peek())
-	{
-		int len = s ? wcslen(s) : 0;
-		if (len)
-		{
-			ensureUniqueBufferOfSize(len + 1, false, s, NULL);
-		}
-		else
-		{
-			releaseBuffer();
-		}
-	}
-	validate();
-}
-
-// -----------------------------------------------------
-WideChar* UnicodeString::getBufferForRead(Int len)
+char*  AsciiString::getBufferForRead(Int len)
 {
 	validate();
 	DEBUG_ASSERTCRASH(len>0, ("No need to allocate 0 len strings."));
@@ -199,50 +187,28 @@ WideChar* UnicodeString::getBufferForRead(Int len)
 }
 
 // -----------------------------------------------------
-void UnicodeString::translate(const AsciiString& stringSrc)
+void AsciiString::translate(const UnicodeString& stringSrc)
 {
 	validate();
 	/// @todo srj put in a real translation here; this will only work for 7-bit ascii
 	clear();
 	Int len = stringSrc.getLength();
 	for (Int i = 0; i < len; i++)
-		concat((WideChar)stringSrc.getCharAt(i));
+		concat((char)stringSrc.getCharAt(i));
 	validate();
 }
 
 // -----------------------------------------------------
-void UnicodeString::concat(const WideChar* s)
-{
-	validate();
-	int addlen = wcslen(s);
-	if (addlen == 0)
-		return;	// my, that was easy
-
-	if (m_data)
-	{
-		ensureUniqueBufferOfSize(getLength() + addlen + 1, true, NULL, s);
-	}
-	else
-	{
-		set(s);
-	}
-	validate();
-}
-
-// -----------------------------------------------------
-void UnicodeString::trim()
+void AsciiString::trim()
 {
 	validate();
 
 	if (m_data)
 	{
-		const WideChar *c = peek();
+		char *c = peek();
 
 		//	Strip leading white space from the string.
-		while (c && iswspace(*c))
-		{
-			c++;
-		}
+		c = skipWhitespace(c);
 		if (c != peek())
 		{
 			set(c);
@@ -251,10 +217,10 @@ void UnicodeString::trim()
 		if (m_data) // another check, because the previous set() could erase m_data
 		{
 			//	Clip trailing white space from the string.
-			int len = wcslen(peek());
+			int len = strlen(peek());
 			for (int index = len-1; index >= 0; index--)
 			{
-				if (iswspace(getCharAt(index)))
+				if (isspace(getCharAt(index)))
 				{
 					removeLastChar();
 				}
@@ -269,12 +235,32 @@ void UnicodeString::trim()
 }
 
 // -----------------------------------------------------
-void UnicodeString::removeLastChar()
+void AsciiString::toLower()
 {
 	validate();
 	if (m_data)
 	{
-		int len = wcslen(peek());
+		char buf[MAX_FORMAT_BUF_LEN];
+		strcpy(buf, peek());
+
+		char *c = buf;
+		while (c && *c)
+		{
+			*c = tolower(*c);
+			c++;
+		}
+		set(buf);
+	}
+	validate();
+}
+
+// -----------------------------------------------------
+void AsciiString::removeLastChar()
+{
+	validate();
+	if (m_data)
+	{
+		int len = strlen(peek());
 		if (len > 0)
 		{
 			ensureUniqueBufferOfSize(len+1, true, NULL, NULL);
@@ -285,7 +271,7 @@ void UnicodeString::removeLastChar()
 }
 
 // -----------------------------------------------------
-void UnicodeString::format(UnicodeString format, ...)
+void AsciiString::format(AsciiString format, ...)
 {
 	validate();
 	va_list args;
@@ -296,7 +282,7 @@ void UnicodeString::format(UnicodeString format, ...)
 }
 
 // -----------------------------------------------------
-void UnicodeString::format(const WideChar* format, ...)
+void AsciiString::format(const char* format, ...)
 {
 	validate();
 	va_list args;
@@ -306,41 +292,92 @@ void UnicodeString::format(const WideChar* format, ...)
 	validate();
 }
 
-#ifdef RTS_ICU
 // -----------------------------------------------------
-void UnicodeString::format(const wchar_t* format, ...)
-{
-	va_list args;
-  va_start(args, format);
-	format_va(format, args);
-  va_end(args);
-}
-#endif
-
-// -----------------------------------------------------
-void UnicodeString::format_va(const UnicodeString& format, va_list args)
+void AsciiString::format_va(const AsciiString& format, va_list args)
 {
 	validate();
-	WideChar buf[MAX_FORMAT_BUF_LEN];
-  if (_vsnwprintf(buf, sizeof(buf)/sizeof(WideChar)-1, format.str(), args) < 0)
+	char buf[MAX_FORMAT_BUF_LEN];
+  if (_vsnprintf(buf, sizeof(buf)/sizeof(char)-1, format.str(), args) < 0)
 			throw ERROR_OUT_OF_MEMORY;
 	set(buf);
 	validate();
 }
 
 // -----------------------------------------------------
-void UnicodeString::format_va(const WideChar* format, va_list args)
+void AsciiString::format_va(const char* format, va_list args)
 {
 	validate();
-	WideChar buf[MAX_FORMAT_BUF_LEN];
-  if (_vsnwprintf(buf, sizeof(buf)/sizeof(WideChar)-1, format, args) < 0)
+	char buf[MAX_FORMAT_BUF_LEN];
+  if (_vsnprintf(buf, sizeof(buf)/sizeof(char)-1, format, args) < 0)
 			throw ERROR_OUT_OF_MEMORY;
 	set(buf);
 	validate();
+}
+
+// -----------------------------------------------------
+Bool AsciiString::startsWith(const char* p) const
+{
+	if (*p == 0)
+		return true;	// everything starts with the empty string
+
+	int lenThis = getLength();
+	int lenThat = strlen(p);
+	if (lenThis < lenThat)
+		return false;	// that must be smaller than this
+
+	return strncmp(peek(), p, lenThat) == 0;
+}
+
+// -----------------------------------------------------
+Bool AsciiString::startsWithNoCase(const char* p) const
+{
+	if (*p == 0)
+		return true;	// everything starts with the empty string
+
+	int lenThis = getLength();
+	int lenThat = strlen(p);
+	if (lenThis < lenThat)
+		return false;	// that must be smaller than this
+
+	return strnicmp(peek(), p, lenThat) == 0;
+}
+
+// -----------------------------------------------------
+Bool AsciiString::endsWith(const char* p) const
+{
+	if (*p == 0)
+		return true;	// everything ends with the empty string
+
+	int lenThis = getLength();
+	int lenThat = strlen(p);
+	if (lenThis < lenThat)
+		return false;	// that must be smaller than this
+
+	return strncmp(peek() + lenThis - lenThat, p, lenThat) == 0;
+}
+
+// -----------------------------------------------------
+Bool AsciiString::endsWithNoCase(const char* p) const
+{
+	if (*p == 0)
+		return true;	// everything ends with the empty string
+
+	int lenThis = getLength();
+	int lenThat = strlen(p);
+	if (lenThis < lenThat)
+		return false;	// that must be smaller than this
+
+	return strnicmp(peek() + lenThis - lenThat, p, lenThat) == 0;
 }
 
 //-----------------------------------------------------------------------------
-Bool UnicodeString::nextToken(UnicodeString* tok, UnicodeString delimiters)
+Bool AsciiString::isNone() const
+{
+	return m_data && stricmp(peek(), "None") == 0;
+}
+
+//-----------------------------------------------------------------------------
+Bool AsciiString::nextToken(AsciiString* tok, const char* separators)
 {
 	DEBUG_ASSERTCRASH(tok != this, ("Tokenizer and Token cannot be the same object"));
 
@@ -350,22 +387,17 @@ Bool UnicodeString::nextToken(UnicodeString* tok, UnicodeString delimiters)
 		return false;
 	}
 
-	if (delimiters.isEmpty())
-		delimiters = UnicodeString(L" \t\n\r");
+	if (separators == NULL)
+		separators = " \n\r\t";
 
-	Int offset;
-
-	offset = wcsspn(peek(), delimiters.str());
-	WideChar* start = peek() + offset;
-
-	offset = wcscspn(start, delimiters.str());
-	WideChar* end = start + offset;
+	char* start = skipSeps(peek(), separators);
+	char* end = skipNonSeps(start, separators);
 
 	if (end > start)
 	{
 		Int len = end - start;
-		WideChar* tmp = tok->getBufferForRead(len + 1);
-		memcpy(tmp, start, len*sizeof(WideChar));
+		char* tmp = tok->getBufferForRead(len + 1);
+		memcpy(tmp, start, len);
 		tmp[len] = 0;
 
 		this->set(end);

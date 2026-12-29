@@ -587,7 +587,6 @@ set(sources
     Source/Common/System/ArchiveFileSystem.cpp
     Source/Common/System/CriticalSection.cpp
     Source/Common/System/DisabledTypes.cpp
-    Source/Common/System/UnicodeString.cpp
     Source/Common/INI/INIMappedImage.cpp
     Source/Common/INI/INIMiscAudio.cpp
     Source/Common/Audio/GameMusic.cpp
@@ -752,7 +751,6 @@ set(sources
     Include/GameNetwork/NetworkUtil.h
     Include/GameNetwork/udp.h
     Include/Precompiled/PreRTS.h
-    Source/Common/System/AsciiString.cpp
     Source/Common/System/FileSystem.cpp
     Source/Common/System/SubsystemInterface.cpp
     Source/Common/RTS/Science.cpp
