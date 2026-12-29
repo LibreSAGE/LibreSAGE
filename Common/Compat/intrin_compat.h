@@ -153,7 +153,12 @@ inline void cpuid_compat(unsigned regs[4], unsigned)
 
 #if defined(__i386__) || defined(__x86_64__)
 
-#include <x86intrin.h> // __rdtsc
+// __rdtsc. <x86intrin.h> has it too, but takes GCC 0.2 seconds: it has all the vector instructions.
+#if __has_include(<x86gprintrin.h>)
+#include <x86gprintrin.h>
+#else
+#include <x86intrin.h>
+#endif
 #include <cpuid.h>
 
 // __get_cpuid_max checks the ID flag of EFLAGS on 32-bit x86, and returns 0 without CPUID.
@@ -192,7 +197,7 @@ inline void cpuid_compat(unsigned regs[4], unsigned)
 #endif
 
 // The rotations of Visual C++ (<stdlib.h>), as functions that code may overload; on x86,
-// <x86intrin.h> has them as macros.
+// the headers of the compiler have them as macros.
 #undef _rotl
 #undef _rotr
 inline unsigned int _rotl(unsigned int value, int shift)

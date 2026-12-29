@@ -36,6 +36,7 @@ static void drawFramerateBar(void);
 // SYSTEM INCLUDES ////////////////////////////////////////////////////////////
 #include <stdlib.h>
 #include <windows.h>
+#include <mmsystem.h>
 #include <io.h>
 #include <time.h>
 

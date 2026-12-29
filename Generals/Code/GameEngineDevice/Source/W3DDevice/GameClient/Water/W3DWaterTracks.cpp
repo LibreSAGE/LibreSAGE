@@ -43,6 +43,8 @@
 //			  and alpha.
 //-----------------------------------------------------------------------------
 
+#include <windows.h>
+#include <mmsystem.h>
 #include <io.h>
 #include "W3DDevice/GameClient/HeightMap.h"
 #include "W3DDevice/GameClient/W3DWaterTracks.h"

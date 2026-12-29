@@ -111,7 +111,10 @@ if(IS_VS6_BUILD)
     set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT
         "$<IF:$<CONFIG:Release>,$<$<STREQUAL:$<TARGET_PROPERTY:TYPE>,EXECUTABLE>:Embedded>,ProgramDatabase>")
 else()
-    set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "ProgramDatabase")
+    # Current Visual C++: in the objects (/Z7). With one PDB per library (/Zi), all parallel
+    # compiles wait for the one process that writes it, and the links take longer. The
+    # executables still get their PDB.
+    set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "Embedded")
 endif()
 
 if(IS_VS6_BUILD)

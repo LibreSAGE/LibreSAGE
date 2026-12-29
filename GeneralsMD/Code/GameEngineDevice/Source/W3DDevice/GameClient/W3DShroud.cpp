@@ -27,6 +27,8 @@
 // Desc:      Code to support rendering of shrouded units/terrain.
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
+#include <windows.h>
+#include <mmsystem.h>
 #include "Lib/BaseType.h"
 #include "camera.h"
 #include "simplevec.h"

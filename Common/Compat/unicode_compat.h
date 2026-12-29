@@ -46,6 +46,10 @@ typedef wchar_t WideChar;
 #include <string>
 #include <vector>
 
+// The C functions of ICU are enough. Its C++ classes include much of the standard library.
+#ifndef U_SHOW_CPLUSPLUS_API
+#define U_SHOW_CPLUSPLUS_API 0
+#endif
 #include <unicode/uchar.h>
 #include <unicode/ucnv.h>
 #include <unicode/ustdio.h>

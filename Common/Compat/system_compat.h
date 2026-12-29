@@ -26,6 +26,7 @@
 #ifdef _UNIX
 
 #include <errno.h>
+#include <limits.h>	// UINT_MAX, which <windows.h> brings along
 #include <math.h>
 #include <wchar.h>
 #include <pthread.h>
