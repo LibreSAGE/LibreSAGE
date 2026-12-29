@@ -25,7 +25,7 @@ TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 export SAVE GAME DATA REPLAYS EXE BASE TIMEOUT OUT TMP
 
 play() {
-  local rep=$1 name=${1%.rep} dir user args rc start secs verdict
+  local rep=$1 name=${1%.rep} dir user args rc start secs verdict xvfb
   dir="$(mktemp -d "$TMP/XXXXXX")"
   user="$dir/home/Command and Conquer Generals$([ "$GAME" = GeneralsMD ] && echo ' Zero Hour') Data"
   mkdir -p "$dir/data" "$user/Replays" "$user/Maps"
@@ -36,12 +36,16 @@ play() {
   printf 'IdealStaticGameLOD = High\r\nStaticGameLOD = High\r\n' > "$user/Options.ini"
   args=(-win -xres 800 -yres 600 -dir "$dir/data")
   [ "$GAME" = GeneralsMD ] && args+=(-basedir "$BASE")
+  # Xvfb takes the first free display itself: xvfb-run -a can give two replays the same one
+  Xvfb -displayfd 3 -screen 0 800x600x24 -nolisten tcp 3> "$dir/display" 2> /dev/null &
+  xvfb=$!
+  for _ in {1..100}; do [ -s "$dir/display" ] && break; sleep 0.1; done
   start=$(date +%s)
   (cd "$dir/data" && env -u WAYLAND_DISPLAY -u XDG_DATA_HOME -u XDG_CONFIG_HOME -u XDG_CACHE_HOME \
-     HOME="$dir/home" SDL_VIDEO_DRIVER=x11 SDL_AUDIO_DRIVER=dummy \
-     timeout --kill-after=10 "$TIMEOUT" xvfb-run -a -s "-screen 0 800x600x24" \
-     "$EXE" "${args[@]}" -replayContinue "$rep") > "$OUT/$name.log" 2>&1
+     HOME="$dir/home" DISPLAY=":$(cat "$dir/display")" SDL_VIDEO_DRIVER=x11 SDL_AUDIO_DRIVER=dummy \
+     timeout --kill-after=10 "$TIMEOUT" "$EXE" "${args[@]}" -replayContinue "$rep") > "$OUT/$name.log" 2>&1
   rc=$?; secs=$(($(date +%s) - start))
+  kill "$xvfb"; wait "$xvfb" 2> /dev/null
   # the CRCs and the frame of the end
   grep -aoE '^REPLAYCRC: .*|(end of replay|game over) at frame [0-9]+' "$OUT/$name.log" > "$dir/crc"
   case $rc in
