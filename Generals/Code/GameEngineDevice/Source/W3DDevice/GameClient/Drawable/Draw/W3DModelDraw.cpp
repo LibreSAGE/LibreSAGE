@@ -35,6 +35,7 @@
 #define NO_DEBUG_CRC
 
 #include <io.h>
+#include "Common/GameMath.h"
 #include "Common/CRC.h"
 #include "Common/CRCDebug.h"
 #include "Common/GameState.h"

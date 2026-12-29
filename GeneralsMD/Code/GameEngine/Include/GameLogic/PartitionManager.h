@@ -52,6 +52,7 @@
 //-----------------------------------------------------------------------------
 //           Includes                                                      
 //-----------------------------------------------------------------------------
+#include "Common/GameMath.h"
 #include "Common/GameCommon.h"	// ensure we get DUMP_PERF_STATS, or not
 #include "GameLogic/ObjectIter.h"
 #include "Common/ObjectStatusTypes.h"

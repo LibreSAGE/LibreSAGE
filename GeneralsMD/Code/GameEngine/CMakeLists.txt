@@ -226,6 +226,7 @@ target_sources(z_gameengine PRIVATE
     Include/Common/DynamicAudioEventInfo.h
     Include/Common/Energy.h
     Include/Common/GameCommon.h
+    Include/Common/GameMath.h
     Include/Common/GlobalData.h
     Include/Common/KindOf.h
     Include/Common/MessageStream.h

@@ -165,7 +165,7 @@ void StructureToppleUpdate::beginStructureTopple(const DamageInfo *damageInfo)
 			m_toppleDirection.y = buildingPos->y - attackerPos->y;
 
 			// Give it a little randomness...
-			toppleAngle = m_toppleDirection.toAngle();
+			toppleAngle = toAngle( m_toppleDirection );
 			toppleAngle += GameLogicRandomValueReal(-PI/8, PI/8);
 		}
 		m_toppleDirection.x = Cos(toppleAngle);
@@ -329,7 +329,7 @@ void StructureToppleUpdate::doToppleDoneStuff()
 	Real origAngle = building->getOrientation();
 	building->setOrientation(origAngle);
 
-	Real toppleAngle = m_toppleDirection.toAngle();
+	Real toppleAngle = toAngle( m_toppleDirection );
 
 	Matrix3D xfrm = *building->getTransformMatrix();
 	xfrm.In_Place_Pre_Rotate_Z(toppleAngle-origAngle);
@@ -372,7 +372,7 @@ void StructureToppleUpdate::applyCrushingDamage(Real theta)
 
 	Object *building = getObject();
 	Real orientationAngle = building->getOrientation();
-	Real toppleAngle = m_toppleDirection.toAngle();
+	Real toppleAngle = toAngle( m_toppleDirection );
 
 	// Figure out the width of the projection of the boundary of the building along the topple direction.
 	// Do this because the amount of ground that is affected will be different if the building falls

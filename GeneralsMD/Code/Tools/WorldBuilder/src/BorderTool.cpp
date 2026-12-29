@@ -17,6 +17,7 @@
 */
 
 #include "StdAfx.h"
+#include "Common/GameMath.h"
 #include "Resource.h"
 
 #include "BorderTool.h"

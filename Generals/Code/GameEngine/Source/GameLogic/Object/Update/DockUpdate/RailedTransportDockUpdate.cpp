@@ -178,7 +178,7 @@ Bool RailedTransportDockUpdate::action( Object *docker, Object *drone )
 		Coord2D angleVector;
 		angleVector.x = dockPos->x - dockerPos->x;
 		angleVector.y = dockPos->y - dockerPos->y;
-		docker->setOrientation( angleVector.toAngle() );
+		docker->setOrientation( toAngle( angleVector ) );
 		
 	}  // end if	
 

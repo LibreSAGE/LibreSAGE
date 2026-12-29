@@ -32,6 +32,7 @@
 #include <miniaudio.h>
 
 #include "Lib/BaseType.h"
+#include "Common/GameMath.h"
 #include "Common/AudioAffect.h"
 #include "Common/AudioEventInfo.h"
 #include "Common/AudioEventRTS.h"

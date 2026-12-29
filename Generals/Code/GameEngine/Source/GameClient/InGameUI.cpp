@@ -1340,7 +1340,7 @@ void InGameUI::handleBuildPlacements( void )
 				Coord2D v;
 				v.x = worldEnd.x - worldStart.x;
 				v.y = worldEnd.y - worldStart.y;
-				angle = v.toAngle();
+				angle = toAngle( v );
 
 			}  // end if
 

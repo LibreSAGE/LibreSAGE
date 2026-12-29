@@ -67,6 +67,7 @@
 #include "render2dsentence.h"
 #include <stdio.h>
 #include "W3DDevice/GameClient/W3DGranny.h"
+#include "Common/GameMath.h"
 #include "Common/PerfTimer.h"
 #include "Common/GlobalData.h"
 #include "Common/GameCommon.h"

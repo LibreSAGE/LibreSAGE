@@ -32,6 +32,7 @@
 #include <stdlib.h>
 #include <windows.h>
 
+#include "Common/GameMath.h"
 #include "Common/GameState.h"
 #include "Common/GlobalData.h"
 #include "Common/PerfTimer.h"

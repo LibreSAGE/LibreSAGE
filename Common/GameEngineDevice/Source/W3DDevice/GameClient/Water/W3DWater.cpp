@@ -52,6 +52,7 @@
 #include "mesh.h"
 #include "matinfo.h"
 
+#include "Common/GameMath.h"
 #include "Common/GameState.h"
 #include "Common/GlobalData.h"
 #include "Common/PerfTimer.h"

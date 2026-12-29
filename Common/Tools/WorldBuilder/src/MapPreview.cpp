@@ -54,6 +54,7 @@
 #include "WorldBuilderDoc.h"
 #include "MapPreview.h"
 #include "W3DDevice/GameClient/HeightMap.h"
+#include "Common/GameMath.h"
 #include "Common/MapReaderWriterInfo.h"
 #include "Common/FileSystem.h"
 #include "WWLib/Targa.h"

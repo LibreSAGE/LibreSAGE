@@ -37,6 +37,7 @@
 #include <windows.h>
 
 // USER INCLUDES //////////////////////////////////////////////////////////////////////////////////
+#include "Common/GameMath.h"
 #include "Common/BuildAssistant.h"
 #include "Common/GlobalData.h"
 #include "Common/Module.h"

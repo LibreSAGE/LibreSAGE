@@ -1098,7 +1098,7 @@ void BridgeBehavior::createScaffolding( void )
 	Coord2D angleV;
 	angleV.x = rightStart.x - leftStart.x;
 	angleV.y = rightStart.y - leftStart.y;
-	Real leftAngle = angleV.toAngle();
+	Real leftAngle = toAngle( angleV );
 	Real rightAngle = leftAngle + TWO_PI;
 
 	// compute vector from left to right across bridge and the reverse

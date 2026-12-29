@@ -208,7 +208,7 @@ StateReturnType DozerActionPickActionPosState::update( void )
 		FindPositionOptions fpOptions;
 		fpOptions.minRadius = radius;
 		fpOptions.maxRadius = radius;
-		fpOptions.startAngle = v.toAngle();
+		fpOptions.startAngle = toAngle( v );
 		if( ThePartitionManager->findPositionAround( goalObject->getPosition(),
 																								 &fpOptions,
 																								 &goalPos ) == FALSE )

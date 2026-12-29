@@ -186,6 +186,7 @@ target_sources(g_gameengine PRIVATE
     Include/Common/CustomMatchPreferences.h
     Include/Common/Energy.h
     Include/Common/GameCommon.h
+    Include/Common/GameMath.h
     Include/Common/GlobalData.h
     Include/Common/KindOf.h
     Include/Common/MessageStream.h

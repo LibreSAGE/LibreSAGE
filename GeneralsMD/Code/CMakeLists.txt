@@ -6,7 +6,7 @@ set(RTS_RUN_DIR "${CMAKE_CURRENT_BINARY_DIR}/Run")
 file(MAKE_DIRECTORY "${RTS_RUN_DIR}/Shaders")
 
 # Libraries/Include: headers of this game (rts/debug.h, rts/profile.h).
-# Code that differs between the games (Lib/BaseType.h) tells them apart with this define.
+# Code that differs between the games (such as Common/GameEngine) tells them apart with this define.
 add_compile_definitions(RTS_GAME_ZEROHOUR)
 
 add_library(z_libraries INTERFACE)

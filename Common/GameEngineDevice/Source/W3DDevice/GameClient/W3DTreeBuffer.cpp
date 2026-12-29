@@ -61,6 +61,7 @@ enum
 #include <string.h>
 #include <assetmgr.h>
 #include <texture.h>
+#include "Common/GameMath.h"
 #include "Common/MapReaderWriterInfo.h"
 #include "Common/FileSystem.h" 
 #include "Common/File.h"

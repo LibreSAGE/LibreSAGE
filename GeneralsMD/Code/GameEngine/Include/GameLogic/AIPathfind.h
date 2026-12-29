@@ -31,6 +31,7 @@
 #ifndef _PATHFIND_H_
 #define _PATHFIND_H_												 
 
+#include "Common/GameMath.h"
 #include "Common/GameType.h"
 #include "Common/GameMemory.h"
 #include "Common/Snapshot.h"

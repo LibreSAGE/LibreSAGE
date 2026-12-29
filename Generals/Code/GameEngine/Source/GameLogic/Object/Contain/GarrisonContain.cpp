@@ -707,7 +707,7 @@ void GarrisonContain::trackTargets( void )
 //					v.z = victomPos->z - ourPos.z;
 
 						// orient the effect object towards the victim position
-						m_garrisonPointData[ ourIndex ].effect->setOrientation( v.toAngle() );
+						m_garrisonPointData[ ourIndex ].effect->setOrientation( toAngle( v ) );
 
 					}  // end if
 

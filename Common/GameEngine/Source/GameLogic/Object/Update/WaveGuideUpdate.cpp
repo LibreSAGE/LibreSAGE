@@ -209,7 +209,7 @@ Bool WaveGuideUpdate::startMoving( void )
 		v.y = next->getLocation()->y - waypoint->getLocation()->y;
 
 		// turn vector into angle
-		Real angle = v.toAngle();
+		Real angle = toAngle( v );
 
 		// orient the waveguide the same direction
 		waveGuide->setOrientation( angle );
@@ -699,7 +699,7 @@ void WaveGuideUpdate::doDamage( void )
 								Coord2D v;
 								v.x = bridgeInfo.to.x - bridgeInfo.from.x;
 								v.y = bridgeInfo.to.y - bridgeInfo.from.y;
-								angle = v.toAngle();
+								angle = toAngle( v );
 
 							}  // end if
 

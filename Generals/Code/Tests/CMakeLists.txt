@@ -19,6 +19,7 @@ if(TARGET g_sdl3device)
             "${tests}/asset_test.cpp"
             "${tests}/flags_test.cpp"
             "${tests}/packet_test.cpp"
+            "${tests}/gamemath_test.cpp"
             "${tests}/ini_test.cpp"
             "${tests}/xfer_test.cpp"
             "${tests}/main_stubs.cpp"

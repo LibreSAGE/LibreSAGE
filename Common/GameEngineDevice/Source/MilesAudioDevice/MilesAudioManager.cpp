@@ -43,6 +43,7 @@
 #include <mmsystem.h>
 #include <dsound.h>
 #include "Lib/BaseType.h"
+#include "Common/GameMath.h"
 #include "MilesAudioDevice/MilesAudioManager.h"
 
 #include "Common/AudioAffect.h"

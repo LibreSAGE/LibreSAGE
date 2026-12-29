@@ -31,6 +31,7 @@
 #include <windows.h>
 #include <mmsystem.h>
 #include "Lib/BaseType.h"
+#include "Common/GameMath.h"
 #include "camera.h"
 #include "simplevec.h"
 #include "dx8wrapper.h"

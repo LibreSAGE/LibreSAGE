@@ -53,6 +53,7 @@
 #include "Resource.h"
 #include "GUIEditColor.h"
 #include "Properties.h"
+#include "Common/GameMath.h"
 #include "Common/Debug.h"
 
 // DEFINES ////////////////////////////////////////////////////////////////////

@@ -54,6 +54,7 @@
 #include "GameClient/InGameUI.h"
 #include "GameClient/Water.h"
 #include "GameLogic/TerrainLogic.h"
+#include "Common/GameMath.h"
 #include "Common/GlobalData.h"
 #include "Common/UnicodeString.h"
 #include "Common/File.h"

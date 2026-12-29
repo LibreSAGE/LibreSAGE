@@ -28,6 +28,7 @@
 #include "cundoable.h"
 #include "EditParameter.h"
 
+#include "Common/GameMath.h"
 #include "Common/ThingTemplate.h"
 #include "Common/UnicodeString.h"
 #include "Common/WellKnownKeys.h"

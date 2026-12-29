@@ -34,6 +34,8 @@
 #ifndef __SHADOW_H_
 #define __SHADOW_H_
 
+#include "Common/GameMath.h"
+
 //
 // skeleton definition of shadow types
 //

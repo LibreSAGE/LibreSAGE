@@ -32,6 +32,7 @@
 #include "windows.h"
 #include "stdlib.h"
 #include <string.h>
+#include "Common/GameMath.h"
 #include "Common/STLTypedefs.h"
 
 #include "Common/DataChunk.h"

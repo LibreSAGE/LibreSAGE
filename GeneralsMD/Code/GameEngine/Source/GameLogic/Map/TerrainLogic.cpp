@@ -265,7 +265,7 @@ m_bridgeInfo(theInfo)
 	Coord2D v;
 	v.x = m_bridgeInfo.toLeft.x - m_bridgeInfo.fromLeft.x;
 	v.y = m_bridgeInfo.toLeft.y - m_bridgeInfo.fromLeft.y;
-	bridge->setOrientation( v.toAngle() );
+	bridge->setOrientation( toAngle( v ) );
 
 	v.x = m_bridgeInfo.toLeft.x - m_bridgeInfo.toRight.x;
 	v.y = m_bridgeInfo.toLeft.y - m_bridgeInfo.toRight.y;

@@ -52,6 +52,7 @@
 #include <string.h>
 #include "W3DDevice/GameClient/W3DAssetManager.h"
 #include <texture.h>
+#include "Common/GameMath.h"
 #include "Common/GlobalData.h"
 #include "Common/RandomValue.h"
 #include "Common/ThingFactory.h"
@@ -941,7 +942,7 @@ static void updateTowerPos( RenderObjClass* tower,
 	Coord2D v;
 	v.x = bridgeInfo->toLeft.x - bridgeInfo->fromLeft.x;
 	v.y = bridgeInfo->toLeft.y - bridgeInfo->fromLeft.y;
-	Real angle = v.toAngle();
+	Real angle = toAngle( v );
 
 	//
 	// given the type of tower (corner position) find the appropriate spot to put the tower

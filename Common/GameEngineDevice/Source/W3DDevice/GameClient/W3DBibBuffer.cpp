@@ -52,6 +52,7 @@
 #include <string.h>
 #include <assetmgr.h>
 #include <texture.h>
+#include "Common/GameMath.h"
 #include "Common/GlobalData.h"
 #include "Common/RandomValue.h"
 #include "W3DDevice/GameClient/TerrainTex.h"

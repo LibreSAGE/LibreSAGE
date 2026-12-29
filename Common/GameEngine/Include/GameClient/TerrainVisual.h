@@ -33,6 +33,7 @@
 #ifndef __TERRAINVISUAL_H_
 #define __TERRAINVISUAL_H_
 
+#include "Common/GameMath.h"
 #include "Common/Terrain.h"
 #include "Common/Snapshot.h"
 #include "Common/MapObject.h"
