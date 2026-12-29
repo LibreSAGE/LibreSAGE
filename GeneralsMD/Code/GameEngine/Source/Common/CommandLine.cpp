@@ -1075,6 +1075,20 @@ Int parseReplayCheck(char *args[], int num)
 	return 2;
 }
 
+//=============================================================================
+// -replayContinue <file.rep>: like -replayCheck, but prints our CRCs ("REPLAYCRC: <frame> <CRC>")
+// and plays on after a mismatch, which still gives exit code 1 at the end. For builds that do not
+// stay in sync with the retail games: the CRCs of two builds show whether the game logic changed.
+//=============================================================================
+Int parseReplayContinue(char *args[], int num)
+{
+	if (TheWritableGlobalData && num > 1)
+	{
+		TheWritableGlobalData->m_replayContinue = TRUE;
+	}
+	return parseReplayCheck(args, num);
+}
+
 Int parseDumpAssetUsage(char *args[], int num)
 {
 	if (TheWritableGlobalData)
@@ -1166,6 +1180,7 @@ static CommandLineParam params[] =
 	{ "-noshaders", parseNoShaders },
 	{ "-quickstart", parseQuickStart },
 	{ "-replayCheck", parseReplayCheck },
+	{ "-replayContinue", parseReplayContinue },
 
 #if (defined(_DEBUG) || defined(_INTERNAL))
 	{ "-noaudio", parseNoAudio },

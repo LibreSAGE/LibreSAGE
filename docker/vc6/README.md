@@ -70,6 +70,8 @@ Zero Hour also loads the `.big` files of Generals, by default from `ZH_Generals`
 
 Wine's debugger is disabled, so a crash is reported at once. The game is started with `-replayCheck <replay>`. This plays the replay with no frame limit and without drawing after the first frame. The game prints one `REPLAYCHECK:` line and exits with 0 (the replay or the match ended), 1 (CRC mismatch) or 2 (the replay cannot be played).
 
+For builds that do not stay in sync with the retail games there is `-replayContinue <replay>`: it also prints the CRCs of the game (`REPLAYCRC: <frame> <CRC>`) and plays on after a mismatch, which still gives exit code 1 at the end. `scripts/replay-crc.sh` uses it to compare the CRCs of two Linux builds, a quick check that a change did not alter the simulation.
+
 The [GeneralsReplays](https://github.com/TheSuperHackers/GeneralsReplays) sets (Generals 1.08, Zero Hour 1.04) pass with the Steam versions of both games. A build with 1% more weapon damage is reported as a mismatch within the first fight.
 
 Under Wine, three settings are needed for results that match retail Windows:

@@ -74,6 +74,9 @@ USERDIR="$DOCS/$USERDIR_NAME"
 rm -rf "$USERDIR" && mkdir -p "$USERDIR/Replays" "$USERDIR/Maps"
 cp "$REPLAYDIR"/*.rep "$USERDIR/Replays/" 2>/dev/null
 if [ -d "$REPLAYDIR/../Maps" ]; then cp -r "$REPLAYDIR/../Maps/." "$USERDIR/Maps/"; fi
+# Without a saved detail level the game measures the CPU for about 30 seconds on every start.
+# High is what that gives on a current PC.
+printf 'IdealStaticGameLOD = High\r\nStaticGameLOD = High\r\n' > "$USERDIR/Options.ini"
 wineserver -w
 
 # --- run ----------------------------------------------------------------------------------
