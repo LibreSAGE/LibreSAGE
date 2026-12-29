@@ -12,7 +12,6 @@ target_sources(g_gameengine PRIVATE
     Source/Common/System/Debug.cpp
     Source/Common/System/FunctionLexicon.cpp
     Source/Common/System/GameMemory.cpp
-    Source/Common/System/Geometry.cpp
     Source/Common/System/KindOf.cpp
     Source/Common/System/MemoryInit.cpp
     Source/Common/System/Radar.cpp
@@ -23,8 +22,6 @@ target_sources(g_gameengine PRIVATE
     Source/Common/INI/INICommandButton.cpp
     Source/Common/INI/INIMapCache.cpp
     Source/Common/INI/INIMultiplayer.cpp
-    Source/Common/Audio/AudioEventRTS.cpp
-    Source/Common/Audio/GameAudio.cpp
     Source/Common/RTS/ActionManager.cpp
     Source/Common/RTS/Energy.cpp
     Source/Common/RTS/Money.cpp
@@ -39,8 +36,6 @@ target_sources(g_gameengine PRIVATE
     Source/Common/GlobalData.cpp
     Source/Common/MessageStream.cpp
     Source/Common/MultiplayerSettings.cpp
-    Source/Common/NameKeyGenerator.cpp
-    Source/Common/PerfTimer.cpp
     Source/Common/SkirmishBattleHonors.cpp
     Source/Common/StateMachine.cpp
     Source/Common/UserPreferences.cpp
@@ -153,12 +148,9 @@ target_sources(g_gameengine PRIVATE
     Source/GameClient/MessageStream/MetaEvent.cpp
     Source/GameClient/MessageStream/PlaceEventTranslator.cpp
     Source/GameClient/MessageStream/SelectionXlat.cpp
-    Source/GameClient/MessageStream/WindowXlat.cpp
     Source/GameLogic/Object/Update/LaserUpdate.cpp
     Source/GameClient/System/CampaignManager.cpp
     Source/GameClient/System/ParticleSys.cpp
-    Source/GameClient/GUI/Gadget/GadgetCheckBox.cpp
-    Source/GameClient/GUI/Gadget/GadgetPushButton.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/DisconnectWindow.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/LanGameOptionsMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/LanLobbyMenu.cpp
@@ -166,7 +158,6 @@ target_sources(g_gameengine PRIVATE
     Source/GameClient/GUI/GUICallbacks/Menus/OptionsMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/PopupHostGame.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/PopupPlayerInfo.cpp
-    Source/GameClient/GUI/GUICallbacks/Menus/PopupSaveLoad.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/ScoreScreen.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/SkirmishGameOptionsMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/WOLGameSetupMenu.cpp
@@ -176,16 +167,12 @@ target_sources(g_gameengine PRIVATE
     Source/GameClient/GUI/GUICallbacks/Menus/WOLWelcomeMenu.cpp
     Source/GameClient/GUI/GUICallbacks/ControlBarCallback.cpp
     Source/GameClient/GUI/GUICallbacks/ControlBarPopupDescription.cpp
-    Source/GameClient/GUI/Shell/Shell.cpp
     Source/GameClient/GUI/ControlBar/ControlBar.cpp
     Source/GameClient/GUI/ControlBar/ControlBarCommand.cpp
     Source/GameClient/GUI/ControlBar/ControlBarCommandProcessing.cpp
     Source/GameClient/GUI/ControlBar/ControlBarMultiSelect.cpp
     Source/GameClient/GUI/ControlBar/ControlBarOCLTimer.cpp
-    Source/GameClient/GUI/ControlBar/ControlBarScheme.cpp
-    Source/GameClient/GUI/ControlBar/ControlBarStructureInventory.cpp
     Source/GameClient/GUI/DisconnectMenu/DisconnectMenu.cpp
-    Source/GameClient/GUI/GameWindowManagerScript.cpp
     Source/GameClient/GUI/GameWindowTransitionsStyles.cpp
     Source/GameClient/GUI/LoadScreen.cpp
     Source/GameClient/Drawable.cpp
@@ -194,29 +181,22 @@ target_sources(g_gameengine PRIVATE
     Source/GameClient/InGameUI.cpp
     Source/GameClient/MapUtil.cpp
     Source/GameClient/SelectionInfo.cpp
-    Source/GameNetwork/GameSpy/Thread/GameResultsThread.cpp
     Source/GameNetwork/GameSpy/Thread/PeerThread.cpp
     Source/GameNetwork/GameSpy/Thread/PersistentStorageThread.cpp
     Source/GameNetwork/GameSpy/Chat.cpp
-    Source/GameNetwork/GameSpy/LadderDefs.cpp
     Source/GameNetwork/GameSpy/LobbyUtils.cpp
     Source/GameNetwork/GameSpy/MainMenuUtils.cpp
     Source/GameNetwork/GameSpy/PeerDefs.cpp
     Source/GameNetwork/GameSpy/StagingRoomGameInfo.cpp
     Source/GameNetwork/ConnectionManager.cpp
-    Source/GameNetwork/NetPacket.cpp
-    Source/GameNetwork/LANAPI.cpp
     Source/GameNetwork/LANAPICallbacks.cpp
     Source/GameNetwork/LANAPIhandlers.cpp
     Source/GameNetwork/GameInfo.cpp
     Source/GameNetwork/GUIUtil.cpp
     Include/Common/BattleHonors.h
-    Include/Common/BitFlags.h
-    Include/Common/BitFlagsIO.h
     Include/Common/BuildAssistant.h
     Include/Common/CustomMatchPreferences.h
     Include/Common/Energy.h
-    Include/Common/GameAudio.h
     Include/Common/GameCommon.h
     Include/Common/GlobalData.h
     Include/Common/INI.h
@@ -224,11 +204,9 @@ target_sources(g_gameengine PRIVATE
     Include/Common/MessageStream.h
     Include/Common/ModelState.h
     Include/Common/MultiplayerSettings.h
-    Include/Common/PerfTimer.h
     Include/Common/Player.h
     Include/Common/PlayerTemplate.h
     Include/Common/SkirmishBattleHonors.h
-    Include/Common/SparseMatchFinder.h
     Include/Common/SpecialPowerType.h
     Include/Common/TerrainTypes.h
     Include/Common/ThingFactory.h

@@ -764,6 +764,28 @@ set(sources
     Include/Common/MapObject.h
     Include/GameClient/Smudge.h
     Include/GameClient/TerrainVisual.h
+    Source/Common/Audio/AudioEventRTS.cpp
+    Source/Common/Audio/GameAudio.cpp
+    Source/Common/NameKeyGenerator.cpp
+    Source/Common/PerfTimer.cpp
+    Source/Common/System/Geometry.cpp
+    Source/GameClient/GUI/Gadget/GadgetCheckBox.cpp
+    Source/GameClient/GUI/Gadget/GadgetPushButton.cpp
+    Source/GameClient/GUI/ControlBar/ControlBarScheme.cpp
+    Source/GameClient/GUI/ControlBar/ControlBarStructureInventory.cpp
+    Source/GameClient/GUI/GameWindowManagerScript.cpp
+    Source/GameClient/GUI/GUICallbacks/Menus/PopupSaveLoad.cpp
+    Source/GameClient/GUI/Shell/Shell.cpp
+    Source/GameClient/MessageStream/WindowXlat.cpp
+    Source/GameNetwork/LANAPI.cpp
+    Source/GameNetwork/NetPacket.cpp
+    Source/GameNetwork/GameSpy/LadderDefs.cpp
+    Source/GameNetwork/GameSpy/Thread/GameResultsThread.cpp
+    Include/Common/BitFlags.h
+    Include/Common/BitFlagsIO.h
+    Include/Common/GameAudio.h
+    Include/Common/PerfTimer.h
+    Include/Common/SparseMatchFinder.h
 )
 
 # Unix has neither DbgHelp nor the input method editors of Windows.

@@ -7,27 +7,18 @@ target_sources(g_gameenginedevice PRIVATE
     Source/W3DDevice/GameClient/Drawable/Draw/W3DDependencyModelDraw.cpp
     Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDraw.cpp
     Source/W3DDevice/GameClient/Drawable/Draw/W3DTruckDraw.cpp
-    Source/W3DDevice/GameClient/GUI/Gadget/W3DPushButton.cpp
-    Source/W3DDevice/GameClient/GUI/Gadget/W3DStaticText.cpp
     Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadow.cpp
     Source/W3DDevice/GameClient/W3DAssetManager.cpp
-    Source/W3DDevice/GameClient/W3DBibBuffer.cpp
     Source/W3DDevice/GameClient/W3DDisplay.cpp
-    Source/W3DDevice/GameClient/W3DDisplayStringManager.cpp
-    Source/W3DDevice/GameClient/W3DFileSystem.cpp
     Source/W3DDevice/GameClient/W3DGameClient.cpp
     Source/W3DDevice/GameClient/W3DParticleSys.cpp
     Source/W3DDevice/GameClient/W3DScene.cpp
     Source/W3DDevice/GameClient/W3DView.cpp
     Source/W3DDevice/GameClient/W3dWaypointBuffer.cpp
-    Source/Win32Device/Common/Win32BIGFileSystem.cpp
     Source/Win32Device/GameClient/Win32Mouse.cpp
-    Source/MilesAudioDevice/MilesAudioManager.cpp
     Include/W3DDevice/GameClient/Module/W3DModelDraw.h
     Include/W3DDevice/GameClient/W3DAssetManager.h
-    Include/W3DDevice/GameClient/W3DDisplayStringManager.h
     Include/W3DDevice/GameClient/W3DView.h
-    Include/MilesAudioDevice/MilesAudioManager.h
 )
 
 # The sources and headers both games share (Common/GameEngineDevice).
@@ -126,7 +117,6 @@ endwhile()
 # the same engine as the Win32 devices above, which stay as they are.
 if(RTS_SDL3)
     add_library(g_sdl3device STATIC
-        Source/SDL3Device/Common/SDL3BIGFileSystem.cpp
         Source/SDL3Device/Common/SDL3GameEngine.cpp
     )
     target_link_libraries(g_sdl3device

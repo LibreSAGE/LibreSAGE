@@ -160,6 +160,15 @@ set(sources
     Include/W3DDevice/GameClient/W3DTerrainVisual.h
     Include/W3DDevice/GameClient/W3DTreeBuffer.h
     Include/W3DDevice/GameClient/WorldHeightMap.h
+    Source/MilesAudioDevice/MilesAudioManager.cpp
+    Source/W3DDevice/GameClient/GUI/Gadget/W3DPushButton.cpp
+    Source/W3DDevice/GameClient/GUI/Gadget/W3DStaticText.cpp
+    Source/W3DDevice/GameClient/W3DBibBuffer.cpp
+    Source/W3DDevice/GameClient/W3DDisplayStringManager.cpp
+    Source/W3DDevice/GameClient/W3DFileSystem.cpp
+    Source/Win32Device/Common/Win32BIGFileSystem.cpp
+    Include/MilesAudioDevice/MilesAudioManager.h
+    Include/W3DDevice/GameClient/W3DDisplayStringManager.h
 )
 
 rts_add_shared_library(c_gameenginedevice ${sources})
@@ -184,6 +193,7 @@ set(sources
     Include/SDL3Device/GameClient/SDL3Keyboard.h
     Include/SDL3Device/GameClient/SDL3Mouse.h
     Include/SDL3Device/Common/SDL3BIGFileSystem.h
+    Source/SDL3Device/Common/SDL3BIGFileSystem.cpp
 )
 
 rts_add_shared_library(c_sdl3device ${sources})
