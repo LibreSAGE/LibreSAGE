@@ -37,6 +37,7 @@
 #include "Common/MultiplayerSettings.h"
 #include "Common/PlayerTemplate.h"
 #include "Common/Xfer.h"
+#include "Common/xferhelp.h"
 #include "GameNetwork/FileTransfer.h"
 #include "GameNetwork/GameInfo.h"
 #include "GameNetwork/GameSpy/ThreadUtils.h"
@@ -1674,7 +1675,7 @@ void SkirmishGameInfo::xfer( Xfer *xfer )
 
 	xfer->xferUnsignedInt(&m_localIP);
 
-	xfer->xferMapName(&m_mapName);
+	xferMapName( xfer, &m_mapName );
 	xfer->xferUnsignedInt(&m_mapCRC);
 	xfer->xferUnsignedInt(&m_mapSize);
 	xfer->xferInt(&m_mapMask);

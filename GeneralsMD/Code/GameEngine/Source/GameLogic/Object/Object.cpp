@@ -46,6 +46,7 @@
 #include "Common/Upgrade.h"
 #include "Common/WellKnownKeys.h"
 #include "Common/Xfer.h"
+#include "Common/xferhelp.h"
 #include "Common/XferCRC.h"
 #include "Common/PerfTimer.h"
 
@@ -4223,7 +4224,7 @@ void Object::xfer( Xfer *xfer )
 	xfer->xferReal( &m_constructionPercent );
 
 	// upgrades completed
-	xfer->xferUpgradeMask( &m_objectUpgradesCompleted );
+	xferUpgradeMask( xfer, &m_objectUpgradesCompleted );
 
 	// original team name
 	xfer->xferAsciiString( &m_originalTeamName );

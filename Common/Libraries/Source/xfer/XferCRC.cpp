@@ -29,7 +29,15 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 // USER INCLUDES //////////////////////////////////////////////////////////////////////////////////
-#include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include <ctype.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "Lib/BaseType.h"
+#include "Common/STLTypedefs.h"
+#include "Common/Debug.h"
+#include "Common/Errors.h"
 
 #include "Common/XferCRC.h"
 #include "Common/XferDeepCRC.h"

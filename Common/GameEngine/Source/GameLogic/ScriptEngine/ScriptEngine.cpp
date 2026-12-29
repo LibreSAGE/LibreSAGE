@@ -43,6 +43,7 @@
 #include "Common/ThingFactory.h"
 #include "Common/ThingTemplate.h"
 #include "Common/Xfer.h"
+#include "Common/xferhelp.h"
 
 #include "GameClient/MessageBox.h"
 #include "GameClient/Shell.h"
@@ -9154,7 +9155,7 @@ void ScriptEngine::xfer( Xfer *xfer )
 
 	}  // end if
 	for( i = 0; i < acquiredSciencesSize; ++i )
-		xfer->xferScienceVec( &m_acquiredSciences[ i ] );
+		xferScienceVec( xfer, &m_acquiredSciences[ i ]  );
 
 	// topple directions
 	xferListAsciiStringCoord3D( xfer, &m_toppleDirections );

@@ -68,6 +68,7 @@
 #include "Common/Upgrade.h"
 #include "Common/WellKnownKeys.h"
 #include "Common/Xfer.h"
+#include "Common/xferhelp.h"
 #include "Common/BitFlagsIO.h"
 #include "Common/SpecialPower.h"
 
@@ -4043,8 +4044,8 @@ void Player::xfer( Xfer *xfer )
 
 	if (version >= 8)
 	{
-		xfer->xferScienceVec(&m_sciencesDisabled);
-		xfer->xferScienceVec(&m_sciencesHidden);
+		xferScienceVec( xfer, &m_sciencesDisabled );
+		xferScienceVec( xfer, &m_sciencesHidden );
 	}
 
 	// xfer upgrade instances
@@ -4104,10 +4105,10 @@ void Player::xfer( Xfer *xfer )
 	xfer->xferBool( & m_radarDisabled );
 
 	// upgrades in progress
-	xfer->xferUpgradeMask( &m_upgradesInProgress );
+	xferUpgradeMask( xfer, &m_upgradesInProgress );
 
 	// upgrades complete
-	xfer->xferUpgradeMask( &m_upgradesCompleted );
+	xferUpgradeMask( xfer, &m_upgradesCompleted );
 
 	// energy info
 	xfer->xferSnapshot( &m_energy );
@@ -4274,7 +4275,7 @@ void Player::xfer( Xfer *xfer )
 		// so nuke 'em for load.
 		if( xfer->getXferMode() == XFER_LOAD )
 			m_sciences.clear();
-		xfer->xferScienceVec(&m_sciences);
+		xferScienceVec( xfer, &m_sciences );
 	}
 	else
 	{

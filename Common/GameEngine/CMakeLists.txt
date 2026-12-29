@@ -50,7 +50,6 @@ set(sources
     Source/Common/System/StreamingArchiveFile.cpp
     Source/Common/System/String.cpp
     Source/Common/System/Trig.cpp
-    Source/Common/System/XferCRC.cpp
     Source/Common/System/XferLoad.cpp
     Source/Common/System/XferSave.cpp
     Source/Common/INI/INIAiData.cpp
@@ -789,7 +788,7 @@ set(sources
     Source/Common/RTS/TunnelTracker.cpp
     Source/Common/System/ObjectStatusTypes.cpp
     Source/Common/System/Upgrade.cpp
-    Source/Common/System/Xfer.cpp
+    Source/Common/System/xferhelp.cpp
     Source/Common/Thing/ThingFactory.cpp
     Source/GameClient/GUI/ControlBar/ControlBarMultiSelect.cpp
     Source/GameLogic/Object/Collide/FireWeaponCollide.cpp
@@ -802,6 +801,7 @@ set(sources
     Include/Common/ThingFactory.h
     Include/Common/Upgrade.h
     Include/Common/Xfer.h
+    Include/Common/xferhelp.h
     Include/GameLogic/Damage.h
     Include/GameLogic/Module/FireWeaponCollide.h
     Include/GameLogic/Module/StatusBitsUpgrade.h

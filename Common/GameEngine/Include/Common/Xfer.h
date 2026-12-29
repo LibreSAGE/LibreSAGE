@@ -37,16 +37,13 @@
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "Common/STLTypedefs.h"
-#include "Common/Science.h"
-#include "Common/Upgrade.h"
+#include "Common/UnicodeString.h"
 
 // FORWARD REFERENCES /////////////////////////////////////////////////////////////////////////////
 class Snapshot;
 typedef Int Color;
 enum ObjectID ENUM_INT;
 enum DrawableID ENUM_INT;
-enum KindOfType ENUM_INT;
-enum ScienceType ENUM_INT;
 class Matrix3D;
 
 // ------------------------------------------------------------------------------------------------
@@ -167,13 +164,8 @@ public:
 	virtual void xferSTLObjectIDVector( std::vector<ObjectID> *objectIDVectorData );
 	virtual void xferSTLObjectIDList( std::list< ObjectID > *objectIDListData );
 	virtual void xferSTLIntList( std::list< Int > *intListData );
-	virtual void xferScienceType( ScienceType *science );
-	virtual void xferScienceVec( ScienceVec *scienceVec );
-	virtual void xferKindOf( KindOfType *kindOfData );
-	virtual void xferUpgradeMask( UpgradeMaskType *upgradeMaskData );
 	virtual void xferUser( void *data, Int dataSize );
 	virtual void xferMatrix3D( Matrix3D* mtx );
-	virtual void xferMapName( AsciiString *mapNameData );
 
 protected:
 
@@ -185,9 +177,6 @@ protected:
 	AsciiString m_identifier;				///< the string identifier
 			
 };
-
-// ModelState.h includes BitFlagsIO.h, whose templates use the class above.
-#include "Common/ModelState.h"
 
 #endif // __XFER_H_
 

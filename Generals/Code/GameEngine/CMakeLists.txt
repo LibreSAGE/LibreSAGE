@@ -286,6 +286,7 @@ target_compile_definitions(g_gameengine PRIVATE
 
 target_link_libraries(g_gameengine
     PUBLIC
+        c_xfer
         c_wwlib
         gamespy-sdk::gamespy
         $<$<BOOL:${WIN32}>:min-dx8-sdk::dx8>

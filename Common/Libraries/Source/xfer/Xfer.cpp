@@ -31,11 +31,17 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 // USER INCLUDES //////////////////////////////////////////////////////////////////////////////////
-#include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
-#include "Common/Upgrade.h"
-#include "Common/GameState.h"
+#include <ctype.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "Lib/BaseType.h"
+#include "Common/STLTypedefs.h"
+#include "Common/Debug.h"
+#include "Common/Errors.h"
 #include "Common/Xfer.h"
-#include "Common/BitFlagsIO.h"
+#include "WWMath/matrix3d.h"
 
 #ifdef _INTERNAL
 // for occasional debugging...
@@ -170,22 +176,6 @@ void Xfer::xferReal( Real *realData )
 	xferImplementation( realData, sizeof( Real ) ); 
 	
 }  // end xferReal
-
-// ------------------------------------------------------------------------------------------------
-// ------------------------------------------------------------------------------------------------
-void Xfer::xferMapName( AsciiString *mapNameData )
-{
-	if (getXferMode() == XFER_SAVE)
-	{
-		AsciiString tmp = TheGameState->realMapPathToPortableMapPath(*mapNameData);
-		xferAsciiString(&tmp);
-	}
-	else if (getXferMode() == XFER_LOAD)
-	{
-		xferAsciiString(mapNameData);
-		*mapNameData = TheGameState->portableMapPathToRealMapPath(*mapNameData);
-	}
-}  // end xferAsciiString
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
@@ -561,273 +551,6 @@ void Xfer::xferSTLIntList( std::list< Int > *intListData )
 	}  // end else
 
 }  // end xferSTLIntList
-
-// ------------------------------------------------------------------------------------------------
-// ------------------------------------------------------------------------------------------------
-void Xfer::xferScienceType( ScienceType *science )
-{
-
-	// sanity
-	DEBUG_ASSERTCRASH( science != NULL, ("xferScienceType - Invalid parameters\n") );
-
-	AsciiString scienceName;
-
-	if( getXferMode() == XFER_SAVE )
-	{
-		// translate to string
-		scienceName = TheScienceStore->getInternalNameForScience( *science );
-
-		// write the string
-		xferAsciiString( &scienceName );
-
-	}  // end if, save
-	else if( getXferMode() == XFER_LOAD )
-	{
-		xferAsciiString( &scienceName );
-
-		// translate to science
-		*science = TheScienceStore->getScienceFromInternalName( scienceName );
-		if( *science == SCIENCE_INVALID )
-		{
-
-			DEBUG_CRASH(( "xferScienceType - Unknown science '%s'\n", scienceName.str() ));
-			throw XFER_UNKNOWN_STRING;
-
-		}  // end if
-			
-	}  // end else if, load
-	else if( getXferMode() == XFER_CRC )
-	{
-			xferImplementation( science, sizeof( *science ) );
-
-	}  // end else if, crc
-	else
-	{
-
-		DEBUG_CRASH(( "xferScienceType - Unknown xfer mode '%d'\n", getXferMode() ));
-		throw XFER_MODE_UNKNOWN;
-
-	}  // end else
-
-}  // end xferScienceType
-
-// ------------------------------------------------------------------------------------------------
-// ------------------------------------------------------------------------------------------------
-void Xfer::xferScienceVec( ScienceVec *scienceVec )
-{
-
-	// sanity
-	DEBUG_ASSERTCRASH( scienceVec != NULL, ("xferScienceVec - Invalid parameters\n") );
-
-	// this deserves a version number
-	const XferVersion currentVersion = 1;
-	XferVersion version = currentVersion;
-	xferVersion( &version, currentVersion );
-
-	// count of vector
-	UnsignedShort count = scienceVec->size();
-	xferUnsignedShort( &count );
-
-	if( getXferMode() == XFER_SAVE )
-	{
-		for( ScienceVec::const_iterator it = scienceVec->begin(); it != scienceVec->end(); ++it )
-		{
-			ScienceType science = *it;
-			xferScienceType(&science);
-		}
-	}
-	else if( getXferMode() == XFER_LOAD )
-	{
-		// vector should be empty at this point
-		if( scienceVec->empty() == FALSE )
-		{
-			// Not worth an assert, since things can give you Sciences on creation.  Just handle it and load.
-			scienceVec->clear();
-
-			// Homework for today.  Write 2000 words reconciling "Your code must never crash" with "Intentionally putting crashes in the code".  Fucktard.
-//			DEBUG_CRASH(( "xferScienceVec - vector is not empty, but should be\n" ));
-//			throw XFER_LIST_NOT_EMPTY;
-		}
-
-		for( UnsignedShort i = 0; i < count; ++i )
-		{
-			ScienceType science;
-			xferScienceType(&science);
-			scienceVec->push_back( science );				
-		}
-			
-	}
-	else if( getXferMode() == XFER_CRC )
-	{
-		for( ScienceVec::const_iterator it = scienceVec->begin(); it != scienceVec->end(); ++it )
-		{
-			ScienceType science = *it;
-			xferImplementation( &science, sizeof( ScienceType ) );
-		}  // end for, it
-	}  // end else if, crc
-	else
-	{
-
-		DEBUG_CRASH(( "xferScienceVec - Unknown xfer mode '%d'\n", getXferMode() ));
-		throw XFER_MODE_UNKNOWN;
-
-	}  // end else
-
-}  // end xferScienceVec
-
-// ------------------------------------------------------------------------------------------------
-/** kind of type, for load/save it is xfered as a string so we can reorder the 
-	* kindofs if we like
-	* Version Info:
-	* 1: Initial version */
-// ------------------------------------------------------------------------------------------------
-void Xfer::xferKindOf( KindOfType *kindOfData )
-{
-
-	// this deserves a version number
-	XferVersion currentVersion = 1;
-	XferVersion version = currentVersion;
-	xferVersion( &version, currentVersion );
-
-	// check which type of xfer we're doing
-	if( getXferMode() == XFER_SAVE )
-	{
-
-		// save as an ascii string
-		AsciiString kindOfName = KindOfMaskType::getNameFromSingleBit(*kindOfData);
-		xferAsciiString( &kindOfName );
-
-	}  // end if, save
-	else if( getXferMode() == XFER_LOAD )
-	{
-		
-		// read ascii string from file
-		AsciiString kindOfName;
-		xferAsciiString( &kindOfName );
-
-		// turn kind of name into an enum value
-		Int bit = KindOfMaskType::getSingleBitFromName(kindOfName.str());
-		if (bit != -1)
-			*kindOfData = (KindOfType)bit;
-				
-	}  // end else if, load
-	else if( getXferMode() == XFER_CRC )
-	{
-
-		// just call the xfer implementation on the data values
-		xferImplementation( kindOfData, sizeof( KindOfType ) );
-
-	}  // end else if, crc
-	else
-	{
-
-		DEBUG_CRASH(( "xferKindOf - Unknown xfer mode '%d'\n", getXferMode() ));
-		throw XFER_MODE_UNKNOWN;
-
-	}  // end else
-
-}  // end xferKindOf
-
-// ------------------------------------------------------------------------------------------------
-// ------------------------------------------------------------------------------------------------
-void Xfer::xferUpgradeMask( UpgradeMaskType *upgradeMaskData )
-{
-
-	// this deserves a version number
-	XferVersion currentVersion = 1;
-	XferVersion version = currentVersion;
-	xferVersion( &version, currentVersion );
-
-	//Kris: The Upgrade system has been converted from Int64 to BitFlags. However because the 
-	//names of upgrades are saved to preserve order reassignments (inserting a new upgrade in
-	//the INI file will skew the bit values), we must continue saving the names of the upgrades
-	//in order to recalculate the actual bit value of said upgrade.
-	//---------------------------------------------------------------------------------------------
-	//NOTE: The xfer code didn't have to change with the bitset upgrades, because either way, we're 
-	//converting data <-> Ascii, so the minor syntax works with the before and after code!
-
-	// check which type of xfer we're doing
-	if( getXferMode() == XFER_SAVE )
-	{
-		AsciiString upgradeName;
-
-		// count how many bits are set in the mask
-		UnsignedShort count = 0;
-		UpgradeTemplate *upgradeTemplate;
-		for( upgradeTemplate = TheUpgradeCenter->firstUpgradeTemplate(); upgradeTemplate; upgradeTemplate = upgradeTemplate->friend_getNext() )
-		{
-			// if the mask of this upgrade is set, it counts
-			if( upgradeMaskData->testForAll( upgradeTemplate->getUpgradeMask() ) )
-			{
-				count++;
-			}
-		}  // end for, upgradeTemplate
-
-		// write the count
-		xferUnsignedShort( &count );
-
-		// write out the upgrades as strings
-		for( upgradeTemplate = TheUpgradeCenter->firstUpgradeTemplate(); upgradeTemplate; upgradeTemplate = upgradeTemplate->friend_getNext() )
-		{
-			// if the mask of this upgrade is set, it counts
-			if( upgradeMaskData->testForAll( upgradeTemplate->getUpgradeMask() ) )
-			{
-				upgradeName = upgradeTemplate->getUpgradeName();
-				xferAsciiString( &upgradeName );
-			}  // end if
-		}  // end for, upgradeTemplate
-	}  // end if, save
-	else if( getXferMode() == XFER_LOAD )
-	{
-		AsciiString upgradeName;
-		const UpgradeTemplate *upgradeTemplate;
-
-		// how many strings are we going to read from the file
-		UnsignedShort count;
-		xferUnsignedShort( &count );
-
-		// zero the mask data
-		upgradeMaskData->clear();
-
-		// read all the strings and set the mask vaules
-		for( UnsignedShort i = 0; i < count; ++i )
-		{
-
-			// read the string
-			xferAsciiString( &upgradeName );
-
-			// find this upgrade template
-			upgradeTemplate = TheUpgradeCenter->findUpgrade( upgradeName );
-			if( upgradeTemplate == NULL )
-			{
-
-				DEBUG_CRASH(( "Xfer::xferUpgradeMask - Unknown upgrade '%s'\n", upgradeName.str() ));
-				throw XFER_UNKNOWN_STRING;
-
-			}  // end if
-
-			// set the mask data
-			upgradeMaskData->set( upgradeTemplate->getUpgradeMask() );
-
-		}  // end for i
-
-	}  // end else if, load
-	else if( getXferMode() == XFER_CRC )
-	{
-
-		// just xfer implementation the data itself
-		xferImplementation( upgradeMaskData, sizeof( UpgradeMaskType ) );
-
-	}  // end else if, crc
-	else
-	{
-
-		DEBUG_CRASH(( "xferUpgradeMask - Unknown xfer mode '%d'\n", getXferMode() ));
-		throw XFER_MODE_UNKNOWN;
-
-	}  // end else
-	
-}  // end xferUpgradeMask
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------

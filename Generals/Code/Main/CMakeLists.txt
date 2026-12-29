@@ -97,7 +97,7 @@ if(RTS_SDL3)
     if(UNIX)
         # These call each other in both directions, and GNU ld searches a library only once.
         string(REPLACE ";" "," rts_sdl3_libraries
-            "$<LINK_GROUP:RESCAN;${rts_sdl3_libraries};c_ww3d2;c_wwlib;c_wwdebug;c_wwmath;c_wwsaveload>")
+            "$<LINK_GROUP:RESCAN;${rts_sdl3_libraries};c_ww3d2;c_wwlib;c_wwdebug;c_wwmath;c_wwsaveload;c_xfer>")
     endif()
     target_link_libraries(g_rts_sdl3 PRIVATE rts_config ${rts_sdl3_libraries})
     if(WIN32)
