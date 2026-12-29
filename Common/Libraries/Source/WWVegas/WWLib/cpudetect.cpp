@@ -84,12 +84,12 @@ unsigned CPUDetectClass::L1InstructionCacheSetAssociative;
 unsigned CPUDetectClass::L1InstructionTraceCacheSize;
 unsigned CPUDetectClass::L1InstructionTraceCacheSetAssociative;
 
-unsigned CPUDetectClass::TotalPhysicalMemory;
-unsigned CPUDetectClass::AvailablePhysicalMemory;
-unsigned CPUDetectClass::TotalPageMemory;
-unsigned CPUDetectClass::AvailablePageMemory;
-unsigned CPUDetectClass::TotalVirtualMemory;
-unsigned CPUDetectClass::AvailableVirtualMemory;
+sint64 CPUDetectClass::TotalPhysicalMemory;
+sint64 CPUDetectClass::AvailablePhysicalMemory;
+sint64 CPUDetectClass::TotalPageMemory;
+sint64 CPUDetectClass::AvailablePageMemory;
+sint64 CPUDetectClass::TotalVirtualMemory;
+sint64 CPUDetectClass::AvailableVirtualMemory;
 
 unsigned CPUDetectClass::OSVersionNumberMajor;
 unsigned CPUDetectClass::OSVersionNumberMinor;
@@ -833,8 +833,8 @@ void CPUDetectClass::Init_Processor_Features()
 
 void CPUDetectClass::Init_Memory()
 {
-#ifdef WIN32
-
+#if defined(WIN32) && defined(_MSC_VER) && _MSC_VER < 1300
+	// The headers of VC6 have no GlobalMemoryStatusEx(). This one reports less than 4 GB.
 	MEMORYSTATUS mem;
    GlobalMemoryStatus(&mem);
 
@@ -844,18 +844,25 @@ void CPUDetectClass::Init_Memory()
    AvailablePageMemory     = mem.dwAvailPageFile;
    TotalVirtualMemory      = mem.dwTotalVirtual;
    AvailableVirtualMemory  = mem.dwAvailVirtual;
+#elif defined(WIN32)
+	MEMORYSTATUSEX mem;
+	mem.dwLength = sizeof(mem);
+	GlobalMemoryStatusEx(&mem);
+
+	TotalPhysicalMemory     = mem.ullTotalPhys;
+	AvailablePhysicalMemory = mem.ullAvailPhys;
+	TotalPageMemory         = mem.ullTotalPageFile;
+	AvailablePageMemory     = mem.ullAvailPageFile;
+	TotalVirtualMemory      = mem.ullTotalVirtual;
+	AvailableVirtualMemory  = mem.ullAvailVirtual;
 #elif defined(_UNIX)
-	// Bytes, as much as fits (as GlobalMemoryStatus() with more than 4 GB).
-	const uint64_t limit = 0xffffffffu;
-	const uint64_t page_size = sysconf(_SC_PAGESIZE);
-	const uint64_t total = sysconf(_SC_PHYS_PAGES) * page_size;
-	const uint64_t available = sysconf(_SC_AVPHYS_PAGES) * page_size;
-	TotalPhysicalMemory     = (unsigned)(total < limit ? total : limit);
-	AvailablePhysicalMemory = (unsigned)(available < limit ? available : limit);
+	const sint64 page_size  = sysconf(_SC_PAGESIZE);
+	TotalPhysicalMemory     = sysconf(_SC_PHYS_PAGES) * page_size;
+	AvailablePhysicalMemory = sysconf(_SC_AVPHYS_PAGES) * page_size;
 	TotalPageMemory         = TotalPhysicalMemory;
 	AvailablePageMemory     = AvailablePhysicalMemory;
-	TotalVirtualMemory      = (unsigned)limit;
-	AvailableVirtualMemory  = (unsigned)limit;
+	TotalVirtualMemory      = 0xffffffffu;
+	AvailableVirtualMemory  = 0xffffffffu;
 #endif
 }
 
@@ -942,12 +949,12 @@ void CPUDetectClass::Init_Processor_Log()
 
 	SYSLOG(("\r\n"));
 
-	SYSLOG(("Total physical memory: %dMb\r\n",Get_Total_Physical_Memory()/(1024*1024)));
-	SYSLOG(("Available physical memory: %dMb\r\n",Get_Available_Physical_Memory()/(1024*1024)));
-	SYSLOG(("Total page file size: %dMb\r\n",Get_Total_Page_File_Size()/(1024*1024)));
-	SYSLOG(("Total available page file size: %dMb\r\n",Get_Available_Page_File_Size()/(1024*1024)));
-	SYSLOG(("Total virtual memory: %dMb\r\n",Get_Total_Virtual_Memory()/(1024*1024)));
-	SYSLOG(("Available virtual memory: %dMb\r\n",Get_Available_Virtual_Memory()/(1024*1024)));
+	SYSLOG(("Total physical memory: %dMb\r\n",(int)(Get_Total_Physical_Memory()/(1024*1024))));
+	SYSLOG(("Available physical memory: %dMb\r\n",(int)(Get_Available_Physical_Memory()/(1024*1024))));
+	SYSLOG(("Total page file size: %dMb\r\n",(int)(Get_Total_Page_File_Size()/(1024*1024))));
+	SYSLOG(("Total available page file size: %dMb\r\n",(int)(Get_Available_Page_File_Size()/(1024*1024))));
+	SYSLOG(("Total virtual memory: %dMb\r\n",(int)(Get_Total_Virtual_Memory()/(1024*1024))));
+	SYSLOG(("Available virtual memory: %dMb\r\n",(int)(Get_Available_Virtual_Memory()/(1024*1024))));
 
 	SYSLOG(("\r\n"));
 
@@ -1038,7 +1045,7 @@ void CPUDetectClass::Init_Compact_Log()
 
 	COMPACTLOG(("%s\t%d\t",Get_Processor_Manufacturer_Name(),Get_Processor_Speed()));
 
-	COMPACTLOG(("%d\t",Get_Total_Physical_Memory()/(1024*1024)+1));
+	COMPACTLOG(("%d\t",(int)(Get_Total_Physical_Memory()/(1024*1024))+1));
 
 	COMPACTLOG(("%x\t%x\t",Get_Feature_Bits(),Get_Extended_Feature_Bits()));
 }

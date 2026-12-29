@@ -195,12 +195,12 @@ public:
 	static unsigned Get_L1_Instruction_Trace_Cache_Set_Associative() { return L1InstructionTraceCacheSetAssociative; }
 
 	// System memory
-	static unsigned Get_Total_Physical_Memory() { return TotalPhysicalMemory; }
-	static unsigned Get_Available_Physical_Memory() { return AvailablePhysicalMemory; }
-	static unsigned Get_Total_Page_File_Size() { return TotalPageMemory; }
-	static unsigned Get_Available_Page_File_Size() { return AvailablePageMemory; }
-	static unsigned Get_Total_Virtual_Memory() { return TotalVirtualMemory; }
-	static unsigned Get_Available_Virtual_Memory() { return AvailableVirtualMemory; }
+	static sint64 Get_Total_Physical_Memory() { return TotalPhysicalMemory; }
+	static sint64 Get_Available_Physical_Memory() { return AvailablePhysicalMemory; }
+	static sint64 Get_Total_Page_File_Size() { return TotalPageMemory; }
+	static sint64 Get_Available_Page_File_Size() { return AvailablePageMemory; }
+	static sint64 Get_Total_Virtual_Memory() { return TotalVirtualMemory; }
+	static sint64 Get_Available_Virtual_Memory() { return AvailableVirtualMemory; }
 
 	static unsigned Get_Processor_Type() { return ProcessorType; }
 
@@ -280,12 +280,12 @@ private:
 	static unsigned L1InstructionTraceCacheSize;
 	static unsigned L1InstructionTraceCacheSetAssociative;
 
-	static unsigned TotalPhysicalMemory;
-	static unsigned AvailablePhysicalMemory;
-	static unsigned TotalPageMemory;
-	static unsigned AvailablePageMemory;
-	static unsigned TotalVirtualMemory;
-	static unsigned AvailableVirtualMemory;
+	static sint64 TotalPhysicalMemory;
+	static sint64 AvailablePhysicalMemory;
+	static sint64 TotalPageMemory;
+	static sint64 AvailablePageMemory;
+	static sint64 TotalVirtualMemory;
+	static sint64 AvailableVirtualMemory;
 
 	static unsigned OSVersionNumberMajor;
 	static unsigned OSVersionNumberMinor;
