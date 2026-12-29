@@ -184,6 +184,7 @@ Object::Object( const ThingTemplate *tt, const ObjectStatusMaskType &objectStatu
 	m_behaviors(NULL),
 	m_body(NULL),
 	m_contain(NULL),
+	m_stealth(NULL),
 	m_partitionData(NULL),
 	m_radarData(NULL),
 	m_drawable(NULL),
@@ -196,7 +197,11 @@ Object::Object( const ThingTemplate *tt, const ObjectStatusMaskType &objectStatu
 	m_smcHelper(NULL),
 	m_wsHelper(NULL),
 	m_defectionHelper(NULL),
+	m_statusDamageHelper(NULL),
+	m_subdualDamageHelper(NULL),
+	m_tempWeaponBonusHelper(NULL),
 	m_partitionLastLook(NULL),
+	m_partitionRevealAllLastLook(NULL),
 	m_partitionLastShroud(NULL),
 	m_partitionLastThreat(NULL),
 	m_partitionLastValue(NULL),
@@ -263,8 +268,8 @@ Object::Object( const ThingTemplate *tt, const ObjectStatusMaskType &objectStatu
 	m_constructionPercent = CONSTRUCTION_COMPLETE;  // complete by default
 	m_objectUpgradesCompleted.clear();
 
-	m_visionRange = tt->friend_getVisionRange();
-	m_shroudClearingRange = tt->friend_getShroudClearingRange();
+	m_visionRange = tt->friend_calcVisionRange();
+	m_shroudClearingRange = tt->friend_calcShroudClearingRange();
 	if( m_shroudClearingRange == -1.0f )
 		m_shroudClearingRange = m_visionRange;// Backwards compatible, and perfectly logical default to assign
 	m_shroudRange = 0.0f;
@@ -366,6 +371,14 @@ Object::Object( const ThingTemplate *tt, const ObjectStatusMaskType &objectStatu
 		{
 			DEBUG_ASSERTCRASH(m_contain == NULL, ("Duplicate containers"));
 			m_contain = contain;
+		}
+
+		StealthUpdate* stealth = newMod->getStealth();
+		if (stealth)
+		{
+			DEBUG_ASSERTCRASH(m_stealth == NULL, ("Duplicate stealth updates"));
+			if (m_stealth == NULL)
+				m_stealth = stealth;
 		}
 
 		AIUpdateInterface* ai = newMod->getAIUpdateInterface();
@@ -1317,7 +1330,7 @@ Bool Object::getAmmoPipShowingInfo(Int& numTotal, Int& numFull) const
 	where we already know that isAbleToAttack() == true. so you should always
 	call isAbleToAttack prior to calling this! (srj)
 */
-CanAttackResult Object::getAbleToAttackSpecificObject( AbleToAttackType t, const Object* target, CommandSourceType commandSource ) const
+CanAttackResult Object::getAbleToAttackSpecificObject( AbleToAttackType t, const Object* target, CommandSourceType commandSource, WeaponSlotType specificSlot ) const
 {
 	// NO! BAD! WRONG!
 	// If we can't attack at all, then we cannot attack this
@@ -1325,14 +1338,14 @@ CanAttackResult Object::getAbleToAttackSpecificObject( AbleToAttackType t, const
 	//	return FALSE;
 
 	// Otherwise leave it up to our weapons.
-	return m_weaponSet.getAbleToAttackSpecificObject( t, this, target, commandSource );
+	return m_weaponSet.getAbleToAttackSpecificObject( t, this, target, commandSource, specificSlot );
 }
 
 //=============================================================================
 //Used for base defenses and otherwise stationary units to see if you can attack a position potentially out of range.
-CanAttackResult Object::getAbleToUseWeaponAgainstTarget( AbleToAttackType attackType, const Object *victim, const Coord3D *pos, CommandSourceType commandSource ) const
+CanAttackResult Object::getAbleToUseWeaponAgainstTarget( AbleToAttackType attackType, const Object *victim, const Coord3D *pos, CommandSourceType commandSource, WeaponSlotType specificSlot ) const
 {
-	return m_weaponSet.getAbleToUseWeaponAgainstTarget( attackType, this, victim, pos, commandSource );
+	return m_weaponSet.getAbleToUseWeaponAgainstTarget( attackType, this, victim, pos, commandSource, specificSlot );
 }
 
 
@@ -1775,13 +1788,13 @@ Real Object::estimateDamage( DamageInfoInput& damageInfo ) const
 //-------------------------------------------------------------------------------------------------
 /** Do so much damage to an object that it will certainly die */
 //-------------------------------------------------------------------------------------------------
-void Object::kill()
+void Object::kill( DamageType damageType, DeathType deathType )
 {
 	DamageInfo damageInfo;
 
 	// Do unmodifiable damage equal to their max health to kill.
-	damageInfo.in.m_damageType = DAMAGE_UNRESISTABLE;
-	damageInfo.in.m_deathType = DEATH_NORMAL;
+	damageInfo.in.m_damageType = damageType;
+	damageInfo.in.m_deathType = deathType;
 	damageInfo.in.m_sourceID = INVALID_ID;
 	damageInfo.in.m_amount = getBodyModule()->getMaxHealth();
 	attemptDamage( &damageInfo );
@@ -4670,10 +4683,22 @@ void Object::doSpecialPowerAtObject( const SpecialPowerTemplate *specialPowerTem
 }
 
 //-------------------------------------------------------------------------------------------------
+void Object::setWeaponBonusCondition(WeaponBonusConditionType wst)
+{
+	m_weaponBonusCondition |= (1 << wst);
+}
+
+//-------------------------------------------------------------------------------------------------
+void Object::clearWeaponBonusCondition(WeaponBonusConditionType wst)
+{
+	m_weaponBonusCondition &= ~(1 << wst);
+}
+
+//-------------------------------------------------------------------------------------------------
 /** Execute special power */
 //-------------------------------------------------------------------------------------------------
 void Object::doSpecialPowerAtLocation( const SpecialPowerTemplate *specialPowerTemplate, 
-																			 const Coord3D *loc, UnsignedInt commandOptions, Bool forced )
+																			 const Coord3D *loc, Real angle, UnsignedInt commandOptions, Bool forced )
 {
 
 	if (isDisabled())
@@ -4686,30 +4711,9 @@ void Object::doSpecialPowerAtLocation( const SpecialPowerTemplate *specialPowerT
 	// get the module and execute
 	SpecialPowerModuleInterface *mod = getSpecialPowerModule( specialPowerTemplate );
 	if( mod )
-		mod->doSpecialPowerAtLocation( loc, INVALID_ANGLE, commandOptions );
+		mod->doSpecialPowerAtLocation( loc, angle, commandOptions );
 
 }  
-
-//-------------------------------------------------------------------------------------------------
-/** Execute special power */
-//-------------------------------------------------------------------------------------------------
-void Object::doSpecialPowerAtMultipleLocations( const SpecialPowerTemplate *specialPowerTemplate, 
-																								const Coord3D *locations, Int locCount, UnsignedInt commandOptions, Bool forced )
-{
-
-	if (isDisabled())
-		return;
-	
-	// sanity
-	if( !forced && TheSpecialPowerStore->canUseSpecialPower( this, specialPowerTemplate ) == FALSE )
-		return;
-
-	// get the module and execute
-	SpecialPowerModuleInterface *mod = getSpecialPowerModule( specialPowerTemplate );
-	if( mod )
-		mod->doSpecialPowerAtMultipleLocations( locations, locCount, commandOptions );
-
-}
 
 //-------------------------------------------------------------------------------------------------
 /** Execute command button ability */
@@ -4920,7 +4924,7 @@ void Object::doCommandButtonAtPosition( const CommandButton *commandButton, cons
 				if( commandButton->getSpecialPowerTemplate() )
 				{
 					CommandOption commandOptions = (CommandOption)(commandButton->getOptions() | COMMAND_FIRED_BY_SCRIPT);
-					doSpecialPowerAtLocation( commandButton->getSpecialPowerTemplate(), pos, commandOptions, cmdSource == CMD_FROM_SCRIPT );
+					doSpecialPowerAtLocation( commandButton->getSpecialPowerTemplate(), pos, INVALID_ANGLE, commandOptions, cmdSource == CMD_FROM_SCRIPT );
 				}
 				break;
 			}

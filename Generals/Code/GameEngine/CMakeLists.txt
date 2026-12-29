@@ -193,16 +193,13 @@ target_sources(g_gameengine PRIVATE
     Include/Common/MessageStream.h
     Include/Common/ModelState.h
     Include/Common/MultiplayerSettings.h
-    Include/Common/Player.h
     Include/Common/PlayerTemplate.h
     Include/Common/SkirmishBattleHonors.h
     Include/Common/SpecialPowerType.h
     Include/Common/TerrainTypes.h
-    Include/Common/ThingTemplate.h
     Include/Common/UserPreferences.h
     Include/Common/WellKnownKeys.h
     Include/GameLogic/Module/ActiveBody.h
-    Include/GameLogic/Module/AIUpdate.h
     Include/GameLogic/Module/AssistedTargetingUpdate.h
     Include/GameLogic/Module/AutoHealBehavior.h
     Include/GameLogic/Module/BattlePlanUpdate.h
@@ -248,14 +245,11 @@ target_sources(g_gameengine PRIVATE
     Include/GameLogic/AIPathfind.h
     Include/GameLogic/AIPlayer.h
     Include/GameLogic/AIStateMachine.h
-    Include/GameLogic/GameLogic.h
     Include/GameLogic/Locomotor.h
-    Include/GameLogic/Object.h
     Include/GameLogic/ObjectCreationList.h
     Include/GameLogic/PartitionManager.h
     Include/GameLogic/PolygonTrigger.h
     Include/GameLogic/ScriptActions.h
-    Include/GameLogic/Weapon.h
     Include/GameLogic/WeaponSet.h
     Include/GameLogic/WeaponSetType.h
     Include/GameLogic/Module/LaserUpdate.h

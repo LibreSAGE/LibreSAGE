@@ -85,6 +85,8 @@ AIUpdateModuleData::AIUpdateModuleData()
 	//m_locomotorTemplates	-- nothing to do
 	for (int i = 0; i < MAX_TURRETS; i++)
 		m_turretData[i] = NULL;
+	m_forbidPlayerCommands = FALSE;
+	m_turretsLinked = FALSE;
 	m_autoAcquireEnemiesWhenIdle = 0;
 	m_moodAttackCheckRate = LOGICFRAMES_PER_SECOND * 2;
 #ifdef ALLOW_SURRENDER
@@ -664,13 +666,19 @@ void AIUpdateInterface::setTurretTargetObject(WhichTurretType tur, Object* o, Bo
 }
 
 //=============================================================================
-Object* AIUpdateInterface::getTurretTargetObject( WhichTurretType tur )
+Bool AIUpdateInterface::canAutoAcquireWhileStealthed() const 
+{
+	return getAIUpdateModuleData()->m_autoAcquireEnemiesWhenIdle & AAS_Idle_Stealthed;
+}
+
+//=============================================================================
+Object* AIUpdateInterface::getTurretTargetObject( WhichTurretType tur, Bool clearDeadTargets )
 {
 	if( m_turretAI[ tur ] )
 	{
 		Object *obj;
 		Coord3D pos;
-		if( m_turretAI[ tur ]->friend_getTurretTarget( obj, pos ) == TARGET_OBJECT )
+		if( m_turretAI[ tur ]->friend_getTurretTarget( obj, pos, clearDeadTargets ) == TARGET_OBJECT )
 		{
 			return obj;
 		}

@@ -1,4 +1,5 @@
 /*
+**	Command & Conquer Generals(tm)
 **	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
 **
@@ -47,7 +48,9 @@
 #ifndef _PLAYER_H_
 #define _PLAYER_H_
 
+#ifdef RTS_GAME_ZEROHOUR
 #include "Common/AcademyStats.h"
+#endif
 #include "Common/Debug.h"
 #include "Common/Energy.h"
 #include "Common/GameType.h"
@@ -560,7 +563,14 @@ public:
 	Bool getUnitsShouldHunt() const { return m_unitsShouldHunt; }
 	
 	/// All of our units are new spied upon; they sight for the given enemy
+#ifdef RTS_GAME_ZEROHOUR	// Zero Hour keeps track of the spying per object, Generals per player
 	void setUnitsVisionSpied( Bool setting, KindOfMaskType whichUnits, PlayerIndex byWhom );
+#else
+	void setUnitsVisionSpied( Bool setting, PlayerIndex byWhom );
+
+	/// This will be asked by units when they look to get extra people to sight for
+	PlayerMaskType getVisionSpiedMask() const;
+#endif
 
 	/// Destroy all of the teams for this player, causing him to DIE.
 	void killPlayer(void);
@@ -660,8 +670,10 @@ public:
 	void setCashBounty(Real percentage) { m_cashBountyPercent = percentage; }
 	void doBountyForKill(const Object* killer, const Object* victim);
 
+#ifdef RTS_GAME_ZEROHOUR
 	AcademyStats* getAcademyStats() { return &m_academyStats; }
 	const AcademyStats* getAcademyStats() const { return &m_academyStats; }
+#endif
 
 	//Set via logical message. Options menu sets the client value in global data. Player::update()
 	//detects a change, and posts a message. When the message gets processed, this value gets set.
@@ -785,7 +797,9 @@ private:
 	PlayerRelationMap			*m_playerRelations;						///< allies & enemies
 	TeamRelationMap				*m_teamRelations;							///< allies & enemies
 	
+#ifdef RTS_GAME_ZEROHOUR
 	AcademyStats					m_academyStats;				///< Keeps track of various statistics in order to provide advice to the player about how to improve playing.
+#endif
 
 	Bool									m_canBuildUnits;		///< whether the current player is allowed to build units
 	Bool									m_canBuildBase;			///< whether the current player is allowed to build Base buildings
@@ -798,6 +812,10 @@ private:
 
 	Bool									m_attackedBy[MAX_PLAYER_COUNT];	///< For each player, have they attacked me?
 	UnsignedInt						m_attackedFrame;	///< Last frame attacked.
+#ifdef RTS_GAME_GENERALS
+	Int										m_visionSpiedBy[MAX_PLAYER_COUNT];  ///< Reference count of having units spied on by players.
+	PlayerMaskType				m_visionSpiedMask;	///< For quick lookup and edge triggered maintenance
+#endif
 	
 	Real									m_cashBountyPercent;
 

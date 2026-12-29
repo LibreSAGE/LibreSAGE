@@ -1,5 +1,6 @@
 /*
 **	Command & Conquer Generals(tm)
+**	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
 **
 **	This program is free software: you can redistribute it and/or modify
@@ -118,7 +119,7 @@ enum WeaponAffectsMaskType
 	WEAPON_DOESNT_AFFECT_AIRBORNE	= 0x40, // Radius damage doesn't affect airborne units, unless they are the primary target. (used for poison fields.)
 };
 
-#ifdef DEFINE_WEAPONAFFECTSMASK_NAMES
+//#ifdef DEFINE_WEAPONAFFECTSMASK_NAMES ; Removed protection so other clases can use these strings... not sure why this was protected in the 1st place
 static const char *TheWeaponAffectsMaskNames[] = 
 {
 	"SELF",
@@ -130,7 +131,7 @@ static const char *TheWeaponAffectsMaskNames[] =
 	"NOT_AIRBORNE",
 	NULL
 };
-#endif
+//#endif
 
 //-------------------------------------------------------------------------------------------------
 enum WeaponCollideMaskType
@@ -200,6 +201,11 @@ enum WeaponBonusConditionType ENUM_INT
 	WEAPONBONUSCONDITION_SOLO_AI_EASY,
 	WEAPONBONUSCONDITION_SOLO_AI_NORMAL,
 	WEAPONBONUSCONDITION_SOLO_AI_HARD,
+	WEAPONBONUSCONDITION_TARGET_FAERIE_FIRE,
+  WEAPONBONUSCONDITION_FANATICISM, // FOR THE NEW GC INFANTRY GENERAL... adds to nationalism
+	WEAPONBONUSCONDITION_FRENZY_ONE,
+	WEAPONBONUSCONDITION_FRENZY_TWO,
+	WEAPONBONUSCONDITION_FRENZY_THREE,
 
 	WEAPONBONUSCONDITION_COUNT
 };
@@ -233,6 +239,12 @@ static const char *TheWeaponBonusNames[] =
 	"SOLO_AI_EASY",
 	"SOLO_AI_NORMAL",
 	"SOLO_AI_HARD",
+	"TARGET_FAERIE_FIRE",
+  "FANATICISM", // FOR THE NEW GC INFANTRY GENERAL... adds to nationalism
+	"FRENZY_ONE",
+	"FRENZY_TWO",
+	"FRENZY_THREE",
+
 	NULL
 };
 #endif
@@ -357,13 +369,14 @@ public:
 		const Object *sourceObj, 
 		WeaponSlotType wslot, 
 		Int specificBarrelToUse, 
-		const Object *victimObj, 
+		Object *victimObj, 
 		const Coord3D* victimPos, 
 		const WeaponBonus& bonus,
 		Bool isProjectileDetonation,
 		Bool ignoreRanges,
 		Weapon *firingWeapon,
-		ObjectID* projectileID
+		ObjectID* projectileID,
+		Bool inflictDamage
 	) const;
 
 	/**
@@ -391,10 +404,15 @@ public:
 	Int getPreAttackDelay(const WeaponBonus& bonus) const;
 	Bool isContactWeapon() const;
 
+	inline Real getShockWaveAmount() const { return m_shockWaveAmount; }
+	inline Real getShockWaveRadius() const { return m_shockWaveRadius; }
+	inline Real getShockWaveTaperOff() const { return m_shockWaveTaperOff; }
+
 	inline Real getRequestAssistRange() const {return m_requestAssistRange;}
 	inline AsciiString getName() const { return m_name; }
 	inline AsciiString getProjectileStreamName() const { return m_projectileStreamName; }
 	inline AsciiString getLaserName() const { return m_laserName; }
+	inline const AsciiString& getLaserBoneName() const { return m_laserBoneName; }
 	inline NameKeyType getNameKey() const { return m_nameKey; }
 	inline Real getWeaponSpeed() const { return m_weaponSpeed; }
 	inline Real getMinWeaponSpeed() const { return m_minWeaponSpeed; }
@@ -402,7 +420,9 @@ public:
 	inline Real getWeaponRecoilAmount() const { return m_weaponRecoil; }
 	inline Real getMinTargetPitch() const { return m_minTargetPitch; }
 	inline Real getMaxTargetPitch() const { return m_maxTargetPitch; }
+	inline Real getRadiusDamageAngle() const { return m_radiusDamageAngle; }
 	inline DamageType getDamageType() const { return m_damageType; }
+	inline ObjectStatusTypes getDamageStatusType() const { return m_damageStatusType; }
 	inline DeathType getDeathType() const { return m_deathType; }
 	inline Real getContinueAttackRange() const { return m_continueAttackRange; }
 	inline Real getInfantryInaccuracyDist() const { return m_infantryInaccuracyDist; }
@@ -420,7 +440,7 @@ public:
 	inline Int getContinuousFireOneShotsNeeded() const { return m_continuousFireOneShotsNeeded; }
 	inline Int getContinuousFireTwoShotsNeeded() const { return m_continuousFireTwoShotsNeeded; }
 	inline UnsignedInt getContinuousFireCoastFrames() const { return m_continuousFireCoastFrames; }
-	inline UnsignedInt getAutoReloadWhenIdleFrames() const { return m_autoReloadWhenIdleFrames; }
+ 	inline UnsignedInt getAutoReloadWhenIdleFrames() const { return m_autoReloadWhenIdleFrames; }
 	inline UnsignedInt getSuspendFXDelay() const { return m_suspendFXDelay; }
 
 	inline const FXList* getFireFX(VeterancyLevel v) const { return m_fireFXs[v]; }
@@ -439,6 +459,7 @@ public:
 	inline Bool isCapableOfFollowingWaypoint() const { return m_capableOfFollowingWaypoint; }
 	inline Bool isShowsAmmoPips() const { return m_isShowsAmmoPips; }
 	inline Bool isPlayFXWhenStealthed() const { return m_playFXWhenStealthed; }
+	inline Bool getDieOnDetonate() const { return m_dieOnDetonate; }
 
 	Bool shouldProjectileCollideWith(
 		const Object* projectileLauncher, 
@@ -470,10 +491,14 @@ private:
 	NameKeyType m_nameKey;									///< unique name key for this weapon template
 	AsciiString m_projectileStreamName;			///< Name of object that tracks are stream, if we have one
 	AsciiString m_laserName;								///< Name of the laser object that persists.
+	AsciiString m_laserBoneName;						///< Where to put the laser object
 	Real m_primaryDamage;										///< primary damage amount
 	Real m_primaryDamageRadius;							///< primary damage radius range
 	Real m_secondaryDamage;									///< secondary damage amount
 	Real m_secondaryDamageRadius;						///< secondary damage radius range	
+	Real m_shockWaveAmount;									///( How much shockwave generated 
+	Real m_shockWaveRadius;									///( How far shockwave effect affects objects
+	Real m_shockWaveTaperOff;								///( How much shockwave is left at the tip of the shockwave radius
 	Real m_attackRange;											///< max distance the weapon can deal damage
 	Real m_minimumAttackRange;							///< Min distance the weapon should be fired from
 	Real m_requestAssistRange;							///< My object will look this far around to get people to join in the attack.
@@ -489,6 +514,7 @@ private:
 	Real m_weaponRecoil;										///< amt of recoil caused to firer, in rads
 	Real m_minTargetPitch;									///< min pitch from source->victim allowable in order to target
 	Real m_maxTargetPitch;									///< max pitch from source->victim allowable in order to target
+	Real m_radiusDamageAngle;								///< Damage is directional, so max defelection of straight at target (cone) you do damage
 	AsciiString m_projectileName;																			///< if projectile, object name to "fire"
 	const ThingTemplate* m_projectileTmpl;														///< direct access to projectile object type to "fire"
 	AsciiString m_fireOCLNames[LEVEL_COUNT];														///< Name of OCL to create at firing
@@ -508,7 +534,7 @@ private:
 	Int m_continuousFireOneShotsNeeded;			///< How many consecutive shots will give my owner the ContinuousFire Property
 	Int m_continuousFireTwoShotsNeeded;			///< How many consecutive shots will give my owner the ContinuousFireTwo Property
 	UnsignedInt m_continuousFireCoastFrames;///< How long after we should have shot should we start to wind down from Continuous fire mode
-	UnsignedInt m_autoReloadWhenIdleFrames;	///< How long we have to wait after our last shot to force a reload
+ 	UnsignedInt m_autoReloadWhenIdleFrames;	///< How long we have to wait after our last shot to force a reload
 	Int m_shotsPerBarrel;										///< If non zero, don't cycle through your launch points every shot, mod the shot by this to get even chucks of firing
 	Int m_antiMask;													///< what we can target
 	Int m_affectsMask;											///< what we can affect
@@ -528,7 +554,10 @@ private:
 	Int m_preAttackDelay;										///< doesn't attack until preAttack delay is finish (triggering detonation, aiming a snipe shot, etc.)
 	Real m_continueAttackRange;							///< if nonzero: when you destroy something, look for a similar obj controlled by same player to attack (used mainly for mine-clearing)
 	Real m_infantryInaccuracyDist;					///< When this weapon is used against infantry, it can randomly miss by as much as this distance.
+	ObjectStatusTypes m_damageStatusType;		///< If our damage is Status damage, the status we apply
 	UnsignedInt m_suspendFXDelay;						///< The fx can be suspended for any delay, in frames, then they will execute as normal
+	Bool m_dieOnDetonate;
+
 	mutable HistoricWeaponDamageList m_historicDamage;
 };  
 
@@ -564,9 +593,9 @@ public:
 	// return true if we auto-reloaded our clip after firing.
 	Bool fireWeapon(const Object *source, const Coord3D* pos, ObjectID* projectileID = NULL);
 
-	void fireProjectileDetonationWeapon(const Object *source, Object *target, WeaponBonusConditionFlags extraBonusFlags);
+	void fireProjectileDetonationWeapon(const Object *source, Object *target, WeaponBonusConditionFlags extraBonusFlags, Bool inflictDamage = TRUE );
 
-	void fireProjectileDetonationWeapon(const Object *source, const Coord3D* pos, WeaponBonusConditionFlags extraBonusFlags);
+	void fireProjectileDetonationWeapon(const Object *source, const Coord3D* pos, WeaponBonusConditionFlags extraBonusFlags, Bool inflictDamage = TRUE );
 
 	void preFireWeapon( const Object *source, const Object *victim );
 
@@ -589,6 +618,8 @@ public:
 	{
 		return estimateWeaponDamage(source, NULL, pos);
 	}
+	
+	void onWeaponBonusChange(const Object *source);///< Our Object's weapon bonus changed, so we need to update to reflect that instead of waiting
 
 	/** return true if the target is within attack range, false otherwise.
 	*/
@@ -627,11 +658,16 @@ public:
 	/// Some AI needs to know when the soonest I can possibly next shoot.  Bonuses have been figured into this number already.
 	UnsignedInt getPossibleNextShotFrame() const { return m_whenWeCanFireAgain; }
 	UnsignedInt getPreAttackFinishedFrame() const { return m_whenPreAttackFinished; }
+	UnsignedInt getLastReloadStartedFrame() const { return m_whenLastReloadStarted; }
 	Real getPercentReadyToFire() const;
 
 	// do not ever use this unless you are weaponset.cpp
 	void setPossibleNextShotFrame( UnsignedInt frameNum ) { m_whenWeCanFireAgain = frameNum; }
 	void setPreAttackFinishedFrame( UnsignedInt frameNum ) { m_whenPreAttackFinished = frameNum; }
+	void setLastReloadStartedFrame( UnsignedInt frameNum ) { m_whenLastReloadStarted = frameNum; }
+
+	//Transfer the reload times and status from the passed in weapon.
+	void transferNextShotStatsFrom( const Weapon &weapon );
 
 	// we must pass the source object for these (and for ANY FUTURE ADDITIONS)
 	// so that we can take the source's weapon bonuses, if any, into account.
@@ -642,7 +678,7 @@ public:
 	// Returns the max distance between the centerpoints of source & victim	for victim to be in range.
 	Real getAttackDistance(const Object *source, const Object *victim, const Coord3D* victimPos) const;
 
-	void newProjectileFired( const Object *sourceObj, const Object *projectile );///<I just made this projectile and may need to keep track of it 
+	void newProjectileFired( const Object *sourceObj, const Object *projectile, const Object *victimObj, const Coord3D *victimPos );///<I just made this projectile and may need to keep track of it 
 	
 	Bool isLaser() const { return m_template->getLaserName().isNotEmpty(); }
 	void createLaser( const Object *sourceObj, const Object *victimObj, const Coord3D *victimPos );
@@ -663,7 +699,7 @@ public:
 	inline Int getContinuousFireOneShotsNeeded() const { return m_template->getContinuousFireOneShotsNeeded(); }
 	inline Int getContinuousFireTwoShotsNeeded() const { return m_template->getContinuousFireTwoShotsNeeded(); }
 	inline UnsignedInt getContinuousFireCoastFrames() const { return m_template->getContinuousFireCoastFrames(); }
-	inline UnsignedInt getAutoReloadWhenIdleFrames() const { return m_template->getAutoReloadWhenIdleFrames(); }
+ 	inline UnsignedInt getAutoReloadWhenIdleFrames() const { return m_template->getAutoReloadWhenIdleFrames(); }
 	inline const AudioEventRTS& getFireSound() const { return m_template->getFireSound(); }
 	inline UnsignedInt getFireSoundLoopTime() const { return m_template->getFireSoundLoopTime(); }
 	inline DamageType getDamageType() const { return m_template->getDamageType(); }
@@ -674,7 +710,7 @@ public:
 	// Contact weapons (like car bombs) need to basically collide with their target.
 	inline Bool isContactWeapon() const { return m_template->isContactWeapon(); }
 
-	UnsignedInt getClipReloadTime(const Object *source) const;
+	Int getClipReloadTime(const Object *source) const;
 
 	Real getPrimaryDamageRadius(const Object *source) const;
 
@@ -736,7 +772,8 @@ protected:
 		Bool isProjectileDetonation, 
 		Bool ignoreRanges, 
 		WeaponBonusConditionFlags extraBonusFlags,
-		ObjectID* projectileID
+		ObjectID* projectileID,
+		Bool inflictDamage
 	);
 	Real estimateWeaponDamage(const Object *sourceObj, const Object *victimObj, const Coord3D* victimPos);
 	void reloadWithBonus(const Object *source, const WeaponBonus& bonus, Bool loadInstantly);
@@ -808,7 +845,7 @@ public:
 	void createAndFireTempWeapon(const WeaponTemplate* w, const Object *source, const Coord3D* pos);
 	void createAndFireTempWeapon(const WeaponTemplate* w, const Object *source, Object *target);
 	
-	void handleProjectileDetonation(const WeaponTemplate* w, const Object *source, const Coord3D* pos, WeaponBonusConditionFlags extraBonusFlags);
+	void handleProjectileDetonation( const WeaponTemplate* w, const Object *source, const Coord3D* pos, WeaponBonusConditionFlags extraBonusFlags, Bool inflictDamage = TRUE );
 	
 	static void parseWeaponTemplateDefinition(INI* ini);
 

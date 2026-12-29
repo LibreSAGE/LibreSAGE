@@ -1,4 +1,5 @@
 /*
+**	Command & Conquer Generals(tm)
 **	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
 **
@@ -112,6 +113,10 @@ enum ThingTemplateAudioType
 	TTAUDIO_soundMoveStartDamaged,		///< Sound when unit starts moving and is damaged
 	TTAUDIO_soundMoveLoop,						///< Sound when unit is moving
 	TTAUDIO_soundMoveLoopDamaged,			///< Sound when unit is moving and is damaged
+#ifdef RTS_GAME_GENERALS
+	TTAUDIO_soundDie,									///< Sound when unit is dieing
+	TTAUDIO_soundCrush,								///< Sound when unit is crushed
+#endif
 	TTAUDIO_soundAmbient,							///< Ambient sound for unit during normal status. Also the default sound
 	TTAUDIO_soundAmbientDamaged,			///< Ambient sound for unit if damaged. Corresponds to body info damage
 	TTAUDIO_soundAmbientReallyDamaged,///< Ambient sound for unit if badly damaged.
@@ -121,6 +126,10 @@ enum ThingTemplateAudioType
 	TTAUDIO_soundCreated,							///< Sound when unit is created
 	TTAUDIO_soundOnDamaged,           ///< Sound when unit enters damaged state
 	TTAUDIO_soundOnReallyDamaged,     ///< Sound when unit enters reallyd damaged state
+#ifdef RTS_GAME_GENERALS
+	TTAUDIO_soundDieFire,							///< Sound when unit dies by fire. NOTE: Replaces soundDie if present and unit dies by fire.
+	TTAUDIO_soundDieToxin,						///< Sound when unit dies by Toxin. NOTE: Replaces soundDie if present and unit dies by fire.
+#endif
 	TTAUDIO_soundEnter,								///< Sound when another unit enters me.
 	TTAUDIO_soundExit,								///< Sound when another unit exits me.
 	TTAUDIO_soundPromotedVeteran,			///< Sound when unit gets promoted to Veteran level
@@ -486,6 +495,10 @@ public:
 	const AudioEventRTS *getSoundMoveStartDamaged() const			{ return getAudio(TTAUDIO_soundMoveStartDamaged); }
 	const AudioEventRTS *getSoundMoveLoop() const							{ return getAudio(TTAUDIO_soundMoveLoop); }
 	const AudioEventRTS *getSoundMoveLoopDamaged() const			{ return getAudio(TTAUDIO_soundMoveLoopDamaged); }
+#ifdef RTS_GAME_GENERALS
+	const AudioEventRTS *getSoundDie() const									{ return getAudio(TTAUDIO_soundDie); }
+	const AudioEventRTS *getSoundCrush() const								{ return getAudio(TTAUDIO_soundCrush); }
+#endif
 	const AudioEventRTS *getSoundAmbient() const							{ return getAudio(TTAUDIO_soundAmbient); }
 	const AudioEventRTS *getSoundAmbientDamaged() const				{ return getAudio(TTAUDIO_soundAmbientDamaged); }
 	const AudioEventRTS *getSoundAmbientReallyDamaged() const	{ return getAudio(TTAUDIO_soundAmbientReallyDamaged); }
@@ -495,6 +508,10 @@ public:
 	const AudioEventRTS *getSoundCreated() const							{ return getAudio(TTAUDIO_soundCreated); }
 	const AudioEventRTS *getSoundOnDamaged() const						{ return getAudio(TTAUDIO_soundOnDamaged); }
 	const AudioEventRTS *getSoundOnReallyDamaged() const			{ return getAudio(TTAUDIO_soundOnReallyDamaged); }
+#ifdef RTS_GAME_GENERALS
+	const AudioEventRTS *getSoundDieFire() const							{ return getAudio(TTAUDIO_soundDieFire); }
+	const AudioEventRTS *getSoundDieToxin() const							{ return getAudio(TTAUDIO_soundDieToxin); }
+#endif
 	const AudioEventRTS *getSoundEnter() const								{ return getAudio(TTAUDIO_soundEnter); }
 	const AudioEventRTS *getSoundExit() const									{ return getAudio(TTAUDIO_soundExit); }
 	const AudioEventRTS *getSoundPromotedVeteran() const			{ return getAudio(TTAUDIO_soundPromotedVeteran); }

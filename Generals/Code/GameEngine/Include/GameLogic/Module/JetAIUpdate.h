@@ -92,6 +92,9 @@ public:
 	virtual void onObjectCreated();
 	virtual void onDelete();
 
+	virtual JetAIUpdate* getJetAIUpdate() { return this; }
+	virtual const JetAIUpdate* getJetAIUpdate() const { return this; }
+
  	virtual void aiDoCommand(const AICommandParms* parms);
 	virtual Bool chooseLocomotorSet(LocomotorSetType wst);
 	virtual void setLocomotorGoalNone();

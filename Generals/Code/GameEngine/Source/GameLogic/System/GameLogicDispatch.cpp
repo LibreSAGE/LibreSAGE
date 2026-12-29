@@ -311,7 +311,7 @@ void GameLogic::prepareNewGame( Int gameMode, GameDifficulty diff, Int rankPoint
 {
 	//Added By Sadullah Nader
 	//Fix for loading game scene
-	setGameLoading(TRUE);
+	setLoadingMap( TRUE );
 	//
 
 	TheScriptEngine->setGlobalDifficulty(diff);

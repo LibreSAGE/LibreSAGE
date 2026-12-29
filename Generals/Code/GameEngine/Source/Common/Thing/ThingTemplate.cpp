@@ -292,7 +292,8 @@ void ModuleInfo::addModuleInfo(ThingTemplate *thingTemplate,
 															 const AsciiString& moduleTag, 
 															 const ModuleData* data, 
 															 Int interfaceMask, 
-															 Bool inheritable)
+															 Bool inheritable,
+															 Bool overrideableByLikeKind)
 {
 
 	//
@@ -358,7 +359,7 @@ void ModuleInfo::addModuleInfo(ThingTemplate *thingTemplate,
 
 #endif
 
-	m_info.push_back(Nugget(name, moduleTag, data, interfaceMask, inheritable));
+	m_info.push_back(Nugget(name, moduleTag, data, interfaceMask, inheritable, overrideableByLikeKind));
 
 }
 
@@ -389,7 +390,7 @@ Bool ModuleInfo::clearModuleDataWithTag(const AsciiString& tagToClear, AsciiStri
 }
 
 //-------------------------------------------------------------------------------------------------
-Bool ModuleInfo::clearCopiedFromDefaultEntries(Int interfaceMask) 
+Bool ModuleInfo::clearCopiedFromDefaultEntries(Int interfaceMask, const AsciiString &newName, const ThingTemplate *fullTemplate ) 
 { 
 	Bool ret = false;
 
@@ -495,9 +496,9 @@ void ThingTemplate::parseModuleName(INI* ini, void *instance, void* store, const
 	}
 	else
 	{
-		self->m_behaviorModuleInfo.clearCopiedFromDefaultEntries(interfaceMask);
-		self->m_drawModuleInfo.clearCopiedFromDefaultEntries(interfaceMask);
-		self->m_clientUpdateModuleInfo.clearCopiedFromDefaultEntries(interfaceMask);
+		self->m_behaviorModuleInfo.clearCopiedFromDefaultEntries(interfaceMask, tokenStr, self);
+		self->m_drawModuleInfo.clearCopiedFromDefaultEntries(interfaceMask, tokenStr, self);
+		self->m_clientUpdateModuleInfo.clearCopiedFromDefaultEntries(interfaceMask, tokenStr, self);
 	}
 
 	if (self->m_moduleParsingMode == MODULEPARSE_ADD_REMOVE_REPLACE 
@@ -861,6 +862,7 @@ ThingTemplate::ThingTemplate() :
 	m_fenceXOffset = 0;
 	m_visionRange = 0.0f;
 	m_shroudClearingRange = -1.0f;
+	m_shroudRevealToAllRange = -1.0f;
 
 	m_buildCost = 0;
 	m_buildTime = 1;
@@ -877,6 +879,8 @@ ThingTemplate::ThingTemplate() :
 		m_skillPointValues[levelIndex] = USE_EXP_VALUE_FOR_SKILL_VALUE;
 	}
 	m_isTrainable = FALSE;
+	m_enterGuard = FALSE;
+	m_hijackGuard = FALSE;
 
 	m_templateID = 0;
 	m_kindof = KINDOFMASK_NONE;
@@ -901,6 +905,8 @@ ThingTemplate::ThingTemplate() :
 	m_instanceScaleFuzziness = 0;
 	m_threatValue = 0;
 	m_maxSimultaneousOfType = 0;	// unlimited
+	m_maxSimultaneousLinkKey = NAMEKEY_INVALID; // Not linked
+	m_maxSimultaneousDeterminedBySuperweaponRestriction = false;
 	m_crusherLevel = 0;			//Unspecified, this object is unable to crush anything!
 	m_crushableLevel = 255; //Unspecified, this object is unable to be crushed by anything!
 
@@ -1304,6 +1310,12 @@ const AudioEventRTS *ThingTemplate::getPerUnitSound(const AsciiString& soundName
 	}
 
 	return &(it->second);
+}
+
+//-------------------------------------------------------------------------------------------------
+UnsignedInt ThingTemplate::getMaxSimultaneousOfType() const
+{
+	return m_maxSimultaneousOfType;
 }
 
 //-------------------------------------------------------------------------------------------------

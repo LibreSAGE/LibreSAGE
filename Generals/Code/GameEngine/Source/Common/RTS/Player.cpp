@@ -302,6 +302,7 @@ Player::Player( Int playerIndex )
 {
 	m_isPreorder = FALSE;
 	m_isPlayerDead = FALSE;
+	m_logicalRetaliationModeEnabled = FALSE;
 
 	m_playerIndex = playerIndex;
 
@@ -339,6 +340,7 @@ Player::Player( Int playerIndex )
 	m_rankLevel = 0;
 	m_sciencePurchasePoints = 0;
 	m_side = 0;
+	m_baseSide = 0;
 	m_skillPoints = 0;
 	Int i;
 	m_upgradeList = NULL;
@@ -445,6 +447,7 @@ void Player::init(const PlayerTemplate* pt)
 	if (pt)
 	{
 		m_side = pt->getSide();
+		m_baseSide = m_side;	// Generals has no sub-factions
 		m_productionCostChanges = pt->getProductionCostChanges();
 		m_productionTimeChanges = pt->getProductionTimeChanges();
 		m_productionVeterancyLevels = pt->getProductionVeterancyLevels();
@@ -473,6 +476,7 @@ void Player::init(const PlayerTemplate* pt)
 	{
 		// no player template? must be the neutral player!
 		m_side = "";
+		m_baseSide = "";
 		m_productionCostChanges.clear();
 		m_productionTimeChanges.clear();
 		m_productionVeterancyLevels.clear();
@@ -1117,8 +1121,7 @@ void Player::becomingLocalPlayer(Bool yes)
 					Drawable *draw = object->getDrawable();
 					if( draw )
 					{
-						static NameKeyType key_StealthUpdate = NAMEKEY( "StealthUpdate" );
-						StealthUpdate *update = (StealthUpdate*)object->findUpdateModule( key_StealthUpdate );
+						StealthUpdate *update = object->getStealth();
 						if( update && update->isDisguised() )
 						{
 							Player *disguisedPlayer = ThePlayerList->getNthPlayer( update->getDisguisedPlayerIndex() );
@@ -1450,7 +1453,7 @@ void Player::healAllObjects()
 }
 
 //=============================================================================
-void Player::iterateObjects( ObjectIterateFunc func, void *userData )
+void Player::iterateObjects( ObjectIterateFunc func, void *userData ) const
 {
 	for (PlayerTeamList::const_iterator it = m_playerTeamPrototypes.begin(); 
 			 it != m_playerTeamPrototypes.end(); ++it)

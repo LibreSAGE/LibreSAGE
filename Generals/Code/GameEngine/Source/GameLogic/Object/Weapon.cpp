@@ -34,7 +34,6 @@
 #define DEFINE_WEAPONBONUSCONDITION_NAMES
 #define DEFINE_WEAPONBONUSFIELD_NAMES
 #define DEFINE_WEAPONCOLLIDEMASK_NAMES
-#define DEFINE_WEAPONAFFECTSMASK_NAMES
 #define DEFINE_WEAPONRELOAD_NAMES
 #define DEFINE_WEAPONPREFIRE_NAMES
 
@@ -260,6 +259,9 @@ WeaponTemplate::WeaponTemplate() : m_nextTemplate(NULL)
 	m_aimDelta											= 0.0f;
 	m_scatterRadius									= 0.0f;
 	m_scatterTargetScalar						= 0.0f;
+	m_shockWaveAmount								= 0.0f;
+	m_shockWaveRadius								= 0.0f;
+	m_shockWaveTaperOff							= 0.0f;
 	m_damageType										= DAMAGE_EXPLOSION;
 	m_deathType											= DEATH_NORMAL;
 	m_weaponSpeed										= 999999.0f;	// effectively instant
@@ -268,6 +270,7 @@ WeaponTemplate::WeaponTemplate() : m_nextTemplate(NULL)
 	m_weaponRecoil									= 0.0f;		// no recoil
 	m_minTargetPitch								= -PI;
 	m_maxTargetPitch								= PI;
+	m_radiusDamageAngle							= PI;	// PI each way, so full circle
 	m_projectileName.clear();					// no projectile
 	m_projectileTmpl								= NULL;
 	for (Int i = LEVEL_FIRST; i <= LEVEL_LAST; ++i)
@@ -300,6 +303,7 @@ WeaponTemplate::WeaponTemplate() : m_nextTemplate(NULL)
 	m_antiMask											= WEAPON_ANTI_GROUND;	// but not air or projectile.
 	m_projectileStreamName.clear();
 	m_laserName.clear();
+	m_laserBoneName.clear();
 	m_historicBonusTime							= 0;
 	m_historicBonusCount						= 0;
 	m_historicBonusRadius						= 0;
@@ -312,7 +316,9 @@ WeaponTemplate::WeaponTemplate() : m_nextTemplate(NULL)
 	m_preAttackDelay								= 0;
 	m_continueAttackRange						= 0.0f;
 	m_infantryInaccuracyDist				= 0.0f;
+	m_damageStatusType							= OBJECT_STATUS_NONE;
 	m_suspendFXDelay								= 0;
+	m_dieOnDetonate									= FALSE;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -733,13 +739,14 @@ UnsignedInt WeaponTemplate::fireWeaponTemplate
 	const Object *sourceObj, 
 	WeaponSlotType wslot, 
 	Int specificBarrelToUse, 
-	const Object *victimObj, 
+	Object *victimObj, 
 	const Coord3D* victimPos, 
 	const WeaponBonus& bonus,
 	Bool isProjectileDetonation,
 	Bool ignoreRanges,
 	Weapon *firingWeapon,
-	ObjectID* projectileID
+	ObjectID* projectileID,
+	Bool inflictDamage
 ) const
 {
 	//CRCDEBUG_LOG(("WeaponTemplate::fireWeaponTemplate() from %s\n", DescribeObject(sourceObj).str()));
@@ -919,13 +926,16 @@ UnsignedInt WeaponTemplate::fireWeaponTemplate
 		{
 			// go ahead and do it now
 			//DEBUG_LOG(("WeaponTemplate::fireWeaponTemplate: firing weapon immediately!\n"));
-			dealDamageInternal(sourceID, damageID, damagePos, bonus, isProjectileDetonation);
+			if( inflictDamage )
+			{
+				dealDamageInternal(sourceID, damageID, damagePos, bonus, isProjectileDetonation);
+			}
 			return TheGameLogic->getFrame();
 		}
 		else
 		{
 			UnsignedInt when = 0;
-			if (TheWeaponStore)
+			if( TheWeaponStore && inflictDamage )
 			{
 				UnsignedInt delayInWholeFrames = REAL_TO_INT_CEIL(delayInFrames);
 				when = TheGameLogic->getFrame() + delayInWholeFrames;
@@ -976,7 +986,7 @@ UnsignedInt WeaponTemplate::fireWeaponTemplate
 
 		Coord3D projectileDestination = *victimPos; //Need to copy this, as we have a pointer to their actual position
 
-		firingWeapon->newProjectileFired( sourceObj, projectile );//The actual logic weapon needs to know this was created. 
+		firingWeapon->newProjectileFired( sourceObj, projectile, victimObj, victimPos );//The actual logic weapon needs to know this was created. 
 
 		if( m_scatterRadius > 0.0f || m_infantryInaccuracyDist > 0.0f && victimObj && victimObj->isKindOf( KINDOF_INFANTRY ) )
 		{
@@ -1311,11 +1321,11 @@ WeaponStore::~WeaponStore()
 }
 
 //-------------------------------------------------------------------------------------------------
-void WeaponStore::handleProjectileDetonation(const WeaponTemplate* wt, const Object *source, const Coord3D* pos, WeaponBonusConditionFlags extraBonusFlags)
+void WeaponStore::handleProjectileDetonation(const WeaponTemplate* wt, const Object *source, const Coord3D* pos, WeaponBonusConditionFlags extraBonusFlags, Bool inflictDamage)
 {
 	Weapon* w = TheWeaponStore->allocateNewWeapon(wt, PRIMARY_WEAPON);
 	w->loadAmmoNow(source);
-	w->fireProjectileDetonationWeapon(source, pos, extraBonusFlags);
+	w->fireProjectileDetonationWeapon(source, pos, extraBonusFlags, inflictDamage);
 	w->deleteInstance();
 }
 
@@ -1635,7 +1645,7 @@ void Weapon::reloadAmmo(const Object *sourceObj)
 }
 
 //-------------------------------------------------------------------------------------------------
-UnsignedInt Weapon::getClipReloadTime(const Object *source) const
+Int Weapon::getClipReloadTime(const Object *source) const
 {
 	WeaponBonus bonus;
 	computeBonus(source, 0, bonus);
@@ -2144,7 +2154,7 @@ Real Weapon::estimateWeaponDamage(const Object *sourceObj, const Object *victimO
 }
 
 //-------------------------------------------------------------------------------------------------
-void Weapon::newProjectileFired(const Object *sourceObj, const Object *projectile )
+void Weapon::newProjectileFired(const Object *sourceObj, const Object *projectile, const Object *victimObj, const Coord3D *victimPos )
 {
 	// If I have a stream, I need to tell it about this new guy
 	if( m_template->getProjectileStreamName().isEmpty() )
@@ -2211,7 +2221,8 @@ Bool Weapon::privateFireWeapon(
 	Bool isProjectileDetonation, 
 	Bool ignoreRanges, 
 	WeaponBonusConditionFlags extraBonusFlags,
-	ObjectID* projectileID
+	ObjectID* projectileID,
+	Bool inflictDamage
 )
 {
 	//CRCDEBUG_LOG(("Weapon::privateFireWeapon() for %s\n", DescribeObject(sourceObj).str()));
@@ -2351,11 +2362,11 @@ Bool Weapon::privateFireWeapon(
 			// To erase from a vector, put the last on the one you used and pop the back.
 			m_scatterTargetsUnused[randomPick] = m_scatterTargetsUnused.back();
 			m_scatterTargetsUnused.pop_back();
-			m_template->fireWeaponTemplate(sourceObj, m_wslot, m_curBarrel, victimObj, &targetPos, bonus, isProjectileDetonation, ignoreRanges, this, projectileID);
+			m_template->fireWeaponTemplate(sourceObj, m_wslot, m_curBarrel, victimObj, &targetPos, bonus, isProjectileDetonation, ignoreRanges, this, projectileID, inflictDamage);
 		}
 		else
 		{
-			m_template->fireWeaponTemplate(sourceObj, m_wslot, m_curBarrel, victimObj, victimPos, bonus, isProjectileDetonation, ignoreRanges, this, projectileID);
+			m_template->fireWeaponTemplate(sourceObj, m_wslot, m_curBarrel, victimObj, victimPos, bonus, isProjectileDetonation, ignoreRanges, this, projectileID, inflictDamage);
 		}
 		
 		m_lastFireFrame = now;
@@ -2436,7 +2447,7 @@ void Weapon::preFireWeapon( const Object *source, const Object *victim )
 Bool Weapon::fireWeapon(const Object *source, Object *target, ObjectID* projectileID)
 {
 	//CRCDEBUG_LOG(("Weapon::fireWeapon() for %s at %s\n", DescribeObject(source).str(), DescribeObject(target).str()));
-	return privateFireWeapon(source, target, NULL, false, false, 0, projectileID);
+	return privateFireWeapon(source, target, NULL, false, false, 0, projectileID, TRUE);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2444,21 +2455,21 @@ Bool Weapon::fireWeapon(const Object *source, Object *target, ObjectID* projecti
 Bool Weapon::fireWeapon(const Object *source, const Coord3D* pos, ObjectID* projectileID)
 {
 	//CRCDEBUG_LOG(("Weapon::fireWeapon() for %s\n", DescribeObject(source).str()));
-	return privateFireWeapon(source, NULL, pos, false, false, 0, projectileID);
+	return privateFireWeapon(source, NULL, pos, false, false, 0, projectileID, TRUE);
 }
 
 //-------------------------------------------------------------------------------------------------
-void Weapon::fireProjectileDetonationWeapon(const Object *source, Object *target, WeaponBonusConditionFlags extraBonusFlags)
+void Weapon::fireProjectileDetonationWeapon(const Object *source, Object *target, WeaponBonusConditionFlags extraBonusFlags, Bool inflictDamage)
 {
 	//CRCDEBUG_LOG(("Weapon::fireProjectileDetonationWeapon() for %sat %s\n", DescribeObject(source).str(), DescribeObject(target).str()));
-	privateFireWeapon(source, target, NULL, true, false, extraBonusFlags, NULL);
+	privateFireWeapon(source, target, NULL, true, false, extraBonusFlags, NULL, inflictDamage);
 }
 
 //-------------------------------------------------------------------------------------------------
-void Weapon::fireProjectileDetonationWeapon(const Object *source, const Coord3D* pos, WeaponBonusConditionFlags extraBonusFlags)
+void Weapon::fireProjectileDetonationWeapon(const Object *source, const Coord3D* pos, WeaponBonusConditionFlags extraBonusFlags, Bool inflictDamage)
 {
 	//CRCDEBUG_LOG(("Weapon::fireProjectileDetonationWeapon() for %s\n", DescribeObject(source).str()));
-	privateFireWeapon(source, NULL, pos, true, false, extraBonusFlags, NULL);
+	privateFireWeapon(source, NULL, pos, true, false, extraBonusFlags, NULL, inflictDamage);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2472,7 +2483,7 @@ Object* Weapon::forceFireWeapon( const Object *source, const Coord3D *pos)
 	//Fire the weapon at the position. Internally, it'll store the weapon projectile ID if so created.
 	ObjectID projectileID = INVALID_ID;
 	const Bool ignoreRange = true;
-	privateFireWeapon(source, NULL, pos, false, ignoreRange, NULL, &projectileID);
+	privateFireWeapon(source, NULL, pos, false, ignoreRange, NULL, &projectileID, TRUE);
 	return TheGameLogic->findObjectByID( projectileID );
 }
 

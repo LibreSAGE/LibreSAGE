@@ -257,6 +257,11 @@ GameLogic::GameLogic( void )
 #ifdef DUMP_PERF_STATS
 	m_overallFailedPathfinds = 0;
 #endif
+
+	m_loadingMap = FALSE;
+	m_loadingSave = FALSE;
+	m_clearingGameData = FALSE;
+	m_superweaponRestriction = 0;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -448,9 +453,9 @@ void GameLogic::reset( void )
 	destroyAllObjectsImmediate();
 
 	// Clear it only now, objects are still looked up by their ID while they are destroyed.
-	// set the hash to be rather large. We need to optimize this value later.
-	m_objHash.clear();
-	m_objHash.resize(OBJ_HASH_SIZE);
+	// set the lookup table to be rather large. We need to optimize this value later.
+	m_objVector.clear();
+	m_objVector.resize(OBJ_HASH_SIZE, NULL);
 
 	m_nextObjID = (ObjectID)1;
 
@@ -978,11 +983,6 @@ void GameLogic::deleteLoadScreen( void )
 	}  // end if
 
 }  // end deleteLoadScreen
-
-void GameLogic::setGameLoading( Bool loading )
-{
-	m_loadingScene = loading;
-}
 
 // ------------------------------------------------------------------------------------------------
 /** Entry point for starting a new game, the engine is already in clean state at this
@@ -2072,7 +2072,7 @@ void GameLogic::startNewGame( Bool saveGame )
 	//Added By Sadullah Nader
 	//Added to fix the quit menu 
 	//ReAllows quit menu to work during loading scene
-	setGameLoading(FALSE);
+	setLoadingMap( FALSE );
 
 #ifdef DUMP_PERF_STATS
 	GetPrecisionTimer(&endTime64);
@@ -3357,7 +3357,11 @@ void GameLogic::addObjectToLookupTable( Object *obj )
 		return;
 
 	// add to lookup
-	m_objHash[ obj->getID() ] = obj;
+	ObjectID newID = obj->getID();
+	while( newID >= m_objVector.size() ) // Fail case is hella rare, so faster to double up on size() call
+		m_objVector.resize(m_objVector.size() * 2, NULL);
+
+	m_objVector[ newID ] = obj;
 
 }  // end addObjectToLookupTable
 
@@ -3372,7 +3376,8 @@ void GameLogic::removeObjectFromLookupTable( Object *obj )
 		return;
 
 	// remove from lookup table
-	m_objHash.erase( obj->getID() );
+	if( obj->getID() < m_objVector.size() )
+		m_objVector[ obj->getID() ] = NULL;
 
 }  // end removeObjectFromLookupTable
 

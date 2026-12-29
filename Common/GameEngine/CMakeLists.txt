@@ -805,6 +805,12 @@ set(sources
     Include/GameLogic/Damage.h
     Include/GameLogic/Module/FireWeaponCollide.h
     Include/GameLogic/Module/StatusBitsUpgrade.h
+    Include/Common/ThingTemplate.h
+    Include/GameLogic/Weapon.h
+    Include/GameLogic/GameLogic.h
+    Include/GameLogic/Module/AIUpdate.h
+    Include/Common/Player.h
+    Include/GameLogic/Object.h
 )
 
 # Unix has neither DbgHelp nor the input method editors of Windows.
