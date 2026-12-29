@@ -345,8 +345,6 @@ void StatDumpClass::dumpStats( Bool brief, Bool flagSpikes )
 #endif
 	fprintf( m_fp, "\n" );
 
-	fprintf( m_fp, "%s", TheSubsystemList->dumpTimesForAll().str());
-
   if ( ! beBrief )
   {
 	  fprintf( m_fp, "----------------------------------------------------------------\n" );

@@ -57,7 +57,6 @@
 #include "Common/AsciiString.h"
 #include "Common/FileSystem.h"
 #include "Common/StreamingArchiveFile.h"
-#include "Common/PerfTimer.h"
 									
 
 //----------------------------------------------------------------------------
@@ -138,10 +137,8 @@ StreamingArchiveFile::~StreamingArchiveFile()
 	*/
 //=================================================================
 
-//DECLARE_PERF_TIMER(StreamingArchiveFile)
 Bool StreamingArchiveFile::open( const Char *filename, Int access )
 {
-	//USE_PERF_TIMER(StreamingArchiveFile)
 	File *file = TheFileSystem->openFile( filename, access );
 
 	if ( file == NULL )
@@ -166,7 +163,6 @@ Bool StreamingArchiveFile::open( File *file )
 //============================================================================
 Bool StreamingArchiveFile::openFromArchive(File *archiveFile, const AsciiString& filename, Int offset, Int size) 
 {
-	//USE_PERF_TIMER(StreamingArchiveFile)
 	if (archiveFile == NULL) {
 		return FALSE;
 	}

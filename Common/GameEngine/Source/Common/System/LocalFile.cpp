@@ -59,7 +59,6 @@
 #include "Common/LocalFile.h"
 #include "Common/RAMFile.h"
 #include "Lib/BaseType.h"
-#include "Common/PerfTimer.h"
 			
 
 #ifdef _INTERNAL
@@ -163,10 +162,8 @@ LocalFile::~LocalFile()
 	*/
 //=================================================================
 
-//DECLARE_PERF_TIMER(LocalFile)
 Bool LocalFile::open( const Char *filename, Int access )
 {
-	//USE_PERF_TIMER(LocalFile)
 	if( !File::open( filename, access) )
 	{
 		return FALSE;
@@ -316,7 +313,6 @@ void LocalFile::close( void )
 
 Int LocalFile::read( void *buffer, Int bytes )
 {
-	//USE_PERF_TIMER(LocalFile)
 	if( !m_open )
 	{
 		return -1;

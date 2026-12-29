@@ -50,7 +50,6 @@
 #include "Common/ArchiveFile.h"
 #include "Common/ArchiveFileSystem.h"
 #include "Common/AsciiString.h"
-#include "Common/PerfTimer.h"
 
 #ifdef _INTERNAL
 // for occasional debugging...

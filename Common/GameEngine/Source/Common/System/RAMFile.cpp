@@ -57,7 +57,6 @@
 #include "Common/AsciiString.h"
 #include "Common/FileSystem.h"
 #include "Common/RAMFile.h"
-#include "Common/PerfTimer.h"
 									
 
 //----------------------------------------------------------------------------
@@ -145,10 +144,8 @@ RAMFile::~RAMFile()
 	*/
 //=================================================================
 
-//DECLARE_PERF_TIMER(RAMFile)
 Bool RAMFile::open( const Char *filename, Int access )
 {
-	//USE_PERF_TIMER(RAMFile)
 	File *file = TheFileSystem->openFile( filename, access );
 
 	if ( file == NULL )
@@ -169,7 +166,6 @@ Bool RAMFile::open( const Char *filename, Int access )
 
 Bool RAMFile::open( File *file )
 {
-	//USE_PERF_TIMER(RAMFile)
 	if ( file == NULL )
 	{
 		return NULL;
@@ -210,7 +206,6 @@ Bool RAMFile::open( File *file )
 //============================================================================
 Bool RAMFile::openFromArchive(File *archiveFile, const AsciiString& filename, Int offset, Int size) 
 {
-	//USE_PERF_TIMER(RAMFile)
 	if (archiveFile == NULL) {
 		return FALSE;
 	}

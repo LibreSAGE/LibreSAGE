@@ -285,7 +285,6 @@ void GameEngine::init( int argc, char *argv[] )
 
 		TheSubsystemList = MSGNEW("GameEngineSubsystem") SubsystemInterfaceList;
 		
-		TheSubsystemList->addSubsystem(this);
 
 		// initialize the random number system
 		InitRandom();

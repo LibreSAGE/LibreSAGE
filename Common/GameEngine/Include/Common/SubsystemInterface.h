@@ -33,11 +33,6 @@
 #ifndef __SUBSYSTEMINTERFACE_H_
 #define __SUBSYSTEMINTERFACE_H_
 
-// The ini library, which is built without a game, has no GameCommon.h. It only calls functions of
-// subsystems, which are the same with and without DUMP_PERF_STATS.
-#if defined(RTS_GAME_GENERALS) || defined(RTS_GAME_ZEROHOUR)
-#include "Common/GameCommon.h"	// ensure we get DUMP_PERF_STATS, or not
-#endif
 #include "Common/INI.h"
 #include "Common/STLTypedefs.h"	
 
@@ -118,28 +113,9 @@ public:
 
 	virtual void draw( void ){DEBUG_CRASH(("Shouldn't call base class.  jba."));}
 
-#ifdef DUMP_PERF_STATS
-	void UPDATE(void);
-	void DRAW(void);
-	Real getUpdateTime(void) {return m_curUpdateTime;}
-	Real getDrawTime(void) {return m_curDrawTime;}
-	Bool doDumpUpdate(void) {return m_dumpUpdate;}
-	Bool doDumpDraw(void) {return m_dumpDraw;}
-	static Real getTotalTime(void) {return s_msConsumed;}
-	static void clearTotalTime(void) {s_msConsumed = 0;}
-protected:
-	static Real s_msConsumed;
-	Real m_startTimeConsumed;
-	Real m_curUpdateTime;	
-
-	Real m_startDrawTimeConsumed;
-	Real m_curDrawTime;
-	Bool m_dumpUpdate;
-	Bool m_dumpDraw;
-#else 
 	inline void UPDATE(void) {update();}
 	inline void DRAW(void) {draw();}
-#endif
+
 protected:
 	AsciiString m_name;	
 public:
@@ -157,20 +133,14 @@ public:
 	~SubsystemInterfaceList();
 
 	void initSubsystem(SubsystemInterface* sys, const char* path1, const char* path2, const char* dirpath, Xfer *pXfer, AsciiString name="");
-	void addSubsystem(SubsystemInterface* sys);
-	void removeSubsystem(SubsystemInterface* sys);
 	void postProcessLoadAll();
 	void resetAll();
 	void shutdownAll();
-#ifdef DUMP_PERF_STATS
- 	AsciiString dumpTimesForAll();
-#endif
 
 private:
 
 	typedef std::vector<SubsystemInterface*> SubsystemList;
 	SubsystemList m_subsystems;
-	SubsystemList m_allSubsystems;
 
 };
 

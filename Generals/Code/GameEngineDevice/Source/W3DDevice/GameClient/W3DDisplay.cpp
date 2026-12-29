@@ -299,8 +299,6 @@ void StatDumpClass::dumpStats()
 #endif
 	fprintf( m_fp, "\n" );
 
-	fprintf( m_fp, "%s", TheSubsystemList->dumpTimesForAll().str());
-
 	fprintf( m_fp, "----------------------------------------------------------------\n" );
 	fprintf( m_fp, "END -- Frame %d\n", TheGameLogic->getFrame() );
 	fprintf( m_fp, "----------------------------------------------------------------\n\n\n" );

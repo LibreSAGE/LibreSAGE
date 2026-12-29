@@ -34,7 +34,4 @@ CriticalSection *TheDmaCriticalSection = NULL;
 CriticalSection *TheMemoryPoolCriticalSection = NULL;
 CriticalSection *TheDebugLogCriticalSection = NULL;
 
-#ifdef PERF_TIMERS
-PerfGather TheCritSecPerfGather("CritSec");
-#endif
 
