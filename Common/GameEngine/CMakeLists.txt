@@ -37,17 +37,12 @@ set(sources
     Source/Common/System/DataChunk.cpp
     Source/Common/System/Directory.cpp
     Source/Common/System/encrypt.cpp
-    Source/Common/System/File.cpp
     Source/Common/System/GameCommon.cpp
     Source/Common/System/GameType.cpp
     Source/Common/System/List.cpp
-    Source/Common/System/LocalFile.cpp
-    Source/Common/System/LocalFileSystem.cpp
     Source/Common/System/QuickTrig.cpp
     Source/Common/System/QuotedPrintable.cpp
-    Source/Common/System/RAMFile.cpp
     Source/Common/System/Snapshot.cpp
-    Source/Common/System/StreamingArchiveFile.cpp
     Source/Common/System/String.cpp
     Source/Common/System/Trig.cpp
     Source/Common/System/XferLoad.cpp
@@ -583,8 +578,6 @@ set(sources
     Include/GameLogic/WeaponSetFlags.h
     Include/GameLogic/WeaponStatus.h
     Source/Precompiled/PreRTS.cpp
-    Source/Common/System/ArchiveFile.cpp
-    Source/Common/System/ArchiveFileSystem.cpp
     Source/Common/System/CriticalSection.cpp
     Source/Common/System/DisabledTypes.cpp
     Source/Common/INI/INIMappedImage.cpp
@@ -751,7 +744,6 @@ set(sources
     Include/GameNetwork/NetworkUtil.h
     Include/GameNetwork/udp.h
     Include/Precompiled/PreRTS.h
-    Source/Common/System/FileSystem.cpp
     Source/Common/System/SubsystemInterface.cpp
     Source/Common/RTS/Science.cpp
     Source/GameLogic/System/RankInfo.cpp
@@ -789,6 +781,7 @@ set(sources
     Source/Common/RTS/TunnelTracker.cpp
     Source/Common/System/ObjectStatusTypes.cpp
     Source/Common/System/Upgrade.cpp
+    Source/Common/System/filehelp.cpp
     Source/Common/System/xferhelp.cpp
     Source/Common/Thing/ThingFactory.cpp
     Source/GameClient/GUI/ControlBar/ControlBarMultiSelect.cpp

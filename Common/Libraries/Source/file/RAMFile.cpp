@@ -46,13 +46,19 @@
 //         Includes                                                      
 //----------------------------------------------------------------------------
 
-#include "PreRTS.h"
+#include "Lib/BaseType.h"
+#include "Common/Debug.h"
+#include "Common/Errors.h"
+#include "Common/GameMemory.h"
+#include "Common/STLTypedefs.h"
 
 #include <stdio.h>
 #include <fcntl.h>
 #include <io.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <stdlib.h>
+#include <ctype.h>
 
 #include "Common/AsciiString.h"
 #include "Common/FileSystem.h"

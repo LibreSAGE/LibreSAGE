@@ -46,7 +46,11 @@
 //         Includes                                                      
 //----------------------------------------------------------------------------
 
-#include "PreRTS.h"
+#include "Lib/BaseType.h"
+#include "Common/Debug.h"
+#include "Common/Errors.h"
+#include "Common/GameMemory.h"
+#include "Common/STLTypedefs.h"
 
 #include <stdio.h>
 #include <fcntl.h>
@@ -58,7 +62,6 @@
 
 #include "Common/LocalFile.h"
 #include "Common/RAMFile.h"
-#include "Lib/BaseType.h"
 			
 
 #ifdef _INTERNAL

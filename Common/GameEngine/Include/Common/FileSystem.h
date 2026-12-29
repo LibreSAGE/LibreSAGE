@@ -53,7 +53,6 @@
 
 //#include "Common/File.h"
 #include "Common/STLTypedefs.h"
-#include "Common/NameKeyGenerator.h"
 #include "Common/SubsystemInterface.h"
 
 //----------------------------------------------------------------------------
@@ -144,7 +143,9 @@ public:
 	void loadMusicFilesFromCD();
 	void unloadMusicFilesFromCD();
 protected:
-  mutable std::map<NameLookupKey,bool> m_fileExist;
+	static AsciiString getLookupKey(const Char *filename);	///< the name of a file in m_fileExist, which ignores the case (filehelp.cpp)
+
+  mutable std::map<AsciiString,bool> m_fileExist;
 };
 
 extern FileSystem*	TheFileSystem;

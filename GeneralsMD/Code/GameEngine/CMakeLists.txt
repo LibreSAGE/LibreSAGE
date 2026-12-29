@@ -362,6 +362,7 @@ target_compile_definitions(z_gameengine PRIVATE
 target_link_libraries(z_gameengine
     PUBLIC
         z_libraries
+        c_file
         c_string
         c_ini
         c_xfer

@@ -20,6 +20,7 @@ add_subdirectory(Source/WWVegas/WWMath)
 add_subdirectory(Source/WWVegas/WWSaveLoad)
 add_subdirectory(Source/ini)
 add_subdirectory(Source/string)
+add_subdirectory(Source/file)
 add_subdirectory(Source/xfer)
 
 # The renderer: with the DirectX 8 SDK on Windows, or with DXVK (RTS_DXVK).

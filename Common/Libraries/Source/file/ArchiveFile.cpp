@@ -27,7 +27,11 @@
 // Bryan Cleveland, August 2002
 ////////////////////////////////////////////////
 
-#include "PreRTS.h"
+#include "Lib/BaseType.h"
+#include "Common/Debug.h"
+#include "Common/Errors.h"
+#include "Common/GameMemory.h"
+#include "Common/STLTypedefs.h"
 
 #include "Common/ArchiveFile.h"
 #include "Common/ArchiveFileSystem.h"
