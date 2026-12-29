@@ -66,3 +66,4 @@ target_link_libraries(${RTS_GAME_PREFIX}_launcher PRIVATE rts_config
     kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid odbc32 odbccp32 comctl32 safedisc-stub::safedisc)
 
 add_subdirectory(DatGen)
+rts_vc6_configure_targets("${CMAKE_CURRENT_BINARY_DIR}/DatGen")

@@ -38,6 +38,7 @@ function(rts_add_game_tools)
     endif()
     foreach(tool Autorun GUIEdit ImagePacker Launcher MapCacheBuilder PATCHGET ParticleEditor WorldBuilder)
         add_subdirectory("${PROJECT_SOURCE_DIR}/Common/Tools/${tool}" "Tools/${tool}")
+        rts_vc6_configure_targets("${CMAKE_CURRENT_BINARY_DIR}/Tools/${tool}")
     endforeach()
 
     # The game loads DebugWindow.dll from its folder.

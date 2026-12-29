@@ -268,7 +268,8 @@ endfunction()
 # VC6 Debug and Internal builds: the compiles of each target share its PDB, which VC6 can
 # only write from one compile at a time, so each target gets a job pool of one. Targets
 # still build in parallel. Runs at the end of the top-level CMakeLists.txt, once all
-# targets exist.
+# targets exist, and for each folder that both games add (rts_add_game_tools): CMake finds
+# only one of the two by the source folder, so those are passed as build folders.
 function(rts_vc6_configure_targets dir)
     if(NOT IS_VS6_BUILD OR CMAKE_BUILD_TYPE STREQUAL "Release")
         return()
@@ -276,7 +277,8 @@ function(rts_vc6_configure_targets dir)
     get_property(targets DIRECTORY "${dir}" PROPERTY BUILDSYSTEM_TARGETS)
     foreach(target IN LISTS targets)
         get_target_property(type ${target} TYPE)
-        if(type MATCHES "^(STATIC_LIBRARY|OBJECT_LIBRARY|SHARED_LIBRARY|MODULE_LIBRARY|EXECUTABLE)$")
+        get_target_property(pool ${target} JOB_POOL_COMPILE)
+        if(NOT pool AND type MATCHES "^(STATIC_LIBRARY|OBJECT_LIBRARY|SHARED_LIBRARY|MODULE_LIBRARY|EXECUTABLE)$")
             set_property(GLOBAL APPEND PROPERTY JOB_POOLS compile_${target}=1)
             set_property(TARGET ${target} PROPERTY JOB_POOL_COMPILE compile_${target})
         endif()
