@@ -135,6 +135,12 @@
             "displayName": "Linux x64, Release with UndefinedBehaviorSanitizer",
             "inherits": "linux-x64",
             "cacheVariables": { "RTS_UBSAN": "ON" }
+        },
+        {
+            "name": "linux-x64-coverage",
+            "displayName": "Linux x64, Release with code coverage",
+            "inherits": "linux-x64",
+            "cacheVariables": { "RTS_COVERAGE": "ON" }
         }
     ],
     "buildPresets": [
@@ -151,7 +157,8 @@
         { "name": "linux-x64-debug", "configurePreset": "linux-x64-debug" },
         { "name": "linux-x64-internal", "configurePreset": "linux-x64-internal" },
         { "name": "linux-x64-asan", "configurePreset": "linux-x64-asan" },
-        { "name": "linux-x64-ubsan", "configurePreset": "linux-x64-ubsan" }
+        { "name": "linux-x64-ubsan", "configurePreset": "linux-x64-ubsan" },
+        { "name": "linux-x64-coverage", "configurePreset": "linux-x64-coverage" }
     ],
     "testPresets": [
         {
@@ -207,6 +214,11 @@
         {
             "name": "linux-x64-ubsan",
             "configurePreset": "linux-x64-ubsan",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "linux-x64-coverage",
+            "configurePreset": "linux-x64-coverage",
             "output": { "outputOnFailure": true }
         }
     ]

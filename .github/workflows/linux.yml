@@ -28,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        preset: [linux-x64, linux-x64-debug, linux-x64-internal]
+        preset: [linux-x64, linux-x64-debug, linux-x64-internal, linux-x64-coverage]
     steps:
       - uses: actions/checkout@v7
 
@@ -67,9 +67,11 @@ jobs:
 
       # A tar keeps the executable bits, which the artifact's zip would lose.
       - name: Pack the binaries
+        if: matrix.preset != 'linux-x64-coverage'
         run: tar -C build/${{ matrix.preset }} -czf ${{ matrix.preset }}.tar.gz Common/Run Generals/Code/Run GeneralsMD/Code/Run
 
       - name: Upload the binaries
+        if: matrix.preset != 'linux-x64-coverage'
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.preset }}
@@ -86,4 +88,12 @@ jobs:
           version: ${{ vars.SAGE_DATA_VERSION || 'v1' }}
 
       - name: Test
-        run: ctest --preset ${{ matrix.preset }}
+        run: ctest --preset ${{ matrix.preset }} -j "$(nproc)"
+
+      # The uploader makes the reports itself, with gcov.
+      - name: Upload the coverage to Codecov
+        if: matrix.preset == 'linux-x64-coverage'
+        uses: codecov/codecov-action@v7
+        with:
+          flags: linux-x64
+          token: ${{ secrets.CODECOV_TOKEN }}

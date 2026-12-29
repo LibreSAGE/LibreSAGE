@@ -56,6 +56,8 @@ include(config)
 # Finding bugs at run time, with GCC and Clang. Both can be on at the same time.
 option(RTS_ASAN "Build with AddressSanitizer; the memory pools of the game then use its heap." OFF)
 option(RTS_UBSAN "Build with UndefinedBehaviorSanitizer." OFF)
+# Which code the tests run, with GCC and Clang (see doc/BUILDING.md).
+option(RTS_COVERAGE "Build with code coverage." OFF)
 
 include(compilers)
 include(deps)

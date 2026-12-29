@@ -3,6 +3,7 @@
 [![Linux](https://github.com/LibreSAGE/LibreSAGE/actions/workflows/linux.yml/badge.svg?branch=modernize)](https://github.com/LibreSAGE/LibreSAGE/actions/workflows/linux.yml?query=branch%3Amodernize)
 [![MSVC](https://github.com/LibreSAGE/LibreSAGE/actions/workflows/msvc.yml/badge.svg?branch=modernize)](https://github.com/LibreSAGE/LibreSAGE/actions/workflows/msvc.yml?query=branch%3Amodernize)
 [![VC6](https://github.com/LibreSAGE/LibreSAGE/actions/workflows/vc6.yml/badge.svg?branch=modernize)](https://github.com/LibreSAGE/LibreSAGE/actions/workflows/vc6.yml?query=branch%3Amodernize)
+[![codecov](https://codecov.io/gh/LibreSAGE/LibreSAGE/branch/modernize/graph/badge.svg?token=yOd513QpUq)](https://codecov.io/gh/LibreSAGE/LibreSAGE/tree/modernize)
 
 This repository includes source code for Command & Conquer Generals, and its expansion pack Zero Hour.
 

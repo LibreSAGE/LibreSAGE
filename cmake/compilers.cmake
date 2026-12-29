@@ -71,6 +71,17 @@ if(RTS_UBSAN)
     target_link_options(rts_config INTERFACE -fsanitize=undefined)
 endif()
 
+# Code coverage: each object counts how often its lines run, for gcov.
+if(RTS_COVERAGE)
+    if(MSVC)
+        message(FATAL_ERROR "RTS_COVERAGE needs GCC or Clang.")
+    endif()
+    # Not optimized, so that each line keeps its own counter, and atomic counters, as the engine
+    # has threads.
+    target_compile_options(rts_config INTERFACE --coverage -O0 -fprofile-update=atomic)
+    target_link_options(rts_config INTERFACE --coverage)
+endif()
+
 # Language standard of the modern compilers (VC6 knows only its own dialect).
 # MSVC gets the switch directly instead of through cxx_std_20, as /permissive has to come
 # after it (CMake adds the standard switch last):

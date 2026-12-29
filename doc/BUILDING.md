@@ -64,7 +64,7 @@ The data of the games is not in the repository. With the folders of the games in
 RTS_TEST_GENERALS=<folder of Generals> RTS_TEST_ZEROHOUR=<folder of Zero Hour> ctest --preset linux-x64
 ```
 
-GitHub Actions (`linux.yml`, `msvc.yml` and `vc6.yml` in `.github/workflows`) builds with GCC on Linux, Visual Studio 2026 on Windows and Visual C++ 6.0, and runs the tests of the first two, with the maps and models of the games if it has access to them.
+GitHub Actions (`linux.yml`, `msvc.yml` and `vc6.yml` in `.github/workflows`) builds with GCC on Linux, Visual Studio 2026 on Windows and Visual C++ 6.0, and runs the tests of the first two, with the maps and models of the games if it has access to them. The preset `linux-x64-coverage` (CMake option `RTS_COVERAGE`, for GCC and Clang) counts which lines the tests run, and [Codecov](https://codecov.io/gh/LibreSAGE/LibreSAGE) shows the result.
 
 ## Known Issues
 
