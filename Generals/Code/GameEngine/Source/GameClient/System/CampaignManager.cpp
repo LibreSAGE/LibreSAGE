@@ -69,6 +69,7 @@ const FieldParse CampaignManager::m_campaignFieldParseTable[] =
 	{ "CampaignNameLabel",	INI::parseAsciiString,							NULL, offsetof( Campaign, m_campaignNameLabel ) },
 	{ "FinalVictoryMovie",	INI::parseAsciiString,							NULL, offsetof( Campaign, m_finalMovieName ) },
 
+	{ "IsChallengeCampaign",			INI::parseBool,				NULL, offsetof( Campaign, m_isChallengeCampaign ) },
 	{ NULL,										NULL,													NULL, 0 }  // keep this last
 
 };
@@ -104,7 +105,8 @@ void INI::parseCampaignDefinition( INI *ini )
 }  // end parseCampaignDefinition
 
 //-----------------------------------------------------------------------------
-Campaign::Campaign( void )
+Campaign::Campaign( void ):
+	m_isChallengeCampaign(FALSE)
 {
 	m_missions.clear();
 	m_firstMission.clear();

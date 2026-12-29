@@ -78,7 +78,8 @@ BOOL EditCondition::OnInitDialog()
 	CComboBox *pCmbo = (CComboBox *)GetDlgItem(IDC_CONDITION_TYPE);
 	pCmbo->ResetContent();
 	Int i;
-	for (i=0; i<Condition::NUM_ITEMS; i++) {
+	// The conditions from here on only work in Zero Hour.
+	for (i=0; i<Condition::NAMED_HAS_FREE_CONTAINER_SLOTS; i++) {
 		const ConditionTemplate *pTemplate = TheScriptEngine->getConditionTemplate(i);
 		Int ndx = pCmbo->AddString(pTemplate->getName().str());
 		if (i == m_condition->getConditionType()) {
@@ -242,7 +243,7 @@ void EditCondition::OnSelchangeConditionType()
 	CString str; 
 	pCmbo->GetWindowText(str);
 	Int i;
-	for (i=0; i<ScriptAction::NUM_ITEMS; i++) {
+	for (i=0; i<Condition::NUM_ITEMS; i++) {
 		const ConditionTemplate *pTemplate = TheScriptEngine->getConditionTemplate(i);
 		if (str == pTemplate->getName().str()) {
 			index = i;

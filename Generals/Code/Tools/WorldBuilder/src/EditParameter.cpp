@@ -277,6 +277,8 @@ AsciiString EditParameter::getWarningText(Parameter *pParm)
 			break;
 		case Parameter::ANGLE:
 			break;
+		case Parameter::PERCENT:
+			break;
 		case Parameter::BOOLEAN:
 			break;
 					 
@@ -420,6 +422,7 @@ AsciiString EditParameter::getInfoText(Parameter *pParm)
 		case Parameter::COLOR:
 		case Parameter::COORD3D:
 		case Parameter::ANGLE:
+		case Parameter::PERCENT:
 		case Parameter::BOOLEAN:
 		case Parameter::REAL:
 		case Parameter::FLAG:
@@ -1818,6 +1821,12 @@ BOOL EditParameter::OnInitDialog()
 			showCombo = false;
 			break;
 
+		case Parameter::PERCENT:
+			captionText = "Percent:";
+			editText.Format("%.2f", m_parameter->getReal()*100.0f);
+			showCombo = false;
+			break;
+
 		case Parameter::FLAG:
 			captionText = "Flag named:";
 			showCombo = true;
@@ -2168,6 +2177,17 @@ void EditParameter::OnOK()
 			pEdit->GetWindowText(txt);
 			if (1==sscanf(txt, "%f", &theReal)) {
 				m_parameter->friend_setReal(theReal*PI/180);
+			} else {
+				pEdit->SetFocus();
+				::MessageBeep(MB_ICONEXCLAMATION);
+				return;
+			}
+			break;
+
+		case Parameter::PERCENT:
+			pEdit->GetWindowText(txt);
+			if (1==sscanf(txt, "%f", &theReal)) {
+				m_parameter->friend_setReal(theReal/100.0f);
 			} else {
 				pEdit->SetFocus();
 				::MessageBeep(MB_ICONEXCLAMATION);

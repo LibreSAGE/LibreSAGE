@@ -34,6 +34,7 @@ set(sources
     Source/Common/System/CDManager.cpp
     Source/Common/System/Compression.cpp
     Source/Common/System/CopyProtection.cpp
+    Source/Common/System/DataChunk.cpp
     Source/Common/System/Directory.cpp
     Source/Common/System/encrypt.cpp
     Source/Common/System/File.cpp
@@ -623,6 +624,8 @@ set(sources
     Source/GameLogic/Object/Helper/ObjectHelper.cpp
     Source/GameLogic/Object/Helper/ObjectRepulsorHelper.cpp
     Source/GameLogic/Object/Armor.cpp
+    Source/GameLogic/ScriptEngine/ScriptEngine.cpp
+    Source/GameLogic/ScriptEngine/Scripts.cpp
     Source/GameLogic/ScriptEngine/VictoryConditions.cpp
     Source/GameClient/MessageStream/GUICommandTranslator.cpp
     Source/GameClient/MessageStream/HintSpy.cpp
@@ -725,6 +728,7 @@ set(sources
     Include/GameLogic/RankInfo.h
     Include/GameLogic/ScriptConditions.h
     Include/GameLogic/ScriptEngine.h
+    Include/GameLogic/Scripts.h
     Include/GameLogic/TerrainLogic.h
     Include/GameLogic/TurretAI.h
     Include/GameClient/CommandXlat.h

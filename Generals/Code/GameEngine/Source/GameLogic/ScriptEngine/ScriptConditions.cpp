@@ -1969,7 +1969,7 @@ Bool ScriptConditions::evaluateUnitHasObjectStatus(Parameter *pUnitParm, Paramet
 		return false;
 	}
 
-	return ((object->getStatusBits() & pObjectStatus->getInt()) != 0);
+	return ((object->getStatusBits() & pObjectStatus->getStatus()) != 0);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1986,7 +1986,7 @@ Bool ScriptConditions::evaluateTeamHasObjectStatus(Parameter *pTeamParm, Paramet
 			return false;
 		}
 
-		Bool currObj = pObj->getStatusBits() & pObjectStatus->getInt();
+		Bool currObj = pObj->getStatusBits() & pObjectStatus->getStatus();
 
 		if (entireTeam && !currObj) {
 			return false;

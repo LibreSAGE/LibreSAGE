@@ -9,7 +9,6 @@ target_sources(g_gameengine PRIVATE
     Source/Common/System/SaveGame/GameState.cpp
     Source/Common/System/SaveGame/GameStateMap.cpp
     Source/Common/System/BuildAssistant.cpp
-    Source/Common/System/DataChunk.cpp
     Source/Common/System/Debug.cpp
     Source/Common/System/FunctionLexicon.cpp
     Source/Common/System/GameMemory.cpp
@@ -149,8 +148,6 @@ target_sources(g_gameengine PRIVATE
     Source/GameLogic/Map/TerrainLogic.cpp
     Source/GameLogic/ScriptEngine/ScriptActions.cpp
     Source/GameLogic/ScriptEngine/ScriptConditions.cpp
-    Source/GameLogic/ScriptEngine/ScriptEngine.cpp
-    Source/GameLogic/ScriptEngine/Scripts.cpp
     Source/GameClient/MessageStream/CommandXlat.cpp
     Source/GameClient/MessageStream/LookAtXlat.cpp
     Source/GameClient/MessageStream/MetaEvent.cpp
@@ -301,7 +298,6 @@ target_sources(g_gameengine PRIVATE
     Include/GameLogic/PartitionManager.h
     Include/GameLogic/PolygonTrigger.h
     Include/GameLogic/ScriptActions.h
-    Include/GameLogic/Scripts.h
     Include/GameLogic/Weapon.h
     Include/GameLogic/WeaponSet.h
     Include/GameLogic/WeaponSetType.h

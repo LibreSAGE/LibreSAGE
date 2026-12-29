@@ -98,6 +98,7 @@ public:
 	Mission *getNextMission( Mission *current);
 	Mission *getMission( AsciiString missionName);
 	AsciiString getFinalVictoryMovie( void );
+	Bool isChallengeCampaign( void ) { return m_isChallengeCampaign; }
 
 public:
 	typedef std::list< Mission* > MissionList;			///< list of Shell Menu schemes
@@ -108,6 +109,7 @@ public:
 	AsciiString m_campaignNameLabel;		///< campaign name label from string manager
 	MissionList m_missions;
 	AsciiString m_finalMovieName;
+	Bool m_isChallengeCampaign;
 };
 
 class CampaignManager : public Snapshot

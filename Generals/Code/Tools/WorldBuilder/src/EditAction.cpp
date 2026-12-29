@@ -84,7 +84,8 @@ BOOL EditAction::OnInitDialog()
 	CComboBox *pCmbo = (CComboBox *)GetDlgItem(IDC_CONDITION_TYPE);
 	pCmbo->ResetContent();
 	Int i;
-	for (i=0; i<ScriptAction::NUM_ITEMS; i++) {
+	// The actions from here on only work in Zero Hour.
+	for (i=0; i<ScriptAction::CAMERA_ENABLE_SLAVE_MODE; i++) {
 		const ActionTemplate *pTemplate = TheScriptEngine->getActionTemplate(i);
 		Int ndx = pCmbo->AddString(pTemplate->getName().str());
 		if (i == m_action->getActionType()) {

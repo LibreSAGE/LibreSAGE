@@ -1,4 +1,5 @@
 /*
+**	Command & Conquer Generals(tm)
 **	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
 **
@@ -798,7 +799,8 @@ public:
 		m_initialized(false),
 		m_paramType(type),
 		m_int(val),
-		m_real(0)
+		m_real(0),
+		m_objectStatus()
 	{
 		m_coord.x=0;m_coord.y=0;m_coord.z=0;
 	}
@@ -817,7 +819,7 @@ protected:
 	void setReal(Real r) {m_real = r;}
 	void setCoord3D(const Coord3D *pLoc);
 	void setString(AsciiString s) {m_string = s;}
-	void setStatus( ObjectStatusMaskType objectStatus ) { m_objectStatus.set( objectStatus ); }
+	void setStatus( ObjectStatusMaskType objectStatus ) { m_objectStatus = objectStatus; }
 
 public:
 	Int getInt(void) const {return m_int;}
@@ -1044,7 +1046,7 @@ public:
 	AsciiString m_uiName;
 	AsciiString m_uiName2;
 	AsciiString m_internalName;
-	NameKeyType m_internalNameKey; // matches internal name.jba [3/20/2003]
+	mutable NameKeyType m_internalNameKey; // matches internal name.jba [3/20/2003]
 	Int					m_numUiStrings;
 	AsciiString m_uiStrings[MAX_PARMS];
 	Int					m_numParameters;
@@ -1061,6 +1063,7 @@ public:
 public:
 	AsciiString getName(void) const {return m_uiName;}
 	AsciiString getName2(void) const {return m_uiName2;}
+	NameKeyType getInternalNameKey(void) const;	///< Key of the internal name, made on the first call.
 	Int getUiStrings(AsciiString strings[MAX_PARMS]) const;
 	Int getNumParameters(void) const {return m_numParameters;}
 	enum Parameter::ParameterType getParameterType(Int ndx) const;
