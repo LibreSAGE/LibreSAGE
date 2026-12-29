@@ -1,5 +1,6 @@
 /*
 **	Command & Conquer Generals(tm)
+**	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
 **
 **	This program is free software: you can redistribute it and/or modify
@@ -50,8 +51,8 @@
 
 #ifdef _INTERNAL
 // for occasional debugging...
-///#pragma optimize("", off)
-///#pragma MESSAGE("************************************** WARNING, optimization disabled for debugging purposes")
+//#pragma optimize("", off)
+//#pragma MESSAGE("************************************** WARNING, optimization disabled for debugging purposes")
 #endif
 
 enum { TEMPLATE_HASH_SIZE = 12288 };
@@ -135,7 +136,7 @@ ThingTemplate *ThingFactory::newTemplate( const AsciiString& name )
 	newTemplate = newInstance(ThingTemplate);
 
 	// if the default template is present, get it and copy over any data to the new template
-	const ThingTemplate *defaultT = findTemplate( AsciiString( "DefaultThingTemplate" ) );
+	const ThingTemplate *defaultT = findTemplate( AsciiString( "DefaultThingTemplate" ), FALSE );
 	if( defaultT )
 	{
 
@@ -307,7 +308,7 @@ ThingTemplate *ThingFactory::findTemplateInternal( const AsciiString& name, Bool
 }  // end getTemplate
 
 //=============================================================================
-Object *ThingFactory::newObject( const ThingTemplate *tmplate, Team *team, ObjectStatusBits statusBits )
+Object *ThingFactory::newObject( const ThingTemplate *tmplate, Team *team, ObjectStatusMaskType statusBits )
 {
 	if (tmplate == NULL)
 		throw ERROR_BAD_ARG;
@@ -429,6 +430,13 @@ AsciiString TheThingTemplateBeingParsedName;
 	}
 
 	thingTemplate->validate();
+	
+#ifdef RTS_GAME_ZEROHOUR	// Generals does not look up the prerequisites of a map.ini again
+	if( ini->getLoadType() == INI_LOAD_CREATE_OVERRIDES )
+	{
+		thingTemplate->resolveNames();
+	}
+#endif
 
 #if defined(_DEBUG) || defined(_INTERNAL)
 	TheThingTemplateBeingParsedName.clear();

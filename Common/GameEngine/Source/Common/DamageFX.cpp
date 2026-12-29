@@ -31,9 +31,6 @@
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 
 #include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
-#ifdef RTS_GAME_GENERALS
-#define DEFINE_DAMAGE_NAMES						// for DamageNames[]
-#endif
 
 #include "Common/INI.h"
 #include "Common/ThingFactory.h"
@@ -168,12 +165,13 @@ static void parseCommonStuff(
 	}
 	else
 	{
-#ifdef RTS_GAME_ZEROHOUR
 		damageFirst = (DamageType)DamageTypeFlags::getSingleBitFromName(damageName);
-#else
-		damageFirst = (DamageType)INI::scanIndexList(damageName, TheDamageNames);
-#endif
 		damageLast = damageFirst;
+		if (damageFirst < 0)
+		{
+			DEBUG_CRASH(("Unknown damage type '%s' in a DamageFX", damageName));
+			damageFirst = (DamageType)0;	// an empty range, the callers skip it
+		}
 	}
 }
 

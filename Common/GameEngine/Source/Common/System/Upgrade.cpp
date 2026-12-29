@@ -1,4 +1,5 @@
 /*
+**	Command & Conquer Generals(tm)
 **	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
 **
@@ -121,7 +122,9 @@ const FieldParse UpgradeTemplate::m_upgradeFieldParseTable[] =
 	{ "ButtonImage",				INI::parseAsciiString,		NULL, offsetof( UpgradeTemplate, m_buttonImageName ) },
 	{ "ResearchSound",			INI::parseAudioEventRTS,	NULL, offsetof( UpgradeTemplate, m_researchSound ) }, 
 	{ "UnitSpecificSound",	INI::parseAudioEventRTS,	NULL, offsetof( UpgradeTemplate, m_unitSpecificSound ) }, 
+#ifdef RTS_GAME_ZEROHOUR
 	{ "AcademyClassify",		INI::parseIndexList,			TheAcademyClassificationTypeNames, offsetof( UpgradeTemplate, m_academyClassificationType ) },
+#endif
 	{ NULL,						NULL,												 NULL, 0 }  // keep this last
 
 };
@@ -140,7 +143,7 @@ UpgradeTemplate::UpgradeTemplate( void )
 	m_next = NULL;
 	m_prev = NULL;
 	m_buttonImage = NULL;
-	m_academyClassificationType = ACT_NONE;
+	m_academyClassificationType = (AcademyClassificationType)0;	// ACT_NONE, which only Zero Hour has
 
 }  // end UpgradeTemplate
 

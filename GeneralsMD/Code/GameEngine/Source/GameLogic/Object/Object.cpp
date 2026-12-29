@@ -4117,18 +4117,7 @@ void Object::xfer( Xfer *xfer )
 		UnsignedInt oldStatus;
 		xfer->xferUnsignedInt( &oldStatus );
 
-		//Clear our status
-		m_status.clear();
-
-		for( int i = 0; i < 32; i++ )
-		{
-			UnsignedInt bit = 1<<i;
-			if( oldStatus & bit )
-			{
-				ObjectStatusTypes status = (ObjectStatusTypes)(i+1);
-				m_status.set( MAKE_OBJECT_STATUS_MASK( status ) );
-			}
-		}
+		m_status.setFromUnsignedInt( oldStatus, OBJECT_STATUS_NONE + 1 );
 	}
 
 	// script status

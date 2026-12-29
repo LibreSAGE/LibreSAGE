@@ -30,9 +30,6 @@
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
-#ifdef RTS_GAME_GENERALS
-#define DEFINE_DAMAGE_NAMES						// for DamageNames[]
-#endif
 
 
 #include "Common/INI.h"
@@ -102,11 +99,12 @@ Real ArmorTemplate::adjustDamage(DamageType t, Real damage) const
 		return;
 	}
 
-#ifdef RTS_GAME_ZEROHOUR
 	DamageType dt = (DamageType)DamageTypeFlags::getSingleBitFromName(damageName);
-#else
-	DamageType dt = (DamageType)INI::scanIndexList(damageName, TheDamageNames);
-#endif
+	if (dt < 0)
+	{
+		DEBUG_CRASH(("Unknown damage type '%s' in an armor", damageName));
+		return;
+	}
 	self->m_damageCoefficient[dt] = pct;
 }
 

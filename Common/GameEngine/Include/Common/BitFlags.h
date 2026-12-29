@@ -304,6 +304,29 @@ public:
 		}
   }
 
+	/// The 32 flags from firstFlag on as an integer. The savegames of Generals hold some flags this way.
+	UnsignedInt getAsUnsignedInt(Int firstFlag) const
+	{
+		UnsignedInt mask = 0;
+		for (Int i = 0; i < 32 && firstFlag + i < NUMBITS; ++i)
+		{
+			if (test(firstFlag + i))
+				mask |= 1U << i;
+		}
+		return mask;
+	}
+
+	/// The opposite of getAsUnsignedInt(). Clears all other flags.
+	void setFromUnsignedInt(UnsignedInt mask, Int firstFlag)
+	{
+		clear();
+		for (Int i = 0; i < 32 && firstFlag + i < NUMBITS; ++i)
+		{
+			if (mask & (1U << i))
+				set(firstFlag + i);
+		}
+	}
+
 	void parse(INI* ini, AsciiString* str);
 	void parseSingleBit(INI* ini, AsciiString* str);
 	void xfer(Xfer* xfer);

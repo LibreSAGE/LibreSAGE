@@ -47,7 +47,6 @@
 #include "Lib/BaseType.h"
 
 #define DEFINE_BUILDABLE_STATUS_NAMES
-#define DEFINE_OBJECT_STATUS_NAMES
 #define DEFINE_SCIENCE_AVAILABILITY_NAMES
 
 #include "Common/BorderColors.h"
@@ -2210,7 +2209,13 @@ Parameter *Parameter::ReadParameter(DataChunkInput &file)
 	if (pParm->getParameterType() == OBJECT_STATUS) 
 	{
 		// Need to change the string to an ObjectStatusMaskType
-#ifdef RTS_GAME_ZEROHOUR
+#ifdef RTS_GAME_GENERALS
+		// A name that is not in the list leaves the mask that the map holds. The first flag in it is
+		// the one after OBJECT_STATUS_NONE.
+		ObjectStatusMaskType status;
+		status.setFromUnsignedInt( pParm->m_int, OBJECT_STATUS_NONE + 1 );
+		pParm->setStatus( status );
+#endif
 		for( int i = 0; i < OBJECT_STATUS_COUNT; ++i ) 
 		{
 			if( !pParm->m_string.compareNoCase( ObjectStatusMaskType::getBitNames()[i] ) ) 
@@ -2219,17 +2224,6 @@ Parameter *Parameter::ReadParameter(DataChunkInput &file)
 				break;
 			}
 		}
-#else
-		pParm->setStatus( pParm->m_int );
-		for( int i = 0; TheObjectStatusBitNames[i]; ++i )
-		{
-			if( !pParm->m_string.compareNoCase( TheObjectStatusBitNames[i] ) )
-			{
-				pParm->setStatus( 1 << i );
-				break;
-			}
-		}
-#endif
 	}
 
 	if (pParm->getParameterType() == KIND_OF_PARAM) 

@@ -1,5 +1,6 @@
 /*
 **	Command & Conquer Generals(tm)
+**	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
 **
 **	This program is free software: you can redistribute it and/or modify
@@ -22,7 +23,7 @@
 //																																						//
 ////////////////////////////////////////////////////////////////////////////////
 
-// FILE: SubObjectsUpgrade.cpp /////////////////////////////////////////////////
+// FILE: StatusBitsUpgrade.cpp /////////////////////////////////////////////////
 //-----------------------------------------------------------------------------
 //                                                                          
 //                       Electronic Arts Pacific.                          
@@ -32,37 +33,54 @@
 //                                                                          
 //-----------------------------------------------------------------------------
 //
-//	Created:	September 2002
+//	created:	May 2002
 //
-//	Filename: SubObjectsUpgrade.cpp
+//	Filename: 	StatusBitsUpgrade.cpp
 //
-//	Author:		Kris Morness
+//	author:		Steven Johnson
 //	
-//	Purpose:	Shows or hides a list of subobjects based on upgrade statii. It
-//            will override any animation subobjects states.
+//	purpose:	
 //
 //-----------------------------------------------------------------------------
 ///////////////////////////////////////////////////////////////////////////////
 
+
+//-----------------------------------------------------------------------------
+// SYSTEM INCLUDES ////////////////////////////////////////////////////////////
+//-----------------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------
+// USER INCLUDES //////////////////////////////////////////////////////////////
+//-----------------------------------------------------------------------------
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
-#define DEFINE_OBJECT_STATUS_NAMES
-#include "Common/Player.h"
 #include "Common/Xfer.h"
 #include "GameClient/Drawable.h"
 #include "GameLogic/Object.h"
-#include "GameLogic/Module/SubObjectsUpgrade.h"
+#include "GameLogic/Module/StatusBitsUpgrade.h"
+
+//-----------------------------------------------------------------------------
+// DEFINES ////////////////////////////////////////////////////////////////////
+//-----------------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------
+// PUBLIC FUNCTIONS ///////////////////////////////////////////////////////////
+//-----------------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------
+// PRIVATE FUNCTIONS //////////////////////////////////////////////////////////
+//-----------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-void SubObjectsUpgradeModuleData::buildFieldParse(MultiIniFieldParse& p) 
+void StatusBitsUpgradeModuleData::buildFieldParse(MultiIniFieldParse& p) 
 {
   UpgradeModuleData::buildFieldParse(p);
 
 	static const FieldParse dataFieldParse[] = 
 	{
-		{ "ShowSubObjects", INI::parseAsciiStringVectorAppend, NULL, offsetof( SubObjectsUpgradeModuleData, m_showSubObjectNames ) },
-		{ "HideSubObjects", INI::parseAsciiStringVectorAppend, NULL, offsetof( SubObjectsUpgradeModuleData, m_hideSubObjectNames ) },
+		{ "StatusToSet",		ObjectStatusMaskType::parseFromINI,	NULL, offsetof( StatusBitsUpgradeModuleData, m_statusToSet ) },
+		{ "StatusToClear",	ObjectStatusMaskType::parseFromINI,	NULL, offsetof( StatusBitsUpgradeModuleData, m_statusToClear ) },
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);
@@ -70,67 +88,29 @@ void SubObjectsUpgradeModuleData::buildFieldParse(MultiIniFieldParse& p)
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-SubObjectsUpgrade::SubObjectsUpgrade( Thing *thing, const ModuleData* moduleData ) : UpgradeModule( thing, moduleData )
+StatusBitsUpgrade::StatusBitsUpgrade( Thing *thing, const ModuleData* moduleData ) : UpgradeModule( thing, moduleData )
 {
 }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-SubObjectsUpgrade::~SubObjectsUpgrade( void )
+StatusBitsUpgrade::~StatusBitsUpgrade( void )
 {
 }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-void SubObjectsUpgrade::upgradeImplementation( )
+void StatusBitsUpgrade::upgradeImplementation( )
 {
-	const SubObjectsUpgradeModuleData *data = getSubObjectsUpgradeModuleData();
-	Int64 activation, conflicting;
-	getUpgradeActivationMasks( activation, conflicting );
-	
-	//First make sure we have the right combination of upgrades
-
-	if( getObject()->getObjectCompletedUpgradeMask() & conflicting )
-	{
-		//If it has ANY of the conflicting OBJECT upgrades, then don't do it!
-		return;
-	}
-	if( getObject()->getControllingPlayer()->getCompletedUpgradeMask() & conflicting )
-	{
-		//If it has ANY of the conflicting PLAYER upgrades, then don't do it!
-		return;
-	}
-
-	Object *obj = getObject();
-	Drawable *draw = obj->getDrawable();
-	if( draw )
-	{
-		std::vector<AsciiString>::const_iterator subObjectName;
-		Bool updateSubObjects = false;
-
-		//Show these subobjects
-		for( subObjectName = data->m_showSubObjectNames.begin(); subObjectName != data->m_showSubObjectNames.end(); ++subObjectName )
-		{
-			draw->showSubObject( *subObjectName, true );
-			updateSubObjects = true;
-		}
-
-		//Hide these subobjects
-		for( subObjectName = data->m_hideSubObjectNames.begin(); subObjectName != data->m_hideSubObjectNames.end(); ++subObjectName )
-		{
-			draw->showSubObject( *subObjectName, false );
-			updateSubObjects = true;
-		}
-
-		if( updateSubObjects )
-		{
-			draw->updateSubObjects();
-		}
-	}
+	Object *obj = getObject();	
+	obj->setStatus( getStatusBitsUpgradeModuleData()->m_statusToSet );
+	obj->clearStatus( getStatusBitsUpgradeModuleData()->m_statusToClear );
 }
 
-//------------------------------------------------------------------------------------------------
-void SubObjectsUpgrade::crc( Xfer *xfer )
+// ------------------------------------------------------------------------------------------------
+/** CRC */
+// ------------------------------------------------------------------------------------------------
+void StatusBitsUpgrade::crc( Xfer *xfer )
 {
 
 	// extend base class
@@ -138,12 +118,12 @@ void SubObjectsUpgrade::crc( Xfer *xfer )
 
 }  // end crc
 
-//------------------------------------------------------------------------------------------------
-// Xfer method
-// Version Info:
-// 1: Initial version 
-//------------------------------------------------------------------------------------------------
-void SubObjectsUpgrade::xfer( Xfer *xfer )
+// ------------------------------------------------------------------------------------------------
+/** Xfer method
+	* Version Info:
+	* 1: Initial version */
+// ------------------------------------------------------------------------------------------------
+void StatusBitsUpgrade::xfer( Xfer *xfer )
 {
 
 	// version
@@ -156,8 +136,10 @@ void SubObjectsUpgrade::xfer( Xfer *xfer )
 
 }  // end xfer
 
-//------------------------------------------------------------------------------------------------
-void SubObjectsUpgrade::loadPostProcess( void )
+// ------------------------------------------------------------------------------------------------
+/** Load post process */
+// ------------------------------------------------------------------------------------------------
+void StatusBitsUpgrade::loadPostProcess( void )
 {
 
 	// extend base class

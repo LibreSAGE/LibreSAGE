@@ -4,7 +4,6 @@ add_library(z_gameengine STATIC)
 target_sources(z_gameengine PRIVATE
     Source/Common/Thing/Module.cpp
     Source/Common/Thing/ModuleFactory.cpp
-    Source/Common/Thing/ThingFactory.cpp
     Source/Common/Thing/ThingTemplate.cpp
     Source/Common/System/SaveGame/GameState.cpp
     Source/Common/System/SaveGame/GameStateMap.cpp
@@ -14,11 +13,8 @@ target_sources(z_gameengine PRIVATE
     Source/Common/System/GameMemory.cpp
     Source/Common/System/KindOf.cpp
     Source/Common/System/MemoryInit.cpp
-    Source/Common/System/ObjectStatusTypes.cpp
     Source/Common/System/Radar.cpp
     Source/Common/System/registry.cpp
-    Source/Common/System/Upgrade.cpp
-    Source/Common/System/Xfer.cpp
     Source/Common/INI/INI.cpp
     Source/Common/INI/INICommandButton.cpp
     Source/Common/INI/INIMapCache.cpp
@@ -32,7 +28,6 @@ target_sources(z_gameengine PRIVATE
     Source/Common/RTS/PlayerTemplate.cpp
     Source/Common/RTS/SpecialPower.cpp
     Source/Common/RTS/Team.cpp
-    Source/Common/RTS/TunnelTracker.cpp
     Source/Common/BitFlags.cpp
     Source/Common/CommandLine.cpp
     Source/Common/GameEngine.cpp
@@ -84,7 +79,6 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/Object/Collide/CrateCollide/SabotageSupplyCenterCrateCollide.cpp
     Source/GameLogic/Object/Collide/CrateCollide/SabotageSupplyDropzoneCrateCollide.cpp
     Source/GameLogic/Object/Collide/CrateCollide/SalvageCrateCollide.cpp
-    Source/GameLogic/Object/Collide/FireWeaponCollide.cpp
     Source/GameLogic/Object/Contain/CaveContain.cpp
     Source/GameLogic/Object/Contain/GarrisonContain.cpp
     Source/GameLogic/Object/Contain/HelixContain.cpp
@@ -96,11 +90,9 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/Object/Contain/RiderChangeContain.cpp
     Source/GameLogic/Object/Contain/TransportContain.cpp
     Source/GameLogic/Object/Contain/TunnelContain.cpp
-    Source/GameLogic/Object/Create/GrantUpgradeCreate.cpp
     Source/GameLogic/Object/Create/LockWeaponCreate.cpp
     Source/GameLogic/Object/Damage/TransitionDamageFX.cpp
     Source/GameLogic/Object/Die/CreateObjectDie.cpp
-    Source/GameLogic/Object/Die/DieModule.cpp
     Source/GameLogic/Object/Die/FXListDie.cpp
     Source/GameLogic/Object/Die/RebuildHoleExposeDie.cpp
     Source/GameLogic/Object/SpecialPower/DemoralizeSpecialPower.cpp
@@ -156,9 +148,7 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/Object/Upgrade/ModelConditionUpgrade.cpp
     Source/GameLogic/Object/Upgrade/PassengersFireUpgrade.cpp
     Source/GameLogic/Object/Upgrade/ReplaceObjectUpgrade.cpp
-    Source/GameLogic/Object/Upgrade/StatusBitsUpgrade.cpp
     Source/GameLogic/Object/Upgrade/StealthUpgrade.cpp
-    Source/GameLogic/Object/Upgrade/SubObjectsUpgrade.cpp
     Source/GameLogic/Object/Upgrade/UpgradeModule.cpp
     Source/GameLogic/Object/Helper/StatusDamageHelper.cpp
     Source/GameLogic/Object/Helper/SubdualDamageHelper.cpp
@@ -170,7 +160,6 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/Object/PartitionManager.cpp
     Source/GameLogic/Object/Weapon.cpp
     Source/GameLogic/Object/WeaponSet.cpp
-    Source/GameLogic/System/Damage.cpp
     Source/GameLogic/System/GameLogic.cpp
     Source/GameLogic/System/GameLogicDispatch.cpp
     Source/GameLogic/Map/PolygonTrigger.cpp
@@ -206,7 +195,6 @@ target_sources(z_gameengine PRIVATE
     Source/GameClient/GUI/ControlBar/ControlBar.cpp
     Source/GameClient/GUI/ControlBar/ControlBarCommand.cpp
     Source/GameClient/GUI/ControlBar/ControlBarCommandProcessing.cpp
-    Source/GameClient/GUI/ControlBar/ControlBarMultiSelect.cpp
     Source/GameClient/GUI/ControlBar/ControlBarOCLTimer.cpp
     Source/GameClient/GUI/DisconnectMenu/DisconnectMenu.cpp
     Source/GameClient/GUI/ChallengeGenerals.cpp
@@ -245,18 +233,14 @@ target_sources(z_gameengine PRIVATE
     Include/Common/MessageStream.h
     Include/Common/ModelState.h
     Include/Common/MultiplayerSettings.h
-    Include/Common/ObjectStatusTypes.h
     Include/Common/Player.h
     Include/Common/PlayerTemplate.h
     Include/Common/SkirmishBattleHonors.h
     Include/Common/SpecialPowerType.h
     Include/Common/TerrainTypes.h
-    Include/Common/ThingFactory.h
     Include/Common/ThingTemplate.h
-    Include/Common/Upgrade.h
     Include/Common/UserPreferences.h
     Include/Common/WellKnownKeys.h
-    Include/Common/Xfer.h
     Include/GameLogic/Module/ActiveBody.h
     Include/GameLogic/Module/AIUpdate.h
     Include/GameLogic/Module/AnimationSteeringUpdate.h
@@ -275,7 +259,6 @@ target_sources(z_gameengine PRIVATE
     Include/GameLogic/Module/DeployStyleAIUpdate.h
     Include/GameLogic/Module/EMPUpdate.h
     Include/GameLogic/Module/FireOCLAfterWeaponCooldownUpdate.h
-    Include/GameLogic/Module/FireWeaponCollide.h
     Include/GameLogic/Module/FireWeaponWhenDamagedBehavior.h
     Include/GameLogic/Module/FireWeaponWhenDeadBehavior.h
     Include/GameLogic/Module/FlightDeckBehavior.h
@@ -319,7 +302,6 @@ target_sources(z_gameengine PRIVATE
     Include/GameLogic/Module/SpectreGunshipDeploymentUpdate.h
     Include/GameLogic/Module/SpectreGunshipUpdate.h
     Include/GameLogic/Module/SpyVisionUpdate.h
-    Include/GameLogic/Module/StatusBitsUpgrade.h
     Include/GameLogic/Module/StatusDamageHelper.h
     Include/GameLogic/Module/StealthUpdate.h
     Include/GameLogic/Module/StickyBombUpdate.h
@@ -337,7 +319,6 @@ target_sources(z_gameengine PRIVATE
     Include/GameLogic/AIPathfind.h
     Include/GameLogic/AIPlayer.h
     Include/GameLogic/AIStateMachine.h
-    Include/GameLogic/Damage.h
     Include/GameLogic/GameLogic.h
     Include/GameLogic/Locomotor.h
     Include/GameLogic/Object.h

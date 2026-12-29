@@ -33,7 +33,6 @@
 #ifndef __GRANTUPGRADECREATE_H_
 #define __GRANTUPGRADECREATE_H_
 
-#define DEFINE_OBJECT_STATUS_NAMES
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "GameLogic/Module/CreateModule.h"

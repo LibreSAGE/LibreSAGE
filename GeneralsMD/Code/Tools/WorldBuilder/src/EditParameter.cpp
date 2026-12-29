@@ -27,7 +27,6 @@
 #include <mmsystem.h>
 
 #define DEFINE_BUILDABLE_STATUS_NAMES
-#define DEFINE_OBJECT_STATUS_NAMES
 #define DEFINE_SCIENCE_AVAILABILITY_NAMES
 
 #include "EditParameter.h"

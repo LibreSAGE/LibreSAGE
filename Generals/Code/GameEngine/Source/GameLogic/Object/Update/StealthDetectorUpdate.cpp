@@ -130,7 +130,7 @@ Bool PartitionFilterStealthedOrStealthGarrisoned::allow( Object *objOther)
 	if( ! objOther )
 		return FALSE;
 
-	if( objOther->getStatusBits() & OBJECT_STATUS_STEALTHED )
+	if( objOther->getStatusBits().test( OBJECT_STATUS_STEALTHED ) )
 		return TRUE;
 
 	ContainModuleInterface *contain = objOther->getContain();
@@ -186,7 +186,7 @@ UpdateSleepTime StealthDetectorUpdate::update( void )
 
 	// only consider items that are currently stealthed.
 	PartitionFilterStealthedOrStealthGarrisoned		filterStealthOrStealthGarrisoned;
-	//PartitionFilterAcceptByObjectStatus		filterStatus(OBJECT_STATUS_STEALTHED, 0);
+	//PartitionFilterAcceptByObjectStatus		filterStatus( MAKE_OBJECT_STATUS_MASK( OBJECT_STATUS_STEALTHED ), OBJECT_STATUS_MASK_NONE );
 	PartitionFilterRelationship						filterTeam(self, PartitionFilterRelationship::ALLOW_ENEMIES | PartitionFilterRelationship::ALLOW_NEUTRAL );
 	PartitionFilterAcceptByKindOf					filterKindof(data->m_extraDetectKindof, data->m_extraDetectKindofNot);
 	PartitionFilterSameMapStatus					filterMapStatus(getObject());

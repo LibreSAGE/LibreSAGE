@@ -175,8 +175,7 @@ WeaponSet::WeaponSet()
 	m_curWeaponTemplateSet = NULL;
 	m_filledWeaponSlotMask = 0;
 	m_totalAntiMask = 0;
-	m_totalDamageTypeMask = 0;
-	DEBUG_ASSERTCRASH(DAMAGE_NUM_TYPES <= 32, ("m_totalDamageTypeMask will need to be enlarged in WeaponSet"));
+	m_totalDamageTypeMask.clear();
 	m_hasPitchLimit = false;
 	m_hasDamageWeapon = false;
 	for (Int i = 0; i < WEAPONSLOT_COUNT; ++i)
@@ -273,7 +272,9 @@ void WeaponSet::xfer( Xfer *xfer )
 	xfer->xferUser(&m_curWeaponLockedStatus, sizeof(m_curWeaponLockedStatus));
 	xfer->xferUnsignedInt(&m_filledWeaponSlotMask);
 	xfer->xferInt(&m_totalAntiMask);
-	xfer->xferUnsignedInt(&m_totalDamageTypeMask);
+	UnsignedInt damageTypes = m_totalDamageTypeMask.getAsUnsignedInt(0);	// Generals saves it as an integer
+	xfer->xferUnsignedInt(&damageTypes);
+	m_totalDamageTypeMask.setFromUnsignedInt(damageTypes, 0);
 	xfer->xferBool(&m_hasDamageWeapon);
 	xfer->xferBool(&m_hasDamageWeapon);
 
@@ -302,7 +303,7 @@ void WeaponSet::updateWeaponSet(const Object* obj)
 		}
 		m_filledWeaponSlotMask = 0;
 		m_totalAntiMask = 0;
-		m_totalDamageTypeMask = 0;
+		m_totalDamageTypeMask.clear();
 		m_hasPitchLimit = false;
 		m_hasDamageWeapon = false;
 		for (Int i = WEAPONSLOT_COUNT - 1; i >= PRIMARY_WEAPON ; --i)
@@ -319,7 +320,7 @@ void WeaponSet::updateWeaponSet(const Object* obj)
 				m_weapons[i]->loadAmmoNow(obj);	// start 'em all with full clips.
 				m_filledWeaponSlotMask |= (1 << i);
 				m_totalAntiMask |= m_weapons[i]->getAntiMask();
-				m_totalDamageTypeMask |= (1 << m_weapons[i]->getDamageType());
+				m_totalDamageTypeMask.set(m_weapons[i]->getDamageType());
 				if (m_weapons[i]->isPitchLimited())
 					m_hasPitchLimit = true;
 				if (m_weapons[i]->isDamageWeapon())

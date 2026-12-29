@@ -27,7 +27,6 @@
 #include <mmsystem.h>
 
 #define DEFINE_BUILDABLE_STATUS_NAMES
-#define DEFINE_OBJECT_STATUS_NAMES
 #define DEFINE_SCIENCE_AVAILABILITY_NAMES
 
 #include "EditParameter.h"
@@ -2015,8 +2014,9 @@ BOOL EditParameter::OnInitDialog()
 		{
 			captionText = "Object status:";
 			showList = true;
-			for (i=0; TheObjectStatusBitNames[i]; ++i) {
-				pList->InsertString(-1, TheObjectStatusBitNames[i]);				
+			for( i = 0; i < OBJECT_STATUS_COUNT; i++ )
+			{
+				pList->InsertString( -1, ObjectStatusMaskType::getBitNames()[i] );				
 			}
 			pList->SelectString(-1, m_parameter->getString().str());
 			break;
@@ -2248,7 +2248,7 @@ void EditParameter::OnOK()
 		{
 			Int curSel = pList->GetCurSel();
 			if (curSel >= 0) {
-				m_parameter->friend_setString(TheObjectStatusBitNames[curSel]);
+				m_parameter->friend_setString(ObjectStatusMaskType::getBitNames()[curSel]);
 			} else {
 				m_parameter->friend_setString(AsciiString::TheEmptyString);
 			}

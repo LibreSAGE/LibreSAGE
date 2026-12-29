@@ -1,4 +1,5 @@
 /*
+**	Command & Conquer Generals(tm)
 **	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
 **
@@ -30,7 +31,6 @@
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
-#define DEFINE_OBJECT_STATUS_NAMES
 #include "Common/Player.h"
 #include "Common/Upgrade.h"
 #include "Common/Xfer.h"
@@ -107,7 +107,9 @@ void GrantUpgradeCreate::onCreate( void )
 				getObject()->giveUpgrade( upgradeTemplate );
 			}
 			
+#ifdef RTS_GAME_ZEROHOUR
 			player->getAcademyStats()->recordUpgrade( upgradeTemplate, TRUE );
+#endif
 		}
 	}
 

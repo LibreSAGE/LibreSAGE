@@ -419,7 +419,7 @@ New fields need a higher `currentVersion` and a check for it when loading. The o
 |---|---|
 | Blocks, `CHUNK_GameState` | [GameState.cpp](../GeneralsMD/Code/GameEngine/Source/Common/System/SaveGame/GameState.cpp) |
 | `CHUNK_GameStateMap` | [GameStateMap.cpp](../GeneralsMD/Code/GameEngine/Source/Common/System/SaveGame/GameStateMap.cpp) |
-| Basic types | [Xfer.cpp](../GeneralsMD/Code/GameEngine/Source/Common/System/Xfer.cpp), [BitFlagsIO.h](../Common/GameEngine/Include/Common/BitFlagsIO.h) |
+| Basic types | [Xfer.cpp](../Common/GameEngine/Source/Common/System/Xfer.cpp), [BitFlagsIO.h](../Common/GameEngine/Include/Common/BitFlagsIO.h) |
 | Reading and writing of files | [XferLoad.cpp](../Common/GameEngine/Source/Common/System/XferLoad.cpp), [XferSave.cpp](../Common/GameEngine/Source/Common/System/XferSave.cpp) |
 | `CHUNK_GameLogic`, objects | [GameLogic.cpp](../GeneralsMD/Code/GameEngine/Source/GameLogic/System/GameLogic.cpp), [Object.cpp](../GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Object.cpp) |
 | `CHUNK_GameClient`, drawables | [GameClient.cpp](../GeneralsMD/Code/GameEngine/Source/GameClient/GameClient.cpp), [Drawable.cpp](../GeneralsMD/Code/GameEngine/Source/GameClient/Drawable.cpp) |

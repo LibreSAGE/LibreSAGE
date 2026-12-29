@@ -786,6 +786,25 @@ set(sources
     Include/Common/GameAudio.h
     Include/Common/PerfTimer.h
     Include/Common/SparseMatchFinder.h
+    Source/Common/RTS/TunnelTracker.cpp
+    Source/Common/System/ObjectStatusTypes.cpp
+    Source/Common/System/Upgrade.cpp
+    Source/Common/System/Xfer.cpp
+    Source/Common/Thing/ThingFactory.cpp
+    Source/GameClient/GUI/ControlBar/ControlBarMultiSelect.cpp
+    Source/GameLogic/Object/Collide/FireWeaponCollide.cpp
+    Source/GameLogic/Object/Create/GrantUpgradeCreate.cpp
+    Source/GameLogic/Object/Die/DieModule.cpp
+    Source/GameLogic/Object/Upgrade/StatusBitsUpgrade.cpp
+    Source/GameLogic/Object/Upgrade/SubObjectsUpgrade.cpp
+    Source/GameLogic/System/Damage.cpp
+    Include/Common/ObjectStatusTypes.h
+    Include/Common/ThingFactory.h
+    Include/Common/Upgrade.h
+    Include/Common/Xfer.h
+    Include/GameLogic/Damage.h
+    Include/GameLogic/Module/FireWeaponCollide.h
+    Include/GameLogic/Module/StatusBitsUpgrade.h
 )
 
 # Unix has neither DbgHelp nor the input method editors of Windows.
