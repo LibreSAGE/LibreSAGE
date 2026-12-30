@@ -45,9 +45,7 @@ set(sources
     Source/W3DDevice/GameClient/W3DTerrainTracks.cpp
     Source/W3DDevice/GameClient/W3DVideoBuffer.cpp
     Source/W3DDevice/GameClient/W3DWebBrowser.cpp
-    Source/Win32Device/Common/Win32BIGFile.cpp
     Source/Win32Device/Common/Win32CDManager.cpp
-    Source/Win32Device/Common/Win32LocalFile.cpp
     Source/Win32Device/Common/Win32OSDisplay.cpp
     Source/Win32Device/GameClient/Win32DIKeyboard.cpp
     Source/VideoDevice/Bink/BinkVideoPlayer.cpp
@@ -115,7 +113,6 @@ set(sources
     Source/W3DDevice/GameClient/W3DCustomEdging.cpp
     Source/W3DDevice/GameClient/W3DDebugIcons.cpp
     Source/Win32Device/Common/Win32GameEngine.cpp
-    Source/Win32Device/Common/Win32LocalFileSystem.cpp
     Include/W3DDevice/Common/W3DRadar.h
     Include/W3DDevice/GameClient/W3DBibBuffer.h
     Include/W3DDevice/GameClient/W3DDisplay.h
@@ -166,7 +163,6 @@ set(sources
     Source/W3DDevice/GameClient/W3DBibBuffer.cpp
     Source/W3DDevice/GameClient/W3DDisplayStringManager.cpp
     Source/W3DDevice/GameClient/W3DFileSystem.cpp
-    Source/Win32Device/Common/Win32BIGFileSystem.cpp
     Include/MilesAudioDevice/MilesAudioManager.h
     Include/W3DDevice/GameClient/W3DDisplayStringManager.h
 )
@@ -175,10 +171,7 @@ rts_add_shared_library(c_gameenginedevice ${sources})
 
 # The devices with SDL3 (RTS_SDL3).
 set(sources
-    Source/SDL3Device/Common/SDL3BIGFile.cpp
     Source/SDL3Device/Common/SDL3CDManager.cpp
-    Source/SDL3Device/Common/SDL3LocalFile.cpp
-    Source/SDL3Device/Common/SDL3LocalFileSystem.cpp
     Source/SDL3Device/Common/SDL3OSDisplay.cpp
     Source/SDL3Device/GameClient/SDL3AnimatedCursor.cpp
     Source/SDL3Device/GameClient/SDL3Keyboard.cpp
@@ -193,7 +186,6 @@ set(sources
     Include/SDL3Device/GameClient/SDL3Keyboard.h
     Include/SDL3Device/GameClient/SDL3Mouse.h
     Include/SDL3Device/Common/SDL3BIGFileSystem.h
-    Source/SDL3Device/Common/SDL3BIGFileSystem.cpp
 )
 
 rts_add_shared_library(c_sdl3device ${sources})

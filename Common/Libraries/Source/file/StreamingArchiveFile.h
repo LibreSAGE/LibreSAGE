@@ -36,7 +36,7 @@
 //
 // Module:     IO
 //
-// File name:  Common/StreamingArchiveFile.h
+// File name:  StreamingArchiveFile.h
 //
 // Created:    11/08/01
 //

@@ -26,7 +26,7 @@
 #include "Common/GameMemory.h"
 #include "Common/LocalFileSystem.h"
 #include "Common/RAMFile.h"
-#include "Common/StreamingArchiveFile.h"
+#include "StreamingArchiveFile.h"
 
 SDL3BIGFile::SDL3BIGFile()
 {

@@ -30,7 +30,6 @@
 #include <windows.h>
 #include "Common/AsciiString.h"
 #include "Common/GameMemory.h"
-#include "Common/PerfTimer.h"
 #include "Win32Device/Common/Win32LocalFileSystem.h"
 #include "Win32Device/Common/Win32LocalFile.h"
 #include <io.h>

@@ -60,7 +60,7 @@
 
 #include "Common/AsciiString.h"
 #include "Common/FileSystem.h"
-#include "Common/StreamingArchiveFile.h"
+#include "StreamingArchiveFile.h"
 									
 
 //----------------------------------------------------------------------------

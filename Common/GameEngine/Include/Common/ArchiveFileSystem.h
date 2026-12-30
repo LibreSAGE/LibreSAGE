@@ -176,6 +176,8 @@ class ArchiveFileSystem : public SubsystemInterface
 	void loadMods( void );
 
 protected:
+	void					loadGeneralsBigFiles(const char *generalsDirectory);	///< Zero Hour: load the .big files of the original Generals, from this folder or else from the InstallPath in the registry (filehelp.cpp)
+	static void		stopMusic( void );																		///< before the archive of the music is closed (filehelp.cpp)
 	virtual void					loadIntoDirectoryTree(const ArchiveFile *archiveFile, const AsciiString& archiveFilename, Bool overwrite = FALSE );	///< load the archive file's header information and apply it to the global archive directory tree.
 
 	ArchiveFileMap m_archiveFileMap;

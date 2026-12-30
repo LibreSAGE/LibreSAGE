@@ -30,9 +30,8 @@
 #include "Common/LocalFile.h"
 #include "Common/LocalFileSystem.h"
 #include "Common/RAMFile.h"
-#include "Common/StreamingArchiveFile.h"
+#include "StreamingArchiveFile.h"
 #include "Common/GameMemory.h"
-#include "Common/PerfTimer.h"
 #include "Win32Device/Common/Win32BIGFile.h"
 
 //============================================================================

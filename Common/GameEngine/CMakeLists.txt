@@ -146,7 +146,6 @@ set(sources
     Include/Common/StackDump.h
     Include/Common/StatsCollector.h
     Include/Common/STLTypedefs.h
-    Include/Common/StreamingArchiveFile.h
     Include/Common/string.h
     Include/Common/SystemInfo.h
     Include/Common/Terrain.h

@@ -28,16 +28,13 @@
 /////////////////////////////////////////////////////////////
 
 #include <winsock2.h>
-#include "Common/AudioAffect.h"
 #include "Common/ArchiveFile.h"
 #include "Common/ArchiveFileSystem.h"
 #include "Common/File.h"
-#include "Common/GameAudio.h"
 #include "Common/GameMemory.h"
 #include "Common/LocalFileSystem.h"
 #include "Win32Device/Common/Win32BIGFile.h"
 #include "Win32Device/Common/Win32BIGFileSystem.h"
-#include "Common/Registry.h"
 
 #ifdef _INTERNAL
 // for occasional debugging...
@@ -75,25 +72,7 @@ void Win32BIGFileSystem::init() {
 
 	loadBigFilesFromDirectory("", "*.big");
 
-#ifdef RTS_GAME_ZEROHOUR
-	// the original Generals assets from -basedir, if given
-	if (TheGeneralsDirectory[0] != 0) {
-		loadBigFilesFromDirectory(TheGeneralsDirectory, "*.big");
-		return;
-	}
-
-    // load original Generals assets
-    AsciiString installPath;
-    GetStringFromGeneralsRegistry("", "InstallPath", installPath );
-    //@todo this will need to be ramped up to a crash for release
-#ifndef _INTERNAL
-    // had to make this non-internal only, otherwise we can't autobuild
-    // GeneralsZH...
-    DEBUG_ASSERTCRASH(installPath != "", ("Be 1337! Go install Generals!"));
-#endif
-    if (installPath!="")
-      loadBigFilesFromDirectory(installPath, "*.big");
-#endif // RTS_GAME_ZEROHOUR
+	loadGeneralsBigFiles(TheGeneralsDirectory);
 }
 
 void Win32BIGFileSystem::reset() {
@@ -216,7 +195,7 @@ void Win32BIGFileSystem::closeArchiveFile(const Char *filename) {
 
 	if (stricmp(filename, MUSIC_BIG) == 0) {
 		// Stop the current audio
-		TheAudio->stopAudio(AudioAffect_Music);
+		stopMusic();
 
 		// No need to turn off other audio, as the lookups will just fail.
 	}

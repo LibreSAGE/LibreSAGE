@@ -28,11 +28,13 @@
 
 #include "Common/ArchiveFile.h"
 #include "Common/ArchiveFileSystem.h"
+#include "Common/AudioAffect.h"
 #include "Common/CDManager.h"
 #include "Common/File.h"
 #include "Common/FileSystem.h"
 #include "Common/GameAudio.h"
 #include "Common/LocalFileSystem.h"
+#include "Common/Registry.h"
 
 //============================================================================
 // FileSystem::getLookupKey
@@ -155,4 +157,38 @@ void ArchiveFileSystem::loadMods() {
 		loadBigFilesFromDirectory(TheGlobalData->m_modDir, "*.big", TRUE);
 		DEBUG_ASSERTLOG(ret, ("loadBigFilesFromDirectory(%s) returned FALSE!\n", TheGlobalData->m_modDir.str()));
 	}
+}
+
+//============================================================================
+// ArchiveFileSystem::loadGeneralsBigFiles
+//============================================================================
+void ArchiveFileSystem::loadGeneralsBigFiles(const char *generalsDirectory)
+{
+#ifdef RTS_GAME_ZEROHOUR
+	// the original Generals assets from -basedir, if given
+	if (generalsDirectory[0] != 0) {
+		loadBigFilesFromDirectory(generalsDirectory, "*.big");
+		return;
+	}
+
+	// load original Generals assets
+	AsciiString installPath;
+	GetStringFromGeneralsRegistry("", "InstallPath", installPath );
+	//@todo this will need to be ramped up to a crash for release
+#ifndef _INTERNAL
+	// had to make this non-internal only, otherwise we can't autobuild
+	// GeneralsZH...
+	DEBUG_ASSERTCRASH(installPath != "", ("Be 1337! Go install Generals!"));
+#endif
+	if (installPath!="")
+		loadBigFilesFromDirectory(installPath, "*.big");
+#endif // RTS_GAME_ZEROHOUR
+}
+
+//============================================================================
+// ArchiveFileSystem::stopMusic
+//============================================================================
+void ArchiveFileSystem::stopMusic()
+{
+	TheAudio->stopAudio(AudioAffect_Music);
 }
