@@ -21,7 +21,7 @@ target_compile_definitions(c_xfer PRIVATE WIN32_LEAN_AND_MEAN)
 # The engine includes its headers as <xfer/Xfer.h>.
 target_include_directories(c_xfer PUBLIC "${PROJECT_SOURCE_DIR}/Common/Libraries/Source")
 
-target_link_libraries(c_xfer PRIVATE rts_config c_string c_wwmath c_wwlib)
+target_link_libraries(c_xfer PRIVATE rts_config c_string c_memorypool c_wwmath c_wwlib)
 
 if(UNIX)
     # windows.h, for the reference counts of AsciiString.h.

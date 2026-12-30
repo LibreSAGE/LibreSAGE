@@ -60,7 +60,7 @@
 #include "Common/FileSystem.h"
 #include "Common/INIBlockParsers.h"
 #include "Common/LocalFileSystem.h"
-#include "Common/ArchiveFileSystem.h"
+#include <file/ArchiveFileSystem.h>
 #include "GameClient/GadgetTextEntry.h"
 #include "GameClient/GadgetPushButton.h"
 #include "GameClient/GadgetProgressBar.h"
@@ -86,8 +86,8 @@
 #include "GameClient/Keyboard.h"
 #include "Win32Device/GameClient/Win32Mouse.h"
 #include "Win32Device/GameClient/Win32DIKeyboard.h"
-#include "Win32Device/Common/Win32LocalFileSystem.h"
-#include "Win32Device/Common/Win32BIGFileSystem.h"
+#include <file/Win32LocalFileSystem.h>
+#include <file/Win32BIGFileSystem.h>
 
 #include "Resource.h"
 #include "WinMain.h"

@@ -21,16 +21,16 @@
 // The .big archives of the game (as Win32BIGFileSystem).
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "SDL3Device/Common/SDL3BIGFileSystem.h"
+#include "SDL3BIGFileSystem.h"
 
 #include <SDL3/SDL_endian.h>
 #include <SDL3/SDL_stdinc.h>
 
-#include "Common/ArchiveFile.h"
-#include "Common/File.h"
+#include "ArchiveFile.h"
+#include "File.h"
 #include "Common/GameMemory.h"
-#include "Common/LocalFileSystem.h"
-#include "SDL3Device/Common/SDL3BIGFile.h"
+#include "LocalFileSystem.h"
+#include "SDL3BIGFile.h"
 
 static const char *BIGFileIdentifier = "BIGF";
 

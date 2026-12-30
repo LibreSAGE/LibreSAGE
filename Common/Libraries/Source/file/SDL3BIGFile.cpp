@@ -21,11 +21,11 @@
 // A .big archive opened through TheLocalFileSystem (as Win32BIGFile).
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "SDL3Device/Common/SDL3BIGFile.h"
+#include "SDL3BIGFile.h"
 
 #include "Common/GameMemory.h"
-#include "Common/LocalFileSystem.h"
-#include "Common/RAMFile.h"
+#include "LocalFileSystem.h"
+#include "RAMFile.h"
 #include "StreamingArchiveFile.h"
 
 SDL3BIGFile::SDL3BIGFile()

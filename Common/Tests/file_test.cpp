@@ -30,14 +30,14 @@
 
 #include "PreRTS.h"
 
-#include "Common/ArchiveFileSystem.h"
+#include <file/ArchiveFileSystem.h>
 #include "Common/File.h"
 #include "Common/FileSystem.h"
 #include "Common/LocalFileSystem.h"
 #include "Common/NameKeyGenerator.h"
-#include "Common/RAMFile.h"
-#include "SDL3Device/Common/SDL3BIGFileSystem.h"
-#include "SDL3Device/Common/SDL3LocalFileSystem.h"
+#include <file/RAMFile.h>
+#include <file/SDL3BIGFileSystem.h>
+#include <file/SDL3LocalFileSystem.h>
 
 namespace
 {

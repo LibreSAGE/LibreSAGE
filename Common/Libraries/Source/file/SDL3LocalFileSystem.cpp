@@ -23,7 +23,7 @@
 // file on disk.
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "SDL3Device/Common/SDL3LocalFileSystem.h"
+#include "SDL3LocalFileSystem.h"
 
 #include <SDL3/SDL_filesystem.h>
 #include <SDL3/SDL_stdinc.h>
@@ -35,7 +35,7 @@
 
 #include "Common/AsciiString.h"
 #include "Common/GameMemory.h"
-#include "SDL3Device/Common/SDL3LocalFile.h"
+#include "SDL3LocalFile.h"
 
 namespace
 {

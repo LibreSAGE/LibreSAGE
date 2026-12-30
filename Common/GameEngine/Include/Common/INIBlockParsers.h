@@ -20,29 +20,14 @@
 */
 
 // FILE: INIBlockParsers.h ////////////////////////////////////////////////////////////////////////
-// Desc:   The blocks INI files can contain. The INI reader does not know them itself; every program
-//         registers them before it loads its first INI file.
+// Desc:   The blocks INI files can contain. The INI reader (INI.h) does not know them itself; every
+//         program registers them before it loads its first INI file.
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 #pragma once
 
 #ifndef __INIBLOCKPARSERS_H_
 #define __INIBLOCKPARSERS_H_
-
-#include "Common/INI.h"
-
-struct BlockParse
-{
-	BlockParse *next;					///< used by the INI reader; first, as in BFME
-	const char *token;					///< the word that starts the block, unique
-	INIBlockParse parse;
-};
-
-/// Adds an array of blocks that ends with a NULL token. It is not copied and must stay valid.
-extern void registerBlockParses( BlockParse *parsers );
-
-/// How lines are passed on, which decides the checksum of the INI files. Set for Generals.
-extern Bool theINILinesEndWithSpace;
 
 /// Adds the blocks of the game and sets the options of the reader for it.
 extern void registerINIBlockParsers( void );

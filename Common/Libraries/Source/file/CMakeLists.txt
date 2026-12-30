@@ -12,6 +12,13 @@ target_sources(c_file PRIVATE
     LocalFileSystem.cpp
     RAMFile.cpp
     StreamingArchiveFile.cpp
+    ArchiveFile.h
+    ArchiveFileSystem.h
+    File.h
+    FileSystem.h
+    LocalFile.h
+    LocalFileSystem.h
+    RAMFile.h
     StreamingArchiveFile.h
 )
 
@@ -21,6 +28,10 @@ if(WIN32)
         Win32BIGFileSystem.cpp
         Win32LocalFile.cpp
         Win32LocalFileSystem.cpp
+        Win32BIGFile.h
+        Win32BIGFileSystem.h
+        Win32LocalFile.h
+        Win32LocalFileSystem.h
     )
 endif()
 
@@ -30,17 +41,21 @@ if(RTS_SDL3)
         SDL3BIGFileSystem.cpp
         SDL3LocalFile.cpp
         SDL3LocalFileSystem.cpp
+        SDL3BIGFile.h
+        SDL3BIGFileSystem.h
+        SDL3LocalFile.h
+        SDL3LocalFileSystem.h
     )
     target_link_libraries(c_file PRIVATE SDL3::SDL3)
 endif()
 
-# The headers of the Win32 and SDL3 classes.
-target_include_directories(c_file PRIVATE "${PROJECT_SOURCE_DIR}/Common/GameEngineDevice/Include")
-
 # As in PreRTS.h: windows.h without winsock.h, which clashes with winsock2.h.
 target_compile_definitions(c_file PRIVATE WIN32_LEAN_AND_MEAN)
 
-target_link_libraries(c_file PRIVATE rts_config c_string c_wwlib)
+# The engine includes its headers as <file/File.h>.
+target_include_directories(c_file PUBLIC "${PROJECT_SOURCE_DIR}/Common/Libraries/Source")
+
+target_link_libraries(c_file PRIVATE rts_config c_string c_memorypool c_wwlib)
 
 if(UNIX)
     # windows.h, for the reference counts of AsciiString.h.

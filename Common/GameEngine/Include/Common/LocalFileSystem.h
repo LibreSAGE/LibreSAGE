@@ -1,7 +1,8 @@
 /*
 **	Command & Conquer Generals(tm)
 **	Command & Conquer Generals Zero Hour(tm)
-**	Copyright 2025 Electronic Arts Inc.
+**	The Battle for Middle-earth(tm)
+**	Copyright 2026 Stephan Vedder
 **
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
@@ -17,44 +18,9 @@
 **	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-////////////////////////////////////////////////////////////////////////////////
-//																																						//
-//  (c) 2001-2003 Electronic Arts Inc.																				//
-//																																						//
-////////////////////////////////////////////////////////////////////////////////
-
-/////// LocalFileSystem.h ////////////////////////////////
-// Bryan Cleveland, August 2002
-//////////////////////////////////////////////////////////
+// LocalFileSystem.h is in the file library. This header is ours: it keeps
+// the includes of the engine as they are.
 
 #pragma once
 
-#ifndef __LOCALFILESYSTEM_H
-#define __LOCALFILESYSTEM_H
-
-#include "Common/SubsystemInterface.h"
-#include "Common/FileSystem.h" // for typedefs, etc.
-
-class File;
-
-class LocalFileSystem : public SubsystemInterface
-{
-public:
-	virtual ~LocalFileSystem() {}
-
-	virtual void init() = 0;
-	virtual void reset() = 0;
-	virtual void update() = 0;
-
-	virtual File * openFile(const Char *filename, Int access = 0) = 0;
-	virtual Bool doesFileExist(const Char *filename) const = 0;
-	virtual void getFileListInDirectory(const AsciiString& currentDirectory, const AsciiString& originalDirectory, const AsciiString& searchName, FilenameList &filenameList, Bool searchSubdirectories) const = 0; ///< search the given directory for files matching the searchName (egs. *.ini, *.rep).  Possibly search subdirectories.
-	virtual Bool getFileInfo(const AsciiString& filename, FileInfo *fileInfo) const = 0; ///< see FileSystem.h
-	virtual Bool createDirectory(AsciiString directory) = 0; ///< see FileSystem.h
-
-protected:
-};
-
-extern LocalFileSystem *TheLocalFileSystem;
-
-#endif // __LOCALFILESYSTEM_H
+#include <file/LocalFileSystem.h>

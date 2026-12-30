@@ -51,7 +51,7 @@
 #include "Common/Errors.h"
 #include "Common/GameMemory.h"
 #include "Common/STLTypedefs.h"
-#include "Common/LocalFileSystem.h"
+#include "LocalFileSystem.h"
 
 //----------------------------------------------------------------------------
 //         Externals                                                     

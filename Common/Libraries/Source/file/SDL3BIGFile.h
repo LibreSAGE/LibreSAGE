@@ -26,7 +26,7 @@
 #ifndef __SDL3BIGFILE_H
 #define __SDL3BIGFILE_H
 
-#include "Common/ArchiveFile.h"
+#include "ArchiveFile.h"
 #include "Common/AsciiString.h"
 
 class SDL3BIGFile : public ArchiveFile

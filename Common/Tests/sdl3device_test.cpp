@@ -38,8 +38,8 @@
 #include "Common/GameMemory.h"
 #include "GameClient/KeyDefs.h"
 #include "GameNetwork/GameSpy/ThreadUtils.h"
-#include "SDL3Device/Common/SDL3BIGFileSystem.h"
-#include "SDL3Device/Common/SDL3LocalFileSystem.h"
+#include <file/SDL3BIGFileSystem.h>
+#include <file/SDL3LocalFileSystem.h>
 #include "SDL3Device/GameClient/SDL3AnimatedCursor.h"
 #include "SDL3Device/GameClient/SDL3Keyboard.h"
 

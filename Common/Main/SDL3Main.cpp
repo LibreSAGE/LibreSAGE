@@ -46,7 +46,7 @@
 #include "Common/Registry.h"
 #include "Common/StackDump.h"
 #include "Common/Version.h"
-#include "SDL3Device/Common/SDL3BIGFileSystem.h"
+#include <file/SDL3BIGFileSystem.h>
 #include "SDL3Device/Common/SDL3GameEngine.h"
 #include "BuildVersion.h"
 #include "GeneratedVersion.h"

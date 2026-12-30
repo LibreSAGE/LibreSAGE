@@ -25,6 +25,7 @@
 
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
+#include "Common/INI.h"
 #include "Common/INIBlockParsers.h"
 #ifdef RTS_GAME_ZEROHOUR
 #include "GameLogic/ScriptEngine.h"

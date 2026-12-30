@@ -28,7 +28,7 @@
 #ifndef __SDL3LOCALFILESYSTEM_H
 #define __SDL3LOCALFILESYSTEM_H
 
-#include "Common/LocalFileSystem.h"
+#include "LocalFileSystem.h"
 
 class SDL3LocalFileSystem : public LocalFileSystem
 {

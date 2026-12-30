@@ -38,9 +38,8 @@
 #include "Common/Debug.h"
 #include "Common/Errors.h"
 
-#include "Common/INI.h"
-#include "Common/INIBlockParsers.h"
-#include "Common/INIException.h"
+#include "INI.h"
+#include "INIException.h"
 
 #include "Common/File.h"
 #include "Common/FileSystem.h"

@@ -5,10 +5,14 @@ add_library(c_memorypool STATIC)
 
 target_sources(c_memorypool PRIVATE
     GameMemory.cpp
+    GameMemory.h
 )
 
 # As in PreRTS.h: windows.h without winsock.h, which clashes with winsock2.h.
 target_compile_definitions(c_memorypool PRIVATE WIN32_LEAN_AND_MEAN)
+
+# The engine includes its headers as <memorypool/GameMemory.h>.
+target_include_directories(c_memorypool PUBLIC "${PROJECT_SOURCE_DIR}/Common/Libraries/Source")
 
 target_link_libraries(c_memorypool PRIVATE rts_config)
 

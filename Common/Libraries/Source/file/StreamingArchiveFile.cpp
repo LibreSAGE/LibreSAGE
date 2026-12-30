@@ -59,7 +59,7 @@
 #include <sys/stat.h>
 
 #include "Common/AsciiString.h"
-#include "Common/FileSystem.h"
+#include "FileSystem.h"
 #include "StreamingArchiveFile.h"
 									
 

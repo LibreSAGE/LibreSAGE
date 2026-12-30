@@ -53,15 +53,15 @@
 
 #include "Common/ThingFactory.h"
 #include "Common/FileSystem.h"
-#include "Win32Device/Common/Win32LocalFileSystem.h"
-#include "Win32Device/Common/Win32BIGFileSystem.h"
+#include <file/Win32LocalFileSystem.h>
+#include <file/Win32BIGFileSystem.h>
 #include "Common/SubSystemInterface.h"
 #include "GameClient/MapUtil.h"
 #include "W3DDevice/Common/W3DModuleFactory.h"
 
 
 #include "Common/FileSystem.h"
-#include "Common/ArchiveFileSystem.h"
+#include <file/ArchiveFileSystem.h>
 #include "Common/LocalFileSystem.h"
 #include "Common/Debug.h"
 #include "Common/StackDump.h"
@@ -103,8 +103,8 @@
 
 #include <io.h>
 #include "win32device/GameClient/Win32Mouse.h"
-#include "Win32Device/Common/Win32LocalFileSystem.h"
-#include "Win32Device/Common/Win32BIGFileSystem.h"
+#include <file/Win32LocalFileSystem.h>
+#include <file/Win32BIGFileSystem.h>
 
 
 // DEFINES ////////////////////////////////////////////////////////////////////

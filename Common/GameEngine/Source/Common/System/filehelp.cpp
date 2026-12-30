@@ -26,8 +26,8 @@
 
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
-#include "Common/ArchiveFile.h"
-#include "Common/ArchiveFileSystem.h"
+#include <file/ArchiveFile.h>
+#include <file/ArchiveFileSystem.h>
 #include "Common/AudioAffect.h"
 #include "Common/CDManager.h"
 #include "Common/File.h"

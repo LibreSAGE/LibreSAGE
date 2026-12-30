@@ -118,8 +118,8 @@
 #include "Common/SubsystemInterface.h"
 #include "GameClient/GameText.h"
 #include "Common/UnicodeString.h"
-#include "Win32Device/Common/Win32LocalFileSystem.h"
-#include "Win32Device/Common/Win32BIGFileSystem.h"
+#include <file/Win32LocalFileSystem.h>
+#include <file/Win32BIGFileSystem.h>
 #endif
 
 

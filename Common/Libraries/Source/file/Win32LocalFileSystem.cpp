@@ -30,8 +30,8 @@
 #include <windows.h>
 #include "Common/AsciiString.h"
 #include "Common/GameMemory.h"
-#include "Win32Device/Common/Win32LocalFileSystem.h"
-#include "Win32Device/Common/Win32LocalFile.h"
+#include "Win32LocalFileSystem.h"
+#include "Win32LocalFile.h"
 #include <io.h>
 
 Win32LocalFileSystem::Win32LocalFileSystem() : LocalFileSystem() 

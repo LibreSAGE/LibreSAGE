@@ -60,8 +60,8 @@
 #include <stdlib.h>
 #include <ctype.h>
 
-#include "Common/LocalFile.h"
-#include "Common/RAMFile.h"
+#include "LocalFile.h"
+#include "RAMFile.h"
 			
 
 #ifdef _INTERNAL

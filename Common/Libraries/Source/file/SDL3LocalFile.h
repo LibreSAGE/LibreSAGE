@@ -26,7 +26,7 @@
 #ifndef __SDL3LOCALFILE_H
 #define __SDL3LOCALFILE_H
 
-#include "Common/LocalFile.h"
+#include "LocalFile.h"
 
 class SDL3LocalFile : public LocalFile
 {

@@ -32,11 +32,12 @@
 #include "PreRTS.h"
 
 #include "Common/FileSystem.h"
+#include "Common/INI.h"
 #include "Common/INIBlockParsers.h"
-#include "Common/INIException.h"
+#include <ini/INIException.h>
 #include "Common/XferCRC.h"
 #include "GameClient/Color.h"
-#include "SDL3Device/Common/SDL3LocalFileSystem.h"
+#include <file/SDL3LocalFileSystem.h>
 
 namespace
 {

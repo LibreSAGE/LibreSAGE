@@ -27,12 +27,12 @@
 // Bryan Cleveland, August 2002
 /////////////////////////////////////////////////////
 
-#include "Common/LocalFile.h"
-#include "Common/LocalFileSystem.h"
-#include "Common/RAMFile.h"
+#include "LocalFile.h"
+#include "LocalFileSystem.h"
+#include "RAMFile.h"
 #include "StreamingArchiveFile.h"
 #include "Common/GameMemory.h"
-#include "Win32Device/Common/Win32BIGFile.h"
+#include "Win32BIGFile.h"
 
 //============================================================================
 // Win32BIGFile::Win32BIGFile

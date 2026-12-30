@@ -21,7 +21,7 @@
 // A file on disk (as Win32LocalFile); SDL3LocalFileSystem resolves its path.
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "SDL3Device/Common/SDL3LocalFile.h"
+#include "SDL3LocalFile.h"
 
 SDL3LocalFile::SDL3LocalFile() : LocalFile()
 {

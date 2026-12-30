@@ -28,7 +28,7 @@
 #define DEFINE_DEATH_NAMES
 
 #include "Common/INI.h"
-#include "Common/INIException.h"
+#include <ini/INIException.h>
 #include "Common/DamageFX.h"
 #include "Common/GameAudio.h"
 #include "Common/Science.h"

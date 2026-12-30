@@ -60,7 +60,7 @@
 #include "GameClient/Mouse.h"
 #include "GameClient/IMEManager.h"
 #include "Win32Device/GameClient/Win32Mouse.h"
-#include "Win32Device/Common/Win32BIGFileSystem.h"
+#include <file/Win32BIGFileSystem.h>
 #include "Win32Device/Common/Win32GameEngine.h"
 #include "Common/Version.h"
 #include "BuildVersion.h"

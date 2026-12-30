@@ -35,8 +35,8 @@
 #else
 #include "MilesAudioDevice/MilesAudioManager.h"
 #endif
-#include "SDL3Device/Common/SDL3BIGFileSystem.h"
-#include "SDL3Device/Common/SDL3LocalFileSystem.h"
+#include <file/SDL3BIGFileSystem.h>
+#include <file/SDL3LocalFileSystem.h>
 #include "SDL3Device/GameClient/SDL3GameClient.h"
 #include "W3DDevice/Common/W3DModuleFactory.h"
 #include "W3DDevice/GameLogic/W3DGameLogic.h"

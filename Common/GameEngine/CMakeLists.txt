@@ -84,7 +84,6 @@ set(sources
     Source/Common/PartitionSolver.cpp
     Source/Common/TerrainTypes.cpp
     Source/Common/version.cpp
-    Include/Common/ArchiveFile.h
     Include/Common/AudioAffect.h
     Include/Common/AudioEventRTS.h
     Include/Common/AudioHandleSpecialValues.h
@@ -116,12 +115,10 @@ set(sources
     Include/Common/Handicap.h
     Include/Common/IgnorePreferences.h
     Include/Common/INIBlockParsers.h
-    Include/Common/INIException.h
     Include/Common/LadderPreferences.h
     Include/Common/Language.h
     Include/Common/LatchRestore.h
     Include/Common/List.h
-    Include/Common/LocalFile.h
     Include/Common/LocalFileSystem.h
     Include/Common/MiniLog.h
     Include/Common/MissionStats.h
@@ -136,7 +133,6 @@ set(sources
     Include/Common/QuickmatchPreferences.h
     Include/Common/QuickTrig.h
     Include/Common/QuotedPrintable.h
-    Include/Common/RAMFile.h
     Include/Common/RandomValue.h
     Include/Common/ResourceGatheringManager.h
     Include/Common/ScoreKeeper.h
@@ -645,7 +641,6 @@ set(sources
     Source/GameNetwork/Network.cpp
     Source/GameNetwork/udp.cpp
     Include/Common/ActionManager.h
-    Include/Common/ArchiveFileSystem.h
     Include/Common/AudioEventInfo.h
     Include/Common/CriticalSection.h
     Include/Common/DataChunk.h

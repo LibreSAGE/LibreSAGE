@@ -51,8 +51,8 @@
 #include "Common/Errors.h"
 #include "Common/GameMemory.h"
 #include "Common/STLTypedefs.h"
-#include "Common/ArchiveFile.h"
-#include "Common/ArchiveFileSystem.h"
+#include "ArchiveFile.h"
+#include "ArchiveFileSystem.h"
 #include "Common/AsciiString.h"
 
 #ifdef _INTERNAL

@@ -53,7 +53,7 @@
 #include <map>
 
 // USER INCLUDES 
-#include "Common/GameMemory.h"
+#include "GameMemory.h"
 #include "Common/CriticalSection.h"
 #include "Common/Errors.h"
 #ifdef MEMORYPOOL_STACKTRACE

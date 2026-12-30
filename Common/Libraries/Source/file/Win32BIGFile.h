@@ -32,7 +32,7 @@
 #ifndef __WIN32BIGFILE_H
 #define __WIN32BIGFILE_H
 
-#include "Common/ArchiveFile.h"
+#include "ArchiveFile.h"
 #include "Common/AsciiString.h"
 #include "Common/List.h"
 

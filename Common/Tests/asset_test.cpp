@@ -51,8 +51,8 @@
 #include "Common/WellKnownKeys.h"
 #include "GameLogic/ScriptEngine.h"
 #include "GameLogic/SidesList.h"
-#include "SDL3Device/Common/SDL3BIGFileSystem.h"
-#include "SDL3Device/Common/SDL3LocalFileSystem.h"
+#include <file/SDL3BIGFileSystem.h>
+#include <file/SDL3LocalFileSystem.h>
 #include "W3DDevice/GameClient/WorldHeightMap.h"
 
 namespace

@@ -98,11 +98,8 @@ set(sources
     Include/W3DDevice/GameClient/W3DVolumetricShadow.h
     Include/W3DDevice/GameClient/W3DWaterTracks.h
     Include/W3DDevice/GameClient/W3DWebBrowser.h
-    Include/Win32Device/Common/Win32BIGFile.h
     Include/Win32Device/Common/Win32CDManager.h
     Include/Win32Device/Common/Win32GameEngine.h
-    Include/Win32Device/Common/Win32LocalFile.h
-    Include/Win32Device/Common/Win32LocalFileSystem.h
     Include/Win32Device/GameClient/Win32DIKeyboard.h
     Include/Win32Device/GameClient/Win32Mouse.h
     Include/VideoDevice/Bink/BinkVideoPlayer.h
@@ -121,7 +118,6 @@ set(sources
     Include/W3DDevice/GameClient/W3DScene.h
     Include/W3DDevice/GameClient/W3DWater.h
     Include/W3DDevice/GameClient/W3DWaypointBuffer.h
-    Include/Win32Device/Common/Win32BIGFileSystem.h
     Source/W3DDevice/GameClient/BaseHeightMap.cpp
     Source/W3DDevice/GameClient/Drawable/Draw/W3DPropDraw.cpp
     Source/W3DDevice/GameClient/Drawable/Draw/W3DTreeDraw.cpp
@@ -176,16 +172,12 @@ set(sources
     Source/SDL3Device/GameClient/SDL3AnimatedCursor.cpp
     Source/SDL3Device/GameClient/SDL3Keyboard.cpp
     Source/SDL3Device/GameClient/SDL3Mouse.cpp
-    Include/SDL3Device/Common/SDL3BIGFile.h
     Include/SDL3Device/Common/SDL3CDManager.h
     Include/SDL3Device/Common/SDL3GameEngine.h
-    Include/SDL3Device/Common/SDL3LocalFile.h
-    Include/SDL3Device/Common/SDL3LocalFileSystem.h
     Include/SDL3Device/GameClient/SDL3AnimatedCursor.h
     Include/SDL3Device/GameClient/SDL3GameClient.h
     Include/SDL3Device/GameClient/SDL3Keyboard.h
     Include/SDL3Device/GameClient/SDL3Mouse.h
-    Include/SDL3Device/Common/SDL3BIGFileSystem.h
 )
 
 rts_add_shared_library(c_sdl3device ${sources})

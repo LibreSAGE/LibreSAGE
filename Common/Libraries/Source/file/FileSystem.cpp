@@ -53,11 +53,11 @@
 #include "Common/Errors.h"
 #include "Common/GameMemory.h"
 #include "Common/STLTypedefs.h"
-#include "Common/File.h"
-#include "Common/FileSystem.h"
+#include "File.h"
+#include "FileSystem.h"
 
-#include "Common/ArchiveFileSystem.h"
-#include "Common/LocalFileSystem.h"
+#include "ArchiveFileSystem.h"
+#include "LocalFileSystem.h"
 
 
 //----------------------------------------------------------------------------

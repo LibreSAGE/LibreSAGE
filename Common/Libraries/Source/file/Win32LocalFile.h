@@ -23,35 +23,25 @@
 //																																						//
 ////////////////////////////////////////////////////////////////////////////////
 
-///// Win32LocalFileSystem.h //////////////////////////////////
+///// Win32LocalFile.h ///////////////////////////
 // Bryan Cleveland, August 2002
-///////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////
 
 #pragma once
 
-#ifndef __WIN32LOCALFILESYSTEM_H
-#define __WIN32LOCALFILESYSTEM_H
-#include "Common/LocalFileSystem.h"
+#ifndef __WIN32LOCALFILE_H
+#define __WIN32LOCALFILE_H
 
-class Win32LocalFileSystem : public LocalFileSystem
+#include "LocalFile.h"
+
+class Win32LocalFile : public LocalFile
 {
+	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(Win32LocalFile, "Win32LocalFile")		
 public:
-	Win32LocalFileSystem();
-	virtual ~Win32LocalFileSystem();
-
-	virtual void init();
-	virtual void reset();
-	virtual void update();
-
-	virtual File * openFile(const Char *filename, Int access = 0);	///< open the given file.
-	virtual Bool doesFileExist(const Char *filename) const;								///< does the given file exist?
-
-	virtual void getFileListInDirectory(const AsciiString& currentDirectory, const AsciiString& originalDirectory, const AsciiString& searchName, FilenameList &filenameList, Bool searchSubdirectories) const; ///< search the given directory for files matching the searchName (egs. *.ini, *.rep).  Possibly search subdirectories.
-	virtual Bool getFileInfo(const AsciiString& filename, FileInfo *fileInfo) const;
-
-	virtual Bool createDirectory(AsciiString directory);
+	Win32LocalFile();
+	//virtual ~Win32LocalFile();
 
 protected:
 };
 
-#endif // __WIN32LOCALFILESYSTEM_H
+#endif // __WIN32LOCALFILE_H

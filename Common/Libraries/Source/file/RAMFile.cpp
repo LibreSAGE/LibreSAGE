@@ -61,8 +61,8 @@
 #include <ctype.h>
 
 #include "Common/AsciiString.h"
-#include "Common/FileSystem.h"
-#include "Common/RAMFile.h"
+#include "FileSystem.h"
+#include "RAMFile.h"
 									
 
 //----------------------------------------------------------------------------

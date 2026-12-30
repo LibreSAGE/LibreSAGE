@@ -28,13 +28,13 @@
 /////////////////////////////////////////////////////////////
 
 #include <winsock2.h>
-#include "Common/ArchiveFile.h"
-#include "Common/ArchiveFileSystem.h"
-#include "Common/File.h"
+#include "ArchiveFile.h"
+#include "ArchiveFileSystem.h"
+#include "File.h"
 #include "Common/GameMemory.h"
-#include "Common/LocalFileSystem.h"
-#include "Win32Device/Common/Win32BIGFile.h"
-#include "Win32Device/Common/Win32BIGFileSystem.h"
+#include "LocalFileSystem.h"
+#include "Win32BIGFile.h"
+#include "Win32BIGFileSystem.h"
 
 #ifdef _INTERNAL
 // for occasional debugging...

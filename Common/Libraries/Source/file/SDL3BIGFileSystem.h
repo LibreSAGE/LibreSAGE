@@ -1,7 +1,7 @@
 /*
 **	Command & Conquer Generals(tm)
 **	Command & Conquer Generals Zero Hour(tm)
-**	Copyright 2025 Electronic Arts Inc.
+**	Copyright 2026 Stephan Vedder
 **
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
@@ -17,50 +17,40 @@
 **	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-////////////////////////////////////////////////////////////////////////////////
-//																																						//
-//  (c) 2001-2003 Electronic Arts Inc.																				//
-//																																						//
-////////////////////////////////////////////////////////////////////////////////
-
-//////// Win32BIGFileSystem.h ///////////////////////////
-// Bryan Cleveland, August 2002
-/////////////////////////////////////////////////////////////
+// SDL3BIGFileSystem.h ////////////////////////////////////////////////////////
+// The .big archives of the game (as Win32BIGFileSystem).
+///////////////////////////////////////////////////////////////////////////////
 
 #pragma once
 
-#ifndef __WIN32BIGFILESYSTEM_H
-#define __WIN32BIGFILESYSTEM_H
+#ifndef __SDL3BIGFILESYSTEM_H
+#define __SDL3BIGFILESYSTEM_H
 
-#include "Common/ArchiveFileSystem.h"
+#include "ArchiveFileSystem.h"
 
-class Win32BIGFileSystem : public ArchiveFileSystem
+class SDL3BIGFileSystem : public ArchiveFileSystem
 {
 public:
-	Win32BIGFileSystem();
-	virtual ~Win32BIGFileSystem();
+	SDL3BIGFileSystem();
+	virtual ~SDL3BIGFileSystem();
 
 	virtual void init( void );
 	virtual void update( void );
 	virtual void reset( void );
 	virtual void postProcessLoad( void );
 
-	// ArchiveFile operations
-	virtual void closeAllArchiveFiles( void );											///< Close all Archivefiles currently open
+	virtual void closeAllArchiveFiles( void );
 
-	// File operations
 	virtual ArchiveFile * openArchiveFile(const Char *filename);
 	virtual void closeArchiveFile(const Char *filename);
-	virtual void closeAllFiles( void );															///< Close all files associated with ArchiveFiles
+	virtual void closeAllFiles( void );
 
 	virtual Bool loadBigFilesFromDirectory(AsciiString dir, AsciiString fileMask, Bool overwrite = FALSE);
 
 	/// The folder of the original Generals, whose .big files init() loads instead of those of the
 	/// registry's InstallPath (command line: -basedir <folder>). Set before the memory manager
-	/// exists, at the start of WinMain.
+	/// exists, at the start of main.
 	static void setGeneralsDirectory(const char *dir);
-protected:
-
 };
 
-#endif // __WIN32BIGFILESYSTEM_H
+#endif // __SDL3BIGFILESYSTEM_H

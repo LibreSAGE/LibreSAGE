@@ -36,16 +36,16 @@
 //
 // Module:     IO
 //
-// File name:  LocalFile.h
+// File name:  wsys/RAMFile.h
 //
-// Created:    4/23/01
+// Created:    11/08/01
 //
 //----------------------------------------------------------------------------
 
 #pragma once
 
-#ifndef __LOCALFILE_H
-#define __LOCALFILE_H
+#ifndef __RAMFILE_H
+#define __RAMFILE_H
 
 
 
@@ -53,20 +53,12 @@
 //           Includes                                                      
 //----------------------------------------------------------------------------
 
-#include "Common/File.h"
-
-// srj sez: this was purely an experiment in optimization.
-// at the present time, it doesn't appear to be a good one.
-// but I am leaving the code in for now.
-// if still present in 2003, please nuke.
-#define NO_USE_BUFFERED_IO
-#ifdef USE_BUFFERED_IO
-#include <stdio.h>
-#endif
+#include "File.h"
 
 //----------------------------------------------------------------------------
 //           Forward References
 //----------------------------------------------------------------------------
+
 
 
 //----------------------------------------------------------------------------
@@ -74,31 +66,26 @@
 //----------------------------------------------------------------------------
 
 //===============================
-// LocalFile
+// RAMFile
 //===============================
 /**
   *	File abstraction for standard C file operators: open, close, lseek, read, write
 	*/
 //===============================
 
-class LocalFile : public File
+class RAMFile : public File
 {
-	MEMORY_POOL_GLUE_ABC(LocalFile)		
-	private:
+	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(RAMFile, "RAMFile")		
+	protected:
 
-#ifdef USE_BUFFERED_IO
-		FILE* m_file;
-
-		enum { BUF_SIZE = 32768 };
-		char m_vbuf[BUF_SIZE];	
-#else
-		int m_handle;											///< Local C file handle
-#endif
+		Char				*m_data;											///< File data in memory
+		Int					m_pos;												///< current read position
+		Int					m_size;												///< size of file in memory
 		
 	public:
 		
-		LocalFile();										
-		//virtual				~LocalFile();
+		RAMFile();
+		//virtual				~RAMFile();
 
 
 		virtual Bool	open( const Char *filename, Int access = 0 );				///< Open a file for access
@@ -106,10 +93,16 @@ class LocalFile : public File
 		virtual Int		read( void *buffer, Int bytes );										///< Read the specified number of bytes in to buffer: See File::read
 		virtual Int		write( const void *buffer, Int bytes );							///< Write the specified number of bytes from the buffer: See File::write
 		virtual Int		seek( Int new_pos, seekMode mode = CURRENT );				///< Set file position: See File::seek
-		virtual void	nextLine(Char *buf = NULL, Int bufSize = 0);				///< moves file position to after the next new-line
-		virtual Bool	scanInt(Int &newInt);																///< return what gets read in as an integer at the current file position.
-		virtual Bool	scanReal(Real &newReal);														///< return what gets read in as a float at the current file position.
-		virtual	Bool	scanString(AsciiString &newString);									///< return what gets read in as a string at the current file position.
+		virtual void	nextLine(Char *buf = NULL, Int bufSize = 0);				///< moves current position to after the next new-line
+
+		virtual Bool	scanInt(Int &newInt);																///< return what gets read as an integer from the current memory position.
+		virtual Bool	scanReal(Real &newReal);														///< return what gets read as a float from the current memory position.
+		virtual Bool	scanString(AsciiString &newString);									///< return what gets read as a string from the current memory position.
+
+		virtual Bool	open( File *file );																	///< Open file for fast RAM access
+		virtual Bool	openFromArchive(File *archiveFile, const AsciiString& filename, Int offset, Int size); ///< copy file data from the given file at the given offset for the given size.
+		virtual Bool	copyDataToFile(File *localFile);										///< write the contents of the RAM file to the given local file.  This could be REALLY slow.
+
 		/**
 			Allocate a buffer large enough to hold entire file, read 
 			the entire file into the buffer, then close the file.
@@ -119,7 +112,6 @@ class LocalFile : public File
 		*/
 		virtual char* readEntireAndClose();
 		virtual File* convertToRAMFile();
-
 };
 
 
@@ -130,4 +122,4 @@ class LocalFile : public File
 //----------------------------------------------------------------------------
 
 
-#endif // __LOCALFILE_H
+#endif // __WSYS_RAMFILE_H

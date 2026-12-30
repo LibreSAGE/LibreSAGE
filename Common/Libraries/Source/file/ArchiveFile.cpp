@@ -33,9 +33,9 @@
 #include "Common/GameMemory.h"
 #include "Common/STLTypedefs.h"
 
-#include "Common/ArchiveFile.h"
-#include "Common/ArchiveFileSystem.h"
-#include "Common/File.h"
+#include "ArchiveFile.h"
+#include "ArchiveFileSystem.h"
+#include "File.h"
 
 
 // checks to see if str matches searchString.  Search string is done in the
