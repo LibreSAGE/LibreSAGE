@@ -733,7 +733,6 @@ set(sources
     Include/GameNetwork/NetworkUtil.h
     Include/GameNetwork/udp.h
     Include/Precompiled/PreRTS.h
-    Source/Common/System/SubsystemInterface.cpp
     Source/Common/RTS/Science.cpp
     Source/GameLogic/System/RankInfo.cpp
     Source/GameClient/System/Image.cpp

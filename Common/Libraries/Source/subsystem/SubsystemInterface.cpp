@@ -25,9 +25,13 @@
 
 // FILE: SubsystemInterface.cpp 
 // ----------------------------------------------------------------------------
-#include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
+#include "Lib/BaseType.h"
+#include "Common/STLTypedefs.h"
+#include "Common/Debug.h"
+#include "Common/Errors.h"
 
-#include "Common/SubsystemInterface.h"
+#include "SubsystemInterface.h"
+#include "SubsystemLegend.h"
 #include "Common/Xfer.h"
 
 #ifdef _INTERNAL
@@ -35,6 +39,9 @@
 //#pragma optimize("", off)
 //#pragma MESSAGE("************************************** WARNING, optimization disabled for debugging purposes")
 #endif
+
+//-----------------------------------------------------------------------------
+SubsystemInterfaceList* TheSubsystemList = NULL;
 
 //-----------------------------------------------------------------------------
 SubsystemInterface::SubsystemInterface()
@@ -47,7 +54,47 @@ SubsystemInterface::~SubsystemInterface()
 }
 
 //-----------------------------------------------------------------------------
-SubsystemInterfaceList::SubsystemInterfaceList()
+Bool SubsystemInterface::loadFilesFromLegend()
+{
+	if (TheSubsystemLegend == NULL)
+		return FALSE;
+
+	const SubsystemDirective *directive = TheSubsystemLegend->getSubsystemDirective(m_name);
+	if (directive == NULL)
+		return FALSE;
+
+	Bool loaded = FALSE;
+	Xfer *pXfer = TheSubsystemList ? TheSubsystemList->getXfer() : NULL;
+	const std::vector<AsciiString> *excludePaths = NULL;
+#if defined(_DEBUG) || defined(_INTERNAL)
+	excludePaths = &directive->m_debugExcludePaths;
+#endif
+
+	INI ini;
+	std::vector<AsciiString>::const_iterator it;
+	for (it = directive->m_initFiles.begin(); it != directive->m_initFiles.end(); ++it)
+	{
+		ini.load(*it, INI_LOAD_OVERWRITE, pXfer);
+		loaded = TRUE;
+	}
+	for (it = directive->m_initPaths.begin(); it != directive->m_initPaths.end(); ++it)
+	{
+		ini.loadDirectory(*it, TRUE, INI_LOAD_OVERWRITE, pXfer, excludePaths);
+		loaded = TRUE;
+	}
+#if defined(_DEBUG) || defined(_INTERNAL)
+	// not part of the checksum
+	for (it = directive->m_debugInitFiles.begin(); it != directive->m_debugInitFiles.end(); ++it)
+	{
+		ini.load(*it, INI_LOAD_OVERWRITE, NULL);
+		loaded = TRUE;
+	}
+#endif
+	return loaded;
+}
+
+//-----------------------------------------------------------------------------
+SubsystemInterfaceList::SubsystemInterfaceList() : m_xfer(NULL)
 {
 }
 
@@ -64,13 +111,16 @@ void SubsystemInterfaceList::initSubsystem(SubsystemInterface* sys, const char* 
 	sys->setName(name);
 	sys->init();
 
-	INI ini;
-	if (path1)
-		ini.load(path1, INI_LOAD_OVERWRITE, pXfer );
-	if (path2)
-		ini.load(path2, INI_LOAD_OVERWRITE, pXfer );
-	if (dirpath)
-		ini.loadDirectory(dirpath, TRUE, INI_LOAD_OVERWRITE, pXfer );
+	if (!sys->loadFilesFromLegend())
+	{
+		INI ini;
+		if (path1)
+			ini.load(path1, INI_LOAD_OVERWRITE, pXfer );
+		if (path2)
+			ini.load(path2, INI_LOAD_OVERWRITE, pXfer );
+		if (dirpath)
+			ini.loadDirectory(dirpath, TRUE, INI_LOAD_OVERWRITE, pXfer );
+	}
 
 	m_subsystems.push_back(sys);
 }
@@ -104,4 +154,5 @@ void SubsystemInterfaceList::shutdownAll()
 		delete sys;
 	}
 	m_subsystems.clear();
+	m_xfer = NULL;
 }

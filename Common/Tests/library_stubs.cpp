@@ -18,8 +18,9 @@
 **	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-// What the engine defines for its libraries (string, memorypool, xfer), for their tests: the
-// critical sections, the settings of the memory pools and the output of Debug builds.
+// What the engine defines for its libraries, for their tests: the critical sections, the settings
+// of the memory pools, the functions of the libraries that need the game and the output of Debug
+// builds.
 
 #include <windows.h>
 
@@ -32,12 +33,28 @@
 #include "Common/Debug.h"
 #include "Common/GameMemory.h"
 #include "Common/StackDump.h"
+#include "GameLogic/FPUControl.h"
+#include <file/ArchiveFileSystem.h>
+#include <file/FileSystem.h>
 #include <xfer/XferLoad.h>
 
 // As in CriticalSection.cpp: NULL, as the tests have one thread.
 CriticalSection *TheDmaCriticalSection = NULL;
 CriticalSection *TheMemoryPoolCriticalSection = NULL;
 CriticalSection *TheDebugLogCriticalSection = NULL;
+
+// As in filehelp.cpp, without name keys, the original Generals and music.
+AsciiString FileSystem::getLookupKey(const Char *filename)
+{
+	AsciiString key = filename;
+	key.toLower();
+	return key;
+}
+void ArchiveFileSystem::loadGeneralsBigFiles(const char *) {}
+void ArchiveFileSystem::stopMusic() {}
+
+// As in FPUControl.cpp: the tests of the libraries do not depend on the precision.
+void setFPMode() {}
 
 // As in xferhelp.cpp.
 void XferLoad::addPostProcessSnapshot(Snapshot *) {}

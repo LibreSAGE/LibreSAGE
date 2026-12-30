@@ -190,7 +190,8 @@ public:
 	INI();
 	~INI();
 
-	void loadDirectory( AsciiString dirName, Bool subdirs, INILoadType loadType, Xfer *pXfer );  ///< load directory of INI files
+	/// load directory of INI files, without those in the subdirectories 'excludePaths'
+	void loadDirectory( AsciiString dirName, Bool subdirs, INILoadType loadType, Xfer *pXfer, const std::vector<AsciiString> *excludePaths = NULL );
 	void load( AsciiString filename, INILoadType loadType, Xfer *pXfer );		///< load INI file
 
 	static Bool isDeclarationOfType( AsciiString blockType, AsciiString blockName, char *bufferToCheck );

@@ -13,17 +13,18 @@ rts_add_test(c_compression_tests
     LIBRARIES c_compression_lib
 )
 
-# The libraries of the engine that need nothing of a game (Common/Libraries/Source/memorypool, string
-# and xfer), with what the engine defines for them in library_stubs.cpp.
+# The libraries of the engine that need nothing of a game (Common/Libraries/Source/memorypool, string,
+# subsystem and xfer), with what the engine defines for them in library_stubs.cpp.
 rts_add_test(c_engine_library_tests
     SOURCES
         memorypool_test.cpp
         string_test.cpp
+        subsystem_test.cpp
         xfer_test.cpp
         library_stubs.cpp
-    LIBRARIES c_xfer c_string c_memorypool c_wwmath c_wwlib c_wwdebug
+    LIBRARIES c_subsystem c_ini c_file c_xfer c_string c_memorypool c_wwmath c_wwlib c_wwdebug
         $<$<BOOL:${UNIX}>:rts_d3d8>
-        $<$<PLATFORM_ID:Windows>:winmm advapi32>
+        $<$<PLATFORM_ID:Windows>:winmm advapi32 wsock32>
 )
 # As in PreRTS.h: windows.h without winsock.h, which clashes with winsock2.h.
 target_compile_definitions(c_engine_library_tests PRIVATE WIN32_LEAN_AND_MEAN)

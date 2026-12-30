@@ -126,11 +126,27 @@ INI::~INI( void )
 }  // end ~INI
 
 //-------------------------------------------------------------------------------------------------
+/** Is the file in one of these directories or their subdirectories? */
+//-------------------------------------------------------------------------------------------------
+static Bool isInDirectories( const AsciiString& filename, const std::vector<AsciiString>& directories )
+{
+	for( std::vector<AsciiString>::const_iterator it = directories.begin(); it != directories.end(); ++it )
+	{
+		AsciiString directory = *it;
+		if( !directory.endsWith( "\\" ) )
+			directory.concat( '\\' );
+		if( filename.startsWithNoCase( directory ) )
+			return TRUE;
+	}
+	return FALSE;
+}
+
+//-------------------------------------------------------------------------------------------------
 /** Load all INI files in the specified directory (and subdirectories if indicated).
 	* If we are to load subdirectories, we will load them *after* we load all the
 	* files in the current directory */
 //-------------------------------------------------------------------------------------------------
-void INI::loadDirectory( AsciiString dirName, Bool subdirs, INILoadType loadType, Xfer *pXfer )
+void INI::loadDirectory( AsciiString dirName, Bool subdirs, INILoadType loadType, Xfer *pXfer, const std::vector<AsciiString> *excludePaths )
 {
 	// sanity
 	if( dirName.isEmpty() )
@@ -162,7 +178,8 @@ void INI::loadDirectory( AsciiString dirName, Bool subdirs, INILoadType loadType
 			AsciiString tempname;
 			tempname = (*it).str() + dirName.getLength();
 
-			if ((tempname.find('\\') != NULL) || (tempname.find('/') != NULL)) {
+			if (((tempname.find('\\') != NULL) || (tempname.find('/') != NULL)) &&
+					(excludePaths == NULL || !isInDirectories( *it, *excludePaths ))) {
 				load( *it, loadType, pXfer );
 			}
 			++it;

@@ -21,6 +21,7 @@ add_subdirectory(Source/WWVegas/WWSaveLoad)
 add_subdirectory(Source/ini)
 add_subdirectory(Source/memorypool)
 add_subdirectory(Source/string)
+add_subdirectory(Source/subsystem)
 add_subdirectory(Source/file)
 add_subdirectory(Source/xfer)
 

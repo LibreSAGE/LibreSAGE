@@ -285,6 +285,7 @@ target_compile_definitions(g_gameengine PRIVATE
 target_link_libraries(g_gameengine
     PUBLIC
         c_file
+        c_subsystem
         c_string
         c_memorypool
         c_ini

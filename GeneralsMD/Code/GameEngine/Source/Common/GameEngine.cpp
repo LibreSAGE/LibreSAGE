@@ -157,9 +157,6 @@ void DeepCRCSanityCheck::reset(void)
 GameEngine *TheGameEngine = NULL;
 
 //-------------------------------------------------------------------------------------------------
-SubsystemInterfaceList* TheSubsystemList = NULL;
-
-//-------------------------------------------------------------------------------------------------
 template<class SUBSYSTEM>
 void initSubsystem(SUBSYSTEM*& sysref, AsciiString name, SUBSYSTEM* sys, Xfer *pXfer,  const char* path1 = NULL, 
 									 const char* path2 = NULL, const char* dirpath = NULL)

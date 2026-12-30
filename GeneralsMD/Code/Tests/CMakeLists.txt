@@ -11,7 +11,7 @@ if(TARGET z_sdl3device)
     if(UNIX)
         # These call each other in both directions (see Main/CMakeLists.txt).
         string(REPLACE ";" "," libraries
-            "$<LINK_GROUP:RESCAN;${libraries};z_gameenginedevice;z_gameengine;c_wwutil;c_ww3d2;c_wwlib;c_wwdebug;c_wwmath;c_wwsaveload;c_file;c_string;c_memorypool;c_ini;c_xfer>")
+            "$<LINK_GROUP:RESCAN;${libraries};z_gameenginedevice;z_gameengine;c_wwutil;c_ww3d2;c_wwlib;c_wwdebug;c_wwmath;c_wwsaveload;c_file;c_subsystem;c_string;c_memorypool;c_ini;c_xfer>")
     endif()
     rts_add_test(z_sdl3device_tests
         SOURCES
