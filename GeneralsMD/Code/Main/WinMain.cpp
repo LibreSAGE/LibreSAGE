@@ -873,7 +873,7 @@ char *nextParam(char *newSource, char *seps)
 }
 
 // Necessary to allow memory managers and such to have useful critical sections
-static CriticalSection critSec1, critSec2, critSec3, critSec4, critSec5;
+static CriticalSection critSec1, critSec2, critSec3;
 
 // WinMain ====================================================================
 /** Application entry point */
@@ -898,10 +898,9 @@ Int APIENTRY WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance,
 		// default in a DevStudio project
 		//
 
-		TheUnicodeStringCriticalSection = &critSec2;
-		TheDmaCriticalSection = &critSec3;
-		TheMemoryPoolCriticalSection = &critSec4;
-		TheDebugLogCriticalSection = &critSec5;
+		TheDmaCriticalSection = &critSec1;
+		TheMemoryPoolCriticalSection = &critSec2;
+		TheDebugLogCriticalSection = &critSec3;
 
 		/// @todo remove this force set of working directory later
 		Char buffer[ _MAX_PATH ];
@@ -1119,7 +1118,6 @@ Int APIENTRY WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance,
 	
 	}
 
-	TheUnicodeStringCriticalSection = NULL;
 	TheDmaCriticalSection = NULL;
 	TheMemoryPoolCriticalSection = NULL;
 

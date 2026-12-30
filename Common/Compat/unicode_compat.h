@@ -113,6 +113,7 @@ inline int iswdigit(UChar c) { return u_isdigit(c); }
 inline int iswalpha(UChar c) { return u_isalpha(c); }
 inline int iswalnum(UChar c) { return u_isalnum(c); }
 inline int iswascii(UChar c) { return c < 128; }
+inline UChar towlower(UChar c) { return (UChar)u_tolower(c); }
 inline int iswspace(int c) { return u_isUWhiteSpace(c); }
 inline int iswdigit(int c) { return u_isdigit(c); }
 inline int iswalpha(int c) { return u_isalpha(c); }

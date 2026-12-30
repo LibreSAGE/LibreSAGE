@@ -28,8 +28,6 @@
 #include "Common/CriticalSection.h"
 
 // Definitions.
-FastCriticalSectionClass TheAsciiStringCriticalSection;
-CriticalSection *TheUnicodeStringCriticalSection = NULL;
 CriticalSection *TheDmaCriticalSection = NULL;
 CriticalSection *TheMemoryPoolCriticalSection = NULL;
 CriticalSection *TheDebugLogCriticalSection = NULL;

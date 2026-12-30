@@ -24,6 +24,7 @@
 #include <gtest/gtest.h>
 
 #include <string>
+#include <thread>
 
 #include "Common/AsciiString.h"
 #include "Common/UnicodeString.h"
@@ -201,11 +202,52 @@ TEST(UnicodeStringTest, TakesTokensFromTheFront)
 {
 	UnicodeString text(L"one,two");
 	UnicodeString token;
-	ASSERT_TRUE(text.nextToken(&token, UnicodeString(L",")));
+	ASSERT_TRUE(text.nextToken(&token, L","));
 	EXPECT_EQ(token.compare(L"one"), 0);
-	ASSERT_TRUE(text.nextToken(&token, UnicodeString(L",")));
+	ASSERT_TRUE(text.nextToken(&token, L","));
 	EXPECT_EQ(token.compare(L"two"), 0);
-	EXPECT_FALSE(text.nextToken(&token, UnicodeString(L",")));
+	EXPECT_FALSE(text.nextToken(&token, L","));
+}
+
+// The functions of StringBase that only AsciiString had before.
+TEST(UnicodeStringTest, HasTheFunctionsOfAsciiString)
+{
+	UnicodeString text(L"Data\\Map.str");
+	EXPECT_TRUE(text.startsWith(UnicodeString(L"Data")));
+	EXPECT_FALSE(text.startsWith(UnicodeString(L"data")));
+	EXPECT_TRUE(text.startsWithNoCase(UnicodeString(L"data")));
+	EXPECT_TRUE(text.endsWithNoCase(UnicodeString(L".STR")));
+	EXPECT_EQ(text.find('\\'), text.str() + 4);
+	EXPECT_EQ(text.reverseFind('a'), text.str() + 6);
+	text.toLower();
+	EXPECT_EQ(text.compare(L"data\\map.str"), 0);
+	EXPECT_TRUE(UnicodeString(L"NONE").isNone());
+}
+
+// The last copy frees the text, whatever thread it is in.
+TEST(UnicodeStringTest, CopiesInSeveralThreads)
+{
+	UnicodeString wide(L"tank");
+	AsciiString text("tank");
+	auto copy = [&]() {
+		for (int i = 0; i < 100000; ++i) {
+			UnicodeString wideCopy(wide), wideOther;
+			wideOther = wideCopy;
+			AsciiString textCopy(text), textOther;
+			textOther = textCopy;
+		}
+	};
+	std::thread first(copy), second(copy);
+	first.join();
+	second.join();
+
+	const WideChar *before = wide.str();
+	wide.removeLastChar();	// makes a copy of the text if another string has it
+	EXPECT_EQ(wide.str(), before);
+	EXPECT_EQ(wide.compare(L"tan"), 0);
+	const char *textBefore = text.str();
+	text.removeLastChar();
+	EXPECT_EQ(text.str(), textBefore);
 }
 
 TEST(UnicodeStringTest, TranslatesAsciiBothWays)

@@ -34,8 +34,6 @@
 #include "Common/StackDump.h"
 
 // As in CriticalSection.cpp: NULL, as the tests have one thread.
-FastCriticalSectionClass TheAsciiStringCriticalSection;
-CriticalSection *TheUnicodeStringCriticalSection = NULL;
 CriticalSection *TheDmaCriticalSection = NULL;
 CriticalSection *TheMemoryPoolCriticalSection = NULL;
 CriticalSection *TheDebugLogCriticalSection = NULL;

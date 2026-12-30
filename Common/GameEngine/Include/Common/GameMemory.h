@@ -868,7 +868,7 @@ extern Bool userMemoryManagerZeroesMemory();
 /**
 	These functions are declared in this header, but are not defined anywhere -- you must provide
 	them in your code. The first says if blocks keep the stack trace of their allocation, to report
-	it for those that leak. The second is a random number, for the value that fills new blocks. 
+	it for those that leak. The second is a random number, for the value that fills new blocks.
 	They can be called prior to main().
 */
 extern Bool userMemoryManagerChecksForLeaks();

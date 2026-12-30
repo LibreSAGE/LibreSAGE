@@ -10,7 +10,7 @@ target_sources(c_memorypool PRIVATE
 # As in PreRTS.h: windows.h without winsock.h, which clashes with winsock2.h.
 target_compile_definitions(c_memorypool PRIVATE WIN32_LEAN_AND_MEAN)
 
-target_link_libraries(c_memorypool PRIVATE rts_config c_wwlib)
+target_link_libraries(c_memorypool PRIVATE rts_config)
 
 if(UNIX)
     # windows.h: GlobalAlloc and the critical sections.

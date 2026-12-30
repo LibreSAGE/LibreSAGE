@@ -74,7 +74,7 @@ char *gAppPrefix = noAppPrefix; /// So WB can have a different debug log file na
 #define DEFAULT_YRESOLUTION 600
 
 // Necessary to allow memory managers and such to have useful critical sections
-static CriticalSection critSec1, critSec2, critSec3, critSec4, critSec5;
+static CriticalSection critSec1, critSec2, critSec3;
 
 // setDataDirectory ===========================================================
 /** Make a folder (UTF-8, as everything from SDL) the working directory. */
@@ -300,10 +300,9 @@ int main( int argc, char **argv )
 		_set_se_translator( DumpExceptionInfo ); // Hook that allows stack trace.
 #endif
 
-		TheUnicodeStringCriticalSection = &critSec2;
-		TheDmaCriticalSection = &critSec3;
-		TheMemoryPoolCriticalSection = &critSec4;
-		TheDebugLogCriticalSection = &critSec5;
+		TheDmaCriticalSection = &critSec1;
+		TheMemoryPoolCriticalSection = &critSec2;
+		TheDebugLogCriticalSection = &critSec3;
 
 		exitCode = runGame(argc, argv);
 	}
@@ -320,7 +319,6 @@ int main( int argc, char **argv )
 	}
 	SDL_Quit();
 
-	TheUnicodeStringCriticalSection = NULL;
 	TheDmaCriticalSection = NULL;
 	TheMemoryPoolCriticalSection = NULL;
 
