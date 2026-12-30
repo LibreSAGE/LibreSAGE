@@ -25,8 +25,6 @@
 
 #include <string>
 
-#include "PreRTS.h"
-
 #include "Common/AsciiString.h"
 #include "Common/UnicodeString.h"
 

@@ -857,6 +857,24 @@ extern void userMemoryManagerInitPools();
 */
 extern void userMemoryAdjustPoolSize(const char *poolName, Int& initialAllocationCount, Int& overflowAllocationCount);
 
+/**
+	This function is declared in this header, but is not defined anywhere -- you must provide
+	it in your code. It says if the memory from the system is filled with zeros, before the pools
+	hand it out. It can be called prior to main().
+*/
+extern Bool userMemoryManagerZeroesMemory();
+
+#ifdef MEMORYPOOL_DEBUG
+/**
+	These functions are declared in this header, but are not defined anywhere -- you must provide
+	them in your code. The first says if blocks keep the stack trace of their allocation, to report
+	it for those that leak. The second is a random number, for the value that fills new blocks. 
+	They can be called prior to main().
+*/
+extern Bool userMemoryManagerChecksForLeaks();
+extern Int userMemoryManagerGetRandomValue(Int lo, Int hi);
+#endif
+
 #ifdef __cplusplus
 
 #ifndef _OPERATOR_NEW_DEFINED_

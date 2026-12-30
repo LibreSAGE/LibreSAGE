@@ -48,11 +48,35 @@
 // USER INCLUDES 
 #include "Lib/BaseType.h"
 #include "Common/GameMemory.h"
+#ifdef MEMORYPOOL_DEBUG
+#include "Common/GlobalData.h"
+#include "GameClient/ClientRandomValue.h"
+#endif
 
 #ifdef _INTERNAL
 // for occasional debugging...
 //#pragma optimize("", off)
 //#pragma MESSAGE("************************************** WARNING, optimization disabled for debugging purposes")
+#endif
+
+//-----------------------------------------------------------------------------
+Bool userMemoryManagerZeroesMemory()
+{
+	return TRUE;
+}
+
+#ifdef MEMORYPOOL_DEBUG
+//-----------------------------------------------------------------------------
+Bool userMemoryManagerChecksForLeaks()
+{
+	return !TheGlobalData || TheGlobalData->m_checkForLeaks;
+}
+
+//-----------------------------------------------------------------------------
+Int userMemoryManagerGetRandomValue(Int lo, Int hi)
+{
+	return GameClientRandomValue(lo, hi);
+}
 #endif
 
 //-----------------------------------------------------------------------------

@@ -10,7 +10,6 @@ target_sources(g_gameengine PRIVATE
     Source/Common/System/BuildAssistant.cpp
     Source/Common/System/Debug.cpp
     Source/Common/System/FunctionLexicon.cpp
-    Source/Common/System/GameMemory.cpp
     Source/Common/System/KindOf.cpp
     Source/Common/System/MemoryInit.cpp
     Source/Common/System/Radar.cpp
@@ -287,6 +286,7 @@ target_link_libraries(g_gameengine
     PUBLIC
         c_file
         c_string
+        c_memorypool
         c_ini
         c_xfer
         c_wwlib
@@ -321,7 +321,3 @@ target_precompile_headers(g_gameengine PRIVATE ${PROJECT_SOURCE_DIR}/Common/Game
 
 # VC6 code generation as in the original project (browse information).
 rts_target_vc6_browse_info(g_gameengine)
-
-# GameMemory.cpp links the library by name (#pragma comment(lib, ...)), to have its
-# operator new/delete linked ahead of the C runtime's.
-target_link_directories(g_gameengine INTERFACE ${CMAKE_CURRENT_BINARY_DIR})

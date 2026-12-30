@@ -1,4 +1,5 @@
 /*
+**	Command & Conquer Generals(tm)
 **	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
 **
@@ -42,26 +43,21 @@
 //
 // ----------------------------------------------------------------------------
 
-#include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
-
 // SYSTEM INCLUDES 
+#include <windows.h>
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include <map>
 
 // USER INCLUDES 
 #include "Common/GameMemory.h"
 #include "Common/CriticalSection.h"
 #include "Common/Errors.h"
-#include "Common/GlobalData.h"
-#include "Common/PerfTimer.h"
-#ifdef MEMORYPOOL_DEBUG
-#include "GameClient/ClientRandomValue.h"
-#endif
 #ifdef MEMORYPOOL_STACKTRACE
 	#include "Common/StackDump.h"
-#endif
-
-#ifdef MEMORYPOOL_DEBUG
-DECLARE_PERF_TIMER(MemoryPoolDebugging)
-DECLARE_PERF_TIMER(MemoryPoolInitFilling)
 #endif
 
 #ifdef _INTERNAL
@@ -217,6 +213,7 @@ static Bool theMainInitFlag = false;
 
 static Int roundUpMemBound(Int i);
 static void *sysAllocateDoNotZero(Int numBytes);
+static void *sysAllocate(Int numBytes);
 static void sysFree(void* p);
 static void memset32(void* ptr, Int value, Int bytesToFill);
 #ifdef MEMORYPOOL_STACKTRACE
@@ -251,13 +248,34 @@ static void* sysAllocateDoNotZero(Int numBytes)
 		throw ERROR_OUT_OF_MEMORY;
 #ifdef MEMORYPOOL_DEBUG
 	{
-		USE_PERF_TIMER(MemoryPoolDebugging)
 		#ifdef USE_FILLER_VALUE
 		{
-			USE_PERF_TIMER(MemoryPoolInitFilling)
 			::memset32(p, s_initFillerValue, ::GlobalSize(p));
 		}
 		#endif
+		theTotalSystemAllocationInBytes += ::GlobalSize(p);
+		if (thePeakSystemAllocationInBytes < theTotalSystemAllocationInBytes)
+			thePeakSystemAllocationInBytes = theTotalSystemAllocationInBytes;
+	}
+#endif
+	return p;
+}
+
+//-----------------------------------------------------------------------------
+/**
+	identical to sysAllocateDoNotZero, except that the memory block returned
+	is filled to all-zero-bytes, if the game wants that.
+*/
+static void* sysAllocate(Int numBytes)
+{
+	if (!userMemoryManagerZeroesMemory())
+		return ::sysAllocateDoNotZero(numBytes);
+
+	void* p = ::GlobalAlloc(GMEM_FIXED | GMEM_ZEROINIT, numBytes);
+	if (!p)
+		throw ERROR_OUT_OF_MEMORY;
+#ifdef MEMORYPOOL_DEBUG
+	{
 		theTotalSystemAllocationInBytes += ::GlobalSize(p);
 		if (thePeakSystemAllocationInBytes < theTotalSystemAllocationInBytes)
 			thePeakSystemAllocationInBytes = theTotalSystemAllocationInBytes;
@@ -277,7 +295,6 @@ static void sysFree(void* p)
 	{
 #ifdef MEMORYPOOL_DEBUG
 		{
-			USE_PERF_TIMER(MemoryPoolDebugging)
 			::memset32(p, GARBAGE_FILL_VALUE, ::GlobalSize(p));
 			theTotalSystemAllocationInBytes -= ::GlobalSize(p);
 		}
@@ -641,7 +658,6 @@ inline void MemoryPoolSingleBlock::setNextRawBlock(MemoryPoolSingleBlock *b)
 #ifdef MEMORYPOOL_DEBUG
 inline void MemoryPoolSingleBlock::debugIgnoreLeaksForThisBlock()
 {
-	//USE_PERF_TIMER(MemoryPoolDebugging) not worth it
 	m_debugFlags |= IGNORE_LEAKS;
 }
 /**
@@ -649,7 +665,6 @@ inline void MemoryPoolSingleBlock::debugIgnoreLeaksForThisBlock()
 */
 inline const char *MemoryPoolSingleBlock::debugGetLiteralTagString() 
 { 
-	//USE_PERF_TIMER(MemoryPoolDebugging) not worth it
 	return m_debugLiteralTagString; 
 }
 #endif
@@ -660,7 +675,6 @@ inline const char *MemoryPoolSingleBlock::debugGetLiteralTagString()
 */
 inline Int MemoryPoolSingleBlock::debugGetLogicalSize() 
 { 
-	//USE_PERF_TIMER(MemoryPoolDebugging) not worth it
 	return m_logicalSize; 
 }
 #endif
@@ -671,7 +685,6 @@ inline Int MemoryPoolSingleBlock::debugGetLogicalSize()
 */
 inline Int MemoryPoolSingleBlock::debugGetWastedSize() 
 { 
-	//USE_PERF_TIMER(MemoryPoolDebugging) not worth it
 	return m_wastedSize; 
 }
 #endif
@@ -679,7 +692,6 @@ inline Int MemoryPoolSingleBlock::debugGetWastedSize()
 #ifdef MEMORYPOOL_DEBUG
 inline void MemoryPoolSingleBlock::debugSetWastedSize(Int w) 
 { 
-	//USE_PERF_TIMER(MemoryPoolDebugging) not worth it
 	m_wastedSize = w; 
 }
 #endif
@@ -831,7 +843,7 @@ Bool BlockCheckpointInfo::shouldBeInReport(Int flags, Int startCheckpoint, Int e
 
 	BlockCheckpointInfo *freed = NULL;
 	try {
-		freed = (BlockCheckpointInfo *)::sysAllocateDoNotZero(sizeof(BlockCheckpointInfo));
+		freed = (BlockCheckpointInfo *)::sysAllocate(sizeof(BlockCheckpointInfo));
 	} catch (...) {
 		freed = NULL;
 	}
@@ -867,7 +879,6 @@ void MemoryPoolSingleBlock::initBlock(Int logicalSize, MemoryPoolBlob *owningBlo
 
 #ifdef MEMORYPOOL_DEBUG
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 	m_magicCookie = SINGLEBLOCK_MAGIC_COOKIE;
 	m_debugFlags = 0;
 	if (!theMainInitFlag)
@@ -878,7 +889,7 @@ void MemoryPoolSingleBlock::initBlock(Int logicalSize, MemoryPoolBlob *owningBlo
 	m_wastedSize = 0;
 
 #ifdef MEMORYPOOL_SINGLEBLOCK_GETS_STACKTRACE
-	if (theStackTraceDepth > 0 && (!TheGlobalData || TheGlobalData->m_checkForLeaks)) 
+	if (theStackTraceDepth > 0 && userMemoryManagerChecksForLeaks()) 
 	{
 		memset(m_stacktrace, 0, MEMORYPOOL_STACKTRACE_SIZE_BYTES);
 		::FillStackAddresses(m_stacktrace, min(MEMORYPOOL_STACKTRACE_SIZE, theStackTraceDepth), MEMORYPOOL_STACKTRACE_SKIP_SIZE);
@@ -1004,7 +1015,6 @@ void MemoryPoolSingleBlock::removeBlockFromList(MemoryPoolSingleBlock **pHead)
 #ifdef MEMORYPOOL_DEBUG
 Int MemoryPoolSingleBlock::debugSingleBlockReportLeak(const char* owner)
 {
-	//USE_PERF_TIMER(MemoryPoolDebugging) skip end-of-run reporting stuff
 
 	// if allocated before main... just ignore the leak.
 	if (m_debugFlags & IGNORE_LEAKS)
@@ -1030,7 +1040,7 @@ Int MemoryPoolSingleBlock::debugSingleBlockReportLeak(const char* owner)
 	}
 
 	#ifdef MEMORYPOOL_SINGLEBLOCK_GETS_STACKTRACE
-	if (!TheGlobalData || TheGlobalData->m_checkForLeaks)
+	if (userMemoryManagerChecksForLeaks())
 		::doStackDump(m_stacktrace, min(MEMORYPOOL_STACKTRACE_SIZE, theStackTraceDepth));
 	#endif
 
@@ -1045,7 +1055,6 @@ Int MemoryPoolSingleBlock::debugSingleBlockReportLeak(const char* owner)
 */
 void MemoryPoolSingleBlock::debugVerifyBlock()
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 	DEBUG_ASSERTCRASH(this, ("null this"));
 	DEBUG_ASSERTCRASH(m_magicCookie == SINGLEBLOCK_MAGIC_COOKIE, ("wrong cookie"));
@@ -1068,7 +1077,6 @@ void MemoryPoolSingleBlock::debugVerifyBlock()
 */
 void MemoryPoolSingleBlock::debugMarkBlockAsFree()
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 	::memset32(getUserDataNoDbg(), GARBAGE_FILL_VALUE, m_logicalSize);
 	m_debugLiteralTagString = FREE_SINGLEBLOCK_TAG_STRING;
@@ -1086,7 +1094,6 @@ void MemoryPoolSingleBlock::debugMarkBlockAsFree()
 */
 Bool MemoryPoolSingleBlock::debugCheckUnderrun()
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 #ifdef MEMORYPOOL_BOUNDINGWALL
 	Int *p = (Int*)(((char*)getUserDataNoDbg()) - WALLSIZE);
@@ -1111,7 +1118,6 @@ Bool MemoryPoolSingleBlock::debugCheckUnderrun()
 */
 Bool MemoryPoolSingleBlock::debugCheckOverrun()
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 #ifdef MEMORYPOOL_BOUNDINGWALL
 	Int *p = (Int*)(((char*)getUserDataNoDbg()) + m_logicalSize);
@@ -1195,7 +1201,7 @@ void MemoryPoolBlob::initBlob(MemoryPool *owningPool, Int allocationCount)
 	m_usedBlocksInBlob = 0;
 
 	Int rawBlockSize = MemoryPoolSingleBlock::calcRawBlockSize(m_owningPool->getAllocationSize());
-	m_blockData = (char *)::sysAllocateDoNotZero(rawBlockSize * m_totalBlocksInBlob);	// throws on failure
+	m_blockData = (char *)::sysAllocate(rawBlockSize * m_totalBlocksInBlob);	// throws on failure
 
 	// set up the list of free blocks in the blob (namely, all of 'em)
 	MemoryPoolSingleBlock *block = (MemoryPoolSingleBlock *)m_blockData;
@@ -1318,7 +1324,6 @@ void MemoryPoolBlob::freeSingleBlock(MemoryPoolSingleBlock *block)
 */
 void MemoryPoolBlob::debugMemoryVerifyBlob()
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 	DEBUG_ASSERTCRASH(m_owningPool != NULL, ("bad owner"));
 	DEBUG_ASSERTCRASH(m_usedBlocksInBlob >= 0 && m_usedBlocksInBlob <= m_totalBlocksInBlob, ("unlikely m_usedBlocksInBlob"));
@@ -1338,7 +1343,6 @@ void MemoryPoolBlob::debugMemoryVerifyBlob()
 #ifdef MEMORYPOOL_DEBUG
 Int MemoryPoolBlob::debugBlobReportLeaks(const char* owner)
 {
-	//USE_PERF_TIMER(MemoryPoolDebugging) skip end-of-run reporting stuff
 
 	Int any = 0;
 	Int rawBlockSize = MemoryPoolSingleBlock::calcRawBlockSize(m_owningPool->getAllocationSize());
@@ -1359,7 +1363,6 @@ Int MemoryPoolBlob::debugBlobReportLeaks(const char* owner)
 */
 Bool MemoryPoolBlob::debugIsBlockInBlob(void *pBlockPtr)
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 	MemoryPoolSingleBlock *block = MemoryPoolSingleBlock::recoverBlockFromUserData(pBlockPtr);
 	Int rawBlockSize = MemoryPoolSingleBlock::calcRawBlockSize(m_owningPool->getAllocationSize());
@@ -1442,7 +1445,7 @@ BlockCheckpointInfo *Checkpointable::debugAddCheckpointInfo(
 	{
 #ifdef MEMORYPOOL_STACKTRACE
 		void **stacktrace = bi->getStacktraceInfo();
-		if (theStackTraceDepth > 0 && !TheGlobalData || TheGlobalData->m_checkForLeaks) 
+		if (theStackTraceDepth > 0 && userMemoryManagerChecksForLeaks()) 
 		{
 			memset(stacktrace, 0, MEMORYPOOL_STACKTRACE_SIZE_BYTES);
 			::FillStackAddresses(stacktrace, min(MEMORYPOOL_STACKTRACE_SIZE, theStackTraceDepth), MEMORYPOOL_STACKTRACE_SKIP_SIZE);
@@ -1587,7 +1590,7 @@ MemoryPoolBlob* MemoryPool::createBlob(Int allocationCount)
 {
 	DEBUG_ASSERTCRASH(allocationCount > 0 && allocationCount%4==0, ("bad allocationCount (must be >0 and evenly divisible by %d)",4));
 
-	MemoryPoolBlob* blob = new (::sysAllocateDoNotZero(sizeof(MemoryPoolBlob))) MemoryPoolBlob;	// will throw on failure
+	MemoryPoolBlob* blob = new (::sysAllocate(sizeof(MemoryPoolBlob))) MemoryPoolBlob;	// will throw on failure
 
 	blob->initBlob(this, allocationCount);	// will throw on failure
 
@@ -1714,7 +1717,6 @@ void* MemoryPool::allocateBlockDoNotZeroImplementation(DECLARE_LITERALSTRING_ARG
 	m_factory->adjustTotals(debugLiteralTagString, 1*getAllocationSize(), 0);
 	#ifdef USE_FILLER_VALUE
 	{
-		USE_PERF_TIMER(MemoryPoolInitFilling)
 		::memset32(block->getUserData(), s_initFillerValue, getAllocationSize());
 	}
 	#endif
@@ -1891,7 +1893,6 @@ void MemoryPool::removeFromList(MemoryPool **pHead)
 */
 /*static*/ void MemoryPool::debugPoolInfoReport( MemoryPool *pool, FILE *fp )
 {
-	//USE_PERF_TIMER(MemoryPoolDebugging) skip end-of-run reporting stuff
 
 	const char *PREPEND = "POOLINFO";	// allows grepping more easily
 
@@ -1920,7 +1921,6 @@ void MemoryPool::removeFromList(MemoryPool **pHead)
 #ifdef MEMORYPOOL_DEBUG
 Int MemoryPool::debugPoolReportLeaks( const char* owner )
 {
-	//USE_PERF_TIMER(MemoryPoolDebugging) skip end-of-run reporting stuff
 
 	Int any = 0;
 	for (MemoryPoolBlob* blob = m_firstBlob; blob; blob = blob->getNextInList()) 
@@ -1938,7 +1938,6 @@ Int MemoryPool::debugPoolReportLeaks( const char* owner )
 */
 void MemoryPool::debugMemoryVerifyPool()
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 	Int used = 0;
 	Int total = 0;
@@ -1960,7 +1959,6 @@ void MemoryPool::debugMemoryVerifyPool()
 */
 Bool MemoryPool::debugIsBlockInPool(void *pBlockPtr)
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 	if (!pBlockPtr)
 		return false;
@@ -1997,7 +1995,6 @@ Bool MemoryPool::debugIsBlockInPool(void *pBlockPtr)
 */
 const char *MemoryPool::debugGetBlockTagString(void *pBlockPtr)
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 	if (!pBlockPtr)
 		return FREE_SINGLEBLOCK_TAG_STRING;
@@ -2164,7 +2161,6 @@ void DynamicMemoryAllocator::removeFromList(DynamicMemoryAllocator **pHead)
 #ifdef MEMORYPOOL_DEBUG
 void DynamicMemoryAllocator::debugIgnoreLeaksForThisBlock(void* pBlockPtr)
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 	if (!pBlockPtr)
 		return;
@@ -2216,7 +2212,6 @@ void *DynamicMemoryAllocator::allocateBytesDoNotZeroImplementation(Int numBytes 
 		result = pool->allocateBlockDoNotZeroImplementation(PASS_LITERALSTRING_ARG1);
 #ifdef MEMORYPOOL_DEBUG
 	{
-		USE_PERF_TIMER(MemoryPoolDebugging)
 		waste = pool->getAllocationSize() - numBytes;
 		MemoryPoolSingleBlock *wblock = MemoryPoolSingleBlock::recoverBlockFromUserData(result);
 		wblock->debugSetWastedSize(waste);
@@ -2254,7 +2249,6 @@ void *DynamicMemoryAllocator::allocateBytesDoNotZeroImplementation(Int numBytes 
 
 #ifdef MEMORYPOOL_DEBUG
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 	theTotalDMA += numBytes;
 	if (thePeakDMA < theTotalDMA)
 		thePeakDMA = theTotalDMA;
@@ -2280,7 +2274,6 @@ void *DynamicMemoryAllocator::allocateBytesDoNotZeroImplementation(Int numBytes 
 #ifdef MEMORYPOOL_DEBUG
 	#ifdef USE_FILLER_VALUE
 	{
-		USE_PERF_TIMER(MemoryPoolInitFilling)
 		::memset32(result, s_initFillerValue, numBytes);
 	}
 	#endif
@@ -2331,7 +2324,6 @@ void DynamicMemoryAllocator::freeBytes(void* pBlockPtr)
 #ifdef MEMORYPOOL_DEBUG
 	Int waste = 0, used = 0;
 	{
-		USE_PERF_TIMER(MemoryPoolDebugging)
 		waste = 0;
 		used = block->debugGetLogicalSize();
 		theTotalDMA -= used;
@@ -2347,7 +2339,6 @@ void DynamicMemoryAllocator::freeBytes(void* pBlockPtr)
 	{
 #ifdef MEMORYPOOL_DEBUG
 		{
-			USE_PERF_TIMER(MemoryPoolDebugging)
 			DEBUG_ASSERTCRASH(findPoolForSize(used) == block->getOwningBlob()->getOwningPool(), ("pool mismatch"));
 	#ifdef INTENSE_DMA_BOOKKEEPING
 			if (doingIntenseDMA == 0)
@@ -2444,7 +2435,6 @@ void DynamicMemoryAllocator::reset()
 */
 Bool DynamicMemoryAllocator::debugIsPoolInDma(MemoryPool *pool)
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 	if (!pool)
 		return false;
@@ -2467,7 +2457,6 @@ Bool DynamicMemoryAllocator::debugIsPoolInDma(MemoryPool *pool)
 */
 Bool DynamicMemoryAllocator::debugIsBlockInDma(void *pBlockPtr)
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 	if (!pBlockPtr)
 		return false;
@@ -2499,7 +2488,6 @@ Bool DynamicMemoryAllocator::debugIsBlockInDma(void *pBlockPtr)
 */
 const char *DynamicMemoryAllocator::debugGetBlockTagString(void *pBlockPtr)
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 	if (!pBlockPtr)
 		return FREE_SINGLEBLOCK_TAG_STRING;
@@ -2521,7 +2509,6 @@ const char *DynamicMemoryAllocator::debugGetBlockTagString(void *pBlockPtr)
 */
 void DynamicMemoryAllocator::debugMemoryVerifyDma()
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 	for (MemoryPoolSingleBlock *b = m_rawBlocks; b; b = b->getNextRawBlock())
 	{
@@ -2553,7 +2540,6 @@ void DynamicMemoryAllocator::debugResetCheckpoints()
 */
 Int DynamicMemoryAllocator::debugCalcRawBlockBytes(Int *numBlocks)
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 	if (numBlocks)
 		*numBlocks = 0;
@@ -2572,7 +2558,6 @@ Int DynamicMemoryAllocator::debugCalcRawBlockBytes(Int *numBlocks)
 #ifdef MEMORYPOOL_DEBUG
 Int DynamicMemoryAllocator::debugDmaReportLeaks()
 {
-	//USE_PERF_TIMER(MemoryPoolDebugging) skip end-of-run reporting stuff
 
 	Int any = false;
 	for (MemoryPoolSingleBlock *b = m_rawBlocks; b; b = b->getNextRawBlock())
@@ -2590,7 +2575,6 @@ Int DynamicMemoryAllocator::debugDmaReportLeaks()
 */
 void DynamicMemoryAllocator::debugDmaInfoReport( FILE *fp )
 {
-	//USE_PERF_TIMER(MemoryPoolDebugging) skip end-of-run reporting stuff
 
 	const char *PREPEND = "POOLINFO";	// allows grepping more easily
 
@@ -2649,7 +2633,7 @@ MemoryPoolFactory::MemoryPoolFactory() :
 		m_physBytesSpecialPeak[i] = 0;
 	}
 	#ifdef USE_FILLER_VALUE
-	calcFillerValue(GameClientRandomValue(0, MAX_INIT_FILLER_COUNT-1));
+	calcFillerValue(userMemoryManagerGetRandomValue(0, MAX_INIT_FILLER_COUNT-1));
 	#endif
 #endif
 }
@@ -2709,7 +2693,7 @@ MemoryPool *MemoryPoolFactory::createMemoryPool(const char *poolName, Int alloca
 		throw ERROR_OUT_OF_MEMORY;
 	}
 
-	pool = new (::sysAllocateDoNotZero(sizeof(MemoryPool))) MemoryPool;	// will throw on failure
+	pool = new (::sysAllocate(sizeof(MemoryPool))) MemoryPool;	// will throw on failure
 	pool->init(this, poolName, allocationSize, initialAllocationCount, overflowAllocationCount);	// will throw on failure
 
 	pool->addToList(&m_firstPoolInFactory);
@@ -2764,7 +2748,7 @@ DynamicMemoryAllocator *MemoryPoolFactory::createDynamicMemoryAllocator(Int numS
 {
 	DynamicMemoryAllocator *dma;
 
-	dma = new (::sysAllocateDoNotZero(sizeof(DynamicMemoryAllocator))) DynamicMemoryAllocator;	// will throw on failure
+	dma = new (::sysAllocate(sizeof(DynamicMemoryAllocator))) DynamicMemoryAllocator;	// will throw on failure
 	dma->init(this, numSubPools, pParms);	// will throw on failure
 
 	dma->addToList(&m_firstDmaInFactory);
@@ -2823,7 +2807,7 @@ void MemoryPoolFactory::reset()
 		m_physBytesSpecialPeak[i] = 0;
 	}
 	#ifdef USE_FILLER_VALUE
-	calcFillerValue(GameClientRandomValue(0, MAX_INIT_FILLER_COUNT-1));
+	calcFillerValue(userMemoryManagerGetRandomValue(0, MAX_INIT_FILLER_COUNT-1));
 	#endif
 #endif
 }
@@ -2849,7 +2833,6 @@ static const char* s_specialPrefixes[MAX_SPECIAL_USED] =
 */
 void MemoryPoolFactory::adjustTotals(const char* tagString, Int usedDelta, Int physDelta)
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 	m_usedBytes += usedDelta;
 	m_physBytes += physDelta;
@@ -2885,7 +2868,7 @@ void MemoryPoolFactory::debugSetInitFillerIndex(Int index)
 {
 	#ifdef USE_FILLER_VALUE
 	if (index < 0 || index >= MAX_INIT_FILLER_COUNT)
-		index = GameClientRandomValue(0, MAX_INIT_FILLER_COUNT-1);
+		index = userMemoryManagerGetRandomValue(0, MAX_INIT_FILLER_COUNT-1);
 	calcFillerValue(index);
 	#endif
 }
@@ -2899,7 +2882,6 @@ void MemoryPoolFactory::debugSetInitFillerIndex(Int index)
 */
 void MemoryPoolFactory::debugMemoryVerify()
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 	Int used = 0, phys = 0;
 
@@ -2931,7 +2913,6 @@ void MemoryPoolFactory::debugMemoryVerify()
 */
 Bool MemoryPoolFactory::debugIsBlockInAnyPool(void *pBlock)
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 #ifdef MEMORYPOOL_INTENSE_VERIFY
 	debugMemoryVerify();
@@ -2961,7 +2942,6 @@ Bool MemoryPoolFactory::debugIsBlockInAnyPool(void *pBlock)
 */
 const char *MemoryPoolFactory::debugGetBlockTagString(void *pBlockPtr)
 {
-	USE_PERF_TIMER(MemoryPoolDebugging)
 
 	if (!pBlockPtr)
 		return FREE_SINGLEBLOCK_TAG_STRING;
@@ -3013,7 +2993,6 @@ void MemoryPoolFactory::debugResetCheckpoints()
 void MemoryPoolFactory::memoryPoolUsageReport( const char* filename, FILE *appendToFileInstead )
 {
 #ifdef MEMORYPOOL_DEBUG
-	//USE_PERF_TIMER(MemoryPoolDebugging) skip end-of-run reporting stuff
 
 	FILE* perfStatsFile = NULL;
 	Int totalNamedPoolPeak = 0;
@@ -3111,7 +3090,6 @@ void MemoryPoolFactory::memoryPoolUsageReport( const char* filename, FILE *appen
 */
 void MemoryPoolFactory::debugMemoryReport(Int flags, Int startCheckpoint, Int endCheckpoint, FILE *fp )
 {
-	//USE_PERF_TIMER(MemoryPoolDebugging) skip end-of-run reporting stuff
 
 	Int oldFlags = DebugGetFlags();
 	DebugSetFlags(oldFlags & ~DEBUG_FLAG_PREPEND_TIME);
@@ -3277,19 +3255,6 @@ void MemoryPoolFactory::debugMemoryReport(Int flags, Int startCheckpoint, Int en
 //-----------------------------------------------------------------------------
 // GLOBAL FUNCTIONS
 //-----------------------------------------------------------------------------
-
-/*
-	This is a trick that is intended to force MSVC to link this file (and thus,
-	these definitions of new/delete) ahead of all others. (We do debug checking
-	to ensure that's the case)
-*/
-#if defined(_DEBUG)
-	#pragma comment(lib, "GameEngineDebug")
-#elif defined(_INTERNAL)
-	#pragma comment(lib, "GameEngineInternal")
-#else
-	#pragma comment(lib, "GameEngine")
-#endif
 
 #ifdef MEMORYPOOL_OVERRIDE_MALLOC
 	#pragma comment(linker, "/force:multiple")
@@ -3480,7 +3445,7 @@ void initMemoryManager()
 		Int numSubPools;
 		const PoolInitRec *pParms;
 		userMemoryManagerGetDmaParms(&numSubPools, &pParms);
-		TheMemoryPoolFactory = new (::sysAllocateDoNotZero(sizeof(MemoryPoolFactory))) MemoryPoolFactory;	// will throw on failure
+		TheMemoryPoolFactory = new (::sysAllocate(sizeof(MemoryPoolFactory))) MemoryPoolFactory;	// will throw on failure
 		TheMemoryPoolFactory->init();	// will throw on failure
 		TheDynamicMemoryAllocator = TheMemoryPoolFactory->createDynamicMemoryAllocator(numSubPools, pParms);	// will throw on failure
 		userMemoryManagerInitPools();
@@ -3572,7 +3537,7 @@ static void preMainInitMemoryManager()
 		Int numSubPools;
 		const PoolInitRec *pParms;
 		userMemoryManagerGetDmaParms(&numSubPools, &pParms);
-		TheMemoryPoolFactory = new (::sysAllocateDoNotZero(sizeof(MemoryPoolFactory))) MemoryPoolFactory;	// will throw on failure
+		TheMemoryPoolFactory = new (::sysAllocate(sizeof(MemoryPoolFactory))) MemoryPoolFactory;	// will throw on failure
 		TheMemoryPoolFactory->init();	// will throw on failure
 
 		TheDynamicMemoryAllocator = TheMemoryPoolFactory->createDynamicMemoryAllocator(numSubPools, pParms);	// will throw on failure

@@ -18,9 +18,9 @@
 **	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-// The xfer library (Common/Libraries/Source/xfer) and the functions for the types of the game on
-// top of it (xferhelp.h). The bytes are those of the savegames, and the checksums are compared
-// between the players of a network game: neither may change.
+// The xfer library (Common/Libraries/Source/xfer). The bytes are those of the savegames, and the
+// checksums are compared between the players of a network game: neither may change. The functions
+// for the types of the game are in xferhelp_test.cpp.
 
 #include <gtest/gtest.h>
 
@@ -30,69 +30,15 @@
 #include <string>
 #include <vector>
 
-#include "PreRTS.h"
-
-#include "Common/KindOf.h"
-#include "Common/Snapshot.h"
 #include "Common/XferCRC.h"
 #include "Common/XferDeepCRC.h"
-#include "Common/XferLoad.h"
-#include "Common/XferSave.h"
-#include "Common/xferhelp.h"
 #include "WWMath/matrix3d.h"
+#include "xfer_test.h"
 
 namespace
 {
 
 const char *const TEST_FILE = "xfer_test.tmp";
-
-// Writes to and reads from memory, with nothing but the library.
-class MemoryXfer : public Xfer
-{
-public:
-	MemoryXfer(XferMode mode, const std::string& bytes = "") : m_bytes(bytes), m_position(0) { m_xferMode = mode; }
-
-	virtual void open(AsciiString identifier) { Xfer::open(identifier); }
-	virtual void close() {}
-	virtual Int beginBlock() { return 0; }
-	virtual void endBlock() {}
-	virtual void skip(Int dataSize) { m_position += dataSize; }
-	virtual void xferSnapshot(Snapshot *) {}
-
-	const std::string& bytes() const { return m_bytes; }
-	bool atEnd() const { return m_position == m_bytes.size(); }
-
-protected:
-	virtual void xferImplementation(void *data, Int dataSize)
-	{
-		if (m_xferMode == XFER_LOAD) {
-			ASSERT_LE(m_position + dataSize, m_bytes.size());
-			memcpy(data, m_bytes.data() + m_position, dataSize);
-			m_position += dataSize;
-		} else {
-			m_bytes.append((const char *)data, dataSize);
-		}
-	}
-
-private:
-	std::string m_bytes;
-	size_t m_position;
-};
-
-template <size_t N> std::string bytes(const char (&text)[N]) { return std::string(text, N - 1); }
-
-std::string readFile(const char *name)
-{
-	std::string content;
-	FILE *file = fopen(name, "rb");
-	EXPECT_TRUE(file != NULL) << name;
-	if (file != NULL) {
-		for (int c = fgetc(file); c != EOF; c = fgetc(file))
-			content += (char)c;
-		fclose(file);
-	}
-	return content;
-}
 
 UnsignedInt crcOf(const std::string& data)
 {
@@ -103,19 +49,6 @@ UnsignedInt crcOf(const std::string& data)
 	crc.close();
 	return crc.getCRC();
 }
-
-class CrcSnapshot : public Snapshot
-{
-public:
-	CrcSnapshot() : crcs(0), xfers(0) {}
-	int crcs;
-	int xfers;
-
-protected:
-	virtual void crc(Xfer *) { ++crcs; }
-	virtual void xfer(Xfer *) { ++xfers; }
-	virtual void loadPostProcess() {}
-};
 
 } // namespace
 
@@ -253,17 +186,6 @@ TEST(XferCRC, StartsAgainWhenOpened)
 	EXPECT_EQ(crc.getCRC(), 0U);
 }
 
-TEST(XferCRC, CallsTheCrcOfASnapshot)
-{
-	CrcSnapshot snapshot;
-	XferCRC crc;
-	crc.open("test");
-	crc.xferSnapshot(&snapshot);
-	crc.xferSnapshot(NULL);
-	EXPECT_EQ(snapshot.crcs, 1);
-	EXPECT_EQ(snapshot.xfers, 0);
-}
-
 // The deep checksum also writes what it adds up to a file.
 TEST(XferDeepCRC, WritesAFileWithTheSameChecksum)
 {
@@ -275,52 +197,4 @@ TEST(XferDeepCRC, WritesAFileWithTheSameChecksum)
 	EXPECT_EQ(crc.getCRC(), crcOf(bytes("\x01\x02\x03\x04")));
 	EXPECT_EQ(readFile(TEST_FILE), bytes("\x01\x02\x03\x04"));
 	remove(TEST_FILE);
-}
-
-// Savegames have the names of these types, as their numbers differ between versions.
-TEST(XferHelp, SavesKindOfByName)
-{
-	KindOfType kind = KINDOF_SELECTABLE;
-	XferSave save;
-	save.open(TEST_FILE);
-	xferKindOf(&save, &kind);
-	save.close();
-	EXPECT_EQ(readFile(TEST_FILE), bytes("\x01\x0a") + "SELECTABLE");
-
-	kind = KINDOF_OBSTACLE;
-	XferLoad load;
-	load.open(TEST_FILE);
-	xferKindOf(&load, &kind);
-	load.close();
-	EXPECT_EQ(kind, KINDOF_SELECTABLE);
-	remove(TEST_FILE);
-}
-
-// The checksums have the numbers instead.
-TEST(XferHelp, ChecksumsHaveTheNumbers)
-{
-	KindOfType kind = KINDOF_SELECTABLE;
-	MemoryXfer kindOf(XFER_CRC);
-	xferKindOf(&kindOf, &kind);
-	EXPECT_EQ(kindOf.bytes(), bytes("\x01\x01\x00\x00\x00"));
-
-	ScienceVec sciences;
-	sciences.push_back((ScienceType)0x0102);
-	sciences.push_back((ScienceType)3);
-	MemoryXfer science(XFER_CRC);
-	xferScienceVec(&science, &sciences);
-	EXPECT_EQ(science.bytes(), bytes("\x01\x02\x00\x02\x01\x00\x00\x03\x00\x00\x00"));
-
-	UpgradeMaskType upgrades;
-	upgrades.set(0);
-	upgrades.set(9);
-	MemoryXfer upgrade(XFER_CRC);
-	xferUpgradeMask(&upgrade, &upgrades);
-	ASSERT_EQ(upgrade.bytes().size(), 1 + sizeof(UpgradeMaskType));
-	EXPECT_EQ(upgrade.bytes().substr(0, 5), bytes("\x01\x01\x02\x00\x00"));
-
-	AsciiString map = "maps\\test\\test.map";
-	MemoryXfer mapName(XFER_CRC);
-	xferMapName(&mapName, &map);
-	EXPECT_EQ(mapName.bytes(), "");
 }

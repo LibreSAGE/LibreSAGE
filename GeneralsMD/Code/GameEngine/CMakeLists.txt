@@ -10,7 +10,6 @@ target_sources(z_gameengine PRIVATE
     Source/Common/System/BuildAssistant.cpp
     Source/Common/System/Debug.cpp
     Source/Common/System/FunctionLexicon.cpp
-    Source/Common/System/GameMemory.cpp
     Source/Common/System/KindOf.cpp
     Source/Common/System/MemoryInit.cpp
     Source/Common/System/Radar.cpp
@@ -364,6 +363,7 @@ target_link_libraries(z_gameengine
         z_libraries
         c_file
         c_string
+        c_memorypool
         c_ini
         c_xfer
         c_wwlib
@@ -395,7 +395,3 @@ set_target_properties(z_gameengine PROPERTIES
 )
 
 target_precompile_headers(z_gameengine PRIVATE ${PROJECT_SOURCE_DIR}/Common/GameEngine/Include/Precompiled/PreRTS.h)
-
-# GameMemory.cpp links the library by name (#pragma comment(lib, ...)), to have its
-# operator new/delete linked ahead of the C runtime's.
-target_link_directories(z_gameengine INTERFACE ${CMAKE_CURRENT_BINARY_DIR})
