@@ -52,10 +52,10 @@ if(WIN32)
 
     # msdev also named profile.lib and debug.lib, which add nothing to the executable; the
     # headers request them with #pragma comment(lib, ...) (debug.lib is ignored, see below).
-    add_dependencies(z_rts z_profile z_debug)
+    add_dependencies(z_rts c_profile c_debug)
     target_link_directories(z_rts PRIVATE
-        $<TARGET_LINKER_FILE_DIR:z_profile>
-        $<TARGET_LINKER_FILE_DIR:z_debug>
+        $<TARGET_LINKER_FILE_DIR:c_profile>
+        $<TARGET_LINKER_FILE_DIR:c_debug>
     )
 
     if(MSVC)
@@ -102,10 +102,10 @@ if(RTS_SDL3)
     if(WIN32)
         target_link_libraries(z_rts_sdl3 PRIVATE dxguid dinput8 winmm vfw32 wsock32 imm32 wininet)
         # The headers of the engine ask for profile.lib and debug.lib by name, as for z_rts.
-        add_dependencies(z_rts_sdl3 z_profile z_debug)
+        add_dependencies(z_rts_sdl3 c_profile c_debug)
         target_link_directories(z_rts_sdl3 PRIVATE
-            $<TARGET_LINKER_FILE_DIR:z_profile>
-            $<TARGET_LINKER_FILE_DIR:z_debug>
+            $<TARGET_LINKER_FILE_DIR:c_profile>
+            $<TARGET_LINKER_FILE_DIR:c_debug>
         )
     endif()
     if(MSVC)

@@ -15,7 +15,7 @@ target_sources(c_string PRIVATE
 target_compile_definitions(c_string PRIVATE WIN32_LEAN_AND_MEAN)
 
 # The engine includes its headers as <string/AsciiString.h>.
-target_include_directories(c_string PUBLIC "${PROJECT_SOURCE_DIR}/Common/Libraries/Source")
+rts_add_library_headers(c_string)
 
 target_link_libraries(c_string PRIVATE rts_config c_memorypool)
 

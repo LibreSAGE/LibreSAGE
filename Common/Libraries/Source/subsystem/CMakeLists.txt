@@ -14,7 +14,7 @@ target_sources(c_subsystem PRIVATE
 target_compile_definitions(c_subsystem PRIVATE WIN32_LEAN_AND_MEAN)
 
 # The engine includes its headers as <subsystem/SubsystemInterface.h>.
-target_include_directories(c_subsystem PUBLIC "${PROJECT_SOURCE_DIR}/Common/Libraries/Source")
+rts_add_library_headers(c_subsystem)
 
 target_link_libraries(c_subsystem PRIVATE rts_config c_ini c_string c_memorypool)
 

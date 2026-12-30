@@ -53,7 +53,7 @@ endif()
 target_compile_definitions(c_file PRIVATE WIN32_LEAN_AND_MEAN)
 
 # The engine includes its headers as <file/File.h>.
-target_include_directories(c_file PUBLIC "${PROJECT_SOURCE_DIR}/Common/Libraries/Source")
+rts_add_library_headers(c_file)
 
 target_link_libraries(c_file PRIVATE rts_config c_subsystem c_string c_memorypool c_wwlib)
 

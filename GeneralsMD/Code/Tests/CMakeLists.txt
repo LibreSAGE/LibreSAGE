@@ -35,10 +35,10 @@ if(TARGET z_sdl3device)
     if(WIN32)
         # The headers of the engine ask for profile.lib and debug.lib by name (as for RTS.exe, see
         # Main/CMakeLists.txt).
-        add_dependencies(z_sdl3device_tests z_profile z_debug)
+        add_dependencies(z_sdl3device_tests c_profile c_debug)
         target_link_directories(z_sdl3device_tests PRIVATE
-            $<TARGET_LINKER_FILE_DIR:z_profile>
-            $<TARGET_LINKER_FILE_DIR:z_debug>
+            $<TARGET_LINKER_FILE_DIR:c_profile>
+            $<TARGET_LINKER_FILE_DIR:c_debug>
         )
     endif()
     if(MSVC)

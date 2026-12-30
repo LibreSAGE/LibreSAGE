@@ -115,7 +115,7 @@
 #include "GameNetwork/GameSpy/PersistentStorageThread.h"
 
 #ifdef _PROFILE
-#include <rts/profile.h>
+#include <profile/profile.h>
 #endif
 
 DECLARE_PERF_TIMER(SleepyMaintenance)

@@ -1,7 +1,7 @@
-# Debug library (Zero Hour), from debug.dsp.
-add_library(z_debug STATIC)
+# Debug library of Zero Hour, from debug.dsp.
+add_library(c_debug STATIC)
 
-target_sources(z_debug PRIVATE
+target_sources(c_debug PRIVATE
     _pch.cpp
     _pch.h
     debug_io.h
@@ -19,7 +19,6 @@ target_sources(z_debug PRIVATE
     debug_cmd.cpp
     debug_cmd.h
     debug_getdefaultcommands.cpp
-    ../../Include/rts/debug.h
     debug.cpp
     debug.h
     debug_debug.cpp
@@ -31,28 +30,26 @@ target_sources(z_debug PRIVATE
     internal.h
 )
 
-target_compile_definitions(z_debug PRIVATE
+target_compile_definitions(c_debug PRIVATE
     _MBCS
     _LIB
 )
 
-target_link_libraries(z_debug
-    PUBLIC
-        z_libraries
+target_link_libraries(c_debug
     PRIVATE
         rts_config
         rts_dbghelp
 )
 
-target_precompile_headers(z_debug PRIVATE _pch.h)
+target_precompile_headers(c_debug PRIVATE _pch.h)
 
 # Code generation as in the original project: debug.dsp builds without exception handling.
-set_target_properties(z_debug PROPERTIES RTS_NO_EXCEPTIONS ON)
+set_target_properties(c_debug PROPERTIES RTS_NO_EXCEPTIONS ON)
 
 # debug.h links the library by name (#pragma comment(lib, ...)).
-set_target_properties(z_debug PROPERTIES
+set_target_properties(c_debug PROPERTIES
     OUTPUT_NAME debug
     OUTPUT_NAME_DEBUG debugdebug
     OUTPUT_NAME_INTERNAL debuginternal
 )
-target_link_directories(z_debug INTERFACE ${CMAKE_CURRENT_BINARY_DIR})
+target_link_directories(c_debug INTERFACE ${CMAKE_CURRENT_BINARY_DIR})

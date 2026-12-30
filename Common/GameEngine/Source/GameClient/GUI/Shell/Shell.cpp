@@ -44,7 +44,7 @@
 #include "GameNetwork/GameSpy/PeerDefsImplementation.h"
 
 #ifdef _PROFILE
-#include <rts/profile.h>
+#include <profile/profile.h>
 #endif
 
 // PUBLIC DATA ////////////////////////////////////////////////////////////////////////////////////

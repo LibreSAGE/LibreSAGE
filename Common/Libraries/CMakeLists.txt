@@ -11,6 +11,17 @@ target_include_directories(c_libraries INTERFACE
 )
 target_link_libraries(rts_config INTERFACE c_libraries)
 
+# The headers of a library in Source, for itself and for what links it: <xfer/Xfer.h>.
+# Elsewhere than on Windows the compiler looks there last: Source/debug/debug.h would replace
+# <debug/debug.h> of GCC's standard library otherwise.
+function(rts_add_library_headers target)
+    if(WIN32)
+        target_include_directories(${target} PUBLIC "${PROJECT_SOURCE_DIR}/Common/Libraries/Source")
+    else()
+        target_compile_options(${target} PUBLIC "SHELL:-idirafter \"${PROJECT_SOURCE_DIR}/Common/Libraries/Source\"")
+    endif()
+endfunction()
+
 # Portable: built on every platform.
 add_subdirectory(Source/Compression)
 add_subdirectory(Source/WWVegas/WWDebug)
@@ -32,7 +43,9 @@ if(WIN32 OR RTS_DXVK)
     add_subdirectory(Source/WWVegas/WWDownload)
 endif()
 
-# The embedded browser: Windows only.
+# The embedded browser, and the libraries of Zero Hour for debugging and profiling: Windows only.
 if(WIN32)
     add_subdirectory(Source/EABrowserDispatch)
+    add_subdirectory(Source/debug)
+    add_subdirectory(Source/profile)
 endif()

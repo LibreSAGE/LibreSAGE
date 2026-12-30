@@ -13,7 +13,7 @@ target_sources(c_ini PRIVATE
 target_compile_definitions(c_ini PRIVATE WIN32_LEAN_AND_MEAN)
 
 # The engine includes its headers as <ini/INI.h>.
-target_include_directories(c_ini PUBLIC "${PROJECT_SOURCE_DIR}/Common/Libraries/Source")
+rts_add_library_headers(c_ini)
 
 target_link_libraries(c_ini PRIVATE rts_config c_file c_string c_xfer)
 

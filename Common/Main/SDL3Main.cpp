@@ -52,7 +52,7 @@
 #include "GeneratedVersion.h"
 
 #ifdef _PROFILE
-#include <rts/profile.h>
+#include <profile/profile.h>
 #endif
 
 // GLOBALS ////////////////////////////////////////////////////////////////////

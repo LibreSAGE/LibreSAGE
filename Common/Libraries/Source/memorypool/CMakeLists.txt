@@ -12,7 +12,7 @@ target_sources(c_memorypool PRIVATE
 target_compile_definitions(c_memorypool PRIVATE WIN32_LEAN_AND_MEAN)
 
 # The engine includes its headers as <memorypool/GameMemory.h>.
-target_include_directories(c_memorypool PUBLIC "${PROJECT_SOURCE_DIR}/Common/Libraries/Source")
+rts_add_library_headers(c_memorypool)
 
 target_link_libraries(c_memorypool PRIVATE rts_config)
 
