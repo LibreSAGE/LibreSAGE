@@ -2,6 +2,7 @@
 # Common/GameEngine.
 set(sources
     Source/W3DDevice/GameLogic/W3DGameLogic.cpp
+    Source/W3DDevice/Common/Thing/W3DModuleFactory.cpp
     Source/W3DDevice/Common/Thing/W3DThingFactory.cpp
     Source/W3DDevice/Common/System/W3DFunctionLexicon.cpp
     Source/W3DDevice/Common/W3DConvert.cpp
@@ -61,6 +62,7 @@ set(sources
     Include/W3DDevice/GameClient/Module/W3DDefaultDraw.h
     Include/W3DDevice/GameClient/Module/W3DDependencyModelDraw.h
     Include/W3DDevice/GameClient/Module/W3DLaserDraw.h
+    Include/W3DDevice/GameClient/Module/W3DModelDraw.h
     Include/W3DDevice/GameClient/Module/W3DOverlordTankDraw.h
     Include/W3DDevice/GameClient/Module/W3DPoliceCarDraw.h
     Include/W3DDevice/GameClient/Module/W3DProjectileStreamDraw.h
@@ -143,6 +145,7 @@ set(sources
     Include/W3DDevice/GameClient/Module/W3DPropDraw.h
     Include/W3DDevice/GameClient/Module/W3DTreeDraw.h
     Include/W3DDevice/GameClient/TerrainTex.h
+    Include/W3DDevice/GameClient/W3DAssetManager.h
     Include/W3DDevice/GameClient/W3DBridgeBuffer.h
     Include/W3DDevice/GameClient/W3DProjectedShadow.h
     Include/W3DDevice/GameClient/W3DPropBuffer.h
@@ -159,6 +162,7 @@ set(sources
     Source/W3DDevice/GameClient/W3DBibBuffer.cpp
     Source/W3DDevice/GameClient/W3DDisplayStringManager.cpp
     Source/W3DDevice/GameClient/W3DFileSystem.cpp
+    Source/W3DDevice/GameClient/W3DGameClient.cpp
     Include/MilesAudioDevice/MilesAudioManager.h
     Include/W3DDevice/GameClient/W3DDisplayStringManager.h
 )

@@ -5,11 +5,9 @@ target_sources(g_gameengine PRIVATE
     Source/Common/Thing/Module.cpp
     Source/Common/Thing/ModuleFactory.cpp
     Source/Common/Thing/ThingTemplate.cpp
-    Source/Common/System/SaveGame/GameState.cpp
     Source/Common/System/SaveGame/GameStateMap.cpp
     Source/Common/System/BuildAssistant.cpp
     Source/Common/System/Debug.cpp
-    Source/Common/System/FunctionLexicon.cpp
     Source/Common/System/KindOf.cpp
     Source/Common/System/MemoryInit.cpp
     Source/Common/System/Radar.cpp
@@ -23,7 +21,6 @@ target_sources(g_gameengine PRIVATE
     Source/Common/RTS/Player.cpp
     Source/Common/RTS/PlayerTemplate.cpp
     Source/Common/RTS/SpecialPower.cpp
-    Source/Common/RTS/Team.cpp
     Source/Common/BitFlags.cpp
     Source/Common/CommandLine.cpp
     Source/Common/GameEngine.cpp
@@ -40,28 +37,21 @@ target_sources(g_gameengine PRIVATE
     Source/GameLogic/AI/AIPlayer.cpp
     Source/GameLogic/AI/AISkirmishPlayer.cpp
     Source/GameLogic/AI/AIStates.cpp
-    Source/GameLogic/AI/AITNGuard.cpp
     Source/GameLogic/AI/TurretAI.cpp
     Source/GameLogic/Object/Behavior/AutoHealBehavior.cpp
     Source/GameLogic/Object/Behavior/DumbProjectileBehavior.cpp
     Source/GameLogic/Object/Behavior/FireWeaponWhenDeadBehavior.cpp
     Source/GameLogic/Object/Behavior/GenerateMinefieldBehavior.cpp
-    Source/GameLogic/Object/Behavior/MinefieldBehavior.cpp
     Source/GameLogic/Object/Behavior/ParkingPlaceBehavior.cpp
     Source/GameLogic/Object/Update/PhysicsUpdate.cpp
     Source/GameLogic/Object/Behavior/PropagandaTowerBehavior.cpp
-    Source/GameLogic/Object/Behavior/RebuildHoleBehavior.cpp
-    Source/GameLogic/Object/Behavior/SlowDeathBehavior.cpp
     Source/GameLogic/Object/Behavior/SpawnBehavior.cpp
     Source/GameLogic/Object/Body/ActiveBody.cpp
     Source/GameLogic/Object/Body/HiveStructureBody.cpp
-    Source/GameLogic/Object/Collide/CrateCollide/ConvertToCarBombCrateCollide.cpp
     Source/GameLogic/Object/Collide/CrateCollide/ConvertToHijackedVehicleCrateCollide.cpp
     Source/GameLogic/Object/Collide/CrateCollide/CrateCollide.cpp
     Source/GameLogic/Object/Collide/CrateCollide/SalvageCrateCollide.cpp
-    Source/GameLogic/Object/Contain/CaveContain.cpp
     Source/GameLogic/Object/Contain/GarrisonContain.cpp
-    Source/GameLogic/Object/Contain/MobNexusContain.cpp
     Source/GameLogic/Object/Contain/OpenContain.cpp
     Source/GameLogic/Object/Contain/OverlordContain.cpp
     Source/GameLogic/Object/Contain/ParachuteContain.cpp
@@ -71,9 +61,7 @@ target_sources(g_gameengine PRIVATE
     Source/GameLogic/Object/Die/CreateObjectDie.cpp
     Source/GameLogic/Object/Die/FXListDie.cpp
     Source/GameLogic/Object/Die/RebuildHoleExposeDie.cpp
-    Source/GameLogic/Object/SpecialPower/DemoralizeSpecialPower.cpp
     Source/GameLogic/Object/SpecialPower/OCLSpecialPower.cpp
-    Source/GameLogic/Object/SpecialPower/SpecialAbility.cpp
     Source/GameLogic/Object/SpecialPower/SpecialPowerModule.cpp
     Source/GameLogic/Object/Update/ProductionExitUpdate/SupplyCenterProductionExitUpdate.cpp
     Source/GameLogic/Object/Update/DockUpdate/DockUpdate.cpp
@@ -97,25 +85,18 @@ target_sources(g_gameengine PRIVATE
     Source/GameLogic/Object/Update/CommandButtonHuntUpdate.cpp
     Source/GameLogic/Object/Update/DelayedWeaponSetUpgradeUpdate.cpp
     Source/GameLogic/Object/Update/DemoTrapUpdate.cpp
-    Source/GameLogic/Object/Update/FireOCLAfterWeaponCooldownUpdate.cpp
     Source/GameLogic/Object/Update/FireWeaponUpdate.cpp
-    Source/GameLogic/Object/Update/FlammableUpdate.cpp
     Source/GameLogic/Object/Update/HordeUpdate.cpp
-    Source/GameLogic/Object/Update/MissileLauncherBuildingUpdate.cpp
     Source/GameLogic/Object/Update/OCLUpdate.cpp
     Source/GameLogic/Object/Update/ParticleUplinkCannonUpdate.cpp
-    Source/GameLogic/Object/Update/ProductionUpdate.cpp
     Source/GameLogic/Object/Update/ProjectileStreamUpdate.cpp
-    Source/GameLogic/Object/Update/SlavedUpdate.cpp
     Source/GameLogic/Object/Update/SpecialAbilityUpdate.cpp
     Source/GameLogic/Object/Update/SpyVisionUpdate.cpp
     Source/GameLogic/Object/Update/StealthDetectorUpdate.cpp
     Source/GameLogic/Object/Update/StealthUpdate.cpp
     Source/GameLogic/Object/Update/StickyBombUpdate.cpp
-    Source/GameLogic/Object/Upgrade/ArmorUpgrade.cpp
     Source/GameLogic/Object/Upgrade/CommandSetUpgrade.cpp
     Source/GameLogic/Object/Upgrade/DelayedUpgrade.cpp
-    Source/GameLogic/Object/Upgrade/StealthUpgrade.cpp
     Source/GameLogic/Object/Upgrade/UpgradeModule.cpp
     Source/GameLogic/Object/FiringTracker.cpp
     Source/GameLogic/Object/Locomotor.cpp
@@ -150,10 +131,8 @@ target_sources(g_gameengine PRIVATE
     Source/GameClient/GUI/GUICallbacks/Menus/SkirmishGameOptionsMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/WOLGameSetupMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/WOLLobbyMenu.cpp
-    Source/GameClient/GUI/GUICallbacks/Menus/WOLMapSelectMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/WOLQuickMatchMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/WOLWelcomeMenu.cpp
-    Source/GameClient/GUI/GUICallbacks/ControlBarCallback.cpp
     Source/GameClient/GUI/GUICallbacks/ControlBarPopupDescription.cpp
     Source/GameClient/GUI/ControlBar/ControlBar.cpp
     Source/GameClient/GUI/ControlBar/ControlBarCommand.cpp
@@ -173,17 +152,11 @@ target_sources(g_gameengine PRIVATE
     Source/GameNetwork/GameSpy/Chat.cpp
     Source/GameNetwork/GameSpy/LobbyUtils.cpp
     Source/GameNetwork/GameSpy/MainMenuUtils.cpp
-    Source/GameNetwork/GameSpy/PeerDefs.cpp
-    Source/GameNetwork/GameSpy/StagingRoomGameInfo.cpp
     Source/GameNetwork/ConnectionManager.cpp
-    Source/GameNetwork/LANAPICallbacks.cpp
     Source/GameNetwork/LANAPIhandlers.cpp
     Source/GameNetwork/GameInfo.cpp
     Source/GameNetwork/GUIUtil.cpp
     Include/Common/BattleHonors.h
-    Include/Common/BuildAssistant.h
-    Include/Common/CustomMatchPreferences.h
-    Include/Common/Energy.h
     Include/Common/GameCommon.h
     Include/Common/GameMath.h
     Include/Common/GlobalData.h
@@ -195,12 +168,7 @@ target_sources(g_gameengine PRIVATE
     Include/Common/SkirmishBattleHonors.h
     Include/Common/SpecialPowerType.h
     Include/Common/TerrainTypes.h
-    Include/Common/UserPreferences.h
-    Include/Common/WellKnownKeys.h
     Include/GameLogic/Module/ActiveBody.h
-    Include/GameLogic/Module/AssistedTargetingUpdate.h
-    Include/GameLogic/Module/AutoHealBehavior.h
-    Include/GameLogic/Module/BattlePlanUpdate.h
     Include/GameLogic/Module/BehaviorModule.h
     Include/GameLogic/Module/BodyModule.h
     Include/GameLogic/Module/ChinookAIUpdate.h
@@ -211,57 +179,40 @@ target_sources(g_gameengine PRIVATE
     Include/GameLogic/Module/DelayedWeaponSetUpgradeUpdate.h
     Include/GameLogic/Module/DeployStyleAIUpdate.h
     Include/GameLogic/Module/EMPUpdate.h
-    Include/GameLogic/Module/FireOCLAfterWeaponCooldownUpdate.h
-    Include/GameLogic/Module/FireWeaponWhenDamagedBehavior.h
-    Include/GameLogic/Module/FireWeaponWhenDeadBehavior.h
     Include/GameLogic/Module/FXListDie.h
     Include/GameLogic/Module/GarrisonContain.h
     Include/GameLogic/Module/GenerateMinefieldBehavior.h
-    Include/GameLogic/Module/HackInternetAIUpdate.h
     Include/GameLogic/Module/JetAIUpdate.h
-    Include/GameLogic/Module/MissileAIUpdate.h
-    Include/GameLogic/Module/MissileLauncherBuildingUpdate.h
     Include/GameLogic/Module/OCLUpdate.h
     Include/GameLogic/Module/OpenContain.h
     Include/GameLogic/Module/OverlordContain.h
     Include/GameLogic/Module/ParkingPlaceBehavior.h
     Include/GameLogic/Module/ParticleUplinkCannonUpdate.h
     Include/GameLogic/Module/PhysicsUpdate.h
-    Include/GameLogic/Module/RailroadGuideAIUpdate.h
     Include/GameLogic/Module/SpawnBehavior.h
     Include/GameLogic/Module/SpecialAbilityUpdate.h
     Include/GameLogic/Module/SpecialPowerModule.h
     Include/GameLogic/Module/SpyVisionUpdate.h
     Include/GameLogic/Module/StealthUpdate.h
-    Include/GameLogic/Module/StickyBombUpdate.h
-    Include/GameLogic/Module/TransportContain.h
-    Include/GameLogic/Module/TunnelContain.h
     Include/GameLogic/Module/UpdateModule.h
     Include/GameLogic/Module/UpgradeModule.h
     Include/GameLogic/AI.h
     Include/GameLogic/AIGuard.h
     Include/GameLogic/AIPathfind.h
-    Include/GameLogic/AIPlayer.h
     Include/GameLogic/AIStateMachine.h
     Include/GameLogic/Locomotor.h
     Include/GameLogic/ObjectCreationList.h
     Include/GameLogic/PartitionManager.h
-    Include/GameLogic/PolygonTrigger.h
     Include/GameLogic/ScriptActions.h
     Include/GameLogic/WeaponSet.h
-    Include/GameLogic/WeaponSetType.h
-    Include/GameLogic/Module/LaserUpdate.h
-    Include/GameClient/CampaignManager.h
     Include/GameClient/ControlBar.h
     Include/GameClient/Drawable.h
     Include/GameClient/Eva.h
     Include/GameClient/GameClient.h
-    Include/GameClient/GUICallbacks.h
     Include/GameClient/InGameUI.h
     Include/GameClient/LoadScreen.h
     Include/GameClient/ParticleSys.h
     Include/GameClient/View.h
-    Include/GameNetwork/GameSpy/GSConfig.h
     Include/GameNetwork/GameSpy/MainMenuUtils.h
     Include/GameNetwork/GameInfo.h
 )

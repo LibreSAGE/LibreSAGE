@@ -61,12 +61,14 @@ TransportContainModuleData::TransportContainModuleData()
 	m_orientLikeContainerOnExit = false;
 	m_keepContainerVelocityOnExit = false;
 	m_goAggressiveOnExit = FALSE;
+	m_armedRidersUpgradeWeaponSet = FALSE;
 	m_resetMoodCheckTimeOnExit = true;
 	m_destroyRidersWhoAreNotFreeToExit = false;
 	m_exitPitchRate = 0.0f;
 	m_initialPayload.count = 0;
 	m_healthRegen = 0.0f;
 	m_exitDelay = 0;
+	m_isDelayExitInAir = FALSE;
 
 	//
 	// by default we say that transports can have infantry inside them, this will be totally

@@ -46,6 +46,7 @@ WbView::WbView() :
 	m_hysteresis(0),
 	m_lockAngle(false),
 	m_doLightFeedback(FALSE),
+	m_doRulerFeedback(RULER_NONE),
 	m_pickConstraint(ES_NONE)
 {
 	Int showWay = ::AfxGetApp()->GetProfileInt(MAIN_FRAME_SECTION, "ShowWaypoints", 1);
@@ -963,3 +964,9 @@ int WbView::OnCreate(LPCREATESTRUCT lpcs)
 	return CView::OnCreate(lpcs);
 }
 
+void WbView::rulerFeedbackInfo(Coord3D &point1, Coord3D &point2, Real dist) 
+{
+	m_rulerPoints[0] = point1;
+	m_rulerPoints[1] = point2; 
+	m_rulerLength = dist;
+}

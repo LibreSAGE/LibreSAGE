@@ -132,6 +132,9 @@ MissileAIUpdate::MissileAIUpdate( Thing *thing, const ModuleData* moduleData ) :
 	m_exhaustID = INVALID_PARTICLE_SYSTEM_ID;
 	m_extraBonusFlags = 0;
 	m_originalTargetPos.zero();
+	m_framesTillDecoyed = 0;
+	m_noDamage = FALSE;
+	m_isJammed = FALSE;
 } 
 
 //-------------------------------------------------------------------------------------------------

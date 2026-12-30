@@ -71,6 +71,7 @@ CMainFrame::CMainFrame()
 	m_hAutoSaveTimer = NULL;
 	m_autoSaving = false;
 	m_layersList = NULL;
+	m_scriptDialog = NULL;
 }
 
 CMainFrame::~CMainFrame()

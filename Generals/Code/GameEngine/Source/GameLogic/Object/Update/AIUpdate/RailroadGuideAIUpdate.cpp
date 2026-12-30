@@ -33,6 +33,8 @@
 #include "Common/ThingFactory.h"
 #include "Common/ThingTemplate.h"
 
+#include "GameLogic/AI.h"
+#include "GameLogic/AIPathfind.h"
 #include "GameLogic/Locomotor.h"
 #include "GameLogic/Module/RailroadGuideAIUpdate.h"
 #include "GameLogic/Object.h"
@@ -165,6 +167,7 @@ RailroadBehavior::RailroadBehavior( Thing *thing, const ModuleData *moduleData )
 	m_wantsToBeLeadCarraige = FALSE; 
 	m_disembark = FALSE;
 	m_inTunnel = FALSE;
+	m_held = FALSE;
 
 
 	m_conductorState = m_isLocomotive ? ACCELERATE : COAST;
@@ -647,6 +650,29 @@ void RailroadBehavior::loadTrackData( void )
 	}
 
 }  // end loadTrackData
+
+void RailroadBehavior::makeAWallOutOfThisTrain( Bool on )
+{
+  if ( on == TRUE )
+  	TheAI->pathfinder()->createAWallFromMyFootprint( getObject() ); // Temporarily treat this object as an obstacle.
+  else
+  	TheAI->pathfinder()->removeWallFromMyFootprint( getObject() );  // Undo createAWallFromMyFootprint.
+
+
+	if ( m_trailerID != INVALID_ID )
+	{
+		Object *trailer = TheGameLogic->findObjectByID( m_trailerID );
+    if ( trailer )
+    {
+			static NameKeyType key_RGUpdate = NAMEKEY("RailroadBehavior");
+			RailroadBehavior *RGUpdate = (RailroadBehavior*)trailer->findUpdateModule(key_RGUpdate);
+			if( RGUpdate )
+			{
+				RGUpdate->makeAWallOutOfThisTrain( on ); // recursive down the train
+			}
+    }
+	}
+}
 
 
 

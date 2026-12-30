@@ -30,7 +30,7 @@ target_sources(${RTS_GAME_PREFIX}_worldbuilder PRIVATE
     "${RTS_GAME_DIR}/Tools/WorldBuilder/src/EditObjectParameter.cpp"
     "${RTS_GAME_DIR}/Tools/WorldBuilder/src/EditParameter.cpp"
     src/EulaDialog.cpp
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/src/ExportScriptsOptions.cpp"
+    src/ExportScriptsOptions.cpp
     src/EyedropperTool.cpp
     src/FeatherOptions.cpp
     src/FeatherTool.cpp
@@ -76,7 +76,7 @@ target_sources(${RTS_GAME_PREFIX}_worldbuilder PRIVATE
     src/ScriptConditions.cpp
     "${RTS_GAME_DIR}/Tools/WorldBuilder/src/ScriptDialog.cpp"
     src/ScriptProperties.cpp
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/src/SelectMacrotexture.cpp"
+    src/SelectMacrotexture.cpp
     src/ShadowOptions.cpp
     src/SplashScreen.cpp
     src/StdAfx.cpp
@@ -84,11 +84,11 @@ target_sources(${RTS_GAME_PREFIX}_worldbuilder PRIVATE
     src/TeamGeneric.cpp
     src/TeamIdentity.cpp
     src/TeamReinforcement.cpp
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/src/teamsdialog.cpp"
+    src/teamsdialog.cpp
     src/TerrainMaterial.cpp
     src/TerrainModal.cpp
     src/TerrainSwatches.cpp
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/src/TileTool.cpp"
+    src/TileTool.cpp
     src/Tool.cpp
     src/WaterOptions.cpp
     src/WaterTool.cpp
@@ -113,21 +113,21 @@ target_sources(${RTS_GAME_PREFIX}_worldbuilder PRIVATE
     include/BrushTool.h
     include/BuildList.h
     include/BuildListTool.h
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/include/CameraOptions.h"
+    include/CameraOptions.h
     include/CButtonShowColor.h
     include/CellWidth.h
     include/CFixTeamOwnerDialog.h
     include/ContourOptions.h
     "${RTS_GAME_DIR}/Tools/WorldBuilder/include/CUndoable.h"
     "${RTS_GAME_DIR}/Tools/WorldBuilder/include/DrawObject.h"
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/include/EditAction.h"
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/include/EditCondition.h"
+    include/EditAction.h
+    include/EditCondition.h
     include/EditCoordParameter.h
     include/EditGroup.h
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/include/EditObjectParameter.h"
+    include/EditObjectParameter.h
     "${RTS_GAME_DIR}/Tools/WorldBuilder/include/EditParameter.h"
     include/euladialog.h
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/include/ExportScriptsOptions.h"
+    include/ExportScriptsOptions.h
     include/EyedropperTool.h
     include/FeatherOptions.h
     include/FeatherTool.h
@@ -141,7 +141,7 @@ target_sources(${RTS_GAME_PREFIX}_worldbuilder PRIVATE
     include/ImpassableOptions.h
     "${RTS_GAME_DIR}/Tools/WorldBuilder/include/LayersList.h"
     include/LightOptions.h
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/include/MainFrm.h"
+    include/MainFrm.h
     "${PROJECT_SOURCE_DIR}/Common/GameEngine/Include/Common/MapObject.h"
     "${RTS_GAME_DIR}/Tools/WorldBuilder/include/mapobjectprops.h"
     include/MapPreview.h
@@ -172,7 +172,7 @@ target_sources(${RTS_GAME_PREFIX}_worldbuilder PRIVATE
     include/ScriptActionsFalse.h
     include/ScriptActionsTrue.h
     include/ScriptConditions.h
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/include/ScriptDialog.h"
+    include/ScriptDialog.h
     include/ScriptProperties.h
     include/SelectMacrotexture.h
     include/ShadowOptions.h
@@ -194,10 +194,10 @@ target_sources(${RTS_GAME_PREFIX}_worldbuilder PRIVATE
     include/WaypointTool.h
     include/WBFrameWnd.h
     include/WBHeightMap.h
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/include/wbview.h"
+    include/wbview.h
     "${RTS_GAME_DIR}/Tools/WorldBuilder/include/wbview3d.h"
     include/WHeightMapEdit.h
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/include/WorldBuilder.h"
+    include/WorldBuilder.h
     include/WorldBuilderDoc.h
     include/WorldBuilderView.h
     "${RTS_GAME_DIR}/Tools/WorldBuilder/res/resource.h"

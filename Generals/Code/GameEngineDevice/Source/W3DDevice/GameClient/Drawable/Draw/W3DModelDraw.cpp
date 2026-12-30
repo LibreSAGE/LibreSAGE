@@ -1000,6 +1000,7 @@ void ModelConditionInfo::clear()
 W3DModelDrawModuleData::W3DModelDrawModuleData() : 
 	m_validated(0),
 	m_okToChangeModelColor(false),
+	m_particlesAttachedToAnimatedBones(false),
 	m_animationsRequirePower(true),
 #ifdef CACHE_ATTACH_BONE
 	m_attachToDrawableBoneOffsetValid(false),
@@ -1017,6 +1018,7 @@ W3DModelDrawModuleData::W3DModelDrawModuleData() :
 	m_maxRecoil = MAX_SHIFT;
 	m_recoilDamping = RECOIL_DAMPING;
 	m_recoilSettle = SETTLE_RATE;
+	m_receivesDynamicLights = TRUE;
 	// m_ignoreConditionStates defaults to all zero, which is what we want
 }
 

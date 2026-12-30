@@ -49,7 +49,28 @@
 #include "Common/PlayerList.h"
 #include "Common/ThingTemplate.h"
 #include "Common/Xfer.h"
+#include "GameLogic/GameLogic.h"
 #include "GameLogic/Object.h"
+
+//-----------------------------------------------------------------------------
+Energy::Energy()
+{
+	m_energyProduction = 0;
+	m_energyConsumption = 0;
+	m_owner = NULL;
+	m_powerSabotagedTillFrame = 0;
+}
+
+//-----------------------------------------------------------------------------
+Int Energy::getProduction() const
+{ 
+	if( TheGameLogic->getFrame() < m_powerSabotagedTillFrame )
+	{
+		//Power sabotaged, therefore no power.
+		return 0;
+	}
+	return m_energyProduction; 
+}
 
 //-----------------------------------------------------------------------------
 Real Energy::getEnergySupplyRatio() const 

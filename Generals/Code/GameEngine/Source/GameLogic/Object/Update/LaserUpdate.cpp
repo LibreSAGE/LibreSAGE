@@ -45,6 +45,7 @@
 LaserUpdateModuleData::LaserUpdateModuleData()
 {
 	m_parentFireBoneOnTurret = FALSE;
+	m_punchThroughScalar = 0.0f;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -82,6 +83,9 @@ LaserUpdate::LaserUpdate( Thing *thing, const ModuleData* moduleData ) : ClientU
 	m_decaying = false;
 	m_decayStartFrame = 0;
 	m_decayFinishFrame = 0;
+	m_parentID = INVALID_DRAWABLE_ID;
+	m_targetID = INVALID_DRAWABLE_ID;
+	m_parentBoneName.clear();
 } 
 
 //-------------------------------------------------------------------------------------------------

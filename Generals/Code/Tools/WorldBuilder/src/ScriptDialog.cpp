@@ -153,6 +153,7 @@ ScriptDialog::ScriptDialog(CWnd* pParent /*=NULL*/)
 	: CDialog(ScriptDialog::IDD, pParent)
 {
 	m_draggingTreeView = false;
+	m_autoUpdateWarnings = true;
 	//{{AFX_DATA_INIT(ScriptDialog)
 		// NOTE: the ClassWizard will add member initialization here
 	//}}AFX_DATA_INIT

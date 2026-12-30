@@ -207,6 +207,7 @@ Mission *Campaign::getNextMission( Mission *current)
 //-----------------------------------------------------------------------------
 CampaignManager::CampaignManager( void )
 {
+	m_xferChallengeGeneralsPlayerTemplateNum = 0;
 	m_campaignList.clear();
 	m_currentCampaign = NULL;
 	m_currentMission = NULL;
@@ -440,6 +441,11 @@ void CampaignManager::xfer( Xfer *xfer )
 		setCampaignAndMission( currentCampaign, currentMission );
 
 }  // end xfer
+
+//-----------------------------------------------------------------------------
+void CampaignManager::loadPostProcess( void )
+{
+}
 
 //-----------------------------------------------------------------------------
 // PRIVATE FUNCTIONS //////////////////////////////////////////////////////////
