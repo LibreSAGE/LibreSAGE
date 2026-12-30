@@ -104,8 +104,9 @@ void StringBase<CharT>::ensureUniqueBufferOfSize(int numCharsNeeded, Bool preser
 		// strToCopy can point into our own buffer (e.g. in nextToken), so the two may overlap
 		if (strToCopy)
 			memmove(m_data->peek(), strToCopy, (StringTraits<CharT>::length(strToCopy) + 1)*sizeof(CharT));
+		// so can strToCat (a string added to itself): strcat() would overwrite the end it looks for
 		if (strToCat)
-			StringTraits<CharT>::append(m_data->peek(), strToCat);
+			memmove(m_data->peek() + StringTraits<CharT>::length(m_data->peek()), strToCat, (StringTraits<CharT>::length(strToCat) + 1)*sizeof(CharT));
 		return;
 	}
 

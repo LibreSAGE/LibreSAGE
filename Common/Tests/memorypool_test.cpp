@@ -46,8 +46,10 @@ bool isZero(const void *data, int size)
 // The numbers of blocks have to be multiples of 4.
 TEST(MemoryPoolTest, GivesFreedBlocksOutAgain)
 {
-	MemoryPool *pool = TheMemoryPoolFactory->createMemoryPool("GivesFreedBlocksOutAgain", 40, 4, 4);
-	EXPECT_EQ(TheMemoryPoolFactory->findMemoryPool("GivesFreedBlocksOutAgain"), pool);
+	// The factory keeps the pointer and expects the same one, not only the same text.
+	static const char NAME[] = "GivesFreedBlocksOutAgain";
+	MemoryPool *pool = TheMemoryPoolFactory->createMemoryPool(NAME, 40, 4, 4);
+	EXPECT_EQ(TheMemoryPoolFactory->findMemoryPool(NAME), pool);
 	EXPECT_GE(pool->getAllocationSize(), 40);
 	EXPECT_EQ(pool->getInitialBlockCount(), 4);
 
@@ -64,7 +66,7 @@ TEST(MemoryPoolTest, GivesFreedBlocksOutAgain)
 	pool->freeBlock(first);
 	pool->freeBlock(second);
 	TheMemoryPoolFactory->destroyMemoryPool(pool);
-	EXPECT_TRUE(TheMemoryPoolFactory->findMemoryPool("GivesFreedBlocksOutAgain") == NULL);
+	EXPECT_TRUE(TheMemoryPoolFactory->findMemoryPool(NAME) == NULL);
 }
 
 TEST(MemoryPoolTest, GrowsWhenItIsFull)
