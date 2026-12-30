@@ -32,7 +32,16 @@
 #include "Common/Science.h"
 #include "Common/Upgrade.h"
 #include "Common/Xfer.h"
+#include <xfer/XferLoad.h>
 #include "Common/xferhelp.h"
+
+// ------------------------------------------------------------------------------------------------
+/** Each snapshot that was loaded is processed again when the whole savegame is there */
+// ------------------------------------------------------------------------------------------------
+void XferLoad::addPostProcessSnapshot( Snapshot *snapshot )
+{
+	TheGameState->addPostProcessSnapshot( snapshot );
+}
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------

@@ -45,8 +45,6 @@ set(sources
     Source/Common/System/Snapshot.cpp
     Source/Common/System/String.cpp
     Source/Common/System/Trig.cpp
-    Source/Common/System/XferLoad.cpp
-    Source/Common/System/XferSave.cpp
     Source/Common/INI/INIAiData.cpp
     Source/Common/INI/INIAnimation.cpp
     Source/Common/INI/INIAudioEventInfo.cpp
@@ -154,9 +152,6 @@ set(sources
     Include/Common/UnicodeString.h
     Include/Common/Version.h
     Include/Common/XferCRC.h
-    Include/Common/XferDeepCRC.h
-    Include/Common/XferLoad.h
-    Include/Common/XferSave.h
     Source/GameLogic/Object/Collide/CrateCollide/MoneyCrateCollide.cpp
     Source/GameLogic/Object/Update/AutoDepositUpdate.cpp
     Source/GameNetwork/WOLBrowser/WebBrowser.cpp

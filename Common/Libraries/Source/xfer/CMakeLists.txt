@@ -5,11 +5,21 @@ add_library(c_xfer STATIC)
 
 target_sources(c_xfer PRIVATE
     Xfer.cpp
-    XferCRC.cpp
+    xfer_crc.cpp
+    xfer_load.cpp
+    xfer_save.cpp
+    Xfer.h
+    XferCRC.h
+    XferDeepCRC.h
+    XferLoad.h
+    XferSave.h
 )
 
 # As in PreRTS.h: windows.h without winsock.h, which clashes with winsock2.h.
 target_compile_definitions(c_xfer PRIVATE WIN32_LEAN_AND_MEAN)
+
+# The engine includes its headers as <xfer/Xfer.h>.
+target_include_directories(c_xfer PUBLIC "${PROJECT_SOURCE_DIR}/Common/Libraries/Source")
 
 target_link_libraries(c_xfer PRIVATE rts_config c_string c_wwmath c_wwlib)
 

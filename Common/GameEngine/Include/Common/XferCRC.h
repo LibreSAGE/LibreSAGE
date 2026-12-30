@@ -1,7 +1,8 @@
 /*
 **	Command & Conquer Generals(tm)
 **	Command & Conquer Generals Zero Hour(tm)
-**	Copyright 2025 Electronic Arts Inc.
+**	The Battle for Middle-earth(tm)
+**	Copyright 2026 Stephan Vedder
 **
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
@@ -17,59 +18,9 @@
 **	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-////////////////////////////////////////////////////////////////////////////////
-//																																						//
-//  (c) 2001-2003 Electronic Arts Inc.																				//
-//																																						//
-////////////////////////////////////////////////////////////////////////////////
-
-// FILE: XferCRC.h ////////////////////////////////////////////////////////////////////////////////
-// Author: Colin Day, February 2002
-// Desc:   Xfer hard disk read implementation
-///////////////////////////////////////////////////////////////////////////////////////////////////
+// XferCRC.h is in the xfer library, as in The Battle for Middle-earth. This header is ours: it keeps
+// the includes of the engine as they are.
 
 #pragma once
 
-#ifndef __XFERCRC_H_
-#define __XFERCRC_H_
-
-// USER INCLUDES //////////////////////////////////////////////////////////////////////////////////
-#include "Common/Xfer.h"
-
-// FORWARD REFERENCES /////////////////////////////////////////////////////////////////////////////
-class Snapshot;
-
-//-------------------------------------------------------------------------------------------------
-//-------------------------------------------------------------------------------------------------
-class XferCRC : public Xfer
-{
-
-public:
-
-	XferCRC( void );
-	virtual ~XferCRC( void );
-
-	// Xfer methods
-	virtual void open( AsciiString identifier );		///< start a CRC session with this xfer instance
-	virtual void close( void );											///< stop CRC session
-	virtual Int beginBlock( void );									///< start block event
-	virtual void endBlock( void );									///< end block event
-	virtual void skip( Int dataSize );							///< skip xfer event
-
-	virtual void xferSnapshot( Snapshot *snapshot );		///< entry point for xfering a snapshot
-
-	// Xfer CRC methods
-	virtual UnsignedInt getCRC( void );										///< get computed CRC in network byte order
-
-protected:
-
-	virtual void xferImplementation( void *data, Int dataSize );
-
-	void addCRC( UnsignedInt val );								///< CRC a 4-byte block
-
-	UnsignedInt m_crc;
-
-};
-
-#endif // __XFERDISKWRITE_H_
-
+#include <xfer/XferCRC.h>

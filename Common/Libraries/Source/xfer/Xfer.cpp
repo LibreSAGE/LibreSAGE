@@ -40,7 +40,7 @@
 #include "Common/STLTypedefs.h"
 #include "Common/Debug.h"
 #include "Common/Errors.h"
-#include "Common/Xfer.h"
+#include "Xfer.h"
 #include "WWMath/matrix3d.h"
 
 #ifdef _INTERNAL

@@ -60,7 +60,7 @@
 #include "Common/WellKnownKeys.h"
 #include "Common/Xfer.h"
 #include "Common/XferCRC.h"
-#include "Common/XferDeepCRC.h"
+#include <xfer/XferDeepCRC.h>
 
 #include "GameClient/ControlBar.h"
 #include "GameClient/Drawable.h"

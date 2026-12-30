@@ -10,7 +10,7 @@ target_sources(c_ini PRIVATE
 # As in PreRTS.h: windows.h without winsock.h, which clashes with winsock2.h.
 target_compile_definitions(c_ini PRIVATE WIN32_LEAN_AND_MEAN)
 
-target_link_libraries(c_ini PRIVATE rts_config c_string)
+target_link_libraries(c_ini PRIVATE rts_config c_string c_xfer)
 
 if(UNIX)
     # windows.h, for the reference counts of AsciiString.h.

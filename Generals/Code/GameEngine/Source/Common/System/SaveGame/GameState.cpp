@@ -41,8 +41,8 @@
 #include "Common/Radar.h"
 #include "Common/Team.h"
 #include "Common/WellKnownKeys.h"
-#include "Common/XferLoad.h"
-#include "Common/XferSave.h"
+#include <xfer/XferLoad.h>
+#include <xfer/XferSave.h>
 #include "GameClient/CampaignManager.h"
 #include "GameClient/GadgetListBox.h"
 #include "GameClient/GameClient.h"

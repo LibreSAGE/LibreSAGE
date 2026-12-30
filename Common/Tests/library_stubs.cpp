@@ -32,11 +32,15 @@
 #include "Common/Debug.h"
 #include "Common/GameMemory.h"
 #include "Common/StackDump.h"
+#include <xfer/XferLoad.h>
 
 // As in CriticalSection.cpp: NULL, as the tests have one thread.
 CriticalSection *TheDmaCriticalSection = NULL;
 CriticalSection *TheMemoryPoolCriticalSection = NULL;
 CriticalSection *TheDebugLogCriticalSection = NULL;
+
+// As in xferhelp.cpp.
+void XferLoad::addPostProcessSnapshot(Snapshot *) {}
 
 // As in MemoryInit.cpp.
 void userMemoryManagerGetDmaParms(Int *numSubPools, const PoolInitRec **pParms)
@@ -52,7 +56,14 @@ void userMemoryManagerGetDmaParms(Int *numSubPools, const PoolInitRec **pParms)
 }
 
 void userMemoryManagerInitPools() {}
-void userMemoryAdjustPoolSize(const char *, Int&, Int&) {}
+void userMemoryAdjustPoolSize(const char *, Int& initialAllocationCount, Int& overflowAllocationCount)
+{
+	// The pools of the libraries themselves, such as XferBlockData, have no size of their own.
+	if (initialAllocationCount <= 0) {
+		initialAllocationCount = 32;
+		overflowAllocationCount = 32;
+	}
+}
 Bool userMemoryManagerZeroesMemory() { return FALSE; }
 
 #ifdef MEMORYPOOL_DEBUG

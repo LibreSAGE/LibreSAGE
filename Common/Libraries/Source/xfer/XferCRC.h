@@ -23,57 +23,53 @@
 //																																						//
 ////////////////////////////////////////////////////////////////////////////////
 
-// FILE: XferSave.h ///////////////////////////////////////////////////////////////////////////////
+// FILE: XferCRC.h ////////////////////////////////////////////////////////////////////////////////
 // Author: Colin Day, February 2002
-// Desc:   Xfer hard disk write implementation
+// Desc:   Xfer hard disk read implementation
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 #pragma once
 
-#ifndef __XFER_SAVE_H_
-#define __XFER_SAVE_H_
+#ifndef __XFERCRC_H_
+#define __XFERCRC_H_
 
 // USER INCLUDES //////////////////////////////////////////////////////////////////////////////////
-#include "Common/Xfer.h"
+#include "Xfer.h"
 
 // FORWARD REFERENCES /////////////////////////////////////////////////////////////////////////////
-class XferBlockData;
 class Snapshot;
 
-///////////////////////////////////////////////////////////////////////////////////////////////////
-typedef long XferFilePos;
-
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-class XferSave : public Xfer
+class XferCRC : public Xfer
 {
 
 public:
 
-	XferSave( void );
-	virtual ~XferSave( void );
+	XferCRC( void );
+	virtual ~XferCRC( void );
 
 	// Xfer methods
-	virtual void open( AsciiString identifier );		///< open file for writing
-	virtual void close( void );											///< close file
-	virtual Int beginBlock( void );									///< write placeholder block size
-	virtual void endBlock( void );									///< backup to last begin block and write size
-	virtual void skip( Int dataSize );							///< skipping during a write is a no-op
+	virtual void open( AsciiString identifier );		///< start a CRC session with this xfer instance
+	virtual void close( void );											///< stop CRC session
+	virtual Int beginBlock( void );									///< start block event
+	virtual void endBlock( void );									///< end block event
+	virtual void skip( Int dataSize );							///< skip xfer event
 
 	virtual void xferSnapshot( Snapshot *snapshot );		///< entry point for xfering a snapshot
 
-	// xfer methods
-	virtual void xferAsciiString( AsciiString *asciiStringData );  ///< xfer ascii string (need our own)
-	virtual void xferUnicodeString( UnicodeString *unicodeStringData );	///< xfer unicode string (need our own);
+	// Xfer CRC methods
+	virtual UnsignedInt getCRC( void );										///< get computed CRC in network byte order
 
 protected:
 
-	virtual void xferImplementation( void *data, Int dataSize );		///< the xfer implementation
+	virtual void xferImplementation( void *data, Int dataSize );
 
-	FILE * m_fileFP;																			///< pointer to file
-	XferBlockData *m_blockStack;													///< stack of block data
+	void addCRC( UnsignedInt val );								///< CRC a 4-byte block
+
+	UnsignedInt m_crc;
 
 };
 
-#endif // __XFER_SAVE_H_
+#endif // __XFERDISKWRITE_H_
 

@@ -35,7 +35,7 @@
 
 // USER INCLUDES //////////////////////////////////////////////////////////////////////////////////
 #include <stdio.h>
-#include "Common/Xfer.h"
+#include "Xfer.h"
 
 // FOWARD REFERNCES ///////////////////////////////////////////////////////////////////////////////
 class Snapshot;
@@ -65,6 +65,8 @@ public:
 protected:
 
 	virtual void xferImplementation( void *data, Int dataSize );		///< the xfer implementation
+
+	static void addPostProcessSnapshot( Snapshot *snapshot );		///< for GameState, after the load (xferhelp.cpp)
 
 	FILE * m_fileFP;																					///< pointer to file
 

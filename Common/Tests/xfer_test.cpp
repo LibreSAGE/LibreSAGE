@@ -31,7 +31,9 @@
 #include <vector>
 
 #include "Common/XferCRC.h"
-#include "Common/XferDeepCRC.h"
+#include <xfer/XferDeepCRC.h>
+#include <xfer/XferLoad.h>
+#include <xfer/XferSave.h>
 #include "WWMath/matrix3d.h"
 #include "xfer_test.h"
 
@@ -196,5 +198,54 @@ TEST(XferDeepCRC, WritesAFileWithTheSameChecksum)
 	crc.close();
 	EXPECT_EQ(crc.getCRC(), crcOf(bytes("\x01\x02\x03\x04")));
 	EXPECT_EQ(readFile(TEST_FILE), bytes("\x01\x02\x03\x04"));
+	remove(TEST_FILE);
+}
+
+// A block starts with its size, so that a savegame can be read without knowing each block.
+TEST(XferSave, WritesTheSizeOfEachBlock)
+{
+	Int number = 0x01020304;
+	UnsignedByte last = 0xff;
+	XferSave save;
+	save.open(TEST_FILE);
+	save.beginBlock();
+	save.xferInt(&number);
+	save.beginBlock();
+	save.xferUnsignedByte(&last);
+	save.endBlock();
+	save.endBlock();
+	save.close();
+	EXPECT_EQ(readFile(TEST_FILE), bytes("\x09\x00\x00\x00\x04\x03\x02\x01\x01\x00\x00\x00\xff"));
+	remove(TEST_FILE);
+}
+
+TEST(XferLoad, ReadsAndSkipsWhatXferSaveWrote)
+{
+	AsciiString name = "name";
+	UnicodeString title;
+	title.translate("title");
+	Int number = 7;
+	XferSave save;
+	save.open(TEST_FILE);
+	save.beginBlock();
+	save.xferAsciiString(&name);
+	save.endBlock();
+	save.xferUnicodeString(&title);
+	save.xferInt(&number);
+	save.close();
+
+	UnicodeString loadedTitle;
+	Int loadedNumber = 0;
+	XferLoad load;
+	load.open(TEST_FILE);
+	load.skip(load.beginBlock());
+	load.xferUnicodeString(&loadedTitle);
+	load.xferInt(&loadedNumber);
+#ifndef DEBUG_CRASHING	// which stops there
+	EXPECT_THROW(load.xferInt(&loadedNumber), XferStatus);
+#endif
+	load.close();
+	EXPECT_EQ(loadedTitle.compare(title), 0);
+	EXPECT_EQ(loadedNumber, 7);
 	remove(TEST_FILE);
 }

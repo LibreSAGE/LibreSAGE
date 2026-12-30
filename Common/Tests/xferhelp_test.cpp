@@ -30,8 +30,8 @@
 #include "Common/KindOf.h"
 #include "Common/Snapshot.h"
 #include "Common/XferCRC.h"
-#include "Common/XferLoad.h"
-#include "Common/XferSave.h"
+#include <xfer/XferLoad.h>
+#include <xfer/XferSave.h>
 #include "Common/xferhelp.h"
 #include "xfer_test.h"
 

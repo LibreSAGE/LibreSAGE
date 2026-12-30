@@ -23,17 +23,23 @@
 //																																						//
 ////////////////////////////////////////////////////////////////////////////////
 
-// FILE: XferLoad.cpp /////////////////////////////////////////////////////////////////////////////
+// FILE: xfer_load.cpp ////////////////////////////////////////////////////////////////////////////
 // Author: Colin Day, February 2002
 // Desc:   Xfer implemenation for loading from disk
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 // USER INCLUDES //////////////////////////////////////////////////////////////////////////////////
-#include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "Lib/BaseType.h"
+#include "Common/STLTypedefs.h"
 #include "Common/Debug.h"
-#include "Common/GameState.h"
+#include "Common/Errors.h"
+
 #include "Common/Snapshot.h"
-#include "Common/XferLoad.h"
+#include "XferLoad.h"
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -188,7 +194,7 @@ void XferLoad::xferSnapshot( Snapshot *snapshot )
 
 	// add this snapshot to the game state for later post processing if not restricted
 	if( BitCheck( getOptions(), XO_NO_POST_PROCESSING ) == FALSE )
-		TheGameState->addPostProcessSnapshot( snapshot );
+		addPostProcessSnapshot( snapshot );
 
 }  // end xferSnapshot
 
