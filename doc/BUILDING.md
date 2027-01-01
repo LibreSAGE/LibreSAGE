@@ -66,7 +66,7 @@ RTS_TEST_GENERALS=<folder of Generals> RTS_TEST_ZEROHOUR=<folder of Zero Hour> c
 
 In the same way, `apt_test.cpp` plays all Apt movies of The Battle for Middle-earth (`RTS_TEST_BFME`), The Battle for Middle-earth II (`RTS_TEST_BFME2`) and The Rise of the Witch-king (`RTS_TEST_ROTWK`).
 
-GitHub Actions (`linux.yml`, `msvc.yml` and `vc6.yml` in `.github/workflows`) builds with GCC on Linux, Visual Studio 2026 on Windows and Visual C++ 6.0, and runs the tests of the first two, with the maps and models of the games if it has access to them. The preset `linux-x64-coverage` (CMake option `RTS_COVERAGE`, for GCC and Clang) counts which lines the tests run, and [Codecov](https://codecov.io/gh/LibreSAGE/LibreSAGE) shows the result.
+GitHub Actions (`linux.yml`, `msvc.yml` and `vc6.yml` in `.github/workflows`) builds with GCC on Linux, Visual Studio 2026 on Windows and Visual C++ 6.0, and runs the tests of the first two, with the maps, models and Apt movies of the games (not those of The Rise of the Witch-king) if it has access to them. The preset `linux-x64-coverage` (CMake option `RTS_COVERAGE`, for GCC and Clang) counts which lines the tests run, and [Codecov](https://codecov.io/gh/LibreSAGE/LibreSAGE) shows the result.
 
 ## Known Issues
 

@@ -1,8 +1,10 @@
 name: Game data for the unit tests
 description: >
-  Downloads the .big files with the maps and models of both games from the private S3 bucket, and
-  sets RTS_TEST_GENERALS and RTS_TEST_ZEROHOUR for Common/Tests/asset_test.cpp. Without access
-  (pull requests from forks get no secrets) it does nothing, and those tests are skipped.
+  Downloads the .big files with the maps and models of Generals and Zero Hour and with the Apt
+  movies of The Battle for Middle-earth and its sequel from the private S3 bucket, and sets
+  RTS_TEST_GENERALS and RTS_TEST_ZEROHOUR for Common/Tests/asset_test.cpp, RTS_TEST_BFME and
+  RTS_TEST_BFME2 for Common/Tests/apt_test.cpp. Without access (pull requests from forks get no
+  secrets) it does nothing, and those tests are skipped.
 
 inputs:
   access-key-id:
@@ -41,7 +43,7 @@ runs:
       uses: actions/cache@v6
       with:
         path: gamefiles-tests
-        key: gamefiles-tests-${{ inputs.version }}
+        key: gamefiles-tests-apt-${{ inputs.version }}
         enableCrossOsArchive: true
 
     - name: Download the game data
@@ -65,6 +67,10 @@ runs:
         only=(--exclude '*' --include '*aps*.big' --include 'W3D*.big' --include 'Patch*.big')
         aws s3 sync "s3://$BUCKET/Command and Conquer Generals/" gamefiles-tests/Generals/ --no-progress "${only[@]}"
         aws s3 sync "s3://$BUCKET/Command and Conquer Generals Zero Hour/" gamefiles-tests/ZeroHour/ --no-progress "${only[@]}"
+        # The movies: an archive for each, in the folder apt.
+        only=(--exclude '*' --include '[aA]pt/*.big')
+        aws s3 sync "s3://$BUCKET/The Battle for Middle-earth/" gamefiles-tests/BFME/ --no-progress "${only[@]}"
+        aws s3 sync "s3://$BUCKET/The Battle for Middle-earth II/" gamefiles-tests/BFME2/ --no-progress "${only[@]}"
 
     - name: Tell the tests
       if: steps.data.outputs.ok
@@ -72,3 +78,5 @@ runs:
       run: |
         echo "RTS_TEST_GENERALS=$GITHUB_WORKSPACE/gamefiles-tests/Generals" >> "$GITHUB_ENV"
         echo "RTS_TEST_ZEROHOUR=$GITHUB_WORKSPACE/gamefiles-tests/ZeroHour" >> "$GITHUB_ENV"
+        echo "RTS_TEST_BFME=$GITHUB_WORKSPACE/gamefiles-tests/BFME" >> "$GITHUB_ENV"
+        echo "RTS_TEST_BFME2=$GITHUB_WORKSPACE/gamefiles-tests/BFME2" >> "$GITHUB_ENV"
