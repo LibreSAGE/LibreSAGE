@@ -170,9 +170,10 @@ StatDumpClass::StatDumpClass( const char *fname )
 		}
 		pEnd--;
 	}
-	AsciiString fullPath;
-	fullPath.format( "%s\\%s", buffer, fname );
-	m_fp = fopen( fullPath.str(), "wt" );
+	// not an AsciiString: this is a global, the memory manager may not exist yet
+	char fullPath[ _MAX_PATH * 2 ];
+	sprintf( fullPath, "%s\\%s", buffer, fname );
+	m_fp = fopen( fullPath, "wt" );
 }
 
 //=============================================================================
