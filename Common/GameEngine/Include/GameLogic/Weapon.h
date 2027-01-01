@@ -80,6 +80,7 @@ enum WeaponPrefireType
 	PREFIRE_PER_SHOT,		///< Use the prefire delay for every shot we make
 	PREFIRE_PER_ATTACK,	///< Use the prefire delay each time we attack a new target
 	PREFIRE_PER_CLIP,		///< Use the prefire attack delay for each new clip
+	PREFIRE_PER_POSITION,	///< The Battle for Middle-earth
 
 	PREFIRE_COUNT
 };
@@ -90,6 +91,7 @@ static const char *TheWeaponPrefireNames[] =
 	"PER_SHOT",
 	"PER_ATTACK",
 	"PER_CLIP",
+	"PER_POSITION",
 	NULL
 };
 #endif
@@ -105,6 +107,8 @@ enum WeaponAntiMaskType
 	WEAPON_ANTI_AIRBORNE_INFANTRY	= 0x20, // When set, anti-air weapons will not target infantry paratroopers.
 	WEAPON_ANTI_BALLISTIC_MISSILE	= 0x40, // Specifically large missiles that are vulnerable to base defenses
 	WEAPON_ANTI_PARACHUTE					= 0x80, // Parachutes can be targeted directly
+	WEAPON_ANTI_STRUCTURE					= 0x100, // The Battle for Middle-earth
+	WEAPON_ANTI_AIRBORNE_MONSTER	= 0x200, // The Battle for Middle-earth
 };
 
 //-------------------------------------------------------------------------------------------------
@@ -117,6 +121,11 @@ enum WeaponAffectsMaskType
 	WEAPON_KILLS_SELF							= 0x10,	// ensures that it's not possible to survive self damage
 	WEAPON_DOESNT_AFFECT_SIMILAR	= 0x20, // Doesn't affect others that are the same as us (like other terrorists for a terrorist bomb to prevent chain reaction)
 	WEAPON_DOESNT_AFFECT_AIRBORNE	= 0x40, // Radius damage doesn't affect airborne units, unless they are the primary target. (used for poison fields.)
+
+	// The Battle for Middle-earth
+	WEAPON_AFFECTS_PROJECTILES		= 0x80,
+	WEAPON_SAME_HEIGHT_ONLY				= 0x100,
+	WEAPON_AFFECTS_MINES					= 0x200,
 };
 
 //#ifdef DEFINE_WEAPONAFFECTSMASK_NAMES ; Removed protection so other clases can use these strings... not sure why this was protected in the 1st place
@@ -129,6 +138,9 @@ static const char *TheWeaponAffectsMaskNames[] =
 	"SUICIDE",
 	"NOT_SIMILAR",
 	"NOT_AIRBORNE",
+	"PROJECTILES",
+	"SAME_HEIGHT_ONLY",
+	"MINES",
 	NULL
 };
 //#endif
@@ -146,7 +158,11 @@ enum WeaponCollideMaskType
 	WEAPON_COLLIDE_WALLS									= 0x0020,
 	WEAPON_COLLIDE_SMALL_MISSILES					= 0x0040, //All missiles are also projectiles! 
 	WEAPON_COLLIDE_BALLISTIC_MISSILES			= 0x0080, //All missiles are also projectiles!
-	WEAPON_COLLIDE_CONTROLLED_STRUCTURES	= 0x0100	//this is "ONLY structures belonging to the projectile's controller".
+	WEAPON_COLLIDE_CONTROLLED_STRUCTURES	= 0x0100,	//this is "ONLY structures belonging to the projectile's controller".
+
+	// The Battle for Middle-earth
+	WEAPON_COLLIDE_NEUTRAL								= 0x0200,
+	WEAPON_COLLIDE_MONSTERS								= 0x0400
 };
 
 #ifdef DEFINE_WEAPONCOLLIDEMASK_NAMES
@@ -161,6 +177,8 @@ static const char *TheWeaponCollideMaskNames[] =
 	"SMALL_MISSILES",			//All missiles are also projectiles!
 	"BALLISTIC_MISSILES", //All missiles are also projectiles!
 	"CONTROLLED_STRUCTURES",
+	"NEUTRAL",
+	"MONSTERS",
 	NULL
 };
 #endif
@@ -336,6 +354,67 @@ struct HistoricWeaponDamageInfo
 typedef std::list<HistoricWeaponDamageInfo> HistoricWeaponDamageList;
 
 //-------------------------------------------------------------------------------------------------
+#ifdef DEFINE_DAMAGEFXTYPE_NAMES
+/// The Battle for Middle-earth: the kinds of effects that damage can have, separate from its type
+static const char *TheDamageFXTypeNames[] =
+{
+	"SWORD_SLASH",
+	"WITCH_KING_MORGUL_BLADE",
+	"REFLECTED",
+	"GOOD_ARROW_PIERCE",
+	"EVIL_ARROW_PIERCE",
+	"SMALL_ROCK",
+	"BIG_ROCK",
+	"CLUBBING",
+	"FLAME",
+	"MAGIC",
+	"BALROG_SWORD",
+	"BALROG_WHIP",
+	"ELECTRIC",
+	"GIMLI_LEAP",
+	"STRUCTURAL",
+	"UNDEFINED",
+	NULL
+};
+#endif
+const Int DAMAGEFXTYPE_UNDEFINED = 15;
+
+//-------------------------------------------------------------------------------------------------
+/**
+	The Battle for Middle-earth: one of the things that a weapon does, such as damage or a projectile.
+	They replace fields like PrimaryDamage.
+*/
+class WeaponEffectNugget : public MemoryPoolObject
+{
+	MEMORY_POOL_GLUE_ABC(WeaponEffectNugget)
+public:
+
+	WeaponEffectNugget() { }
+
+	/// The fields that most nuggets have.
+	static const FieldParse *getFieldParse();
+
+	/// Read the block of a nugget, with the fields above, and add it to the weapon.
+	static void parseNugget(INI *ini, void *weaponTemplate, WeaponEffectNugget *nugget, const FieldParse *fieldParse);
+
+private:
+
+	/// @todo only read so far
+	std::vector<AsciiString>	m_requiredUpgradeNames;
+	std::vector<AsciiString>	m_forbiddenUpgradeNames;
+	std::vector<AsciiString>	m_specialObjectFilter;			///< the types of object it names, see ObjectFilter.cpp
+};
+EMPTY_DTOR(WeaponEffectNugget)
+
+/// The Battle for Middle-earth: a point that a weapon hits
+struct WeaponLinearTarget
+{
+	Real	x;
+	Real	y;
+	Int		t;
+};
+
+//-------------------------------------------------------------------------------------------------
 class WeaponTemplate : public MemoryPoolObject
 {
 	friend class WeaponStore;
@@ -348,6 +427,8 @@ public:
 	// virtual destructor declared by memory pool
 
 	void reset( void );
+
+	void addNugget(WeaponEffectNugget *nugget) { m_nuggets.push_back(nugget); }		///< the template deletes it
 
 	void friend_setNextTemplate(WeaponTemplate *nextTemplate) { m_nextTemplate = nextTemplate; }
 	WeaponTemplate *friend_clearNextTemplate( void ) {	WeaponTemplate *ret = m_nextTemplate; m_nextTemplate = NULL; return ret; }
@@ -485,7 +566,16 @@ private:
 	static void parseScatterTarget( INI* ini, void *instance, void * /*store*/, const void* /*userData*/ );
 	static void parseShotDelay( INI* ini, void *instance, void * /*store*/, const void* /*userData*/ );
 
+	// These are only in The Battle for Middle-earth
+	static void parseClipReloadTime( INI* ini, void *instance, void *store, const void* userData );
+	static void parseLinearTarget( INI* ini, void *instance, void *store, const void* userData );
+	static void parseClearNuggets( INI* ini, void *instance, void *store, const void* userData );
+	static void parseDamageNugget( INI* ini, void *instance, void *store, const void* userData );
+	static void parseMetaImpactNugget( INI* ini, void *instance, void *store, const void* userData );
+	static void parseProjectileNugget( INI* ini, void *instance, void *store, const void* userData );
+
 	static const FieldParse TheWeaponTemplateFieldParseTable[];		///< the parse table for INI definition
+	static const FieldParse TheBFMEFieldParseTable[];							///< more of them for The Battle for Middle-earth
 
 	AsciiString m_name;											///< name for this weapon
 	NameKeyType m_nameKey;									///< unique name key for this weapon template
@@ -557,6 +647,58 @@ private:
 	ObjectStatusTypes m_damageStatusType;		///< If our damage is Status damage, the status we apply
 	UnsignedInt m_suspendFXDelay;						///< The fx can be suspended for any delay, in frames, then they will execute as normal
 	Bool m_dieOnDetonate;
+
+	// The Battle for Middle-earth
+	/// @todo only read so far
+	void clearNuggets();										///< remove them all, and delete those that are not from m_nextTemplate
+	std::vector<WeaponEffectNugget*> m_nuggets;
+	size_t m_inheritedNuggets;							///< so many at the begin of m_nuggets belong to m_nextTemplate
+	std::vector<WeaponLinearTarget> m_linearTargets;
+	Int m_fxTrigger;
+	Int m_damageFXType;											///< see TheDamageFXTypeNames
+	const FXList* m_preAttackFXs[LEVEL_COUNT];
+	Int m_maxClipReloadTime;								///< m_clipReloadTime is the min time. Without "Min:" and "Max:" they are the same
+	Real m_aimDirection;
+	Bool m_scatterIndependently;
+	Bool m_disableScatterForTargetsOnWall;
+	Real m_maxWeaponSpeed;
+	Bool m_canBeDodged;
+	UnsignedInt m_idleAfterFiringDelay;		///< -1 = not given
+	UnsignedInt m_holdAfterFiringDelay;
+	Bool m_canFireWhileMoving;
+	Bool m_canFireWhileCharging;
+	Bool m_canSwoop;
+	AsciiString m_preferredTargetBone;
+	std::vector<AsciiString> m_projectileFilterInContainer;		///< see ObjectFilter.cpp
+	Bool m_projectileSelf;
+	Bool m_meleeWeapon;
+	Bool m_chaseWeapon;
+	Bool m_hitStoredTarget;
+	UnsignedInt m_firingDuration;
+	Bool m_ignoreLinearFirstTarget;
+	Bool m_forceDisplayPercentReady;
+	Bool m_isAimingWeapon;
+	Bool m_noVictimNeeded;
+	Bool m_rotatingTurret;
+	Real m_hitPercentage;
+	Real m_hitPassengerPercentage;
+	UnsignedInt m_preAttackRandomAmount;
+	Bool m_passengerProportionalAttack;
+	Int m_maxAttackPassengers;
+	Bool m_finishAttackOnceStarted;
+	AudioEventRTS m_overrideVoiceAttackSound;
+	AudioEventRTS m_overrideVoiceAttackGroupSound;
+	AudioEventRTS m_overrideVoiceAttack2Sound;
+	AudioEventRTS m_overrideVoiceAttackGroup2Sound;
+	AudioEventRTS m_overrideVoiceEnterStateAttackSound;
+	AudioEventRTS m_overrideVoiceEnterStateAttackGroupSound;
+	AudioEventRTS m_overrideVoiceEnterStateAttack2Sound;
+	AudioEventRTS m_overrideVoiceEnterStateAttackGroup2Sound;
+	Real m_restrictedHeightRange;
+	Bool m_cannotTargetCastleVictims;
+	Bool m_requireFollowThru;
+	Bool m_shareTimers;
+	Bool m_shouldPlayUnderAttackEvaEvent;
 
 	mutable HistoricWeaponDamageList m_historicDamage;
 };  

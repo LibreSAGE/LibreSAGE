@@ -613,6 +613,21 @@ static PoolSizeRec sizes[] =
 	{ "GameMessageParserArgumentType", 32, 32 },
 	{ "GameMessageParser", 32, 32 },
 	{ "WeaponBonusSet", 96, 32 },
+
+	// The Battle for Middle-earth
+	{ "DamageNugget", 288, 32 },
+	{ "MetaImpactNugget", 64, 32 },
+	{ "ProjectileNugget", 96, 32 },
+	{ "AttributeModifierNugget", 32, 32 },
+	{ "DamageFieldNugget", 32, 32 },
+	{ "GrabNugget", 32, 32 },
+	{ "HordeAttackNugget", 32, 32 },
+	{ "LuaEventNugget", 32, 32 },
+	{ "ParalyzeNugget", 32, 32 },
+	{ "SpawnAndFadeNugget", 32, 32 },
+	{ "SpecialModelConditionNugget", 32, 32 },
+	{ "WeaponOCLNugget", 32, 32 },
+
 	{ "Campaign", 32, 32 },
 	{ "Mission", 88, 32 },
 	{ "ModalWindow", 32, 32 },

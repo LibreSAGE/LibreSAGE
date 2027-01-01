@@ -441,11 +441,11 @@ Code/GameEngine/Source/GameLogic/Object/Upgrade/RadarUpgrade.cpp,wb,same path,G+
 Code/GameEngine/Source/GameLogic/Object/Upgrade/WeaponBonusUpgrade.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Upgrade/WeaponBonusUpgrade.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/VictorySystem.cpp,wb,new,,,,BFME
 Code/GameEngine/Source/GameLogic/Object/VictorySystem.h,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Weapon.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Weapon.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Weapon.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Weapon.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Weapon.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Weapon.cpp | BFME/Code/GameEngine/Source/GameLogic/Object/Weapon.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Weapon.h,wb,moved,G+ZH,GameEngine/Include/GameLogic/Weapon.h,Common/GameEngine/Include/GameLogic/Weapon.h,Common
-Code/GameEngine/Source/GameLogic/Object/WeaponEffects/DamageNugget.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/WeaponEffects/MetaImpactNugget.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/WeaponEffects/ProjectileNugget.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/WeaponEffects/DamageNugget.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/WeaponEffects/DamageNugget.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/WeaponEffects/MetaImpactNugget.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/WeaponEffects/MetaImpactNugget.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/WeaponEffects/ProjectileNugget.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/WeaponEffects/ProjectileNugget.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/WeaponSet.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/WeaponSet.cpp,Common
 Code/GameEngine/Source/GameLogic/Pathfinder/pathfinder.cpp,wb,new,,,,BFME
 Code/GameEngine/Source/GameLogic/Pathfinder/pathfinder_cell.cpp,wb,new,,,,BFME

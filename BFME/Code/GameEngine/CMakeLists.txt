@@ -27,6 +27,10 @@ target_sources(b_gameengine PRIVATE
     Source/GameClient/System/FXParticleSystem/fxpsstreakdrawmodule.cpp
     Source/GameClient/System/FXParticleSystem/fxpswindmodule.cpp
     Source/GameLogic/LargeGroupAudio/LargeGroupAudio.cpp
+    Source/GameLogic/Object/Weapon.cpp
+    Source/GameLogic/Object/WeaponEffects/DamageNugget.cpp
+    Source/GameLogic/Object/WeaponEffects/MetaImpactNugget.cpp
+    Source/GameLogic/Object/WeaponEffects/ProjectileNugget.cpp
 )
 
 # These differ between Generals and Zero Hour, so they are not in Common. BFME, which is based on

@@ -319,11 +319,52 @@ WeaponTemplate::WeaponTemplate() : m_nextTemplate(NULL)
 	m_damageStatusType							= OBJECT_STATUS_NONE;
 	m_suspendFXDelay								= 0;
 	m_dieOnDetonate									= FALSE;
+
+	// The Battle for Middle-earth
+	m_inheritedNuggets							= 0;
+	m_fxTrigger											= 0;
+	m_damageFXType									= DAMAGEFXTYPE_UNDEFINED;
+	m_maxClipReloadTime							= 0;
+	for (Int fx = LEVEL_FIRST; fx <= LEVEL_LAST; ++fx)
+		m_preAttackFXs[fx]						= NULL;
+	m_aimDirection									= 0.0f;
+	m_scatterIndependently					= FALSE;
+	m_disableScatterForTargetsOnWall	= FALSE;
+	m_maxWeaponSpeed								= 999999.0f;
+	m_canBeDodged										= FALSE;
+	m_idleAfterFiringDelay					= 0xFFFFFFFF;
+	m_holdAfterFiringDelay					= 0;
+	m_canFireWhileMoving						= FALSE;
+	m_canFireWhileCharging					= FALSE;
+	m_canSwoop											= FALSE;
+	m_projectileSelf								= FALSE;
+	m_meleeWeapon										= FALSE;
+	m_chaseWeapon										= FALSE;
+	m_hitStoredTarget								= FALSE;
+	m_firingDuration								= 0;
+	m_ignoreLinearFirstTarget				= FALSE;
+	m_forceDisplayPercentReady			= FALSE;
+	m_isAimingWeapon								= FALSE;
+	m_noVictimNeeded								= FALSE;
+	m_rotatingTurret								= FALSE;
+	m_hitPercentage									= 1.0f;
+	m_hitPassengerPercentage				= 0.0f;
+	m_preAttackRandomAmount					= 0;
+	m_passengerProportionalAttack		= FALSE;
+	m_maxAttackPassengers						= 0;
+	m_finishAttackOnceStarted				= TRUE;
+	m_restrictedHeightRange					= 0.0f;
+	m_cannotTargetCastleVictims			= FALSE;
+	m_requireFollowThru							= FALSE;
+	m_shareTimers										= FALSE;
+	m_shouldPlayUnderAttackEvaEvent	= TRUE;
 }
 
 //-------------------------------------------------------------------------------------------------
 WeaponTemplate::~WeaponTemplate()
 {
+	clearNuggets();
+
 	if (m_nextTemplate) {
 		m_nextTemplate->deleteInstance();
 	}
@@ -331,6 +372,15 @@ WeaponTemplate::~WeaponTemplate()
 	// delete any extra-bonus that's present
 	if (m_extraBonus)
 		m_extraBonus->deleteInstance();
+}
+
+//-------------------------------------------------------------------------------------------------
+void WeaponTemplate::clearNuggets()
+{
+	for (size_t i = m_inheritedNuggets; i < m_nuggets.size(); ++i)
+		m_nuggets[i]->deleteInstance();
+	m_nuggets.clear();
+	m_inheritedNuggets = 0;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -1401,6 +1451,7 @@ WeaponTemplate *WeaponStore::newOverride(WeaponTemplate *weaponTemplate)
 	WeaponTemplate *wt = newInstance(WeaponTemplate);
 	(*wt) = (*weaponTemplate);
 	(wt)->friend_setNextTemplate(weaponTemplate);
+	wt->m_inheritedNuggets = wt->m_nuggets.size();
 	
 	return wt;
 } 
