@@ -103,7 +103,7 @@ UpdateSleepTime OCLUpdate::update( void )
 		else
 			creationCoord = *getObject()->getPosition();
 
-		ObjectCreationList::create( getOCLUpdateModuleData()->m_ocl, getObject(), &creationCoord, getObject()->getPosition() );
+		ObjectCreationList::create( getOCLUpdateModuleData()->m_ocl, getObject(), &creationCoord, getObject()->getPosition(), INVALID_ANGLE );
 	}
 	return UPDATE_SLEEP_NONE;
 }

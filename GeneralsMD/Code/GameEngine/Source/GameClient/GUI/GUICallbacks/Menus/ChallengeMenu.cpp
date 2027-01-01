@@ -61,7 +61,6 @@
 //#pragma MESSAGE("************************************** WARNING, optimization disabled for debugging purposes")
 #endif
 
-SkirmishGameInfo *TheChallengeGameInfo = NULL;
 
 // defines
 static const Int DEFAULT_GENERAL = 0;

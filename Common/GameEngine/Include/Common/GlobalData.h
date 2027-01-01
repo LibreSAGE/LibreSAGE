@@ -519,11 +519,7 @@ public:
 
 
 	// the trailing '\' is included!
-#ifdef RTS_GAME_GENERALS
-	AsciiString getPath_UserData() const;
-#else
   const AsciiString &getPath_UserData() const { return m_userDataDir; }
-#endif
 
 private:
 

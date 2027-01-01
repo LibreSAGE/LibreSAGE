@@ -89,11 +89,7 @@ protected:
 	virtual void loadPostProcess(){};
 public:
 	RegroupingState( StateMachine *machine ) : State( machine, "RegroupingState" ) {}
-#ifdef RTS_GAME_GENERALS
-	virtual StateReturnType update(){ return STATE_CONTINUE;}// Nothing to do but wait for a transition
-#else
 	virtual StateReturnType update();
-#endif
 	virtual StateReturnType onEnter();// Will tell me to aiMove back to base.
 	virtual void onExit(StateExitType status);
 };

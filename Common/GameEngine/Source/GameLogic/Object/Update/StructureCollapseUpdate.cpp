@@ -337,7 +337,7 @@ void StructureCollapseUpdate::doPhaseStuff(StructureCollapsePhaseType scphase, c
 			DEBUG_ASSERTCRASH(idx>=0&&idx<v.size(),("bad idx"));
 			const ObjectCreationList* ocl = v[idx];
 #ifdef RTS_GAME_GENERALS
-			ObjectCreationList::create(ocl, getObject(), target, NULL);
+			ObjectCreationList::create(ocl, getObject(), target, NULL, INVALID_ANGLE );
 #else
 			ObjectCreationList::create(ocl, getObject(), target, NULL, getObject()->getOrientation() );
 #endif

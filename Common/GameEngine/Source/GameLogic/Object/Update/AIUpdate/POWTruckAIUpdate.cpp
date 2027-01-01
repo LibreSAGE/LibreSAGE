@@ -685,7 +685,7 @@ Object *POWTruckAIUpdate::findBestTarget( void )
 		{
 
 			// we must be able to pathfind to this target 
-			if( TheAI->pathfinder()->quickDoesPathExist( ai->getLocomotorSet(),
+			if( TheAI->pathfinder()->clientSafeQuickDoesPathExist( ai->getLocomotorSet(),
 																							us->getPosition(), 
 																							other->getPosition() ) == TRUE )
 			{

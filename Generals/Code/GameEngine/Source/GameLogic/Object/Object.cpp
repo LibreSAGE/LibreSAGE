@@ -1119,6 +1119,24 @@ void Object::topple( const Coord3D *toppleDirection, Real toppleSpeed, UnsignedI
 }  // end topple
 
 //=============================================================================
+void Object::setArmorSetFlag(ArmorSetType ast)
+{
+	m_body->setArmorSetFlag(ast);
+}
+
+//=============================================================================
+void Object::clearArmorSetFlag(ArmorSetType ast)
+{
+	m_body->clearArmorSetFlag(ast);
+}
+
+//=============================================================================
+Bool Object::testArmorSetFlag(ArmorSetType ast) const 
+{ 
+	return m_body->testArmorSetFlag(ast); 
+}
+
+//=============================================================================
 void Object::reloadAllAmmo(Bool now)
 {
 	m_weaponSet.reloadAllAmmo(this, now);
@@ -5504,4 +5522,23 @@ ProjectileUpdateInterface* Object::getProjectileUpdateInterface() const
 		}
 	}
 	return NULL;
+}
+
+//-------------------------------------------------------------------------------------------------
+Real Object::getCarrierDeckHeight() const
+{
+	Object *producer = TheGameLogic->findObjectByID( getProducerID() );
+	if( producer )
+	{
+		// Find a parking place behavior.
+		for( BehaviorModule** i = producer->getBehaviorModules(); *i; ++i )
+		{
+			ParkingPlaceBehaviorInterface* pp = (*i)->getParkingPlaceBehaviorInterface();
+			if( pp )
+			{
+				return pp->getLandingDeckHeightOffset();
+			}
+		}
+	}
+	return 0.0f;
 }

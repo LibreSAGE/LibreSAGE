@@ -168,6 +168,7 @@ set(sources
     Source/W3DDevice/GameClient/W3DFileSystem.cpp
     Source/W3DDevice/GameClient/W3DGameClient.cpp
     Source/W3DDevice/GameClient/W3DSnow.cpp
+    Source/W3DDevice/GameClient/W3DParticleSys.cpp
     Include/MilesAudioDevice/MilesAudioManager.h
     Include/W3DDevice/GameClient/W3DDisplayStringManager.h
     Include/W3DDevice/GameClient/W3DSnow.h

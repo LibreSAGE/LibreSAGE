@@ -2177,10 +2177,52 @@ void Weapon::newProjectileFired(const Object *sourceObj, const Object *projectil
 	if( update )
 	{
 		update->setPosition( sourceObj->getPosition() );
-		update->addProjectile( sourceObj->getID(), projectile->getID() );
+		update->addProjectile( sourceObj->getID(), projectile->getID(), victimObj ? victimObj->getID() : INVALID_ID, victimPos );
 		return;
 	}
 
+}
+
+//-------------------------------------------------------------------------------------------------
+void Weapon::onWeaponBonusChange(const Object *source)
+{
+	// We are concerned with our reload times being off if our ROF just changed.
+
+	WeaponBonus bonus;
+	computeBonus(source, 0, bonus); // The middle arg is for projectiles to inherit damage bonus from launcher
+
+	Int newDelay;
+	Bool needUpdate = FALSE;
+
+	if( getStatus() == RELOADING_CLIP )
+	{
+		newDelay = m_template->getClipReloadTime(bonus);
+		needUpdate = TRUE;
+	}
+	else if( getStatus() == BETWEEN_FIRING_SHOTS )
+	{
+		newDelay = m_template->getDelayBetweenShots(bonus);
+		needUpdate = TRUE;
+	}
+
+	if( needUpdate )
+	{
+		m_whenLastReloadStarted = TheGameLogic->getFrame();
+		m_whenWeCanFireAgain = m_whenLastReloadStarted + newDelay;	
+		
+		if (source->isReloadTimeShared())
+		{	
+			for (Int wt = 0; wt<WEAPONSLOT_COUNT; wt++)
+			{
+				Weapon *weapon = source->getWeaponInWeaponSlot((WeaponSlotType)wt);
+				if (weapon)
+				{
+					weapon->setPossibleNextShotFrame(m_whenWeCanFireAgain);
+					weapon->setStatus(RELOADING_CLIP);
+				}
+			}
+		}
+	}
 }
 
 //-------------------------------------------------------------------------------------------------

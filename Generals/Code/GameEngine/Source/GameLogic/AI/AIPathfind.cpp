@@ -4962,10 +4962,10 @@ Bool Pathfinder::checkForAdjust(Object *obj, const LocomotorSet& locomotorSet, B
 			pathExists = true;
 			adjustedPathExists = true;
 		}	else {
-			pathExists = quickDoesPathExist( locomotorSet, obj->getPosition(), dest);
-			adjustedPathExists = quickDoesPathExist( locomotorSet, obj->getPosition(), &adjustDest);
+			pathExists = clientSafeQuickDoesPathExist( locomotorSet, obj->getPosition(), dest);
+			adjustedPathExists = clientSafeQuickDoesPathExist( locomotorSet, obj->getPosition(), &adjustDest);
 			if (!pathExists) {	
-				if (quickDoesPathExist( locomotorSet, dest, &adjustDest))	{
+				if (clientSafeQuickDoesPathExist( locomotorSet, dest, &adjustDest))	{
  					adjustedPathExists = true;
 				}
 			}
@@ -6104,7 +6104,7 @@ Int Pathfinder::examineNeighboringCells(PathfindCell *parentCell, PathfindCell *
 Path *Pathfinder::findPath( Object *obj, const LocomotorSet& locomotorSet, const Coord3D *from, 
 													 const Coord3D *rawTo)
 {
-	if (!quickDoesPathExist(locomotorSet, from, rawTo)) {
+	if (!clientSafeQuickDoesPathExist(locomotorSet, from, rawTo)) {
 		return NULL;
 	}
 	Bool isHuman = true;
@@ -7827,7 +7827,7 @@ Bool Pathfinder::findBrokenBridge(const LocomotorSet& locoSet,
  * False means it is impossible to path.
  * True means it is possible given the terrain, but there may be units in the way.
  */
-Bool Pathfinder::quickDoesPathExist( const LocomotorSet& locomotorSet, 
+Bool Pathfinder::clientSafeQuickDoesPathExist( const LocomotorSet& locomotorSet, 
 																const Coord3D *from, 
 																const Coord3D *to )
 {
