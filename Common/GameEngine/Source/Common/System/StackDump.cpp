@@ -40,19 +40,34 @@
 //*****************************************************************************
 BOOL InitSymbolInfo(void);
 void UninitSymbolInfo(void);
+#ifdef _M_X64
+void MakeStackTrace(const CONTEXT *start, int skipFrames, void (*callback)(const char*));
+#else
 void MakeStackTrace(DWORD myeip,DWORD myesp,DWORD myebp, int skipFrames, void (*callback)(const char*));
+#endif
 void GetFunctionDetails(void *pointer, char*name, char*filename, unsigned int* linenumber, unsigned int* address);
 void WriteStackLine(void*address, void (*callback)(const char*));
 
 //*****************************************************************************
 //	Mis-named globals :-)
 //*****************************************************************************
+#ifndef _M_X64
 static CONTEXT gsContext;
+#endif
 static Bool gsInit=FALSE;
+
+// The dbghelp functions for 64-bit addresses have names of their own
+#ifdef _WIN64
+typedef DWORD64 SymbolAddress;
+#define SYM_GET_LINE_FROM_ADDR "SymGetLineFromAddr64"
+#else
+typedef DWORD SymbolAddress;
+#define SYM_GET_LINE_FROM_ADDR "SymGetLineFromAddr"
+#endif
 
 BOOL (__stdcall *gsSymGetLineFromAddr)(
 		IN  HANDLE                  hProcess,
-		IN  DWORD                   dwAddr,
+		IN  SymbolAddress           dwAddr,
 		OUT PDWORD                  pdwDisplacement,
 		OUT PIMAGEHLP_LINE          Line
 			);
@@ -77,6 +92,14 @@ void StackDump(void (*callback)(const char*))
 
 	InitSymbolInfo();
 
+#ifdef _M_X64
+	CONTEXT here;
+	memset(&here, 0, sizeof(here));
+	here.ContextFlags = CONTEXT_FULL;
+	RtlCaptureContext(&here);
+
+	MakeStackTrace(&here, 2, callback);
+#else
 	DWORD myeip,myesp,myebp;
 
 #if defined(_MSC_VER) && _MSC_VER < 1300
@@ -102,12 +125,17 @@ MYEIP1:
 
 
 	MakeStackTrace(myeip,myesp,myebp, 2, callback);
+#endif
 }
 
 
 //*****************************************************************************
 //*****************************************************************************
+#ifdef _M_X64
+void StackDumpFromContext(const CONTEXT *context, void (*callback)(const char*))
+#else
 void StackDumpFromContext(DWORD eip,DWORD esp,DWORD ebp, void (*callback)(const char*))
+#endif
 {
 	if (callback == NULL) 
 	{
@@ -116,7 +144,11 @@ void StackDumpFromContext(DWORD eip,DWORD esp,DWORD ebp, void (*callback)(const 
 
 	InitSymbolInfo();
 
+#ifdef _M_X64
+	MakeStackTrace(context, 0,  callback);
+#else
 	MakeStackTrace(eip,esp,ebp, 0,  callback);
+#endif
 }
 
 
@@ -135,8 +167,8 @@ BOOL InitSymbolInfo()
 	// We use GetProcAddress to stop link failures at dll loadup
 	HINSTANCE hInstDebugHlp = GetModuleHandle("dbghelp.dll");
 
-	gsSymGetLineFromAddr = (BOOL (__stdcall *)(	IN  HANDLE,IN  DWORD,OUT PDWORD,OUT PIMAGEHLP_LINE))
-							GetProcAddress(hInstDebugHlp , "SymGetLineFromAddr");
+	gsSymGetLineFromAddr = (BOOL (__stdcall *)(	IN  HANDLE,IN  SymbolAddress,OUT PDWORD,OUT PIMAGEHLP_LINE))
+							GetProcAddress(hInstDebugHlp , SYM_GET_LINE_FROM_ADDR);
 
 	char pathname[_MAX_PATH+1];
 	char drive[10];
@@ -158,6 +190,11 @@ BOOL InitSymbolInfo()
 	// append the current directory to build a search path for SymInit
 	::lstrcat(pathname, ";.;");
 
+#if defined(_MSC_VER) && _MSC_VER >= 1300
+	// Programs of newer linkers do not run at their preferred address: dbghelp has to look up where
+	// the program and its DLLs are.
+	return ::SymInitialize(process, pathname, TRUE);
+#else
 	if(::SymInitialize(process, pathname, FALSE))
 	{
 		// regenerate the name of the app
@@ -171,6 +208,7 @@ BOOL InitSymbolInfo()
 	}
 
 	return(FALSE);
+#endif
 }
 
 
@@ -192,6 +230,39 @@ void UninitSymbolInfo(void)
 
 //*****************************************************************************
 //*****************************************************************************
+#ifdef _M_X64
+void MakeStackTrace(const CONTEXT *start, int skipFrames, void (*callback)(const char*))
+{
+	// 64-bit code keeps no frame pointers: StackWalk restores the registers of each caller from
+	// the unwind data, and changes the context for that.
+	CONTEXT context = *start;
+
+	STACKFRAME stack_frame;
+	memset(&stack_frame, 0, sizeof(stack_frame));
+	stack_frame.AddrPC.Mode = AddrModeFlat;
+	stack_frame.AddrPC.Offset = context.Rip;
+	stack_frame.AddrStack.Mode = AddrModeFlat;
+	stack_frame.AddrStack.Offset = context.Rsp;
+	stack_frame.AddrFrame.Mode = AddrModeFlat;
+	stack_frame.AddrFrame.Offset = context.Rbp;
+
+	callback("Call Stack\n**********\n");
+
+	for (int frame = 0; frame < skipFrames + 30; frame++)
+	{
+		if (!StackWalk(IMAGE_FILE_MACHINE_AMD64, GetCurrentProcess(), GetCurrentThread(), &stack_frame,
+									 &context, NULL, SymFunctionTableAccess, SymGetModuleBase, NULL)
+				|| stack_frame.AddrPC.Offset == 0)
+		{
+			break;
+		}
+		if (frame >= skipFrames)
+		{
+			WriteStackLine((void *) stack_frame.AddrPC.Offset, callback);
+		}
+	}
+}
+#else
 void MakeStackTrace(DWORD myeip,DWORD myesp,DWORD myebp, int skipFrames, void (*callback)(const char*))
 {
 STACKFRAME      stack_frame;
@@ -263,6 +334,7 @@ stack_frame.AddrFrame.Offset = myebp;
 			}
 	}
 }
+#endif
 
 
 //*****************************************************************************
@@ -298,7 +370,12 @@ void GetFunctionDetails(void *pointer, char*name, char*filename, unsigned int* l
     psymbol->SizeOfStruct = sizeof(symbol_buffer);
     psymbol->MaxNameLength = 512;
 
+#ifdef _WIN64
+    DWORD64 symbol_displacement = 0;
+    if (SymGetSymFromAddr(process, (SymbolAddress) pointer, &symbol_displacement, psymbol))
+#else
     if (SymGetSymFromAddr(process, (DWORD) pointer, &displacement, psymbol))
+#endif
     {
 		if (name)
 		{
@@ -316,7 +393,7 @@ void GetFunctionDetails(void *pointer, char*name, char*filename, unsigned int* l
 			line.SizeOfStruct = sizeof(line);
 
 		
-			if (gsSymGetLineFromAddr(process, (DWORD) pointer, &displacement, &line))
+			if (gsSymGetLineFromAddr(process, (SymbolAddress) pointer, &displacement, &line))
 			{
 				if (filename)
 				{
@@ -560,8 +637,16 @@ void DumpExceptionInfo( unsigned int u, EXCEPTION_POINTERS* e_info )
 	** The following are set for access violation only
 	*/
 	int access_read_write=-1;
-	unsigned long access_address = 0;
+	SymbolAddress access_address = 0;
 	AsciiString msg; 
+
+#ifdef _WIN64
+#define ADDRESS_FORMAT "%016I64X"
+#define WINMAIN_FORMAT "%p"
+#else
+#define ADDRESS_FORMAT "%08X"
+#define WINMAIN_FORMAT "%x"
+#endif
 
 // DOUBLE_DEBUG does a DEBUG_LOG, and concats to g_LastErrorDump.  jba.
 #define DOUBLE_DEBUG(x) { msg.format x; g_LastErrorDump.concat(msg); DEBUG_LOG( x ); }
@@ -577,7 +662,7 @@ void DumpExceptionInfo( unsigned int u, EXCEPTION_POINTERS* e_info )
 		DOUBLE_DEBUG (("Exception code is %x\n", e_info->ExceptionRecord->ExceptionCode));
 	}
 	Int *winMainAddr = (Int *)WinMain;
-	DOUBLE_DEBUG(("WinMain at %x\n", winMainAddr));
+	DOUBLE_DEBUG(("WinMain at " WINMAIN_FORMAT "\n", winMainAddr));
 	/*
 	** Match the exception type with the error string and print it out
 	*/
@@ -597,16 +682,20 @@ void DumpExceptionInfo( unsigned int u, EXCEPTION_POINTERS* e_info )
 	{
 		if ( access_read_write )
 		{
-			DOUBLE_DEBUG( ("Access address:%08X was written to.\n", access_address));
+			DOUBLE_DEBUG( ("Access address:" ADDRESS_FORMAT " was written to.\n", access_address));
 		}
 		else
 		{
-			DOUBLE_DEBUG( ("Access address:%08X was read from.\n", access_address));
+			DOUBLE_DEBUG( ("Access address:" ADDRESS_FORMAT " was read from.\n", access_address));
 		}
 	}
 
 	DOUBLE_DEBUG (("\nStack Dump:\n"));
+#ifdef _M_X64
+	StackDumpFromContext(context, NULL);
+#else
 	StackDumpFromContext(context->Eip, context->Esp, context->Ebp, NULL);
+#endif
 
 	DOUBLE_DEBUG (("\nDetails:\n"));
 
@@ -615,9 +704,18 @@ void DumpExceptionInfo( unsigned int u, EXCEPTION_POINTERS* e_info )
 	/*
 	** Dump the registers.
 	*/
+#ifdef _M_X64
+	DOUBLE_DEBUG ( ( "Rip:%016I64X\tRsp:%016I64X\tRbp:%016I64X\n", context->Rip, context->Rsp, context->Rbp));
+	DOUBLE_DEBUG ( ( "Rax:%016I64X\tRbx:%016I64X\tRcx:%016I64X\n", context->Rax, context->Rbx, context->Rcx));
+	DOUBLE_DEBUG ( ( "Rdx:%016I64X\tRsi:%016I64X\tRdi:%016I64X\n", context->Rdx, context->Rsi, context->Rdi));
+	DOUBLE_DEBUG ( ( "R8: %016I64X\tR9: %016I64X\tR10:%016I64X\n", context->R8, context->R9, context->R10));
+	DOUBLE_DEBUG ( ( "R11:%016I64X\tR12:%016I64X\tR13:%016I64X\n", context->R11, context->R12, context->R13));
+	DOUBLE_DEBUG ( ( "R14:%016I64X\tR15:%016I64X\n", context->R14, context->R15));
+#else
 	DOUBLE_DEBUG ( ( "Eip:%08X\tEsp:%08X\tEbp:%08X\n", context->Eip, context->Esp, context->Ebp));
 	DOUBLE_DEBUG ( ( "Eax:%08X\tEbx:%08X\tEcx:%08X\n", context->Eax, context->Ebx, context->Ecx));
 	DOUBLE_DEBUG ( ( "Edx:%08X\tEsi:%08X\tEdi:%08X\n", context->Edx, context->Esi, context->Edi));
+#endif
 	DOUBLE_DEBUG ( ( "EFlags:%08X \n", context->EFlags));
 	DOUBLE_DEBUG ( ( "CS:%04x  SS:%04x  DS:%04x  ES:%04x  FS:%04x  GS:%04x\n", context->SegCs, context->SegSs, context->SegDs, context->SegEs, context->SegFs, context->SegGs));
 
@@ -626,9 +724,15 @@ void DumpExceptionInfo( unsigned int u, EXCEPTION_POINTERS* e_info )
 	*/
 	char scrap[512];
 	DOUBLE_DEBUG ( ("EIP bytes dump...\n"));
+#ifdef _M_X64
+	sprintf (scrap, "\nBytes at CS:RIP (" ADDRESS_FORMAT ")  : ", context->Rip);
+
+	unsigned char *eip_ptr = (unsigned char *) (context->Rip);
+#else
 	wsprintf (scrap, "\nBytes at CS:EIP (%08X)  : ", context->Eip);
 
 	unsigned char *eip_ptr = (unsigned char *) (context->Eip);
+#endif
 	char bytestr[32];
 
 	for (int c = 0 ; c < 32 ; c++)

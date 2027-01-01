@@ -67,7 +67,9 @@
 #include "GeneratedVersion.h"
 #include "resource.h"
 
+#ifdef _PROFILE
 #include <profile/profile.h>
+#endif
 
 #ifdef _INTERNAL
 // for occasional debugging...

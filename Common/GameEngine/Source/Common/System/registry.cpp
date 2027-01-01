@@ -45,6 +45,16 @@
 //#pragma MESSAGE("************************************** WARNING, optimization disabled for debugging purposes")
 #endif
 
+// The installers of the games are 32-bit programs: Windows keeps their keys apart from those of
+// 64-bit programs, which have to ask for them.
+#ifdef _WIN64
+#define REGISTRY_READ (KEY_READ | KEY_WOW64_32KEY)
+#define REGISTRY_WRITE (KEY_WRITE | KEY_WOW64_32KEY)
+#else
+#define REGISTRY_READ KEY_READ
+#define REGISTRY_WRITE KEY_WRITE
+#endif
+
 Bool  getStringFromRegistry(HKEY root, AsciiString path, AsciiString key, AsciiString& val)
 {
 	HKEY handle;
@@ -53,7 +63,7 @@ Bool  getStringFromRegistry(HKEY root, AsciiString path, AsciiString key, AsciiS
 	UnsignedInt type;
 	int returnValue;
 
-	if ((returnValue = RegOpenKeyEx( root, path.str(), 0, KEY_READ, &handle )) == ERROR_SUCCESS)
+	if ((returnValue = RegOpenKeyEx( root, path.str(), 0, REGISTRY_READ, &handle )) == ERROR_SUCCESS)
 	{
 		returnValue = RegQueryValueEx(handle, key.str(), NULL, (LPDWORD)&type, (unsigned char *) &buffer, (LPDWORD)&size);
 		RegCloseKey( handle );
@@ -76,7 +86,7 @@ Bool getUnsignedIntFromRegistry(HKEY root, AsciiString path, AsciiString key, Un
 	UnsignedInt type;
 	int returnValue;
 
-	if ((returnValue = RegOpenKeyEx( root, path.str(), 0, KEY_READ, &handle )) == ERROR_SUCCESS)
+	if ((returnValue = RegOpenKeyEx( root, path.str(), 0, REGISTRY_READ, &handle )) == ERROR_SUCCESS)
 	{
 		returnValue = RegQueryValueEx(handle, key.str(), NULL, (LPDWORD)&type, (unsigned char *) &buffer, (LPDWORD)&size);
 		RegCloseKey( handle );
@@ -98,7 +108,7 @@ Bool setStringInRegistry( HKEY root, AsciiString path, AsciiString key, AsciiStr
 	unsigned long returnValue;
 	int size;
 
-	if ((returnValue = RegCreateKeyEx( root, path.str(), 0, "REG_NONE", REG_OPTION_NON_VOLATILE, KEY_WRITE, NULL, &handle, NULL )) == ERROR_SUCCESS)
+	if ((returnValue = RegCreateKeyEx( root, path.str(), 0, "REG_NONE", REG_OPTION_NON_VOLATILE, REGISTRY_WRITE, NULL, &handle, NULL )) == ERROR_SUCCESS)
 	{
 		type = REG_SZ;
 		size = val.getLength()+1;
@@ -116,7 +126,7 @@ Bool setUnsignedIntInRegistry( HKEY root, AsciiString path, AsciiString key, Uns
 	unsigned long returnValue;
 	int size;
 
-	if ((returnValue = RegCreateKeyEx( root, path.str(), 0, "REG_NONE", REG_OPTION_NON_VOLATILE, KEY_WRITE, NULL, &handle, NULL )) == ERROR_SUCCESS)
+	if ((returnValue = RegCreateKeyEx( root, path.str(), 0, "REG_NONE", REG_OPTION_NON_VOLATILE, REGISTRY_WRITE, NULL, &handle, NULL )) == ERROR_SUCCESS)
 	{
 		type = REG_DWORD;
 		size = 4;
