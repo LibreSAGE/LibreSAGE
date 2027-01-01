@@ -22,7 +22,7 @@ Of the modules that Zero Hour added, BFME registers only `ModelConditionUpgrade`
 
 `GameEngine.cpp` starts the subsystems in the order of the original. As in the original, `Data\INI\Default\SubsystemLegend.ini` says which files each of them loads.
 
-It loads `GameData.ini`, `GameLOD.ini`, `GameLODPresets.ini`, `Water.ini`, `Environment.ini`, `Language.ini`, the texts (`Lotr.csf`), the sounds (`AudioSettings.ini` to `MiscAudio.ini`), the sciences, upgrades, multiplayer settings, terrains, roads, ranks, kinds of computer players, `PlayerTemplate.ini`, `FXParticleSystem.ini`, `FXList.ini` and `Weapon.ini`, and **stops with an error message at `ObjectCreationList.ini`**, which has values that are not known yet, such as `BUILDING_CHUNKS`. Nothing is shown before that but an empty window. Many values are read but not used yet; the comments at the members say so.
+It loads `GameData.ini`, `GameLOD.ini`, `GameLODPresets.ini`, `Water.ini`, `Environment.ini`, `Language.ini`, the texts (`Lotr.csf`), the sounds (`AudioSettings.ini` to `MiscAudio.ini`), the sciences, upgrades, multiplayer settings, terrains, roads, ranks, kinds of computer players, `PlayerTemplate.ini`, `FXParticleSystem.ini`, `FXList.ini`, `Weapon.ini` and `ObjectCreationList.ini`, and **stops with an error message at `Locomotor.ini`**, which has fields that are not known yet, such as `TurnTime`. Nothing is shown before that but an empty window. Many values are read but not used yet; the comments at the members say so.
 
 Differences to Zero Hour that are done:
 
@@ -37,12 +37,13 @@ Differences to Zero Hour that are done:
 - A new particle system (`FXParticleSystem`), made of modules: one for the colors, one that draws and so on. So far it is only read: all 25 modules, but nothing creates particles from them, and the effects do not find them. Zero Hour's particle system is still there, without any systems, because the shared code uses it.
 - Nine new kinds of effects in `FXList.ini`, such as `DynamicDecal`, `TintDrawable` and `BuffNugget`, and new fields for the others. They are only read: the new kinds do nothing, and filters such as `ObjectFilter` and `RequiredSourceModelConditions` are ignored.
 - Weapons are made of nuggets, such as `DamageNugget`, `ProjectileNugget` and `MetaImpactNugget`, instead of fields like `PrimaryDamage`. They are only read, as are the new fields, so weapons do no damage yet.
+- New fields and dispositions in `ObjectCreationList.ini`, such as `BUILDING_CHUNKS` and `VelocityScale`. They are only read. `DispositionIntensity` is a speed per second.
 
 Subsystems that are missing are listed in a comment in `GameEngine.cpp`.
 
 The original has 96 kinds of INI blocks, not counting those inside other blocks. Compared with the fields that its data uses:
 
-- **57 have no known gap**, but the comparison does not see inside blocks such as `Object` and its modules, nor unknown values of known fields, as in `ObjectCreationList`.
+- **57 have no known gap**, but the comparison does not see inside blocks such as `Object` and its modules, nor unknown values of known fields.
 - **7 are known, but lack fields:** `AIData`, `Armor`, `CommandButton`, `ControlBarScheme`, `Locomotor`, `MouseCursor`, `Weather`.
 - **30 are unknown:**
   - Sound: `MiscEvaData`, `NewEvaEvent`, `PredefinedEvaEvent`

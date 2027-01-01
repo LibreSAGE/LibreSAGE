@@ -39,6 +39,7 @@
 #include "Common/DrawModule.h"
 #include "Common/GlobalData.h"
 #include "Common/INI.h"
+#include "Common/ModelState.h"
 #include "Common/Player.h"
 #include "Common/PlayerList.h"
 #include "Common/ThingTemplate.h"
@@ -704,7 +705,17 @@ enum DebrisDisposition
 	RANDOM_FORCE						= 0x00000020,
 	FLOATING								= 0x00000040,
 	INHERIT_VELOCITY				= 0x00000080,
-	WHIRLING								= 0x00000100
+	WHIRLING								= 0x00000100,
+
+	// The Battle for Middle-earth
+	/// @todo only read so far
+	FORWARD_IMPACT					= 0x00000200,
+	REVERSE_IMPACT					= 0x00000400,
+	BUILDING_CHUNKS					= 0x00000800,
+	FADE_AND_DIE_ORNAMENT		= 0x00001000,
+	ANIMATED								= 0x00002000,
+	SET_ANGLE								= 0x00004000,
+	SPAWN_AROUND						= 0x00008000
 };
 
 static const char* DebrisDispositionNames[] =
@@ -718,6 +729,14 @@ static const char* DebrisDispositionNames[] =
 	"FLOATING",
 	"INHERIT_VELOCITY",
 	"WHIRLING",
+	"FORWARD_IMPACT",
+	"REVERSE_IMPACT",
+	"BUILDING_CHUNKS",
+	"FADE_AND_DIE_ORNAMENT",
+	"ANIMATED",
+	"SET_ANGLE",
+	"SPAWN_AROUND",
+	NULL
 };
 
 std::vector<AsciiString>	debrisModelNamesGlobalHack;
@@ -780,7 +799,18 @@ public:
 		m_shadowType(SHADOW_NONE),
 		m_fxFinal(NULL),
 		m_preserveLayer(true),
-		m_objectCount(0) // Added By Sadullah Nader
+		m_objectCount(0), // Added By Sadullah Nader
+		m_dispositionAngle(0.0f),
+		m_velocityScale(1.0f),
+		m_ignoreAllObjects(FALSE),
+		m_ignoreEnemyUnits(FALSE),
+		m_ignoreAllyUnits(FALSE),
+		m_veterancyLevel(0),
+		m_startingBusyTime(0),
+		m_ignoreCommandPointLimit(FALSE),
+		m_inheritAttributesFromSource(FALSE),
+		m_useJustBuiltFlag(FALSE),
+		m_inheritScriptingName(FALSE)
 	{
 		// Change Made by Sadullah Nader
 		// for init purposes, easier to read
@@ -835,7 +865,11 @@ public:
 			{ "ExtraFriction",				parseFrictionPerSec,						NULL, offsetof( GenericObjectCreationNugget, m_extraFriction ) },
 			{ "Offset",						INI::parseCoord3D,				NULL, offsetof( GenericObjectCreationNugget, m_offset ) },
 			{ "Disposition",			INI::parseBitString32,			DebrisDispositionNames, offsetof( GenericObjectCreationNugget, m_disposition ) },
+#ifdef RTS_GAME_BFME
+			{ "DispositionIntensity",	INI::parseVelocityReal,		NULL,	offsetof( GenericObjectCreationNugget, m_dispositionIntensity ) },
+#else
 			{ "DispositionIntensity",	INI::parseReal,						NULL,	offsetof( GenericObjectCreationNugget, m_dispositionIntensity ) },
+#endif
 			{ "SpinRate",					INI::parseAngularVelocityReal,	NULL, offsetof(GenericObjectCreationNugget, m_spinRate) },
 			{ "YawRate",					INI::parseAngularVelocityReal,	NULL, offsetof(GenericObjectCreationNugget, m_yawRate) },
 			{ "RollRate",					INI::parseAngularVelocityReal,	NULL, offsetof(GenericObjectCreationNugget, m_rollRate) },
@@ -856,6 +890,14 @@ public:
 			{ "FadeSound", INI::parseAsciiString, NULL, offsetof( GenericObjectCreationNugget, m_fadeSoundName) },
 			{ "PreserveLayer", INI::parseBool, NULL, offsetof( GenericObjectCreationNugget, m_preserveLayer) },
 			{ "DiesOnBadLand",	INI::parseBool, NULL, offsetof(GenericObjectCreationNugget, m_diesOnBadLand) },
+
+			// The Battle for Middle-earth
+			{ "DispositionAngle", INI::parseAngleReal, NULL, offsetof( GenericObjectCreationNugget, m_dispositionAngle ) },
+			{ "VelocityScale", INI::parseReal, NULL, offsetof( GenericObjectCreationNugget, m_velocityScale ) },
+			{ "IgnoreAllObjects", INI::parseBool, NULL, offsetof( GenericObjectCreationNugget, m_ignoreAllObjects ) },
+			{ "IgnoreEnemyUnits", INI::parseBool, NULL, offsetof( GenericObjectCreationNugget, m_ignoreEnemyUnits ) },
+			{ "IgnoreAllyUnits", INI::parseBool, NULL, offsetof( GenericObjectCreationNugget, m_ignoreAllyUnits ) },
+			{ "StartingConditions", ModelConditionFlags::parseFromINI, NULL, offsetof( GenericObjectCreationNugget, m_startingConditions ) },
 			{ 0, 0, 0, 0 }
 		};
 		return commonFieldParse;
@@ -874,6 +916,14 @@ public:
 			{ "MinHealth",					INI::parsePercentToReal, NULL, offsetof(GenericObjectCreationNugget, m_minHealth) },
 			{ "MaxHealth",					INI::parsePercentToReal, NULL, offsetof(GenericObjectCreationNugget, m_maxHealth) },
 			{ "RequiresLivePlayer",	INI::parseBool, NULL, offsetof(GenericObjectCreationNugget, m_requiresLivePlayer) },
+
+			// The Battle for Middle-earth
+			{ "VeterancyLevel", INI::parseInt, NULL, offsetof( GenericObjectCreationNugget, m_veterancyLevel ) },
+			{ "StartingBusyTime", INI::parseDurationUnsignedInt, NULL, offsetof( GenericObjectCreationNugget, m_startingBusyTime ) },
+			{ "IgnoreCommandPointLimit", INI::parseBool, NULL, offsetof( GenericObjectCreationNugget, m_ignoreCommandPointLimit ) },
+			{ "InheritAttributesFromSource", INI::parseBool, NULL, offsetof( GenericObjectCreationNugget, m_inheritAttributesFromSource ) },
+			{ "UseJustBuiltFlag", INI::parseBool, NULL, offsetof( GenericObjectCreationNugget, m_useJustBuiltFlag ) },
+			{ "InheritScriptingName", INI::parseBool, NULL, offsetof( GenericObjectCreationNugget, m_inheritScriptingName ) },
 			{ 0, 0, 0, 0 }
 		};
 
@@ -913,7 +963,9 @@ public:
 
 		ini->initFromINIMulti(nugget, p);
 
+#ifndef RTS_GAME_BFME	// it has no Mass. @todo find out which one it uses instead
 		DEBUG_ASSERTCRASH(nugget->m_mass > 0.0f, ("Zero masses are not allowed for debris!\n"));
+#endif
 		((ObjectCreationList*)instance)->addObjectCreationNugget(nugget);
 	}
 
@@ -1446,7 +1498,9 @@ protected:
 			if (TheGlobalData->m_preloadAssets)
 				debrisModelNamesGlobalHack.push_back(debrisName);
 			debrisNugget->m_names.push_back(AsciiString(debrisName));
+#ifndef RTS_GAME_BFME	// the others skip every second name
 			debrisName = ini->getNextTokenOrNull();
+#endif
 		}
 	}
 
@@ -1502,6 +1556,20 @@ private:
   Bool                      m_diesOnBadLand;
 	Bool											m_skipIfSignificantlyAirborne;
 
+	// The Battle for Middle-earth
+	/// @todo only read so far
+	Real											m_dispositionAngle;
+	Real											m_velocityScale;
+	Bool											m_ignoreAllObjects;
+	Bool											m_ignoreEnemyUnits;
+	Bool											m_ignoreAllyUnits;
+	ModelConditionFlags				m_startingConditions;
+	Int												m_veterancyLevel;
+	UnsignedInt								m_startingBusyTime;
+	Bool											m_ignoreCommandPointLimit;
+	Bool											m_inheritAttributesFromSource;
+	Bool											m_useJustBuiltFlag;
+	Bool											m_inheritScriptingName;
 };  
 EMPTY_DTOR(GenericObjectCreationNugget)
 
