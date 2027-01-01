@@ -510,12 +510,16 @@ class AptValueGC : public AptValue
 {
 public:
 
+    // The pool marks the memory as allocated before the constructor runs, but what was written there
+    // is undefined from then on, and GCC makes use of that. So the mark is set here again.
     AptValueGC(AptVirtualFunctionTable_Indices eType) : AptValue(eType)
     {
+        mValueBitfield.mbIsAllocated = 1;
     };
 
     AptValueGC(AptVirtualFunctionTable_Indices eType, const CIH_ONLY eCIH) : AptValue(eType, eCIH)
     {
+        mValueBitfield.mbIsAllocated = 1;
     };
 
     virtual bool        IsGarbageCollected() const
