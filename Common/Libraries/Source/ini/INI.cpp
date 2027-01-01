@@ -415,12 +415,10 @@ void INI::readLine( void )
         break;
       }
 
-      DEBUG_ASSERTCRASH(*p != '\t', ("tab characters are not allowed in INI files (%s). please check your editor settings. Line Number %d\n",m_filename.str(), getLineNum()));
-
       // comment?
       if (*p==';')
         *p=0;
-      // whitespace?
+      // whitespace? Tabs too: most files of The Battle for Middle-earth have them
       else if (*p>0&&*p<32)
         *p=' ';
       p++;

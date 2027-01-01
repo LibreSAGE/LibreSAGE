@@ -231,6 +231,17 @@ TEST_F(IniTest, BlocksCommentsAndLineEnds)
 	EXPECT_EQ(m_values.real, 2.0f);
 }
 
+// Everywhere a space can be. The checksum gets a space for each of them.
+TEST_F(IniTest, Tabs)
+{
+	load("IniTestBlock\tName\t;\ta comment\r\n\tInteger\t=\t5\r\n\t \tBits\t= FIRST\tTHIRD\t\r\n\t\r\nEnd\t\r\n");
+	EXPECT_EQ(theBlocks, 1);
+	EXPECT_STREQ(theBlockName.str(), "Name");
+	EXPECT_EQ(m_values.integer, 5);
+	EXPECT_EQ(m_values.bits, 5U);
+	EXPECT_EQ(lines("IniTestBlock\tName\nEnd"), lines("IniTestBlock Name\nEnd"));
+}
+
 // Larger than the read buffer, with lines across its end.
 TEST_F(IniTest, LargeFile)
 {
