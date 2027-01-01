@@ -1,0 +1,916 @@
+bfme_path,seen_in,status,also_in,path_in_generals,path_in_this_repo,belongs_in
+Code/GameEngine/Source/Common/Audio/AudioEventInfo.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/Common/Audio/AudioEventRTS.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/Common/Audio/AudioEventRTS.cpp,Common
+Code/GameEngine/Source/Common/Audio/AudioSettings.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/Common/Audio/TranslateAudioProperties.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/Common/BitFlagsIO.h,wb,moved,G+ZH,GameEngine/Include/Common/BitFlagsIO.h,Common/GameEngine/Include/Common/BitFlagsIO.h,Common
+Code/GameEngine/Source/Common/CommandLine.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/Common/CommandLine.cpp | GeneralsMD/Code/GameEngine/Source/Common/CommandLine.cpp,BFME
+Code/GameEngine/Source/Common/ControlPoint.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/Common/crc.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/crc.cpp,Common
+Code/GameEngine/Source/Common/CRCDebug.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/CRCDebug.cpp,Common
+Code/GameEngine/Source/Common/Dict.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/Dict.cpp,Common
+Code/GameEngine/Source/Common/FCurve.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/Common/GameEngine.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/Common/GameEngine.cpp | GeneralsMD/Code/GameEngine/Source/Common/GameEngine.cpp,BFME
+Code/GameEngine/Source/Common/GameEngineControl.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/Common/GameLOD.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/GameLOD.cpp,Common
+Code/GameEngine/Source/Common/GameSpyLoginPreferences.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/Common/GlobalData.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/GlobalData.cpp,Common
+Code/GameEngine/Source/Common/GlobalData.h,wb,moved,G+ZH,GameEngine/Include/Common/GlobalData.h,Common/GameEngine/Include/Common/GlobalData.h,Common
+Code/GameEngine/Source/Common/INI/INICommandButton.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/INI/INICommandButton.cpp,Common
+Code/GameEngine/Source/Common/INI/INIControlBarScheme.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/INI/INIControlBarScheme.cpp,Common
+Code/GameEngine/Source/Common/INI/INIEnvironment.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/Common/INI/inihelp.cpp,wb,new,,,Common/GameEngine/Source/Common/INI/inihelp.cpp,Common
+Code/GameEngine/Source/Common/INI/INIMapCache.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/INI/INIMapCache.cpp,Common
+Code/GameEngine/Source/Common/INI/INIMappedImage.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/INI/INIMappedImage.cpp,Common
+Code/GameEngine/Source/Common/INI/INIMultiplayer.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/INI/INIMultiplayer.cpp,Common
+Code/GameEngine/Source/Common/INI/INITerrain.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/INI/INITerrain.cpp,Common
+Code/GameEngine/Source/Common/INI/INITerrainBridge.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/INI/INITerrainBridge.cpp,Common
+Code/GameEngine/Source/Common/INI/INITerrainRoad.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/INI/INITerrainRoad.cpp,Common
+Code/GameEngine/Source/Common/INI/INIVictorySystem.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/Common/MapObject.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/Common/MessageStream.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/MessageStream.cpp,Common
+Code/GameEngine/Source/Common/NameKeyGenerator.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/NameKeyGenerator.cpp,Common
+Code/GameEngine/Source/Common/Overridable.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/Common/ParabolicEase.cpp,wb,moved,ZH,GameEngine/Source/GameClient/ParabolicEase.cpp,Common/GameEngine/Source/GameClient/ParabolicEase.cpp,Common
+Code/GameEngine/Source/Common/PartitionSolver.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/PartitionSolver.cpp,Common
+Code/GameEngine/Source/Common/PerfTimer.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/PerfTimer.cpp,Common
+Code/GameEngine/Source/Common/PerfTimer.h,wb,moved,G+ZH,GameEngine/Include/Common/PerfTimer.h,Common/GameEngine/Include/Common/PerfTimer.h,Common
+Code/GameEngine/Source/Common/RandomValue.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/Common/RandomValue.cpp,Common
+Code/GameEngine/Source/Common/Recorder.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/Recorder.cpp,Common
+Code/GameEngine/Source/Common/RTS/ActionManager.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/Common/RTS/ActionManager.cpp | GeneralsMD/Code/GameEngine/Source/Common/RTS/ActionManager.cpp,BFME
+Code/GameEngine/Source/Common/RTS/Energy.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/RTS/Energy.cpp,Common
+Code/GameEngine/Source/Common/RTS/Money.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/RTS/Money.cpp,Common
+Code/GameEngine/Source/Common/RTS/Player.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/Common/RTS/Player.cpp | GeneralsMD/Code/GameEngine/Source/Common/RTS/Player.cpp,BFME
+Code/GameEngine/Source/Common/RTS/Player.h,wb,moved,G+ZH,GameEngine/Include/Common/Player.h,Common/GameEngine/Include/Common/Player.h,Common
+Code/GameEngine/Source/Common/RTS/playeraitype.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/Common/RTS/playeraitype.h,wb,new,,,,BFME
+Code/GameEngine/Source/Common/RTS/PlayerList.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/RTS/PlayerList.cpp,Common
+Code/GameEngine/Source/Common/RTS/PlayerList.h,wb,moved,G+ZH,GameEngine/Include/Common/PlayerList.h,Common/GameEngine/Include/Common/PlayerList.h,Common
+Code/GameEngine/Source/Common/RTS/PlayerTemplate.h,wb,moved,G+ZH,GameEngine/Include/Common/PlayerTemplate.h,Common/GameEngine/Include/Common/PlayerTemplate.h,Common
+Code/GameEngine/Source/Common/RTS/ProductionPrerequisite.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/RTS/ProductionPrerequisite.cpp,Common
+Code/GameEngine/Source/Common/RTS/Science.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/RTS/Science.cpp,Common
+Code/GameEngine/Source/Common/RTS/ScoreKeeper.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/RTS/ScoreKeeper.cpp,Common
+Code/GameEngine/Source/Common/RTS/Team.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/RTS/Team.cpp,Common
+Code/GameEngine/Source/Common/RTS/Team.h,wb,moved,G+ZH,GameEngine/Include/Common/Team.h,Common/GameEngine/Include/Common/Team.h,Common
+Code/GameEngine/Source/Common/RTS/TunnelTracker.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/RTS/TunnelTracker.cpp,Common
+Code/GameEngine/Source/Common/RTS/UnitRevivalTracker.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/Common/SkirmishPreferences.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/Common/SparseMatchFinder.h,wb,moved,G+ZH,GameEngine/Include/Common/SparseMatchFinder.h,Common/GameEngine/Include/Common/SparseMatchFinder.h,Common
+Code/GameEngine/Source/Common/StateMachine.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/StateMachine.cpp,Common
+Code/GameEngine/Source/Common/StatsCollector.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/StatsCollector.cpp,Common
+Code/GameEngine/Source/Common/StatsReporter.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/Common/System/BuildAssistant.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/Common/System/BuildAssistant.cpp | GeneralsMD/Code/GameEngine/Source/Common/System/BuildAssistant.cpp,BFME
+Code/GameEngine/Source/Common/System/DataChunk.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/System/DataChunk.cpp,Common
+Code/GameEngine/Source/Common/System/DataChunk.h,wb,moved,G+ZH,GameEngine/Include/Common/DataChunk.h,Common/GameEngine/Include/Common/DataChunk.h,Common
+Code/GameEngine/Source/Common/System/FunctionLexicon.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/System/FunctionLexicon.cpp,Common
+Code/GameEngine/Source/Common/System/GameCommon.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/System/GameCommon.cpp,Common
+Code/GameEngine/Source/Common/System/Radar.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/System/Radar.cpp,Common
+Code/GameEngine/Source/Common/System/registry.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/System/registry.cpp,Common
+Code/GameEngine/Source/Common/System/SaveGame/GameState.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/System/SaveGame/GameState.cpp,Common
+Code/GameEngine/Source/Common/System/SaveGame/GameStateMap.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/System/SaveGame/GameStateMap.cpp,Common
+Code/GameEngine/Source/Common/System/Upgrade.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/System/Upgrade.cpp,Common
+Code/GameEngine/Source/Common/System/WatchdogThread.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/Common/System/xferhelp.cpp,wb,new,,,Common/GameEngine/Source/Common/System/xferhelp.cpp,Common
+Code/GameEngine/Source/Common/Thing/Module.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/Thing/Module.cpp,Common
+Code/GameEngine/Source/Common/Thing/ModuleFactory.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/Thing/ModuleFactory.cpp,Common
+Code/GameEngine/Source/Common/Thing/Thing.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/Thing/Thing.cpp,Common
+Code/GameEngine/Source/Common/Thing/Thing.h,wb,moved,G+ZH,GameEngine/Include/Common/Thing.h,Common/GameEngine/Include/Common/Thing.h,Common
+Code/GameEngine/Source/Common/Thing/ThingFactory.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/Common/Thing/ThingFactory.cpp,Common
+Code/GameEngine/Source/Common/Thing/ThingFactoryIniStatsHelper.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/Common/Thing/ThingTemplate.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/Common/Thing/ThingTemplate.cpp | GeneralsMD/Code/GameEngine/Source/Common/Thing/ThingTemplate.cpp,BFME
+Code/GameEngine/Source/Common/UserPreferences.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/Common/UserPreferences.cpp | GeneralsMD/Code/GameEngine/Source/Common/UserPreferences.cpp,BFME
+Code/GameEngine/Source/Common/WaterTextureCollections.h,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/AnimationSoundModuleManager.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/BuffManager.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/Credits.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/Credits.cpp,Common
+Code/GameEngine/Source/GameClient/Display.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/Display.cpp,Common
+Code/GameEngine/Source/GameClient/DisplayStringManager.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/DisplayStringManager.cpp,Common
+Code/GameEngine/Source/GameClient/Drawable.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameClient/Drawable.cpp | GeneralsMD/Code/GameEngine/Source/GameClient/Drawable.cpp,BFME
+Code/GameEngine/Source/GameClient/Drawable/Behavior/AnimationSoundClientBehavior.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/Drawable/Behavior/RandomSoundSelectorClientBehavior.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/Drawable/Update/AnimatedParticleSysBoneClientUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/Drawable/Update/AnimatedParticleSysBoneClientUpdate.cpp,Common
+Code/GameEngine/Source/GameClient/Drawable/Update/BeaconClientUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/Drawable/Update/BeaconClientUpdate.cpp,Common
+Code/GameEngine/Source/GameClient/Drawable/Update/SwayClientUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/Drawable/Update/SwayClientUpdate.cpp,Common
+Code/GameEngine/Source/GameClient/Eva.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/Eva.cpp,Common
+Code/GameEngine/Source/GameClient/FXList.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/FXList.cpp,Common
+Code/GameEngine/Source/GameClient/GameClient.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameClient/GameClient.cpp | GeneralsMD/Code/GameEngine/Source/GameClient/GameClient.cpp,BFME
+Code/GameEngine/Source/GameClient/GameSubTitles.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GameText.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GameText.cpp,Common
+Code/GameEngine/Source/GameClient/GlobalLanguage.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GlobalLanguage.cpp,Common
+Code/GameEngine/Source/GameClient/GraphDraw.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GraphDraw.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/AnimateWindowManager.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/AnimateWindowManager.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/AptComponents.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/AptMovieGameWindow.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/AptPlayer.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/AptUtils.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/AptWindowLayout.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/ControlBar/ArmySummaryHelpText.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/ControlBar/CommandButton.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/ControlBar/CommandSet.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp | GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp,BFME
+Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommand.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommand.cpp | GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommand.cpp,BFME
+Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommandProcessing.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommandProcessing.cpp | GeneralsMD/Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarCommandProcessing.cpp,BFME
+Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarMultiSelect.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarMultiSelect.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarObserver.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarObserver.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarOCLTimer.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarOCLTimer.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarResizer.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarResizer.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarScheme.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarScheme.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarStructureInventory.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarStructureInventory.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarUnderConstruction.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/ControlBar/ControlBarUnderConstruction.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/ControlBar/RadialWindowController.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/ControlBar/UnitHelpText.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/EstablishConnectionsMenu/EstablishConnectionsMenu.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/EstablishConnectionsMenu/EstablishConnectionsMenu.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/FadeInTextRender.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Gadget/GadgetComboBox.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/Gadget/GadgetComboBox.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/Gadget/GadgetListBox.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/Gadget/GadgetListBox.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/Gadget/GadgetPushButton.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/Gadget/GadgetPushButton.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/Gadget/GadgetTextEntry.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/Gadget/GadgetTextEntry.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/Gadget/GadgetTextEntry.h,wb,moved,G+ZH,GameEngine/Include/GameClient/GadgetTextEntry.h,Common/GameEngine/Include/GameClient/GadgetTextEntry.h,Common
+Code/GameEngine/Source/GameClient/GUI/GameFont.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GameFont.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GameWindow.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GameWindow.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GameWindowGlobal.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GameWindowGlobal.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GameWindowManager.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GameWindowManager.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GameWindowManagerScript.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GameWindowManagerScript.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GameWindowTransitions.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GameWindowTransitions.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptBannerUI.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptCampaignReview.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptDisconnectScreen.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptFileTransferPopup.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptGuiFX.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptInGameChat.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptLanLobby.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptLivingWorldUI.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptLoadScreen.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptMainMenu.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptMapPreview.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptMessageBox.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptMpGameSetup.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptObjectivesMenu.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptOnlineChat.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptOnlineChat.h,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptOnlineCustomMatch.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptOnlineCustomMatch.h,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptOnlineHome.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptOnlineHome.h,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptOnlineLogin.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptOnlineLogin.h,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptOnlineProfile.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptOnlineProfile.h,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptOnlineQuickMatch.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptOnlineQuickMatch.h,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptOnlineShell.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptOptions.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptPalantir.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptProfile.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptQuitMenu.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptSaveLoad.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptScoreScreen.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Apt/AptSkirmish.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/ControlBarPopupDescription.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GUICallbacks/ControlBarPopupDescription.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/InGamePopupMessage.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GUICallbacks/InGamePopupMessage.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/DifficultySelect.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/DifficultySelect.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/DownloadMenu.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/DownloadMenu.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanGameOptionsMenu.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanGameOptionsMenu.cpp | GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanGameOptionsMenu.cpp,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanLobbyMenu.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanLobbyMenu.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanMapSelectMenu.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/LanMapSelectMenu.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/MapSelectMenu.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/MapSelectMenu.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/NetworkDirectConnect.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/NetworkDirectConnect.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/PopupJoinGame.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/PopupJoinGame.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/PopupLadderSelect.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/PopupLadderSelect.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/PopupPlayerInfo.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/PopupPlayerInfo.cpp | GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/PopupPlayerInfo.cpp,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/PopupReplay.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/PopupReplay.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/PopupSaveLoad.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/PopupSaveLoad.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/ScoreScreen.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/ScoreScreen.cpp | GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/ScoreScreen.cpp,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLBuddyOverlay.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLBuddyOverlay.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLGameSetupMenu.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLGameSetupMenu.cpp | GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLGameSetupMenu.cpp,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLLobbyMenu.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLLobbyMenu.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLLoginMenu.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLLoginMenu.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLMapSelectMenu.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLMapSelectMenu.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLQuickMatchMenu.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLQuickMatchMenu.cpp | GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLQuickMatchMenu.cpp,BFME
+Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLWelcomeMenu.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLWelcomeMenu.cpp | GeneralsMD/Code/GameEngine/Source/GameClient/GUI/GUICallbacks/Menus/WOLWelcomeMenu.cpp,BFME
+Code/GameEngine/Source/GameClient/GUI/HeaderTemplate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/HeaderTemplate.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/IMEManager.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/IMEManager.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/IngameNoticeDisplay.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/LoadScreen.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameClient/GUI/LoadScreen.cpp | GeneralsMD/Code/GameEngine/Source/GameClient/GUI/LoadScreen.cpp,BFME
+Code/GameEngine/Source/GameClient/GUI/LoadScreen.h,wb,moved,G+ZH,GameEngine/Include/GameClient/LoadScreen.h,Common/GameEngine/Include/GameClient/LoadScreen.h,Common
+Code/GameEngine/Source/GameClient/GUI/MovieGameWindow.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/MovieWindowPlayback.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Palantir/BannerUI.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Palantir/LivingWorldUI.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Palantir/Palantir.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Palantir/SpellStore.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/ProcessAnimateWindow.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/ProcessAnimateWindow.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/Shell/Shell.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/Shell/Shell.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/Shell/ShellMenuScheme.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/Shell/ShellMenuScheme.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/Transitions/ButtonFlashTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Transitions/ControlBarArrowTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Transitions/CountUpTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Transitions/FadeTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Transitions/FlashTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Transitions/FreezePostLoadSoundsTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Transitions/FullFadeTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Transitions/ImageCrossFadeTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Transitions/ImageFadeTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Transitions/MainMenuMediumScaleUpTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Transitions/MainMenuScaleUpTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Transitions/MainMenuSmallScaleDownTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Transitions/ReverseSoundTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Transitions/ScaleUpTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Transitions/ScoreScaleUpTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Transitions/ScreenFadeTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Transitions/SoundFadeTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Transitions/TextOnFrameTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/Transitions/TextTypeTransition.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/GUI/WindowLayout.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/WindowLayout.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/WindowVideoManager.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/WindowVideoManager.cpp,Common
+Code/GameEngine/Source/GameClient/GUI/WinInstanceData.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/GUI/WinInstanceData.cpp,Common
+Code/GameEngine/Source/GameClient/InGameUI.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameClient/InGameUI.cpp | GeneralsMD/Code/GameEngine/Source/GameClient/InGameUI.cpp,BFME
+Code/GameEngine/Source/GameClient/Input/Keyboard.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/Input/Keyboard.cpp,Common
+Code/GameEngine/Source/GameClient/Input/Mouse.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/Input/Mouse.cpp,Common
+Code/GameEngine/Source/GameClient/LanguageFilter.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/LanguageFilter.cpp,Common
+Code/GameEngine/Source/GameClient/LivingWorld.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/LivingWorldArmyVisual.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/LivingWorldEyeTower.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/LivingWorldManager.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/LivingWorldRegion.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/LivingWorldSound.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/LivingWorldVisual.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/MapPreviewTextureAsset.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/MapUtil.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/MapUtil.cpp,Common
+Code/GameEngine/Source/GameClient/MapUtil.h,wb,moved,G+ZH,GameEngine/Include/GameClient/MapUtil.h,Common/GameEngine/Include/GameClient/MapUtil.h,Common
+Code/GameEngine/Source/GameClient/MessageStream/AptTranslator.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/MessageStream/CommandXlat.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameClient/MessageStream/CommandXlat.cpp | GeneralsMD/Code/GameEngine/Source/GameClient/MessageStream/CommandXlat.cpp,BFME
+Code/GameEngine/Source/GameClient/MessageStream/GUICommandTranslator.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/MessageStream/GUICommandTranslator.cpp,Common
+Code/GameEngine/Source/GameClient/MessageStream/HotKey.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/MessageStream/HotKey.cpp,Common
+Code/GameEngine/Source/GameClient/MessageStream/LookAtXlat.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/MessageStream/LookAtXlat.cpp,Common
+Code/GameEngine/Source/GameClient/MessageStream/MetaEvent.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/MessageStream/MetaEvent.cpp,Common
+Code/GameEngine/Source/GameClient/MessageStream/SelectionXlat.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameClient/MessageStream/SelectionXlat.cpp | GeneralsMD/Code/GameEngine/Source/GameClient/MessageStream/SelectionXlat.cpp,BFME
+Code/GameEngine/Source/GameClient/RadiusDecal.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/RadiusDecal.cpp,Common
+Code/GameEngine/Source/GameClient/SelectionInfo.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/SelectionInfo.cpp,Common
+Code/GameEngine/Source/GameClient/Shadow.h,wb,moved,G+ZH,GameEngine/Include/GameClient/Shadow.h,Common/GameEngine/Include/GameClient/Shadow.h,Common
+Code/GameEngine/Source/GameClient/SmoothCameraHeightField.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/System/Anim2D.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/System/Anim2D.cpp,Common
+Code/GameEngine/Source/GameClient/System/CampaignManager.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/System/CampaignManager.cpp,Common
+Code/GameEngine/Source/GameClient/System/DebugDisplay.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/System/DebugDisplay.cpp,Common
+Code/GameEngine/Source/GameClient/System/FXParticleSystem.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem.h,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsbutterflydrawmodule.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsdefaultdrawmodule.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemitterboxvolumemodule.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemittercylindervelocitymodule.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemittercylindervolumemodule.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemitterlinevolumemodule.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemitterspherevolumemodule.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemittervolumemodule.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpslightningdrawmodule.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsmodulecategory.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/FXPSModuleCategory.h,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsquaddrawmodule.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsstreakdrawmodule.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpswindmodule.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/Terrain/TerrainRoads.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/Terrain/TerrainRoads.cpp,Common
+Code/GameEngine/Source/GameClient/View.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/View.cpp,Common
+Code/GameEngine/Source/GameLogic/AI/AerialPathfind.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/AI/AI.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/AI/AI.cpp,Common
+Code/GameEngine/Source/GameLogic/AI/AI.h,wb,moved,G+ZH,GameEngine/Include/GameLogic/AI.h,Common/GameEngine/Include/GameLogic/AI.h,Common
+Code/GameEngine/Source/GameLogic/AI/AIGroup.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/AI/AIGroup.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIGroup.cpp,BFME
+Code/GameEngine/Source/GameLogic/AI/AIGroupFormations.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/AI/AIGuard.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/AI/AIGuard.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIGuard.cpp,BFME
+Code/GameEngine/Source/GameLogic/AI/AIGuardRetaliate.cpp,game+wb,same path,ZH,,Common/GameEngine/Source/GameLogic/AI/AIGuardRetaliate.cpp,Common
+Code/GameEngine/Source/GameLogic/AI/AIHarvest.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/AI/AIPlayer.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/AI/AIPlayer.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIPlayer.cpp,BFME
+Code/GameEngine/Source/GameLogic/AI/AIPlayer.h,wb,moved,G+ZH,GameEngine/Include/GameLogic/AIPlayer.h,Common/GameEngine/Include/GameLogic/AIPlayer.h,Common
+Code/GameEngine/Source/GameLogic/AI/AISkirmishPlayer.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/AI/AISkirmishPlayer.cpp,Common
+Code/GameEngine/Source/GameLogic/AI/AIStates.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/AI/AIStates.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/AI/AIStates.cpp,BFME
+Code/GameEngine/Source/GameLogic/AI/AITNGuard.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/AI/AITNGuard.cpp,Common
+Code/GameEngine/Source/GameLogic/AI/Squad.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/AI/Squad.cpp,Common
+Code/GameEngine/Source/GameLogic/AI/TurretAI.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/AI/TurretAI.cpp,Common
+Code/GameEngine/Source/GameLogic/LargeGroupAudio/LargeGroupAudio.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/LargeGroupAudio/LargeGroupAudioKeyList.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Map/PolygonTrigger.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Map/PolygonTrigger.cpp,Common
+Code/GameEngine/Source/GameLogic/Map/SidesList.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Map/SidesList.cpp,Common
+Code/GameEngine/Source/GameLogic/Map/SidesList.h,wb,moved,G+ZH,GameEngine/Include/GameLogic/SidesList.h,Common/GameEngine/Include/GameLogic/SidesList.h,Common
+Code/GameEngine/Source/GameLogic/Map/TerrainLogic.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Map/TerrainLogic.cpp,Common
+Code/GameEngine/Source/GameLogic/Map/TerrainLogic.h,wb,moved,G+ZH,GameEngine/Include/GameLogic/TerrainLogic.h,Common/GameEngine/Include/GameLogic/TerrainLogic.h,Common
+Code/GameEngine/Source/GameLogic/Object/Behavior/AutoAbilityBehavior.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/AutoHealBehavior.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Behavior/AutoHealBehavior.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Behavior/BezierProjectileBehavior.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehavior.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehavior.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Behavior/BridgeScaffoldBehavior.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Behavior/BridgeScaffoldBehavior.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Behavior/BridgeTowerBehavior.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Behavior/BridgeTowerBehavior.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Behavior/ClearanceTestingSlowDeathBehavior.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/ClickReactionBehavior.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/DynamicPortalBehaviour.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/FireWeaponWhenDamagedBehavior.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Behavior/FireWeaponWhenDamagedBehavior.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Behavior/GateOpenAndCloseBehavior.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/GettingBuiltBehavior.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/GiantBirdSlowDeathBehavior.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/InstantDeathBehavior.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Behavior/InstantDeathBehavior.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Behavior/PropagandaTowerBehavior.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Behavior/PropagandaTowerBehavior.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Behavior/ReplenishUnitsBehavior.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/RunOffMapBehavior.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/ShareExperienceBehavior.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehavior.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehavior.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Behavior/SpawnBehavior.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Behavior/SpawnBehavior.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Behavior/SpawnBehavior.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Body/ActiveBody.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Body/ActiveBody.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Body/ActiveBody.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Body/BodyModule.h,wb,moved,G+ZH,GameEngine/Include/GameLogic/Module/BodyModule.h,Common/GameEngine/Include/GameLogic/Module/BodyModule.h,Common
+Code/GameEngine/Source/GameLogic/Object/Body/DelayedDeathBody.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Body/DetachableRiderBody.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Body/ImmortalBody.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Body/ImmortalBody.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Body/InactiveBody.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Body/InactiveBody.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Body/RespawnBody.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Body/SymbioticStructureBody.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/BuffLogic.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/CellGrid.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/SalvageCrateCollide.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/SalvageCrateCollide.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Collide/FireWeaponCollide.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Collide/FireWeaponCollide.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Contain/CaveContain.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Contain/CaveContain.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Contain/ContestableContain.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/GarrisonContain.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Contain/GarrisonContain.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Contain/GarrisonContain.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/AODHordeContain.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeContain.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeContain.h,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeGarrisonContain.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeSiegeEngineContain.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeTransportContain.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HorseHordeContain.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/SlaughterHordeContain.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/OpenContain.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Contain/OpenContain.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Contain/OpenContain.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/SiegeEngineContain.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/TransportContain.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Contain/TransportContain.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Contain/TransportContain.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/TunnelContain.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Contain/TunnelContain.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Contain/TunnelContain.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Create/ExperienceLevelCreate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Create/GrantUpgradeCreate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Create/GrantUpgradeCreate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Damage/TransitionDamageFX.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Damage/TransitionDamageFX.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Die/CreateCrateDie.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Die/CreateCrateDie.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Die/CrushDie.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Die/CrushDie.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Die/DieModule.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Die/DieModule.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Die/KeepObjectDie.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Die/KeepObjectDie.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Die/UpgradeDie.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Die/UpgradeDie.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/ExperienceTracker.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/ExperienceTracker.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/FiringTracker.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/FiringTracker.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/GhostObject.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/GhostObject.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Helper/ObjectGuardingHelper.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Helper/ObjectSMCHelper.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Helper/ObjectSMCHelper.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Helper/ObjectWeaponStatusHelper.h,wb,moved,G+ZH,GameEngine/Include/GameLogic/Module/ObjectWeaponStatusHelper.h,Common/GameEngine/Include/GameLogic/Module/ObjectWeaponStatusHelper.h,Common
+Code/GameEngine/Source/GameLogic/Object/Locomotor.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Locomotor.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Object.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Object.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Object.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Object.h,wb,moved,G+ZH,GameEngine/Include/GameLogic/Object.h,Common/GameEngine/Include/GameLogic/Object.h,Common
+Code/GameEngine/Source/GameLogic/Object/ObjectCreationList.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/ObjectCreationList.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/ObjectTypes.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/ObjectTypes.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/partitionfilter.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/SimpleObjectIterator.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/SimpleObjectIterator.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/CloudBreakSpecialPower.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/ElvenWoodSpecialPower.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/GiveUpgradeUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/OCLSpecialPower.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/SpecialPower/OCLSpecialPower.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/PlayerUpgradeSpecialPower.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/RousingSpeechUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/SiegeDeploySpecialPower.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerUpdateModule.cpp,wb,moved,ZH,GameEngine/Source/GameLogic/Object/Update/SpecialPowerUpdateModule.cpp,Common/GameEngine/Source/GameLogic/Object/Update/SpecialPowerUpdateModule.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/SplitHordeSpecialPower.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/StopSpecialPower.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/TaintSpecialPower.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/WeaponFireSpecialAbilityUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/AnimalAIUpdate.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerAIUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerAIUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/FoundationAIUpdate.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/GiantBirdAIUpdate.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/HordeAIUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/SupplyTruckAIUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/AIUpdate/SupplyTruckAIUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/WanderAIUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/AIUpdate/WanderAIUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/WorkerAIUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/AIUpdate/WorkerAIUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/ArrowStormUpdate.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/AttributeModifierAuraUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/AutoDepositUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/AutoDepositUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/AutoPickUpUpdate.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/BannerCarrierUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/BattlePlanUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/BattlePlanUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/BloodthirstyUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/BoneFXUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/BoneFXUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/BroadcastStealthUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/CivilianSpawnUpdate.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/CritterEmitter.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/DeletionUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/DeletionUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/DemoTrapUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/DemoTrapUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/DestroyEnvironmentUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/DetachableRiderUpdate.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/DockUpdate/DockUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/DockUpdate/DockUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/DockUpdate/SupplyCenterDockUpdate.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Update/DockUpdate/SupplyCenterDockUpdate.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/DockUpdate/SupplyCenterDockUpdate.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/DockUpdate/SupplyWarehouseDockUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/DockUpdate/SupplyWarehouseDockUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/DynamicShroudClearingRangeUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/DynamicShroudClearingRangeUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/EmotionTrackerUpdate.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/EntEnraged.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/FireSpreadUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/FireSpreadUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/FlammableUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/FlammableUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/HijackerUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/HijackerUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/LargeGroupAudioUpdate.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/LargeGroupBonusUpdate.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/LaserUpdate.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Update/LaserUpdate.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/LaserUpdate.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/LifetimeUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/LifetimeUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/OCLUpdate.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Update/OCLUpdate.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/OCLUpdate.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/OneRingPenaltyUpdate.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/PartTheHeavensUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/PhysicsUpdate.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Update/PhysicsUpdate.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/PhysicsUpdate.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/DefaultProductionExitUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/DefaultProductionExitUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/QueueProductionExitUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/QueueProductionExitUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/SpawnPointProductionExitUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/SpawnPointProductionExitUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/SupplyCenterProductionExitUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/SupplyCenterProductionExitUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/ProductionUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/ProductionUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/ProductionUpdate.h,wb,moved,G+ZH,GameEngine/Include/GameLogic/Module/ProductionUpdate.h,Common/GameEngine/Include/GameLogic/Module/ProductionUpdate.h,Common
+Code/GameEngine/Source/GameLogic/Object/Update/RainOfFireUpdate.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/RespawnUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/RubbleRiseUpdate.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/SlavedUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/SlavedUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/SpecialAbilityUpdate.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Update/SpecialAbilityUpdate.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/SpecialAbilityUpdate.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/StealthDetectorUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/StealthDetectorUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/StealthUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/StealthUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/StructureCollapseUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/StructureCollapseUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/StructureToppleUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/StructureToppleUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/TemporarilyDefectUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/ToppleUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/ToppleUpdate.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/UpdateModule.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/UpdateModule.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Update/UpdateModule.h,wb,moved,G+ZH,GameEngine/Include/GameLogic/Module/UpdateModule.h,Common/GameEngine/Include/GameLogic/Module/UpdateModule.h,Common
+Code/GameEngine/Source/GameLogic/Object/Update/WallUpgradeUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Upgrade/CastleUpgrade.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Upgrade/GeometryUpgrade.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Upgrade/ModelConditionUpgrade.cpp,wb,same path,ZH,,Common/GameEngine/Source/GameLogic/Object/Upgrade/ModelConditionUpgrade.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Upgrade/RadarUpgrade.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Upgrade/RadarUpgrade.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/Upgrade/WeaponBonusUpgrade.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Upgrade/WeaponBonusUpgrade.cpp,Common
+Code/GameEngine/Source/GameLogic/Object/VictorySystem.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/VictorySystem.h,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Weapon.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Weapon.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Weapon.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Weapon.h,wb,moved,G+ZH,GameEngine/Include/GameLogic/Weapon.h,Common/GameEngine/Include/GameLogic/Weapon.h,Common
+Code/GameEngine/Source/GameLogic/Object/WeaponEffects/DamageNugget.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/WeaponEffects/MetaImpactNugget.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/WeaponEffects/ProjectileNugget.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/WeaponSet.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/WeaponSet.cpp,Common
+Code/GameEngine/Source/GameLogic/Pathfinder/pathfinder.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Pathfinder/pathfinder_cell.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Pathfinder/pathfinder_cell.h,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Pathfinder/pathfinder_cell.inl,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Pathfinder/pathfinder_classify.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Pathfinder/pathfinder_layer.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Pathfinder/pathfinder_path.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Pathfinder/pathfinder_path.h,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Pathfinder/pathfinder_path.inl,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Pathfinder/pathfinder_zonemanager.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/ScriptEngine/LuaEvent.h,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/ScriptEngine/LuaScriptEngine.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/ScriptEngine/ScriptActions.cpp,BFME
+Code/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditions.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditions.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditions.cpp,BFME
+Code/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngine.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngine.cpp,Common
+Code/GameEngine/Source/GameLogic/ScriptEngine/ScriptEngineSupport.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/ScriptEngine/ScriptHelpers.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/ScriptEngine/Scripts.cpp,Common
+Code/GameEngine/Source/GameLogic/ScriptEngine/Scripts.h,wb,moved,G+ZH,GameEngine/Include/GameLogic/Scripts.h,Common/GameEngine/Include/GameLogic/Scripts.h,Common
+Code/GameEngine/Source/GameLogic/ScriptEngine/speedyxml.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/ScriptEngine/VictoryConditions.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/ScriptEngine/VictoryConditions.cpp,Common
+Code/GameEngine/Source/GameLogic/System/ArmyPlacer.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/ArmySummary.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/AttributeModifier.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/AttributeModifierStore.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/CastleSystem.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/CaveSystem.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/System/CaveSystem.cpp,Common
+Code/GameEngine/Source/GameLogic/System/CrateSystem.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/System/CrateSystem.cpp,Common
+Code/GameEngine/Source/GameLogic/System/EmotionNugget.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/EmotionSystem.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/ExperienceLevelSystem.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/GameLogic.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/System/GameLogic.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/System/GameLogic.cpp,BFME
+Code/GameEngine/Source/GameLogic/System/GameLogicDispatch.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/System/GameLogicDispatch.cpp,Common
+Code/GameEngine/Source/GameLogic/System/GlobalWeatherSystem.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/HouseColor.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/LightPointSystem.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/LivingWorld/LivingWorldArmy.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/LivingWorld/LivingWorldCampaign.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/LivingWorld/LivingWorldCampaignAct.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/LivingWorld/LivingWorldCampaignManager.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/LivingWorld/LivingWorldCampaignObjects.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/LivingWorld/LivingWorldDelayedEvents.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/LivingWorld/LivingWorldLogic.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/LivingWorld/LivingWorldPathFinder.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/LivingWorld/LivingWorldRegionManager.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/ObjectFilter.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/RankInfo.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/System/RankInfo.cpp,Common
+Code/GameEngine/Source/GameNetwork/ConnectionManager.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/ConnectionManager.cpp,Common
+Code/GameEngine/Source/GameNetwork/DisconnectManager.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/DisconnectManager.cpp,Common
+Code/GameEngine/Source/GameNetwork/DownloadManager.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/DownloadManager.cpp,Common
+Code/GameEngine/Source/GameNetwork/FirewallHelper.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/FirewallHelper.cpp,Common
+Code/GameEngine/Source/GameNetwork/FrameDataManager.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/FrameDataManager.cpp,Common
+Code/GameEngine/Source/GameNetwork/GameInfo.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/GameInfo.cpp,Common
+Code/GameEngine/Source/GameNetwork/GameSpy/Chat.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/GameSpy/Chat.cpp,Common
+Code/GameEngine/Source/GameNetwork/GameSpy/LobbyUtils.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/GameSpy/LobbyUtils.cpp,Common
+Code/GameEngine/Source/GameNetwork/GameSpy/MainMenuUtils.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/GameSpy/MainMenuUtils.cpp,Common
+Code/GameEngine/Source/GameNetwork/GameSpy/PeerDefs.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/GameSpy/PeerDefs.cpp,Common
+Code/GameEngine/Source/GameNetwork/GameSpy/StagingRoomGameInfo.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/GameSpy/StagingRoomGameInfo.cpp,Common
+Code/GameEngine/Source/GameNetwork/GameSpy/Thread/BuddyThread.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/GameSpy/Thread/BuddyThread.cpp,Common
+Code/GameEngine/Source/GameNetwork/GameSpy/Thread/GameResultsThread.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/GameSpy/Thread/GameResultsThread.cpp,Common
+Code/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThread.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/GameSpy/Thread/PeerThread.cpp,Common
+Code/GameEngine/Source/GameNetwork/GameSpy/Thread/PersistentStorageThread.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/GameSpy/Thread/PersistentStorageThread.cpp,Common
+Code/GameEngine/Source/GameNetwork/GameSpy/Thread/PingThread.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/GameSpy/Thread/PingThread.cpp,Common
+Code/GameEngine/Source/GameNetwork/GameSpy/Thread/ThreadUtils.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/GameSpy/Thread/ThreadUtils.cpp,Common
+Code/GameEngine/Source/GameNetwork/GameSpyOverlay.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/GameSpyOverlay.cpp,Common
+Code/GameEngine/Source/GameNetwork/GUIUtil.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/GUIUtil.cpp,Common
+Code/GameEngine/Source/GameNetwork/IPEnumeration.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/IPEnumeration.cpp,Common
+Code/GameEngine/Source/GameNetwork/LANAPI.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/LANAPI.cpp,Common
+Code/GameEngine/Source/GameNetwork/LANAPICallbacks.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/LANAPICallbacks.cpp,Common
+Code/GameEngine/Source/GameNetwork/LANAPIhandlers.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/LANAPIhandlers.cpp,Common
+Code/GameEngine/Source/GameNetwork/LANGameInfo.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/LANGameInfo.cpp,Common
+Code/GameEngine/Source/GameNetwork/LANGameInfo.h,wb,moved,G+ZH,GameEngine/Include/GameNetwork/LANGameInfo.h,Common/GameEngine/Include/GameNetwork/LANGameInfo.h,Common
+Code/GameEngine/Source/GameNetwork/NAT.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/NAT.cpp,Common
+Code/GameEngine/Source/GameNetwork/NetCommandList.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/NetCommandList.cpp,Common
+Code/GameEngine/Source/GameNetwork/NetCommandMsg.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/NetCommandMsg.cpp,Common
+Code/GameEngine/Source/GameNetwork/NetCommandRef.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/NetCommandRef.cpp,Common
+Code/GameEngine/Source/GameNetwork/NetCommandWrapperList.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/NetCommandWrapperList.cpp,Common
+Code/GameEngine/Source/GameNetwork/NetPacket.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/NetPacket.cpp,Common
+Code/GameEngine/Source/GameNetwork/Network.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/Network.cpp,Common
+Code/GameEngine/Source/GameNetwork/NetworkUtil.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/NetworkUtil.cpp,Common
+Code/GameEngine/Source/GameNetwork/Transport.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/Transport.cpp,Common
+Code/GameEngine/Source/GameNetwork/udp.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameNetwork/udp.cpp,Common
+Code/GameEngineDevice/Source/MilesAudioDevice/AudioFileContainer.h,wb,new,,,,BFME
+Code/GameEngineDevice/Source/MilesAudioDevice/AudioRequest.cpp,wb,moved,G+ZH,GameEngine/Source/Common/Audio/AudioRequest.cpp,Common/GameEngine/Source/Common/Audio/AudioRequest.cpp,Common
+Code/GameEngineDevice/Source/MilesAudioDevice/MilesAudioCache.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManager.cpp,game+wb,same path,G+ZH,,Common/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManager.cpp,Common
+Code/GameEngineDevice/Source/MilesAudioDevice/MilesAudioManager.h,wb,moved,G+ZH,GameEngineDevice/Include/MilesAudioDevice/MilesAudioManager.h,Common/GameEngineDevice/Include/MilesAudioDevice/MilesAudioManager.h,Common
+Code/GameEngineDevice/Source/MilesAudioDevice/OpenAudioFile.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/MilesAudioDevice/OpenAudioFile.h,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMap.cpp,wb,same path,ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMap.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/camerashakesystem.cpp,wb,same path,ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/camerashakesystem.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DDebrisDraw.cpp,wb,moved,G+ZH,GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DDebrisDraw.cpp,Common/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DDebrisDraw.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DDefaultDraw.cpp,wb,moved,G+ZH,GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DDefaultDraw.cpp,Common/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DDefaultDraw.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DHordeModelDraw.cpp,game+wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DLaserDraw.cpp,wb,moved,G+ZH,GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DLaserDraw.cpp,Common/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DLaserDraw.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DLightDraw.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DPoliceCarDraw.cpp,game,moved,G+ZH,GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DPoliceCarDraw.cpp,Common/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DPoliceCarDraw.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DQuadrupedDraw.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DRopeDraw.cpp,game+wb,moved,G+ZH,GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DRopeDraw.cpp,Common/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DRopeDraw.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DScriptedModelDraw.cpp,game+wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DTruckDraw.cpp,wb,moved,G+ZH,GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTruckDraw.cpp,Common/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTruckDraw.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/GUI/W3DAptAux.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/GUI/W3DAptComponentView3D.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/GUI/W3DAptRenderer.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/GUI/W3DGameFont.cpp,wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/GUI/W3DGameFont.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DBufferManager.cpp,wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DBufferManager.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DProjectedShadow.cpp,wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DProjectedShadow.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DShadow.cpp,wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DShadow.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadow.cpp,wb,same path,G+ZH,,Generals/Code/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadow.cpp | GeneralsMD/Code/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadow.cpp,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadow.h,wb,moved,G+ZH,GameEngineDevice/Include/W3DDevice/GameClient/W3DVolumetricShadow.h,Common/GameEngineDevice/Include/W3DDevice/GameClient/W3DVolumetricShadow.h,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadowV2.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/TerrainTex.cpp,wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/TerrainTex.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DBibBuffer.cpp,wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/W3DBibBuffer.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DBridgeBuffer.cpp,wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/W3DBridgeBuffer.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DBuffBuffer.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DCloudEffect.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DDebugIcons.cpp,wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/W3DDebugIcons.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplay.cpp,wb,same path,G+ZH,,Generals/Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplay.cpp | GeneralsMD/Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplay.cpp,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DFileSystem.cpp,wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/W3DFileSystem.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DFileSystem.h,wb,moved,G+ZH,GameEngineDevice/Include/W3DDevice/GameClient/W3DFileSystem.h,Common/GameEngineDevice/Include/W3DDevice/GameClient/W3DFileSystem.h,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DFloorBuffer.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DFXParticleSystem.cpp,game+wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DLivingWorld.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DPropBuffer.cpp,wb,same path,ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/W3DPropBuffer.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp,wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DScene.cpp,wb,same path,G+ZH,,Generals/Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DScene.cpp | GeneralsMD/Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DScene.cpp,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DShader/W3DGlowOutlineShader.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DShader/W3DScreenBWFilter.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DShader/W3DScreenBWZoomFilter.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DShader/W3DScreenCrossFadeFilter.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DShader/W3DScreenFireFilter.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DShader/W3DScreenGlowFilter.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DShader/W3DScreenMotionBlurFilter.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DShader/W3DScreenOneRingFilter.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DShader/W3DScreenSmokeGlowFilter.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DShaderManager.cpp,wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/W3DShaderManager.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DShroud.cpp,wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/W3DShroud.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DShrubBuffer.cpp,game+wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DSnow.cpp,wb,same path,ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/W3DSnow.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DStatusCircle.cpp,wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/W3DStatusCircle.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DTaint.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainBackground.cpp,wb,same path,ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainBackground.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainTracks.cpp,wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/W3DTerrainTracks.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DTreeBuffer.cpp,game+wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/W3DTreeBuffer.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DView.cpp,game+wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/W3DView.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Water/W3DWater.cpp,wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/Water/W3DWater.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Water/W3DWater.h,wb,moved,G+ZH,GameEngineDevice/Include/W3DDevice/GameClient/W3DWater.h,Common/GameEngineDevice/Include/W3DDevice/GameClient/W3DWater.h,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Water/W3DWaterDraw.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Water/W3DWaterTracks.cpp,wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/Water/W3DWaterTracks.cpp,Common
+Code/GameEngineDevice/Source/W3DDevice/GameClient/WorldHeightMap.cpp,wb,same path,G+ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/WorldHeightMap.cpp,Common
+Code/Libraries/Include/Apt/AptValue/AptBoolean.h,wb,new,,,,BFME
+Code/Libraries/Include/Apt/AptValue/AptFloat.h,wb,new,,,,BFME
+Code/Libraries/Include/Apt/AptValue/AptInteger.h,wb,new,,,,BFME
+Code/Libraries/Include/Apt/AptValue/AptString.h,wb,new,,,,BFME
+Code/Libraries/Include/Apt/AptValue/AptString.inl,wb,new,,,,BFME
+Code/Libraries/Include/Apt/AptValue/AptValue.h,wb,new,,,,BFME
+Code/Libraries/Source/Apt/_Apt.h,wb,new,,,,BFME
+Code/Libraries/Source/Apt/_AptBasePtrStack.h,wb,new,,,,BFME
+Code/Libraries/Source/Apt/_AptLoad.h,wb,new,,,,BFME
+Code/Libraries/Source/Apt/_AptSet.h,wb,new,,,,BFME
+Code/Libraries/Source/Apt/_AptValuePtrArray.h,wb,new,,,,BFME
+Code/Libraries/Source/Apt/_AptValuePtrStack.h,wb,new,,,,BFME
+Code/Libraries/Source/Apt/Apt.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptActionInterpreter.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptActionInterpreter.inl,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptAnimation.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptArray.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptCharacter.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptCharacterInstSprite.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptCIH.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptCIH.h,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptDate.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptDisplayList.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptFrameStack.h,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptGC.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptInput.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptLoad.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptMiscObjects.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptMovie.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptNativeHash.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptNativeHash.h,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptObject/AptGlobalExtensionObject.h,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptObject/AptGlobalObject.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptObject/AptGlobalObject.h,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptObject/AptObject.h,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptObject/AptScriptColour.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptObject/AptScriptFunction.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptObject/AptXml.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptRenderingContext.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptSound.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptString.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptTextFormat.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptValue.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptValue/AptBoolean.inl,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptValue/AptFloat.inl,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptValue/AptInteger.inl,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptValue/AptLookup.h,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptValue/AptRegister.h,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptValue/AptValue.inl,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptValue/AptValueVector.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptValue/AptValueVector.h,wb,new,,,,BFME
+Code/Libraries/Source/Apt/AptValue/AptValueVector.inl,wb,new,,,,BFME
+Code/Libraries/Source/Apt/Display/AptDisplayListState.h,wb,new,,,,BFME
+Code/Libraries/Source/Apt/string/EAString.cpp,wb,new,,,,BFME
+Code/Libraries/Source/Apt/string/StringPool.cpp,wb,new,,,,BFME
+Code/Libraries/Source/assetmanager/assetmanager.cpp,wb,new,,,,BFME
+Code/Libraries/Source/assetmanager/assetmanager_base.cpp,wb,new,,,,BFME
+Code/Libraries/Source/assetmanager/assetmanager_base.h,wb,new,,,,BFME
+Code/Libraries/Source/assetmanager/assetmanager_impl.cpp,wb,new,,,,BFME
+Code/Libraries/Source/assetmanager/assetmanager_list.cpp,wb,new,,,,BFME
+Code/Libraries/Source/collisionmanager/collisionmanager_data.cpp,wb,new,,,,BFME
+Code/Libraries/Source/collisionmanager/collisionmanager_impl.cpp,wb,new,,,,BFME
+Code/Libraries/Source/collisionmanager/internal_impl.h,wb,new,,,,BFME
+Code/Libraries/Source/debug/debug_debug.cpp,wb,same path,ZH,,Common/Libraries/Source/debug/debug_debug.cpp,Common
+Code/Libraries/Source/debug/debug_internal.cpp,wb,same path,ZH,,Common/Libraries/Source/debug/debug_internal.cpp,Common
+Code/Libraries/Source/debug/debug_purecall.cpp,wb,same path,ZH,,Common/Libraries/Source/debug/debug_purecall.cpp,Common
+Code/Libraries/Source/debug/debug_stack.cpp,wb,same path,ZH,,Common/Libraries/Source/debug/debug_stack.cpp,Common
+Code/Libraries/Source/file/File.cpp,wb,moved,G+ZH,GameEngine/Source/Common/System/File.cpp,Common/Libraries/Source/file/File.cpp,Common
+Code/Libraries/Source/file/file_memoryfile.cpp,wb,new,,,,Common
+Code/Libraries/Source/file/FileSystem.cpp,wb,moved,G+ZH,GameEngine/Source/Common/System/FileSystem.cpp,Common/Libraries/Source/file/FileSystem.cpp,Common
+Code/Libraries/Source/file/LocalFile.cpp,wb,moved,G+ZH,GameEngine/Source/Common/System/LocalFile.cpp,Common/Libraries/Source/file/LocalFile.cpp,Common
+Code/Libraries/Source/file/RAMFile.cpp,wb,moved,G+ZH,GameEngine/Source/Common/System/RAMFile.cpp,Common/Libraries/Source/file/RAMFile.cpp,Common
+Code/Libraries/Source/file/StreamingArchiveFile.cpp,wb,moved,G+ZH,GameEngine/Source/Common/System/StreamingArchiveFile.cpp,Common/Libraries/Source/file/StreamingArchiveFile.cpp,Common
+Code/Libraries/Source/file/StreamingArchiveFile.h,wb,moved,G+ZH,GameEngine/Include/Common/StreamingArchiveFile.h,Common/Libraries/Source/file/StreamingArchiveFile.h,Common
+Code/Libraries/Source/file/textfile.cpp,wb,moved,G+ZH,Libraries/Source/WWVegas/WWLib/textfile.cpp,Common/Libraries/Source/WWVegas/WWLib/textfile.cpp,Common
+Code/Libraries/Source/file/textfile.h,wb,moved,G+ZH,Libraries/Source/WWVegas/WWLib/textfile.h,Common/Libraries/Source/WWVegas/WWLib/textfile.h,Common
+Code/Libraries/Source/file/Win32BIGFileSystem.cpp,wb,moved,G+ZH,GameEngineDevice/Source/Win32Device/Common/Win32BIGFileSystem.cpp,Common/Libraries/Source/file/Win32BIGFileSystem.cpp,Common
+Code/Libraries/Source/GameSpy/GameSpy/chat/chatCallbacks.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/chat/chatChannel.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/chat/chatHandlers.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/chat/chatMain.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/chat/chatSocket.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/hashtable.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/peer/peerAutoMatch.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/peer/peerCallbacks.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/peer/peerGlobalCallbacks.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/peer/peerHost.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/peer/peerKeys.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/peer/peerMain.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/peer/peerMangle.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/peer/peerOperations.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/peer/peerPing.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/peer/peerPlayers.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/peer/peerQR.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/peer/peerRooms.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/peer/peerSB.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/pinger/pingerMain.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/qr2/qr2regkeys.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/serverbrowsing/sb_serverlist.c,wb,new,,,,vcpkg
+Code/Libraries/Source/GameSpy/GameSpy/stringutil.c,wb,new,,,,vcpkg
+Code/Libraries/Source/geometry/Geometry.cpp,wb,moved,G+ZH,GameEngine/Source/Common/System/Geometry.cpp,Common/GameEngine/Source/Common/System/Geometry.cpp,Common
+Code/Libraries/Source/ini/INI.cpp,wb,moved,G+ZH,GameEngine/Source/Common/INI/INI.cpp,Common/Libraries/Source/ini/INI.cpp,Common
+Code/Libraries/Source/math/math.h,wb,new,,,,BFME
+Code/Libraries/Source/math/MathCoord2D.h,wb,new,,,,BFME
+Code/Libraries/Source/math/MathCoord3D.h,wb,new,,,,BFME
+Code/Libraries/Source/math/MathMatrix4D.h,wb,new,,,,BFME
+Code/Libraries/Source/memorypool/memorypool_allocator.cpp,wb,new,,,,Common
+Code/Libraries/Source/memorypool/memorypool_tracker.cpp,wb,new,,,,Common
+Code/Libraries/Source/partitionmanager/partitionmanager_data.cpp,wb,new,,,,BFME
+Code/Libraries/Source/partitionmanager/partitionmanager_filter.cpp,wb,new,,,,BFME
+Code/Libraries/Source/partitionmanager/partitionmanager_impl.cpp,wb,new,,,,BFME
+Code/Libraries/Source/partitionmanager/partitionmanager_result.cpp,wb,new,,,,BFME
+Code/Libraries/Source/shroudmanager/internal_cell.h,wb,new,,,,BFME
+Code/Libraries/Source/shroudmanager/internal_coi.h,wb,new,,,,BFME
+Code/Libraries/Source/shroudmanager/shroudmanager_cell.cpp,wb,new,,,,BFME
+Code/Libraries/Source/shroudmanager/shroudmanager_data.cpp,wb,new,,,,BFME
+Code/Libraries/Source/shroudmanager/shroudmanager_data.h,wb,new,,,,BFME
+Code/Libraries/Source/shroudmanager/shroudmanager_impl.cpp,wb,new,,,,BFME
+Code/Libraries/Source/string/StringBase.cpp,wb,new,,,,Common
+Code/Libraries/Source/string/StringBase.h,wb,new,,,,Common
+Code/Libraries/Source/subsystem/SubsystemInterface.cpp,wb,moved,G+ZH,GameEngine/Source/Common/System/SubsystemInterface.cpp,Common/Libraries/Source/subsystem/SubsystemInterface.cpp,Common
+Code/Libraries/Source/subsystem/SubsystemLegend.cpp,wb,new,,,,Common
+Code/Libraries/Source/sys_util/ReferenceCountedMultiThreadedObject.h,wb,new,,,,BFME
+Code/Libraries/Source/taintmanager/taintmanager_impl.cpp,wb,new,,,,BFME
+Code/Libraries/Source/templates/templates_referencecountedobject.h,wb,new,,,,BFME
+Code/Libraries/Source/templates/templates_referenceptr.h,wb,new,,,,BFME
+Code/Libraries/Source/templates/templates_strictptr.h,wb,new,,,,BFME
+Code/Libraries/Source/templates/templates_trackingptr.h,wb,new,,,,BFME
+Code/Libraries/Source/VideoPlayer/SubTitle.cpp,wb,new,,,,Common
+Code/Libraries/Source/VideoPlayer/SubTitle.h,wb,new,,,,Common
+Code/Libraries/Source/VideoPlayer/VideoPlayer.cpp,wb,moved,G+ZH,GameEngine/Source/GameClient/VideoPlayer.cpp,Common/GameEngine/Source/GameClient/VideoPlayer.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/aabtree.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/aabtree.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/aabtree.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/aabtree.h,Common
+Code/Libraries/Source/WWVegas/WW3D2/aabtreebuilder.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/aabtreebuilder.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/agg_def.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/agg_def.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/aggregateasset.cpp,wb,new,,,,Common
+Code/Libraries/Source/WWVegas/WW3D2/animasset.cpp,wb,new,,,,Common
+Code/Libraries/Source/WWVegas/WW3D2/animobj.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/animobj.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/assetinit.cpp,wb,new,,,,Common
+Code/Libraries/Source/WWVegas/WW3D2/boxasset.cpp,wb,new,,,,Common
+Code/Libraries/Source/WWVegas/WW3D2/boxrobj.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/boxrobj.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/camera.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/camera.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/composite.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/composite.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/dx8fvf.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/dx8fvf.h,Common
+Code/Libraries/Source/WWVegas/WW3D2/dx8indexbuffer.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/dx8indexbuffer.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/dx8polygonrenderer.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/dx8polygonrenderer.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/dx8polygonrenderer.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/dx8polygonrenderer.h,Common
+Code/Libraries/Source/WWVegas/WW3D2/dx8renderer.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/dx8renderer.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/dx8renderer.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/dx8renderer.h,Common
+Code/Libraries/Source/WWVegas/WW3D2/dx8vertexbuffer.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/dx8vertexbuffer.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/dx8webbrowser.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/dx8webbrowser.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/dxwrapper.cpp,wb,new,,,,Common
+Code/Libraries/Source/WWVegas/WW3D2/dxwrapper.h,wb,new,,,,Common
+Code/Libraries/Source/WWVegas/WW3D2/hanim.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/hanim.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/hcanim.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/hcanim.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/hierarchyasset.cpp,wb,new,,,,Common
+Code/Libraries/Source/WWVegas/WW3D2/hlod.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/hlod.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/hlodasset.cpp,wb,new,,,,Common
+Code/Libraries/Source/WWVegas/WW3D2/hrawanim.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/hrawanim.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/htree.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/htree.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/htree.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/htree.h,Common
+Code/Libraries/Source/WWVegas/WW3D2/intersec.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/intersec.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/lightenvironment.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/lightenvironment.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/line3d.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/line3d.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/linegrp.cpp,wb,same path,ZH,,Common/Libraries/Source/WWVegas/WW3D2/linegrp.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/matinfo.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/matinfo.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/matinfo.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/matinfo.h,Common
+Code/Libraries/Source/WWVegas/WW3D2/matpass.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/matpass.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/matpass.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/matpass.h,Common
+Code/Libraries/Source/WWVegas/WW3D2/mesh.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/mesh.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/meshasset.cpp,wb,new,,,,Common
+Code/Libraries/Source/WWVegas/WW3D2/meshgeometry.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/meshgeometry.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/meshgeometry.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/meshgeometry.h,Common
+Code/Libraries/Source/WWVegas/WW3D2/meshmatdesc.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/meshmatdesc.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/meshmatdesc.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/meshmatdesc.h,Common
+Code/Libraries/Source/WWVegas/WW3D2/meshmdl.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/meshmdl.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/meshmdlio.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/meshmdlio.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/motchan.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/motchan.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/nullrobj.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/nullrobj.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/part_buf.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/part_buf.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/part_emt.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/part_emt.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/particleasset.cpp,wb,new,,,,Common
+Code/Libraries/Source/WWVegas/WW3D2/pointgr.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/pointgr.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/quadgr.cpp,wb,new,,,,Common
+Code/Libraries/Source/WWVegas/WW3D2/render2d.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/render2d.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/render2d.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/render2d.h,Common
+Code/Libraries/Source/WWVegas/WW3D2/render2dsentence.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/render2dsentence.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/renderasset.cpp,wb,new,,,,Common
+Code/Libraries/Source/WWVegas/WW3D2/rendobj.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/rendobj.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/rinfo.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/rinfo.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/scene.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/scene.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/seglinerenderer.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/seglinerenderer.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/shader.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/shader.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/simplestreak.cpp,wb,new,,,,Common
+Code/Libraries/Source/WWVegas/WW3D2/simplestreakrender.cpp,wb,new,,,,Common
+Code/Libraries/Source/WWVegas/WW3D2/sortingrenderer.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/sortingrenderer.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/static_sort_list.cpp,wb,same path,ZH,,Common/Libraries/Source/WWVegas/WW3D2/static_sort_list.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/streak.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/streak.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/streakRender.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/streakrender.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/streakRender.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/streakrender.h,Common
+Code/Libraries/Source/WWVegas/WW3D2/surfaceclass.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/surfaceclass.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/texture.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/texture.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/texturepacker.cpp,wb,new,,,,Common
+Code/Libraries/Source/WWVegas/WW3D2/vertmaterial.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/vertmaterial.cpp,Common
+Code/Libraries/Source/WWVegas/WW3D2/ww3d.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WW3D2/ww3d.cpp,Common
+Code/Libraries/Source/WWVegas/WWDebug/wwmemlog.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWDebug/wwmemlog.cpp,Common
+Code/Libraries/Source/WWVegas/WWDownload/Download.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWDownload/Download.cpp,Common
+Code/Libraries/Source/WWVegas/WWDownload/FTP.CPP,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWDownload/FTP.CPP,Common
+Code/Libraries/Source/WWVegas/WWLib/bufffile.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/bufffile.cpp,Common
+Code/Libraries/Source/WWVegas/WWLib/chunkio.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/chunkio.cpp,Common
+Code/Libraries/Source/WWVegas/WWLib/ffactory.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/ffactory.cpp,Common
+Code/Libraries/Source/WWVegas/WWLib/hash.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/hash.cpp,Common
+Code/Libraries/Source/WWVegas/WWLib/ini.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/ini.cpp,Common
+Code/Libraries/Source/WWVegas/WWLib/LISTNODE.H,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/listnode.h,Common
+Code/Libraries/Source/WWVegas/WWLib/mempool.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/mempool.h,Common
+Code/Libraries/Source/WWVegas/WWLib/mpmath.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/mpmath.cpp,Common
+Code/Libraries/Source/WWVegas/WWLib/multilist.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/multilist.cpp,Common
+Code/Libraries/Source/WWVegas/WWLib/multilist.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/multilist.h,Common
+Code/Libraries/Source/WWVegas/WWLib/mutex.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/mutex.cpp,Common
+Code/Libraries/Source/WWVegas/WWLib/mutex.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/mutex.h,Common
+Code/Libraries/Source/WWVegas/WWLib/refcount.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/refcount.h,Common
+Code/Libraries/Source/WWVegas/WWLib/registry.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/registry.cpp,Common
+Code/Libraries/Source/WWVegas/WWLib/sharebuf.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/sharebuf.h,Common
+Code/Libraries/Source/WWVegas/WWLib/simplevec.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/simplevec.h,Common
+Code/Libraries/Source/WWVegas/WWLib/TARGA.CPP,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/targa.cpp,Common
+Code/Libraries/Source/WWVegas/WWLib/thread.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/thread.cpp,Common
+Code/Libraries/Source/WWVegas/WWLib/Vector.H,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/vector.h,Common
+Code/Libraries/Source/WWVegas/WWLib/widestring.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/widestring.h,Common
+Code/Libraries/Source/WWVegas/WWLib/wwstring.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWLib/wwstring.h,Common
+Code/Libraries/Source/WWVegas/WWMath/colmathaabox.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/colmathaabox.cpp,Common
+Code/Libraries/Source/WWVegas/WWMath/colmathaabtri.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/colmathaabtri.cpp,Common
+Code/Libraries/Source/WWVegas/WWMath/colmathline.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/colmathline.cpp,Common
+Code/Libraries/Source/WWVegas/WWMath/colmathobbtri.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/colmathobbtri.cpp,Common
+Code/Libraries/Source/WWVegas/WWMath/colmathplane.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/colmathplane.cpp,Common
+Code/Libraries/Source/WWVegas/WWMath/cullsys.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/cullsys.cpp,Common
+Code/Libraries/Source/WWVegas/WWMath/cullsys.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/cullsys.h,Common
+Code/Libraries/Source/WWVegas/WWMath/gridcull.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/gridcull.cpp,Common
+Code/Libraries/Source/WWVegas/WWMath/matrix3d.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/matrix3d.cpp,Common
+Code/Libraries/Source/WWVegas/WWMath/matrix3d.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/matrix3d.h,Common
+Code/Libraries/Source/WWVegas/WWMath/matrix4.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/matrix4.cpp,Common
+Code/Libraries/Source/WWVegas/WWMath/matrix4.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/matrix4.h,Common
+Code/Libraries/Source/WWVegas/WWMath/obbox.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/obbox.h,Common
+Code/Libraries/Source/WWVegas/WWMath/quat.cpp,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/quat.cpp,Common
+Code/Libraries/Source/WWVegas/WWMath/tri.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/tri.h,Common
+Code/Libraries/Source/WWVegas/WWMath/vector2.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/vector2.h,Common
+Code/Libraries/Source/WWVegas/WWMath/vector2i.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/vector2i.h,Common
+Code/Libraries/Source/WWVegas/WWMath/vector3.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/vector3.h,Common
+Code/Libraries/Source/WWVegas/WWMath/Vector3i.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/vector3i.h,Common
+Code/Libraries/Source/WWVegas/WWMath/wwmath.h,wb,same path,G+ZH,,Common/Libraries/Source/WWVegas/WWMath/wwmath.h,Common
+Code/Libraries/Source/xfer/Xfer.cpp,wb,moved,G+ZH,GameEngine/Source/Common/System/Xfer.cpp,Common/Libraries/Source/xfer/Xfer.cpp,Common
+Code/Libraries/Source/xfer/Xfer.h,wb,moved,G+ZH,GameEngine/Include/Common/Xfer.h,Common/GameEngine/Include/Common/Xfer.h,Common
+Code/Libraries/Source/xfer/xfer_crc.cpp,wb,moved,G+ZH,GameEngine/Source/Common/System/XferCRC.cpp,Common/Libraries/Source/xfer/xfer_crc.cpp,Common
+Code/Libraries/Source/xfer/xfer_debug.cpp,wb,new,,,,Common
+Code/Libraries/Source/xfer/xfer_load.cpp,wb,new,,,,Common
+Code/Libraries/Source/xfer/xfer_save.cpp,wb,new,,,,Common
+Code/Tools/WorldBuilder/src/addplayerdialog.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/addplayerdialog.cpp,Common
+Code/Tools/WorldBuilder/src/AnchorControl.cpp,wb,new,,,,BFME
+Code/Tools/WorldBuilder/src/ApplyTexture.cpp,wb,new,,,,BFME
+Code/Tools/WorldBuilder/src/brushoptions.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/brushoptions.cpp,Common
+Code/Tools/WorldBuilder/src/BuildList.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/BuildList.cpp,Common
+Code/Tools/WorldBuilder/src/CameraOptions.cpp,wb,same path,G+ZH,,Generals/Code/Tools/WorldBuilder/src/CameraOptions.cpp | GeneralsMD/Code/Tools/WorldBuilder/src/CameraOptions.cpp,BFME
+Code/Tools/WorldBuilder/src/CUndoable.cpp,wb,same path,G+ZH,,Generals/Code/Tools/WorldBuilder/src/CUndoable.cpp | GeneralsMD/Code/Tools/WorldBuilder/src/CUndoable.cpp,BFME
+Code/Tools/WorldBuilder/src/DrawObject.cpp,wb,same path,G+ZH,,Generals/Code/Tools/WorldBuilder/src/DrawObject.cpp | GeneralsMD/Code/Tools/WorldBuilder/src/DrawObject.cpp,BFME
+Code/Tools/WorldBuilder/src/EditAction.cpp,wb,same path,G+ZH,,Generals/Code/Tools/WorldBuilder/src/EditAction.cpp | GeneralsMD/Code/Tools/WorldBuilder/src/EditAction.cpp,BFME
+Code/Tools/WorldBuilder/src/EditCondition.cpp,wb,same path,G+ZH,,Generals/Code/Tools/WorldBuilder/src/EditCondition.cpp | GeneralsMD/Code/Tools/WorldBuilder/src/EditCondition.cpp,BFME
+Code/Tools/WorldBuilder/src/EditObjectParameter.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/EditObjectParameter.cpp,Common
+Code/Tools/WorldBuilder/src/EditParameter.cpp,wb,same path,G+ZH,,Generals/Code/Tools/WorldBuilder/src/EditParameter.cpp | GeneralsMD/Code/Tools/WorldBuilder/src/EditParameter.cpp,BFME
+Code/Tools/WorldBuilder/src/EditSkybox.cpp,wb,new,,,,BFME
+Code/Tools/WorldBuilder/src/ExportScriptsOptions.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/ExportScriptsOptions.cpp,Common
+Code/Tools/WorldBuilder/src/FeatherOptions.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/FeatherOptions.cpp,Common
+Code/Tools/WorldBuilder/src/FenceOptions.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/FenceOptions.cpp,Common
+Code/Tools/WorldBuilder/src/GlobalLightOptions.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/GlobalLightOptions.cpp,Common
+Code/Tools/WorldBuilder/src/GroveTool.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/GroveTool.cpp,Common
+Code/Tools/WorldBuilder/src/ItemListDialog.cpp,wb,new,,,,BFME
+Code/Tools/WorldBuilder/src/LayersList.cpp,wb,same path,G+ZH,,Generals/Code/Tools/WorldBuilder/src/LayersList.cpp | GeneralsMD/Code/Tools/WorldBuilder/src/LayersList.cpp,BFME
+Code/Tools/WorldBuilder/src/librarymaplistdialog.cpp,wb,new,,,,BFME
+Code/Tools/WorldBuilder/src/MainFrm.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/MainFrm.cpp,Common
+Code/Tools/WorldBuilder/src/mapfiletools.cpp,wb,new,,,,BFME
+Code/Tools/WorldBuilder/src/mapobjectprops.cpp,wb,same path,G+ZH,,Generals/Code/Tools/WorldBuilder/src/mapobjectprops.cpp | GeneralsMD/Code/Tools/WorldBuilder/src/mapobjectprops.cpp,BFME
+Code/Tools/WorldBuilder/src/MapSettings.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/MapSettings.cpp,Common
+Code/Tools/WorldBuilder/src/MeshMoldOptions.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/MeshMoldOptions.cpp,Common
+Code/Tools/WorldBuilder/src/MoundOptions.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/MoundOptions.cpp,Common
+Code/Tools/WorldBuilder/src/MultiplayerPositionSettingsDlg.cpp,wb,new,,,,BFME
+Code/Tools/WorldBuilder/src/NewHeightMap.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/NewHeightMap.cpp,Common
+Code/Tools/WorldBuilder/src/ObjectOptions.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/ObjectOptions.cpp,Common
+Code/Tools/WorldBuilder/src/ObjectPreview.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/ObjectPreview.cpp,Common
+Code/Tools/WorldBuilder/src/OpenMap.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/OpenMap.cpp,Common
+Code/Tools/WorldBuilder/src/playerlistdlg.cpp,wb,same path,G+ZH,,Generals/Code/Tools/WorldBuilder/src/playerlistdlg.cpp | GeneralsMD/Code/Tools/WorldBuilder/src/playerlistdlg.cpp,BFME
+Code/Tools/WorldBuilder/src/PointerTool.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/PointerTool.cpp,Common
+Code/Tools/WorldBuilder/src/PolygonTool.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/PolygonTool.cpp,Common
+Code/Tools/WorldBuilder/src/ReanchorImportDlg.cpp,wb,new,,,,BFME
+Code/Tools/WorldBuilder/src/SaveMap.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/SaveMap.cpp,Common
+Code/Tools/WorldBuilder/src/ScorchOptions.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/ScorchOptions.cpp,Common
+Code/Tools/WorldBuilder/src/ScriptActionsFalse.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/ScriptActionsFalse.cpp,Common
+Code/Tools/WorldBuilder/src/ScriptActionsTrue.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/ScriptActionsTrue.cpp,Common
+Code/Tools/WorldBuilder/src/ScriptConditions.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/ScriptConditions.cpp,Common
+Code/Tools/WorldBuilder/src/ScriptDialog.cpp,wb,same path,G+ZH,,Generals/Code/Tools/WorldBuilder/src/ScriptDialog.cpp | GeneralsMD/Code/Tools/WorldBuilder/src/ScriptDialog.cpp,BFME
+Code/Tools/WorldBuilder/src/ShadowOptions.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/ShadowOptions.cpp,Common
+Code/Tools/WorldBuilder/src/TeamBehavior.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/TeamBehavior.cpp,Common
+Code/Tools/WorldBuilder/src/TeamIdentity.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/TeamIdentity.cpp,Common
+Code/Tools/WorldBuilder/src/teamsdialog.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/teamsdialog.cpp,Common
+Code/Tools/WorldBuilder/src/TerrainMaterial.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/TerrainMaterial.cpp,Common
+Code/Tools/WorldBuilder/src/TileTool.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/TileTool.cpp,Common
+Code/Tools/WorldBuilder/src/TreeControl.cpp,wb,new,,,,BFME
+Code/Tools/WorldBuilder/src/TreeControl.h,wb,new,,,,BFME
+Code/Tools/WorldBuilder/src/WaterOptions.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/WaterOptions.cpp,Common
+Code/Tools/WorldBuilder/src/WaterTool.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/WaterTool.cpp,Common
+Code/Tools/WorldBuilder/src/WBAudioManager.cpp,wb,new,,,,BFME
+Code/Tools/WorldBuilder/src/WBPopupSlider.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/WBPopupSlider.cpp,Common
+Code/Tools/WorldBuilder/src/wbview.cpp,wb,same path,G+ZH,,Generals/Code/Tools/WorldBuilder/src/wbview.cpp | GeneralsMD/Code/Tools/WorldBuilder/src/wbview.cpp,BFME
+Code/Tools/WorldBuilder/src/wbview.h,wb,moved,G+ZH,Tools/WorldBuilder/include/wbview.h,Common/Tools/WorldBuilder/include/wbview.h,Common
+Code/Tools/WorldBuilder/src/wbview3d.cpp,wb,same path,G+ZH,,Generals/Code/Tools/WorldBuilder/src/wbview3d.cpp | GeneralsMD/Code/Tools/WorldBuilder/src/wbview3d.cpp,BFME
+Code/Tools/WorldBuilder/src/WHeightMapEdit.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/WHeightMapEdit.cpp,Common
+Code/Tools/WorldBuilder/src/WorldBuilder.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/WorldBuilder.cpp,Common
+Code/Tools/WorldBuilder/src/WorldBuilder.h,wb,moved,G+ZH,Tools/WorldBuilder/include/WorldBuilder.h,Common/Tools/WorldBuilder/include/WorldBuilder.h,Common
+Code/Tools/WorldBuilder/src/WorldBuilderDoc.cpp,wb,same path,G+ZH,,Generals/Code/Tools/WorldBuilder/src/WorldBuilderDoc.cpp | GeneralsMD/Code/Tools/WorldBuilder/src/WorldBuilderDoc.cpp,BFME
+Code/Tools/WorldBuilder/src/WorldBuilderView.cpp,wb,same path,G+ZH,,Common/Tools/WorldBuilder/src/WorldBuilderView.cpp,Common

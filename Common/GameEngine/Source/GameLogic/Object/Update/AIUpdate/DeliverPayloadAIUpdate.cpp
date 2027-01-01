@@ -38,7 +38,7 @@
 #include "GameClient/FXList.h"
 #include "GameClient/InGameUI.h"
 #include "GameLogic/Locomotor.h"
-#ifndef RTS_GAME_GENERALS
+#ifdef RTS_GAME_ZEROHOUR
 #include "GameLogic/Module/SmartBombTargetHomingUpdate.h"
 #endif
 #include "GameLogic/Module/GenerateMinefieldBehavior.h"
@@ -777,7 +777,7 @@ StateReturnType DeliveringState::update() // Kick a dude out every so often
 				mfb->setMinefieldTarget(ai->getMoveToPos());
 			}
 
-#ifndef RTS_GAME_GENERALS
+#ifdef RTS_GAME_ZEROHOUR
 
 			static NameKeyType key_SmartBombTargetHomingUpdate = NAMEKEY("SmartBombTargetHomingUpdate");
 			SmartBombTargetHomingUpdate* smthu = (SmartBombTargetHomingUpdate *)item->findUpdateModule(key_SmartBombTargetHomingUpdate);

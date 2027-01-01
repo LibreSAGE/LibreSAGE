@@ -65,6 +65,8 @@ include(version)
 
 option(RTS_BUILD_ZEROHOUR "Build Command & Conquer Generals Zero Hour (GeneralsMD)." ON)
 option(RTS_BUILD_GENERALS "Build Command & Conquer Generals." ON)
+# Not a game yet: only the libraries of the shared engine, compiled for BFME.
+option(RTS_BUILD_BFME "Build the engine of The Battle for Middle-earth." OFF)
 # The development tools of the games (WorldBuilder, GUIEdit, ...), except the 3ds Max
 # plugins. Most are Windows programs, several of them MFC applications; the console
 # tools are built on every platform.
@@ -90,6 +92,9 @@ if(RTS_BUILD_ZEROHOUR)
 endif()
 if(RTS_BUILD_GENERALS)
     add_subdirectory(Generals/Code)
+endif()
+if(RTS_BUILD_BFME)
+    add_subdirectory(BFME/Code)
 endif()
 if(RTS_BUILD_TESTS)
     add_subdirectory(Common/Tests)

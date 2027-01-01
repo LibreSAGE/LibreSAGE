@@ -252,13 +252,16 @@
 #include "GameClient/Module/SwayClientUpdate.h"
 #include "GameClient/Module/BeaconClientUpdate.h"
 
-// The modules that Zero Hour added. Generals does not register them: each name would take a
-// name key, which changes the keys that follow.
+#include "GameLogic/Module/ModelConditionUpgrade.h"
+
 #ifdef RTS_GAME_GENERALS
 #include "GameLogic/Module/DelayedUpgrade.h"
 #include "GameLogic/Module/DelayedWeaponSetUpgradeUpdate.h"
-#define addExpansionModule(classname)
-#else
+#endif
+
+// The modules that only Zero Hour has. Generals may not register them: each name would take a
+// name key, which changes the keys that follow.
+#ifdef RTS_GAME_ZEROHOUR
 #include "GameLogic/Module/GrantStealthBehavior.h"
 #include "GameLogic/Module/NeutronBlastBehavior.h"
 #include "GameLogic/Module/CountermeasuresBehavior.h"
@@ -276,7 +279,6 @@
 #include "GameLogic/Module/GrantScienceUpgrade.h"
 #include "GameLogic/Module/PassengersFireUpgrade.h"
 #include "GameLogic/Module/ReplaceObjectUpgrade.h"
-#include "GameLogic/Module/ModelConditionUpgrade.h"
 #include "GameLogic/Module/LockWeaponCreate.h"
 #include "GameLogic/Module/SabotageCommandCenterCrateCollide.h"
 #include "GameLogic/Module/SabotageFakeBuildingCrateCollide.h"
@@ -289,6 +291,8 @@
 #include "GameLogic/Module/UndeadBody.h"
 #include "GameLogic/Module/FireWeaponPower.h"
 #define addExpansionModule(classname) addModule(classname)
+#else
+#define addExpansionModule(classname)
 #endif
 
 // PUBLIC DATA ////////////////////////////////////////////////////////////////////////////////////
@@ -505,7 +509,9 @@ void ModuleFactory::init( void )
 	addModule( LocomotorSetUpgrade );
 	addModule( ObjectCreationUpgrade );
 	addExpansionModule( ReplaceObjectUpgrade );
-	addExpansionModule( ModelConditionUpgrade );
+#ifndef RTS_GAME_GENERALS
+	addModule( ModelConditionUpgrade );
+#endif
 	addModule( UnpauseSpecialPowerUpgrade );
 	addModule( WeaponBonusUpgrade );
 	addModule( WeaponSetUpgrade );
