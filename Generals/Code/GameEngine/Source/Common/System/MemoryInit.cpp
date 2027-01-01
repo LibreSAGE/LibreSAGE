@@ -701,6 +701,12 @@ static PoolSizeRec sizes[] =
 	{ "GapFillerClass", 32, 32 },
 	{ "FontCharsClass", 64, 32 },
 	{ "ThumbnailManagerClass", 32, 32},
+	// used by the code shared with Zero Hour
+	{ "W3DTreeTextureClass", 4, 4 },
+	{ "SmudgeSet", 32, 32 },
+	{ "Smudge", 128, 32 },
+	{ "WeatherSetting", 4, 4 },
+	{ "DynamicAudioEventInfo", 16, 256 },
 
 	{ 0, 0, 0 }
 };
