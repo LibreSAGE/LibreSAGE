@@ -7,6 +7,8 @@
 
 This repository includes source code for Command & Conquer Generals, and its expansion pack Zero Hour.
 
+[doc/CHANGES.md](doc/CHANGES.md) lists what these games do differently here.
+
 ## Dependencies
 
 [![ffmpeg](https://img.shields.io/badge/ffmpeg-9.0.2-blue)](https://vcpkg.io/en/package/ffmpeg)
