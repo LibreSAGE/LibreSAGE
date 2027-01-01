@@ -220,6 +220,8 @@ BOOL CopyFileA(LPCSTR lpExistingFileName, LPCSTR lpNewFileName, BOOL bFailIfExis
 #define CopyFile CopyFileA
 BOOL CreateDirectoryA(LPCSTR lpPathName, SECURITY_ATTRIBUTES *lpSecurityAttributes);
 #define CreateDirectory CreateDirectoryA
+BOOL RemoveDirectoryA(LPCSTR lpPathName);
+#define RemoveDirectory RemoveDirectoryA
 // The path of the program, as a Windows path (with backslashes).
 DWORD GetModuleFileNameA(HMODULE hModule, LPSTR lpFilename, DWORD nSize);
 #define GetModuleFileName GetModuleFileNameA
@@ -406,3 +408,7 @@ int AddFontResourceA(LPCSTR lpszFilename);
 #define AddFontResource AddFontResourceA
 BOOL RemoveFontResourceA(LPCSTR lpFileName);
 #define RemoveFontResource RemoveFontResourceA
+int AddFontResourceExA(LPCSTR lpszFilename, DWORD fl, void *pdv);
+#define AddFontResourceEx AddFontResourceExA
+BOOL RemoveFontResourceExA(LPCSTR lpFileName, DWORD fl, void *pdv);
+#define RemoveFontResourceEx RemoveFontResourceExA

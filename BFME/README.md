@@ -29,6 +29,7 @@ Differences to Zero Hour that are done:
 - Most archives begin with `BIG4` instead of `BIGF`.
 - `#define NAME value` in INI files. NAME then stands for a number or a Yes/No.
 - The files of a language are in `Lang\<language>` instead of `Data\<language>`.
+- The fonts are in `data.big`. As in the original, they are loaded from temporary files. `SachaWynter` is not found yet: `FontSubstitution.ini`, which is not read, says that it is `SachaWynterTight`.
 - The user's files are in the folder `UserDataLeafName` of `GameData.ini`, in the application data folder (`%APPDATA%`) instead of the documents.
 - Five static and five dynamic levels of detail, and two for the sound.
 - Sciences with alternative prerequisites (`OR`), and up to 192 upgrades instead of 128.

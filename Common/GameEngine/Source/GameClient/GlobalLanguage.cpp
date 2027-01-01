@@ -57,6 +57,7 @@
 #include "Common/Registry.h"
 #include "GameClient/GlobalLanguage.h"
 #include "Common/FileSystem.h"
+#include "Common/File.h"
 
 //-----------------------------------------------------------------------------
 // DEFINES ////////////////////////////////////////////////////////////////////
@@ -133,8 +134,71 @@ GlobalLanguage::GlobalLanguage()
 	//End Add
 }
 
+// Windows only loads fonts from files, but they can also be in an archive, as in The Battle for
+// Middle-earth. Like that game, this writes them to temporary files in a folder of their own, which
+// has the same name. Only this program can use the fonts.
+
+static const char *const TEMPORARY_FONT_FOLDER = "{70FF7DF1-E69E-47df-9AA6-F062FADD6146}";
+static const DWORD PRIVATE_FONT = 0x30;		// FR_PRIVATE | FR_NOT_ENUM
+
+#ifndef AddFontResourceEx
+// The headers of Visual C++ 6 only declare these for programs that need Windows 2000 or later
+extern "C" __declspec(dllimport) int WINAPI AddFontResourceExA( LPCSTR, DWORD, void * );
+extern "C" __declspec(dllimport) BOOL WINAPI RemoveFontResourceExA( LPCSTR, DWORD, void * );
+#define AddFontResourceEx AddFontResourceExA
+#define RemoveFontResourceEx RemoveFontResourceExA
+#endif
+
+static AsciiString getTemporaryFontFolder( void )
+{
+	char tempPath[ MAX_PATH ];
+	AsciiString folder;
+	if (GetTempPath( MAX_PATH, tempPath ))
+		folder.format( "%s%s", tempPath, TEMPORARY_FONT_FOLDER );
+	return folder;
+}
+
+/// Write a font file of the game to a temporary file. Returns its path, empty if that fails.
+static AsciiString extractFont( const AsciiString& font )
+{
+	AsciiString folder = getTemporaryFontFolder();
+	File *file = folder.isEmpty() ? NULL : TheFileSystem->openFile( font.str(), File::READ | File::BINARY );
+	if (file == NULL)
+		return AsciiString::TheEmptyString;
+
+	size_t size = file->size();
+	char *data = file->readEntireAndClose();
+
+	CreateDirectory( folder.str(), NULL );		// it may exist
+	char path[ MAX_PATH ];
+	Bool written = FALSE;
+	if (data && GetTempFileName( folder.str(), "lrf", 0, path ))
+	{
+		FILE *output = fopen( path, "wb" );
+		if (output)
+		{
+			written = fwrite( data, 1, size, output ) == size;
+			if (fclose( output ) != 0)
+				written = FALSE;
+		}
+		if (!written)
+			DeleteFile( path );
+	}
+	delete [] data;
+	return written ? AsciiString( path ) : AsciiString::TheEmptyString;
+}
+
 GlobalLanguage::~GlobalLanguage()
 {
+	for (StringListIt extracted = m_extractedFonts.begin(); extracted != m_extractedFonts.end(); ++extracted)
+	{
+		RemoveFontResourceEx( extracted->str(), PRIVATE_FONT, NULL );
+		DeleteFile( extracted->str() );
+	}
+	// The Battle for Middle-earth and its sequels use the same folder. It stays if one of them has files there.
+	if (!m_extractedFonts.empty())
+		RemoveDirectory( getTemporaryFontFolder().str() );
+
 	StringListIt it = m_localFonts.begin();
 	while( it != m_localFonts.end())
 	{
@@ -170,7 +234,18 @@ void GlobalLanguage::init( void )
 	while( it != m_localFonts.end())
 	{
 		AsciiString font = *it;
-		if(AddFontResource(font.str()) == 0)
+		AsciiString extracted = extractFont(font);
+		Int added = extracted.isEmpty() ? 0 : AddFontResourceEx(extracted.str(), PRIVATE_FONT, NULL);
+		if(added)
+			m_extractedFonts.push_back(extracted);
+		else
+		{
+			if(!extracted.isEmpty())
+				DeleteFile(extracted.str());
+			// Windows also looks outside of the game
+			added = AddFontResource(font.str());
+		}
+		if(added == 0)
 		{
 			DEBUG_ASSERTCRASH(FALSE,("GlobalLanguage::init Failed to add font %s", font.str()));
 		}

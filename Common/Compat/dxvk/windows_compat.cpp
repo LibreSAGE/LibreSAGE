@@ -99,6 +99,15 @@ BOOL DeleteFileA(LPCSTR lpFileName)
 	return unlink(path) == 0;
 }
 
+BOOL RemoveDirectoryA(LPCSTR lpPathName)
+{
+	if (!lpPathName)
+		return FALSE;
+	char path[4096];
+	windows_path_to_unix(path, sizeof(path), lpPathName);
+	return rmdir(path) == 0;
+}
+
 DWORD GetTempPathA(DWORD nBufferLength, LPSTR lpBuffer)
 {
 	const char *path = getenv("TMPDIR");

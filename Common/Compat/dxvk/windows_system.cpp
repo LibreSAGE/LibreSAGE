@@ -436,6 +436,17 @@ BOOL RemoveFontResourceA(LPCSTR lpFileName)
 	return TRUE;	// fontconfig keeps them until the program ends
 }
 
+// The fonts that fontconfig loads are private in any case.
+int AddFontResourceExA(LPCSTR lpszFilename, DWORD, void *)
+{
+	return AddFontResourceA(lpszFilename);
+}
+
+BOOL RemoveFontResourceExA(LPCSTR lpFileName, DWORD, void *)
+{
+	return RemoveFontResourceA(lpFileName);
+}
+
 void InitializeCriticalSection(CRITICAL_SECTION *lpCriticalSection)
 {
 	// The same thread may enter it again.
