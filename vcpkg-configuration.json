@@ -8,7 +8,7 @@
     {
       "kind": "git",
       "repository": "https://github.com/feliwir/vcpkg-registry",
-      "baseline": "a4f6f89bfb1196d093a9095b177ff636479d3006",
+      "baseline": "b9eca2f342fab733ff6cf2d2241e5c70fb8ec06f",
       "packages": [
         "bink-sdk-stub",
         "dxvk-native",
