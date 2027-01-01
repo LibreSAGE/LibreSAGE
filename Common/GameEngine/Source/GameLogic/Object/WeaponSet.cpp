@@ -862,7 +862,9 @@ Bool WeaponSet::chooseBestWeaponForTarget(const Object* obj, const Object* victi
 		CommandSourceMask okSrcs = m_curWeaponTemplateSet->getNthCommandSourceMask((WeaponSlotType)i);
 		if( ( okSrcs & (1 << cmdSource) ) == 0 )
 		{
+#ifndef RTS_GAME_GENERALS	// this tests the bit of CMD_FROM_AI, so a player could choose weapons that are only for the AI
 			if( !( okSrcs & CMD_DEFAULT_SWITCH_WEAPON ) )
+#endif
 			{
 				continue;
 			}
