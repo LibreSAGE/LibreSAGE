@@ -33,6 +33,7 @@
 #include "SDL3BIGFile.h"
 
 static const char *BIGFileIdentifier = "BIGF";
+static const char *BIG4FileIdentifier = "BIG4";	// most archives of The Battle for Middle-earth, otherwise the same
 
 // -basedir: a plain buffer, as it is set before the memory manager that AsciiString needs exists.
 static char TheGeneralsDirectory[_MAX_PATH];
@@ -99,7 +100,7 @@ ArchiveFile * SDL3BIGFileSystem::openArchiveFile(const Char *filename)
 	char buffer[_MAX_PATH];
 	fp->read(buffer, 4); // read the "BIG" at the beginning of the file.
 	buffer[4] = 0;
-	if (strcmp(buffer, BIGFileIdentifier) != 0) {
+	if (strcmp(buffer, BIGFileIdentifier) != 0 && strcmp(buffer, BIG4FileIdentifier) != 0) {
 		DEBUG_CRASH(("Error reading BIG file identifier in file %s", filename));
 		fp->close();
 		return NULL;

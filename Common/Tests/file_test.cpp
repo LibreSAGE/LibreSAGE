@@ -52,11 +52,11 @@ void addBigEndian(std::string &data, unsigned int value)
 }
 
 // A BIG archive with one file.
-std::string makeArchive(const std::string &name, const std::string &content)
+std::string makeArchive(const std::string &name, const std::string &content, const char *identifier = "BIGF")
 {
 	const unsigned int offset = 16 + 8 + (unsigned int)name.size() + 1;
 	const unsigned int size = offset + (unsigned int)content.size();
-	std::string data = "BIGF";
+	std::string data = identifier;
 	for (int shift = 0; shift < 32; shift += 8)
 		data += (char)((size >> shift) & 0xff);
 	addBigEndian(data, 1);
@@ -211,6 +211,17 @@ TEST_F(FileTest, ReadsFromAnArchive)
 	TheArchiveFileSystem->getFileListInDirectory("", "Data\\INI\\", "*.ini", files, FALSE);
 	ASSERT_EQ(files.size(), 1u);
 	EXPECT_EQ(files.begin()->compareNoCase("Data\\INI\\FileTest.ini"), 0);
+}
+
+// Most archives of The Battle for Middle-earth
+TEST_F(FileTest, ReadsFromABig4Archive)
+{
+	save(TEST_ARCHIVE, makeArchive("data\\ini\\test.ini", "content", "BIG4"));
+	ASSERT_TRUE(TheArchiveFileSystem->loadBigFilesFromDirectory("", TEST_ARCHIVE));
+	File *file = TheFileSystem->openFile("Data\\INI\\test.ini", File::READ | File::BINARY);
+	ASSERT_TRUE(file != NULL);
+	EXPECT_EQ(readAll(file), "content");
+	file->close();
 }
 
 TEST_F(FileTest, PrefersTheFileOnTheDisk)
