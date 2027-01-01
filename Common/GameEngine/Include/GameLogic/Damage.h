@@ -93,6 +93,24 @@ enum DamageType ENUM_INT
 	DAMAGE_KILL_GARRISONED, ///< Kills Passengers up to the number specified in Damage
 	DAMAGE_STATUS, ///< Damage that gives a status condition, not that does hitpoint damage
 
+	// The Battle for Middle-earth
+	/// @todo only read so far
+	DAMAGE_FORCE,
+	DAMAGE_SLASH,
+	DAMAGE_PIERCE,
+	DAMAGE_SIEGE,
+	DAMAGE_STRUCTURAL,
+	DAMAGE_REFLECTED,
+	DAMAGE_PASSENGER,
+	DAMAGE_MAGIC,
+	DAMAGE_CHOP,
+	DAMAGE_HERO,
+	DAMAGE_SPECIALIST,
+	DAMAGE_URUK,
+	DAMAGE_HERO_RANGED,
+	DAMAGE_FLY_INTO,
+	DAMAGE_UNDEFINED,
+
 	// Please note: There is a string array DamageTypeFlags::s_bitNameList[]
 
 	DAMAGE_NUM_TYPES			// keep this last
@@ -165,6 +183,55 @@ extern DamageTypeFlags DAMAGE_TYPE_FLAGS_NONE;
 extern DamageTypeFlags DAMAGE_TYPE_FLAGS_ALL;
 void initDamageTypeFlags();
 
+
+//-------------------------------------------------------------------------------------------------
+/** The Battle for Middle-earth: the kinds of effects that damage can have, separate from its type.
+	Keep this in sync with TheDamageFXTypeNames[] */
+//-------------------------------------------------------------------------------------------------
+enum DamageFXType
+{
+	DAMAGEFXTYPE_SWORD_SLASH,
+	DAMAGEFXTYPE_WITCH_KING_MORGUL_BLADE,
+	DAMAGEFXTYPE_REFLECTED,
+	DAMAGEFXTYPE_GOOD_ARROW_PIERCE,
+	DAMAGEFXTYPE_EVIL_ARROW_PIERCE,
+	DAMAGEFXTYPE_SMALL_ROCK,
+	DAMAGEFXTYPE_BIG_ROCK,
+	DAMAGEFXTYPE_CLUBBING,
+	DAMAGEFXTYPE_FLAME,
+	DAMAGEFXTYPE_MAGIC,
+	DAMAGEFXTYPE_BALROG_SWORD,
+	DAMAGEFXTYPE_BALROG_WHIP,
+	DAMAGEFXTYPE_ELECTRIC,
+	DAMAGEFXTYPE_GIMLI_LEAP,
+	DAMAGEFXTYPE_STRUCTURAL,
+	DAMAGEFXTYPE_UNDEFINED,
+
+	DAMAGEFXTYPE_COUNT		// keep this last
+};
+
+#ifdef DEFINE_DAMAGEFXTYPE_NAMES
+static const char *TheDamageFXTypeNames[] =
+{
+	"SWORD_SLASH",
+	"WITCH_KING_MORGUL_BLADE",
+	"REFLECTED",
+	"GOOD_ARROW_PIERCE",
+	"EVIL_ARROW_PIERCE",
+	"SMALL_ROCK",
+	"BIG_ROCK",
+	"CLUBBING",
+	"FLAME",
+	"MAGIC",
+	"BALROG_SWORD",
+	"BALROG_WHIP",
+	"ELECTRIC",
+	"GIMLI_LEAP",
+	"STRUCTURAL",
+	"UNDEFINED",
+	NULL
+};
+#endif
 
 //-------------------------------------------------------------------------------------------------
 /** Death types, keep this in sync with TheDeathNames[] */

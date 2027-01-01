@@ -127,6 +127,19 @@ private:
 	};
 
 	DFX m_dfx[DAMAGE_NUM_TYPES][LEVEL_COUNT];
+
+	// The Battle for Middle-earth
+	DFX m_dfxByFXType[DAMAGEFXTYPE_COUNT][LEVEL_COUNT];	///< used instead of m_dfx. @todo only read so far
+
+	/// The entry that the INI file sets
+	DFX& getDFXToRead(Int type, Int level)
+	{
+#ifdef RTS_GAME_BFME
+		return m_dfxByFXType[type][level];
+#else
+		return m_dfx[type][level];
+#endif
+	}
 };  
 
 //-------------------------------------------------------------------------------------------------

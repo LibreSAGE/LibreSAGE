@@ -32,6 +32,10 @@
 
 #include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
 
+#ifdef RTS_GAME_BFME
+#define DEFINE_DAMAGEFXTYPE_NAMES
+#endif
+
 #include "Common/INI.h"
 #include "Common/ThingFactory.h"
 #include "Common/ThingTemplate.h"
@@ -78,6 +82,14 @@ void DamageFX::clear()
 		for (Int v = LEVEL_FIRST; v <= LEVEL_LAST; ++v)
 		{
 			m_dfx[dt][v].clear();
+		}
+	}
+
+	for (Int ft = 0; ft < DAMAGEFXTYPE_COUNT; ++ft)
+	{
+		for (Int v = LEVEL_FIRST; v <= LEVEL_LAST; ++v)
+		{
+			m_dfxByFXType[ft][v].clear();
 		}
 	}
 }
@@ -142,8 +154,8 @@ static void parseCommonStuff(
 	ConstCharPtrArray names, 
 	VeterancyLevel& vetFirst, 
 	VeterancyLevel& vetLast, 
-	DamageType& damageFirst, 
-	DamageType& damageLast
+	Int& damageFirst,		// a DamageType. In The Battle for Middle-earth, a DamageFXType
+	Int& damageLast
 )
 {
 	if (names)
@@ -160,17 +172,25 @@ static void parseCommonStuff(
 	const char* damageName = ini->getNextToken();
 	if (stricmp(damageName, "Default") == 0)
 	{
-		damageFirst = (DamageType)0;
-		damageLast = (DamageType)(DAMAGE_NUM_TYPES - 1);
+		damageFirst = 0;
+#ifdef RTS_GAME_BFME
+		damageLast = DAMAGEFXTYPE_COUNT - 1;
+#else
+		damageLast = DAMAGE_NUM_TYPES - 1;
+#endif
 	}
 	else
 	{
-		damageFirst = (DamageType)DamageTypeFlags::getSingleBitFromName(damageName);
+#ifdef RTS_GAME_BFME
+		damageFirst = INI::scanIndexList(damageName, TheDamageFXTypeNames);	// this throws if the name is not found
+#else
+		damageFirst = DamageTypeFlags::getSingleBitFromName(damageName);
+#endif
 		damageLast = damageFirst;
 		if (damageFirst < 0)
 		{
 			DEBUG_CRASH(("Unknown damage type '%s' in a DamageFX", damageName));
-			damageFirst = (DamageType)0;	// an empty range, the callers skip it
+			damageFirst = 0;	// an empty range, the callers skip it
 		}
 	}
 }
@@ -182,7 +202,7 @@ static void parseCommonStuff(
 	ConstCharPtrArray names = (ConstCharPtrArray)userData;
 
 	VeterancyLevel vetFirst, vetLast;
-	DamageType damageFirst, damageLast;
+	Int damageFirst, damageLast;
 	parseCommonStuff(ini, names, vetFirst, vetLast, damageFirst, damageLast);
 
 	Real amt = INI::scanReal(ini->getNextToken());
@@ -191,7 +211,7 @@ static void parseCommonStuff(
 	{
 		for (Int v = vetFirst; v <= vetLast; ++v)
 		{
-			self->m_dfx[dt][v].m_amountForMajorFX = amt;
+			self->getDFXToRead(dt, v).m_amountForMajorFX = amt;
 		}
 	}
 }
@@ -203,7 +223,7 @@ static void parseCommonStuff(
 	ConstCharPtrArray names = (ConstCharPtrArray)userData;
 
 	VeterancyLevel vetFirst, vetLast;
-	DamageType damageFirst, damageLast;
+	Int damageFirst, damageLast;
 	parseCommonStuff(ini, names, vetFirst, vetLast, damageFirst, damageLast);
 
 	ConstFXListPtr fx;
@@ -213,7 +233,7 @@ static void parseCommonStuff(
 	{
 		for (Int v = vetFirst; v <= vetLast; ++v)
 		{
-			self->m_dfx[dt][v].m_majorDamageFXList = fx;
+			self->getDFXToRead(dt, v).m_majorDamageFXList = fx;
 		}
 	}
 }
@@ -225,7 +245,7 @@ static void parseCommonStuff(
 	ConstCharPtrArray names = (ConstCharPtrArray)userData;
 
 	VeterancyLevel vetFirst, vetLast;
-	DamageType damageFirst, damageLast;
+	Int damageFirst, damageLast;
 	parseCommonStuff(ini, names, vetFirst, vetLast, damageFirst, damageLast);
 
 	ConstFXListPtr fx;
@@ -235,7 +255,7 @@ static void parseCommonStuff(
 	{
 		for (Int v = vetFirst; v <= vetLast; ++v)
 		{
-			self->m_dfx[dt][v].m_minorDamageFXList = fx;
+			self->getDFXToRead(dt, v).m_minorDamageFXList = fx;
 		}
 	}
 }
@@ -247,7 +267,7 @@ static void parseCommonStuff(
 	ConstCharPtrArray names = (ConstCharPtrArray)userData;
 
 	VeterancyLevel vetFirst, vetLast;
-	DamageType damageFirst, damageLast;
+	Int damageFirst, damageLast;
 	parseCommonStuff(ini, names, vetFirst, vetLast, damageFirst, damageLast);
 
 	UnsignedInt t;
@@ -257,7 +277,7 @@ static void parseCommonStuff(
 	{
 		for (Int v = vetFirst; v <= vetLast; ++v)
 		{
-			self->m_dfx[dt][v].m_damageFXThrottleTime = t;
+			self->getDFXToRead(dt, v).m_damageFXThrottleTime = t;
 		}
 	}
 }

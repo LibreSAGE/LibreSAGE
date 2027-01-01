@@ -100,7 +100,7 @@ private:
 
 	/// @todo only read so far
 	AsciiString		m_attributeModifier;
-	Int						m_damageFXType;
+	DamageFXType	m_damageFXType;
 	Real					m_radius;
 	Real					m_damageArc;		///< to each side
 };

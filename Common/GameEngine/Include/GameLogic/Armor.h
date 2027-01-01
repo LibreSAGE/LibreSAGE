@@ -62,11 +62,15 @@ public:
 	Real adjustDamage(DamageType t, Real damage) const;
 
 	static void parseArmorCoefficients( INI* ini, void *instance, void* /* store */, const void* userData );
+	static void parseDamageScalar( INI* ini, void *instance, void* /* store */, const void* userData );
 
 protected:
 
 private:
 	Real						m_damageCoefficient[DAMAGE_NUM_TYPES];	///< modifiers to damage
+
+	// The Battle for Middle-earth
+	Real						m_damageScalar;		///< modifier to all damage. @todo only read so far
 };  
 
 //-------------------------------------------------------------------------------------------------

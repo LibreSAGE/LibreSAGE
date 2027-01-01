@@ -84,6 +84,23 @@ template<> const char* DamageTypeFlags::s_bitNameList[] =
 	"KILL_GARRISONED",
 	"STATUS",
 
+	// The Battle for Middle-earth
+	"FORCE",
+	"SLASH",
+	"PIERCE",
+	"SIEGE",
+	"STRUCTURAL",
+	"REFLECTED",
+	"PASSENGER",
+	"MAGIC",
+	"CHOP",
+	"HERO",
+	"SPECIALIST",
+	"URUK",
+	"HERO_RANGED",
+	"FLY_INTO",
+	"UNDEFINED",
+
 	NULL
 };
 

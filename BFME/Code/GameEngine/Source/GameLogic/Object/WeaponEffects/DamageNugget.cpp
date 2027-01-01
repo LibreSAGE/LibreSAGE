@@ -30,13 +30,6 @@
 #include <ini/INI.h>
 
 // These differ from Zero Hour's, see Damage.h.
-static const char *const DamageTypeNames[] =
-{
-	"FORCE", "CRUSH", "SLASH", "PIERCE", "SIEGE", "STRUCTURAL", "FLAME", "HEALING", "UNRESISTABLE",
-	"WATER", "PENALTY", "FALLING", "TOPPLING", "REFLECTED", "PASSENGER", "MAGIC", "CHOP", "HERO",
-	"SPECIALIST", "URUK", "HERO_RANGED", "FLY_INTO", "UNDEFINED", NULL
-};
-
 static const char *const DeathTypeNames[] =
 {
 	"NORMAL", "NONE", "CRUSHED", "BURNED", "EXPLODED", "POISONED", "TOPPLED", "FLOODED", "SUICIDED",
@@ -57,7 +50,7 @@ public:
 		m_damageArc(PI),
 		m_damageMaxHeight(-1.0f),
 		m_delayTime(0),
-		m_damageType(22),		// UNDEFINED
+		m_damageType(DAMAGE_UNDEFINED),
 		m_deathType(0),
 		m_damageFXType(DAMAGEFXTYPE_UNDEFINED),
 		m_damageSpeed(0.0f)
@@ -74,7 +67,7 @@ public:
 			{ "DamageArc",										INI::parseAngleReal,								NULL, offsetof( DamageNugget, m_damageArc ) },
 			{ "DamageMaxHeight",							INI::parseReal,											NULL, offsetof( DamageNugget, m_damageMaxHeight ) },
 			{ "DelayTime",										INI::parseDurationUnsignedInt,			NULL, offsetof( DamageNugget, m_delayTime ) },
-			{ "DamageType",										INI::parseIndexList,								DamageTypeNames, offsetof( DamageNugget, m_damageType ) },
+			{ "DamageType",										DamageTypeFlags::parseSingleBitFromINI,	NULL, offsetof( DamageNugget, m_damageType ) },
 			{ "DeathType",										INI::parseIndexList,								DeathTypeNames, offsetof( DamageNugget, m_deathType ) },
 			{ "DamageFXType",									INI::parseIndexList,								TheDamageFXTypeNames, offsetof( DamageNugget, m_damageFXType ) },
 			{ "DamageScalar",									parseDamageScalar,									NULL, offsetof( DamageNugget, m_damageScalars ) },
@@ -113,9 +106,9 @@ private:
 	Real					m_damageArc;		///< to each side
 	Real					m_damageMaxHeight;
 	UnsignedInt		m_delayTime;
-	Int						m_damageType;		///< see DamageTypeNames
+	DamageType		m_damageType;
 	Int						m_deathType;		///< see DeathTypeNames
-	Int						m_damageFXType;		///< see TheDamageFXTypeNames
+	DamageFXType	m_damageFXType;
 	std::vector<DamageScalar>	m_damageScalars;
 	Real					m_damageSpeed;
 	std::vector<AsciiString>	m_lostLeadershipUselessAgainst;		///< KindOf names

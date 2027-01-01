@@ -62,6 +62,7 @@ void ArmorTemplate::clear()
 	{
 		m_damageCoefficient[i] = 1.0f;
 	}
+	m_damageScalar = 1.0f;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -106,6 +107,13 @@ Real ArmorTemplate::adjustDamage(DamageType t, Real damage) const
 	self->m_damageCoefficient[dt] = pct;
 }
 
+//-------------------------------------------------------------------------------------------Static
+/*static*/ void ArmorTemplate::parseDamageScalar( INI* ini, void *instance, void* /* store */, const void* userData )
+{
+	ArmorTemplate* self = (ArmorTemplate*) instance;
+	self->m_damageScalar = INI::scanPercentToReal(ini->getNextToken());
+}
+
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -141,7 +149,11 @@ const ArmorTemplate* ArmorStore::findArmorTemplate(AsciiString name) const
 {
 	static const FieldParse myFieldParse[] = 
 	{
-		{ "Armor", ArmorTemplate::parseArmorCoefficients, NULL, 0 }
+		{ "Armor", ArmorTemplate::parseArmorCoefficients, NULL, 0 },
+
+		// The Battle for Middle-earth
+		{ "DamageScalar", ArmorTemplate::parseDamageScalar, NULL, 0 },
+		{ NULL, NULL, NULL, 0 }  // keep this last
 	};
 
 	const char *c = ini->getNextToken();

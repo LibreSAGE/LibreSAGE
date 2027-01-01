@@ -354,32 +354,6 @@ struct HistoricWeaponDamageInfo
 typedef std::list<HistoricWeaponDamageInfo> HistoricWeaponDamageList;
 
 //-------------------------------------------------------------------------------------------------
-#ifdef DEFINE_DAMAGEFXTYPE_NAMES
-/// The Battle for Middle-earth: the kinds of effects that damage can have, separate from its type
-static const char *TheDamageFXTypeNames[] =
-{
-	"SWORD_SLASH",
-	"WITCH_KING_MORGUL_BLADE",
-	"REFLECTED",
-	"GOOD_ARROW_PIERCE",
-	"EVIL_ARROW_PIERCE",
-	"SMALL_ROCK",
-	"BIG_ROCK",
-	"CLUBBING",
-	"FLAME",
-	"MAGIC",
-	"BALROG_SWORD",
-	"BALROG_WHIP",
-	"ELECTRIC",
-	"GIMLI_LEAP",
-	"STRUCTURAL",
-	"UNDEFINED",
-	NULL
-};
-#endif
-const Int DAMAGEFXTYPE_UNDEFINED = 15;
-
-//-------------------------------------------------------------------------------------------------
 /**
 	The Battle for Middle-earth: one of the things that a weapon does, such as damage or a projectile.
 	They replace fields like PrimaryDamage.
@@ -655,7 +629,7 @@ private:
 	size_t m_inheritedNuggets;							///< so many at the begin of m_nuggets belong to m_nextTemplate
 	std::vector<WeaponLinearTarget> m_linearTargets;
 	Int m_fxTrigger;
-	Int m_damageFXType;											///< see TheDamageFXTypeNames
+	DamageFXType m_damageFXType;
 	const FXList* m_preAttackFXs[LEVEL_COUNT];
 	Int m_maxClipReloadTime;								///< m_clipReloadTime is the min time. Without "Min:" and "Max:" they are the same
 	Real m_aimDirection;
