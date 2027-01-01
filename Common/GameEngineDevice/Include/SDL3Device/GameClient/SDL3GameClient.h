@@ -30,24 +30,15 @@
 #include "W3DDevice/GameClient/W3DGameClient.h"
 #include "SDL3Device/GameClient/SDL3Keyboard.h"
 #include "SDL3Device/GameClient/SDL3Mouse.h"
-#ifdef RTS_FFMPEG
-#include "VideoDevice/FFmpeg/FFmpegVideoPlayer.h"
-#endif
 
 class SDL3GameClient : public W3DGameClient
 {
 protected:
 	virtual Keyboard *createKeyboard( void );		///< factory for the keyboard
 	virtual Mouse *createMouse( void );					///< factory for the mouse
-#ifdef RTS_FFMPEG
-	virtual VideoPlayerInterface *createVideoPlayer( void );	///< factory for the video player
-#endif
 };
 
 inline Keyboard *SDL3GameClient::createKeyboard( void ) { return NEW SDL3Keyboard; }
 inline Mouse *SDL3GameClient::createMouse( void ) { return NEW SDL3Mouse; }
-#ifdef RTS_FFMPEG
-inline VideoPlayerInterface *SDL3GameClient::createVideoPlayer( void ) { return NEW FFmpegVideoPlayer; }
-#endif
 
 #endif // __SDL3GAMECLIENT_H_

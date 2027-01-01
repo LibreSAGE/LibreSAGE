@@ -48,7 +48,7 @@
 #include "definition.h"
 #include "definitionmgr.h"
 #include "definitionclassids.h"
-#ifdef _WINDOWS
+#ifdef RTS_MILES
 #include "WWAudio.h"
 #include "AudibleSound.h"
 #endif

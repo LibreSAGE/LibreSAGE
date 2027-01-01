@@ -41,10 +41,9 @@ target_link_libraries(z_gameenginedevice
         c_wwdebug
         c_wwmath
         c_wwsaveload
-        $<$<BOOL:${WIN32}>:min-dx8-sdk::dx8>
-        $<$<BOOL:${UNIX}>:rts_d3d8>
-        $<$<BOOL:${WIN32}>:miles-sdk-stub::mss32>
-        $<$<BOOL:${WIN32}>:bink-sdk-stub::binkw32>
+        rts_d3d8
+        $<TARGET_NAME_IF_EXISTS:miles-sdk-stub::mss32>
+        $<TARGET_NAME_IF_EXISTS:bink-sdk-stub::binkw32>
     PRIVATE
         rts_config
         c_compression
@@ -52,12 +51,16 @@ target_link_libraries(z_gameenginedevice
         nbench::benchmark
 )
 
-# Unix: only the renderer. The other devices are those of SDL3, MiniAudio and FFmpeg below.
+# Unix: only the renderer. The other devices are those of SDL3 below.
 if(UNIX)
     get_target_property(sources z_gameenginedevice SOURCES)
     list(FILTER sources EXCLUDE REGEX "/(Win32Device|Bink|MilesAudioDevice)/|W3DWebBrowser|W3DMouse")
     set_property(TARGET z_gameenginedevice PROPERTY SOURCES "${sources}")
 endif()
+
+# The sound and the videos, also for the SDL3 device: MiniAudio and FFmpeg (RTS_MINIAUDIO,
+# RTS_FFMPEG) instead of Miles and Bink.
+rts_add_common_devices(z_gameenginedevice)
 
 # Benchmark.h declares the function of the Benchmark library (nbench). Both games
 # include it as Zero Hour's copy spells it.
@@ -89,7 +92,7 @@ set(shaders
     Source/W3DDevice/GameClient/Shaders/Trees.nvp Shaders/Trees.pso
     Source/W3DDevice/GameClient/Shaders/Trees.nvv Shaders/Trees.vso
 )
-if(NOT WIN32)
+if(NOT RTS_WIN32_X86)
     set(shaders)
 endif()
 while(shaders)
@@ -117,5 +120,4 @@ if(RTS_SDL3)
             rts_config
     )
     rts_add_shared_sources(z_sdl3device c_sdl3device)
-    rts_add_common_devices(z_sdl3device)
 endif()

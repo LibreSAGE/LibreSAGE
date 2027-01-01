@@ -13,10 +13,10 @@ option(RTS_SDL3 "Use SDL3 instead of Win32 for the window, input and main loop."
 # FreeType instead of GDI for the fonts, and fontconfig to find the font files.
 option(RTS_FREETYPE "Use FreeType instead of GDI for the fonts." OFF)
 option(RTS_FONTCONFIG "Use fontconfig to find the font files (with RTS_FREETYPE)." OFF)
-# MiniAudio instead of Miles for the sound, and FFmpeg instead of Bink for the videos, in the
-# game with SDL3: Miles and Bink exist only for 32-bit Windows.
-option(RTS_MINIAUDIO "Use MiniAudio instead of Miles for the sound (with RTS_SDL3)." OFF)
-option(RTS_FFMPEG "Use FFmpeg instead of Bink for the videos (with RTS_SDL3)." OFF)
+# MiniAudio instead of Miles for the sound, and FFmpeg instead of Bink for the videos: Miles and
+# Bink exist only for 32-bit Windows.
+option(RTS_MINIAUDIO "Use MiniAudio instead of Miles for the sound." OFF)
+option(RTS_FFMPEG "Use FFmpeg instead of Bink for the videos." OFF)
 # ICU's UChar (UTF-16) as the wide character of the game. Needed where wchar_t is not UTF-16.
 option(RTS_ICU "Use ICU's UChar instead of wchar_t for the text of the game." OFF)
 if(RTS_DXVK)

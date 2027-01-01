@@ -20,7 +20,7 @@ if(CMAKE_C_COMPILER_ID STREQUAL "MSVC" OR CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
 
     # Always write a PDB (Release included), never link incrementally.
     foreach(_kind EXE SHARED MODULE)
-        set(CMAKE_${_kind}_LINKER_FLAGS_INIT "/machine:I386 /DEBUG /INCREMENTAL:NO")
+        set(CMAKE_${_kind}_LINKER_FLAGS_INIT "/DEBUG /INCREMENTAL:NO")
         set(CMAKE_${_kind}_LINKER_FLAGS_RELEASE_INIT "/OPT:REF /OPT:ICF")
         set(CMAKE_${_kind}_LINKER_FLAGS_DEBUG_INIT "")
     endforeach()

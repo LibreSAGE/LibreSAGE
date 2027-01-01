@@ -94,9 +94,8 @@ target_link_libraries(g_gameengine
         c_xfer
         c_wwlib
         gamespy-sdk::gamespy
-        $<$<BOOL:${WIN32}>:min-dx8-sdk::dx8>
-        # Elsewhere: Direct3D 8 and the Win32 functions from Common/Compat.
-        $<$<BOOL:${UNIX}>:rts_d3d8>
+        # Direct3D 8, and on Unix the Win32 functions from Common/Compat.
+        rts_d3d8
         # The public header WebBrowser.h includes the generated BrowserDispatch.h. The
         # objects are only merged into this library.
         $<$<BOOL:${WIN32}>:c_eabrowserdispatch>

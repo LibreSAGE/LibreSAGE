@@ -43,9 +43,13 @@ if(WIN32 OR RTS_DXVK)
     add_subdirectory(Source/WWVegas/WWDownload)
 endif()
 
-# The embedded browser, and the libraries of Zero Hour for debugging and profiling: Windows only.
+# The embedded browser: Windows only.
 if(WIN32)
     add_subdirectory(Source/EABrowserDispatch)
+endif()
+
+# The libraries of Zero Hour for debugging and profiling: 32-bit Windows only (x86 assembly).
+if(RTS_WIN32_X86)
     add_subdirectory(Source/debug)
     add_subdirectory(Source/profile)
 endif()

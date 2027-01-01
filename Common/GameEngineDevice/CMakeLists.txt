@@ -211,12 +211,21 @@ if(RTS_MINIAUDIO)
     endif()
 endif()
 
-# Adds the sound (RTS_MINIAUDIO) and the videos (RTS_FFMPEG) to the SDL3 device of a game.
+# Adds the sound (RTS_MINIAUDIO) and the videos (RTS_FFMPEG) to the devices of a game, instead of
+# Miles and Bink.
 function(rts_add_common_devices target)
     set(dir "${PROJECT_SOURCE_DIR}/Common/GameEngineDevice")
-    if(UNIX AND NOT (RTS_MINIAUDIO AND RTS_FFMPEG))
-        message(FATAL_ERROR "The game needs RTS_MINIAUDIO and RTS_FFMPEG here: Miles and Bink exist only for Windows.")
+    if(NOT RTS_WIN32_X86 AND NOT (RTS_MINIAUDIO AND RTS_FFMPEG))
+        message(FATAL_ERROR "The game needs RTS_MINIAUDIO and RTS_FFMPEG here: Miles and Bink exist only for 32-bit Windows.")
     endif()
+    get_target_property(sources ${target} SOURCES)
+    if(RTS_MINIAUDIO)
+        list(FILTER sources EXCLUDE REGEX "/MilesAudioDevice/")
+    endif()
+    if(RTS_FFMPEG)
+        list(FILTER sources EXCLUDE REGEX "/VideoDevice/Bink/")
+    endif()
+    set_property(TARGET ${target} PROPERTY SOURCES "${sources}")
     if(RTS_MINIAUDIO)
         target_sources(${target} PRIVATE
             ${dir}/Source/MiniAudioDevice/MiniAudioFileSystem.cpp

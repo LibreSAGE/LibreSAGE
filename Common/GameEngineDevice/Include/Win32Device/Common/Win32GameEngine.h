@@ -39,7 +39,11 @@
 #include "Common/GameEngine.h"
 #include "GameLogic/GameLogic.h"
 #include "GameNetwork/NetworkInterface.h"
+#ifdef RTS_MINIAUDIO
+#include "MiniAudioDevice/MiniAudioManager.h"
+#else
 #include "MilesAudioDevice/MilesAudioManager.h"
+#endif
 #include <file/Win32BIGFileSystem.h>
 #include <file/Win32LocalFileSystem.h>
 #include "W3DDevice/Common/W3DModuleFactory.h"
@@ -103,6 +107,10 @@ inline ParticleSystemManager* Win32GameEngine::createParticleSystemManager( void
 inline NetworkInterface *Win32GameEngine::createNetwork( void ) { return NetworkInterface::createNetwork(); }
 inline Radar *Win32GameEngine::createRadar( void ) { return NEW W3DRadar; }
 inline WebBrowser *Win32GameEngine::createWebBrowser( void ) { return NEW CComObject<W3DWebBrowser>; }
+#ifdef RTS_MINIAUDIO
+inline AudioManager *Win32GameEngine::createAudioManager( void ) { return NEW MiniAudioManager; }
+#else
 inline AudioManager *Win32GameEngine::createAudioManager( void ) { return NEW MilesAudioManager; }
+#endif
  
 #endif  // end __WIN32GAMEENGINE_H_

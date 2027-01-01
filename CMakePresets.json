@@ -90,6 +90,40 @@
             "cacheVariables": { "CMAKE_BUILD_TYPE": "Internal" }
         },
         {
+            "name": "windows-x64",
+            "displayName": "Windows x64, Release",
+            "description": "Visual Studio 2026 on Windows, 64-bit, from a Developer Command Prompt for x64. The games with SDL3 and DXVK, MiniAudio and FFmpeg: DirectX 8, Miles and Bink exist only for 32-bit Windows.",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+            "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "CMAKE_C_COMPILER": "cl",
+                "CMAKE_CXX_COMPILER": "cl",
+                "VCPKG_TARGET_TRIPLET": "x64-windows-msvc",
+                "RTS_DXVK": "ON",
+                "RTS_SDL3": "ON",
+                "RTS_MINIAUDIO": "ON",
+                "RTS_FFMPEG": "ON",
+                "RTS_BUILD_TESTS": "ON",
+                "VCPKG_MANIFEST_FEATURES": "tests"
+            }
+        },
+        {
+            "name": "windows-x64-debug",
+            "displayName": "Windows x64, Debug",
+            "inherits": "windows-x64",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+        },
+        {
+            "name": "windows-x64-internal",
+            "displayName": "Windows x64, Internal",
+            "inherits": "windows-x64",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Internal" }
+        },
+        {
             "name": "linux-x64",
             "displayName": "Linux x64, Release",
             "description": "64-bit Linux with the host compiler (GCC or Clang): the games with SDL3 and DXVK, and the portable tools.",
@@ -153,6 +187,9 @@
         { "name": "windows-x86", "configurePreset": "windows-x86" },
         { "name": "windows-x86-debug", "configurePreset": "windows-x86-debug" },
         { "name": "windows-x86-internal", "configurePreset": "windows-x86-internal" },
+        { "name": "windows-x64", "configurePreset": "windows-x64" },
+        { "name": "windows-x64-debug", "configurePreset": "windows-x64-debug" },
+        { "name": "windows-x64-internal", "configurePreset": "windows-x64-internal" },
         { "name": "linux-x64", "configurePreset": "linux-x64" },
         { "name": "linux-x64-debug", "configurePreset": "linux-x64-debug" },
         { "name": "linux-x64-internal", "configurePreset": "linux-x64-internal" },
@@ -189,6 +226,21 @@
         {
             "name": "windows-x86-internal",
             "configurePreset": "windows-x86-internal",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "windows-x64",
+            "configurePreset": "windows-x64",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "windows-x64-debug",
+            "configurePreset": "windows-x64-debug",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "windows-x64-internal",
+            "configurePreset": "windows-x64-internal",
             "output": { "outputOnFailure": true }
         },
         {

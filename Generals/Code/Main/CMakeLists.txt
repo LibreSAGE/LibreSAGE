@@ -29,6 +29,7 @@ if(WIN32)
     target_include_directories(g_rts PRIVATE "${PROJECT_SOURCE_DIR}/Common/Main")
 
     rts_add_version_headers(g_rts)
+    rts_copy_dxvk(g_rts)
 
     # VC6 code generation as in the original project (automatic precompiled headers and
     # browse information).
@@ -52,12 +53,13 @@ if(WIN32)
     endforeach()
     target_link_libraries(g_rts PRIVATE
         rts_config
-        bink-sdk-stub::binkw32 dxguid dinput8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32
-        oleaut32 uuid odbc32 odbccp32 d3dx8 miles-sdk-stub::mss32 d3d8 winmm vfw32 dsound wsock32 imm32 wininet
+        $<TARGET_NAME_IF_EXISTS:bink-sdk-stub::binkw32> dxguid dinput8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32
+        oleaut32 uuid odbc32 odbccp32 $<$<BOOL:${RTS_WIN32_X86}>:d3dx8>
+        $<TARGET_NAME_IF_EXISTS:miles-sdk-stub::mss32> $<$<BOOL:${RTS_WIN32_X86}>:d3d8> winmm vfw32 dsound wsock32 imm32 wininet
         g_gameengine g_gameenginedevice c_wwmath c_ww3d2 c_wwdebug c_wwlib c_wwutil c_wwsaveload
         gamespy-sdk::gamespy c_wwdownload
         nbench::benchmark c_compression_lib
-        min-dx8-sdk::dx8 safedisc-stub::safedisc
+        $<TARGET_NAME_IF_EXISTS:min-dx8-sdk::dx8> safedisc-stub::safedisc
     )
 
     if(MSVC)
@@ -88,6 +90,7 @@ if(RTS_SDL3)
     target_include_directories(g_rts_sdl3 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 
     rts_add_version_headers(g_rts_sdl3)
+    rts_copy_dxvk(g_rts_sdl3)
 
     target_compile_definitions(g_rts_sdl3 PRIVATE _MBCS)
 

@@ -18,8 +18,8 @@ add_subdirectory(matchbot)
 add_subdirectory(timingTest)
 add_subdirectory(versionUpdate)
 
-# Not ported yet: Windows only.
-if(WIN32)
+# Not ported yet: 32-bit Windows only.
+if(RTS_WIN32_X86)
     add_subdirectory(Babylon)
     add_subdirectory(DebugWindow)
     add_subdirectory(W3DView)
@@ -32,8 +32,8 @@ endif()
 # RTS_GAME_PREFIX (of the target names), RTS_GAME_DIR (the folder), RTS_GAME_LIBRARIES (what
 # the programs with the engine link in this game only) and RTS_RUN_DIR (next to the game).
 function(rts_add_game_tools)
-    # Not ported yet: Windows only.
-    if(NOT WIN32)
+    # Not ported yet: 32-bit Windows only.
+    if(NOT RTS_WIN32_X86)
         return()
     endif()
     foreach(tool Autorun GUIEdit ImagePacker Launcher MapCacheBuilder PATCHGET ParticleEditor WorldBuilder)

@@ -19,6 +19,7 @@ if(WIN32)
     target_include_directories(z_rts PRIVATE "${PROJECT_SOURCE_DIR}/Common/Main")
 
     rts_add_version_headers(z_rts)
+    rts_copy_dxvk(z_rts)
 
     # VC6 code generation as in the original project (automatic precompiled headers).
     rts_target_vc6_auto_pch(z_rts)
@@ -42,21 +43,24 @@ if(WIN32)
     endforeach()
     target_link_libraries(z_rts PRIVATE
         rts_config
-        bink-sdk-stub::binkw32 dxguid dinput8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32
-        oleaut32 uuid odbc32 odbccp32 d3dx8 miles-sdk-stub::mss32 d3d8 winmm vfw32 dsound wsock32 imm32 wininet
+        $<TARGET_NAME_IF_EXISTS:bink-sdk-stub::binkw32> dxguid dinput8 kernel32 user32 gdi32 winspool comdlg32 advapi32 shell32 ole32
+        oleaut32 uuid odbc32 odbccp32 $<$<BOOL:${RTS_WIN32_X86}>:d3dx8>
+        $<TARGET_NAME_IF_EXISTS:miles-sdk-stub::mss32> $<$<BOOL:${RTS_WIN32_X86}>:d3d8> winmm vfw32 dsound wsock32 imm32 wininet
         z_gameengine z_gameenginedevice c_wwmath c_ww3d2 c_wwdebug c_wwlib c_wwutil c_wwsaveload
         gamespy-sdk::gamespy c_wwdownload
         nbench::benchmark z_wwshade
-        min-dx8-sdk::dx8 safedisc-stub::safedisc
+        $<TARGET_NAME_IF_EXISTS:min-dx8-sdk::dx8> safedisc-stub::safedisc
     )
 
     # msdev also named profile.lib and debug.lib, which add nothing to the executable; the
     # headers request them with #pragma comment(lib, ...) (debug.lib is ignored, see below).
-    add_dependencies(z_rts c_profile c_debug)
-    target_link_directories(z_rts PRIVATE
-        $<TARGET_LINKER_FILE_DIR:c_profile>
-        $<TARGET_LINKER_FILE_DIR:c_debug>
-    )
+    if(RTS_WIN32_X86)
+        add_dependencies(z_rts c_profile c_debug)
+        target_link_directories(z_rts PRIVATE
+            $<TARGET_LINKER_FILE_DIR:c_profile>
+            $<TARGET_LINKER_FILE_DIR:c_debug>
+        )
+    endif()
 
     if(MSVC)
         target_link_options(z_rts PRIVATE
@@ -87,6 +91,7 @@ if(RTS_SDL3)
     target_include_directories(z_rts_sdl3 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 
     rts_add_version_headers(z_rts_sdl3)
+    rts_copy_dxvk(z_rts_sdl3)
 
     target_compile_definitions(z_rts_sdl3 PRIVATE _MBCS)
 
@@ -101,6 +106,8 @@ if(RTS_SDL3)
     target_link_libraries(z_rts_sdl3 PRIVATE rts_config ${rts_sdl3_libraries})
     if(WIN32)
         target_link_libraries(z_rts_sdl3 PRIVATE dxguid dinput8 winmm vfw32 wsock32 imm32 wininet)
+    endif()
+    if(RTS_WIN32_X86)
         # The headers of the engine ask for profile.lib and debug.lib by name, as for z_rts.
         add_dependencies(z_rts_sdl3 c_profile c_debug)
         target_link_directories(z_rts_sdl3 PRIVATE

@@ -236,10 +236,15 @@ target_sources(c_ww3d2 PRIVATE
     ww3dtrig.h
 )
 
-# Windows only: the AVI movie capture (Video for Windows) and the sound render objects (WWAudio,
-# Miles). They stay in the list for the order of the objects in the library.
+# Windows only: the AVI movie capture (Video for Windows), and with Miles (32-bit) the sound
+# render objects (WWAudio). They stay in the list for the order of the objects in the library.
 if(NOT WIN32)
-    set_source_files_properties(framgrab.cpp soundrobj.cpp PROPERTIES HEADER_FILE_ONLY ON)
+    set_source_files_properties(framgrab.cpp PROPERTIES HEADER_FILE_ONLY ON)
+endif()
+if(TARGET miles-sdk-stub::mss32)
+    target_compile_definitions(c_ww3d2 PRIVATE RTS_MILES)
+else()
+    set_source_files_properties(soundrobj.cpp PROPERTIES HEADER_FILE_ONLY ON)
 endif()
 
 # The fonts with FreeType instead of GDI, the font files from fontconfig (render2dsentence.cpp).

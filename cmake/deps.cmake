@@ -1,12 +1,23 @@
 # Third-party dependencies, installed by vcpkg (vcpkg.json; the presets use vcpkg's
 # toolchain file). Most of them replace code that EA could not release.
 
+# 32-bit Windows, the platform of the original game. The DirectX 8 SDK, Miles, Bink and nvasm
+# exist only there. On 64-bit Windows the game has DXVK, MiniAudio and FFmpeg instead.
+if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 4)
+    set(RTS_WIN32_X86 TRUE)
+else()
+    set(RTS_WIN32_X86 FALSE)
+endif()
+if(WIN32 AND NOT RTS_WIN32_X86 AND NOT RTS_DXVK)
+    message(FATAL_ERROR "64-bit Windows needs RTS_DXVK: DirectX 8 exists only for 32-bit programs (see the preset windows-x64).")
+endif()
+
 find_package(ZLIB REQUIRED)
 find_package(lzhl CONFIG REQUIRED)
 find_package(gamespy-sdk CONFIG REQUIRED)
 find_package(nbench CONFIG REQUIRED)
 find_package(safedisc-stub CONFIG REQUIRED)
-if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 4)
+if(RTS_WIN32_X86)
     find_package(min-dx8-sdk CONFIG REQUIRED)
     find_package(miles-sdk-stub CONFIG REQUIRED)
     find_package(bink-sdk-stub CONFIG REQUIRED)
@@ -72,3 +83,15 @@ if(IS_VS6_BUILD)
 else()
     target_link_libraries(rts_dbghelp INTERFACE dbghelp)
 endif()
+
+# Puts DXVK's Direct3D 8, and the Direct3D 9 that it is built on, next to a program. The games
+# load d3d8.dll by name, and 64-bit Windows has none.
+function(rts_copy_dxvk target)
+    if(WIN32 AND RTS_DXVK)
+        add_custom_command(TARGET ${target} POST_BUILD
+            COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+                "$<TARGET_FILE:DXVK::d3d8>" "$<TARGET_FILE:DXVK::d3d9>" "$<TARGET_FILE_DIR:${target}>"
+            VERBATIM
+        )
+    endif()
+endfunction()

@@ -32,7 +32,7 @@ if(TARGET z_sdl3device)
     )
     # asset_test.cpp loads models of the repository.
     target_compile_definitions(z_sdl3device_tests PRIVATE "RTS_SOURCE_DIR=\"${PROJECT_SOURCE_DIR}\"")
-    if(WIN32)
+    if(RTS_WIN32_X86)
         # The headers of the engine ask for profile.lib and debug.lib by name (as for RTS.exe, see
         # Main/CMakeLists.txt).
         add_dependencies(z_sdl3device_tests c_profile c_debug)
