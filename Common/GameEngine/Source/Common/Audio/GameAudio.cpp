@@ -137,6 +137,37 @@ static const FieldParse audioSettingsFieldParseTable[] =
   { "ZoomMaxDistance",		INI::parseReal,									NULL,							offsetof( AudioSettings, m_zoomMaxDistance ) },
   { "ZoomSoundVolumePercentageAmount",		INI::parsePercentToReal,	NULL,		offsetof( AudioSettings, m_zoomSoundVolumePercentageAmount ) },
 
+	// The Battle for Middle-earth
+	{ "DefaultVoiceVolume",		INI::parsePercentToReal,						NULL,							offsetof( AudioSettings, m_defaultSpeechVolume ) },
+	{ "AmbientStreamFolder", INI::parseAsciiString, NULL, offsetof( AudioSettings, m_ambientStreamFolder ) },
+	{ "MixaheadLatency", INI::parseUnsignedInt, NULL, offsetof( AudioSettings, m_mixaheadLatency ) },
+	{ "MixaheadLatencyDuringMovies", INI::parseUnsignedInt, NULL, offsetof( AudioSettings, m_mixaheadLatencyDuringMovies ) },
+	{ "3DBufferLengthMS", INI::parseUnsignedInt, NULL, offsetof( AudioSettings, m_buffer3DLengthMS ) },
+	{ "3DBufferCallbackCallsPerBufferLength", INI::parseUnsignedInt, NULL, offsetof( AudioSettings, m_buffer3DCallbackCallsPerBufferLength ) },
+	{ "AutomaticSubtitleDurationMS", INI::parseInt, NULL, offsetof( AudioSettings, m_automaticSubtitleDurationMS ) },
+	{ "AutomaticSubtitleWindowWidth", INI::parseInt, NULL, offsetof( AudioSettings, m_automaticSubtitleWindowWidth ) },
+	{ "AutomaticSubtitleLines", INI::parseInt, NULL, offsetof( AudioSettings, m_automaticSubtitleLines ) },
+	{ "AutomaticSubtitleWindowColor", INI::parseColorInt, NULL, offsetof( AudioSettings, m_automaticSubtitleWindowColor ) },
+	{ "AutomaticSubtitleTextColor", INI::parseColorInt, NULL, offsetof( AudioSettings, m_automaticSubtitleTextColor ) },
+	{ "ForceResetTimeSeconds", INI::parseInt, NULL, offsetof( AudioSettings, m_forceResetTimeSeconds ) },
+	{ "EmergencyResetTimeSeconds", INI::parseInt, NULL, offsetof( AudioSettings, m_emergencyResetTimeSeconds ) },
+	{ "MusicScriptLibraryName", INI::parseAsciiString, NULL, offsetof( AudioSettings, m_musicScriptLibraryName ) },
+	{ "PositionDeltaForReverbRecheck", INI::parseReal, NULL, offsetof( AudioSettings, m_positionDeltaForReverbRecheck ) },
+	{ "AmbientStreamHysteresisVolume", INI::parseInt, NULL, offsetof( AudioSettings, m_ambientStreamHysteresisVolume ) },
+	{ "DefaultMovieVolume", INI::parsePercentToReal, NULL, offsetof( AudioSettings, m_defaultMovieVolume ) },
+	{ "DefaultAmbientVolume", INI::parsePercentToReal, NULL, offsetof( AudioSettings, m_defaultAmbientVolume ) },
+	{ "MicrophonePreferredFractionCameraToGround", INI::parsePercentToReal, NULL, offsetof( AudioSettings, m_microphonePreferredFractionCameraToGround ) },
+	{ "MicrophonePullTowardsTerrainLookAtPointPercent", INI::parsePercentToReal, NULL, offsetof( AudioSettings, m_microphonePullTowardsTerrainLookAtPointPercent ) },
+	{ "MicrophoneMinDistanceToCamera", INI::parseReal, NULL, offsetof( AudioSettings, m_microphoneMinDistanceToCamera ) },
+	{ "MicrophoneMaxDistanceToCamera", INI::parseReal, NULL, offsetof( AudioSettings, m_microphoneMaxDistanceToCamera ) },
+	{ "LivingWorldMicrophonePreferredFractionCameraToGround", INI::parsePercentToReal, NULL, offsetof( AudioSettings, m_livingWorldMicrophonePreferredFractionCameraToGround ) },
+	{ "LivingWorldMicrophonePullTowardsTerrainLookAtPointPercent", INI::parsePercentToReal, NULL, offsetof( AudioSettings, m_livingWorldMicrophonePullTowardsTerrainLookAtPointPercent ) },
+	{ "LivingWorldMicrophoneMinDistanceToCamera", INI::parseReal, NULL, offsetof( AudioSettings, m_livingWorldMicrophoneMinDistanceToCamera ) },
+	{ "LivingWorldMicrophoneMaxDistanceToCamera", INI::parseReal, NULL, offsetof( AudioSettings, m_livingWorldMicrophoneMaxDistanceToCamera ) },
+	{ "LivingWorldZoomMinDistance", INI::parseReal, NULL, offsetof( AudioSettings, m_livingWorldZoomMinDistance ) },
+	{ "LivingWorldZoomMaxDistance", INI::parseReal, NULL, offsetof( AudioSettings, m_livingWorldZoomMaxDistance ) },
+	{ "LivingWorldZoomSoundVolumePercentageAmount", INI::parsePercentToReal, NULL, offsetof( AudioSettings, m_livingWorldZoomSoundVolumePercentageAmount ) },
+
 	{ NULL, NULL, NULL, NULL }
 };
 
@@ -230,6 +261,11 @@ void AudioManager::init()
 
 	ini.load( AsciiString( "Data\\INI\\Default\\Voice.ini" ), INI_LOAD_OVERWRITE, NULL );
 	ini.load( AsciiString( "Data\\INI\\Voice.ini" ), INI_LOAD_OVERWRITE, NULL );
+
+#ifdef RTS_GAME_BFME
+	ini.load( AsciiString( "Data\\INI\\Default\\AmbientStream.ini" ), INI_LOAD_OVERWRITE, NULL );
+	ini.load( AsciiString( "Data\\INI\\AmbientStream.ini" ), INI_LOAD_OVERWRITE, NULL );
+#endif
 
 	// do the miscellaneous sound files last so that we find the audioeventrts associated with the events.
 	ini.load( AsciiString( "Data\\INI\\MiscAudio.ini" ), INI_LOAD_OVERWRITE, NULL);
@@ -436,6 +472,8 @@ AudioHandle AudioManager::addAudioEvent(const AudioEventRTS *eventToAdd)
 				return AHSV_NoSound;
 			break;
 		case AT_SoundEffect:
+		case AT_AmbientStream:
+		case AT_StreamedSound:
 			if (!isOn(AudioAffect_Sound) || !isOn(AudioAffect_Sound3D)) 
 				return AHSV_NoSound;
 			break;
@@ -965,7 +1003,8 @@ Bool AudioManager::isMusicAlreadyLoaded(void) const
 	for (it = m_allAudioEventInfo.begin(); it != m_allAudioEventInfo.end(); ++it) {
 		if (it->second) {
 			const AudioEventInfo *aet = it->second;
-			if (aet->m_soundType == AT_Music) {
+			// those have no file
+			if (aet->m_soundType == AT_Music && !BitCheck(aet->m_type, ST_FAKE | ST_ONLY_DEFAULTS)) {
 				musicToLoad = aet;
 			}
 		}
@@ -1137,6 +1176,11 @@ void INI::parseAudioSettingsDefinition( INI *ini )
 {
 	ini->initFromINI(TheAudio->friend_getAudioSettings(), TheAudio->getFieldParseTable());
 
+#ifdef RTS_GAME_BFME
+	// It has one volume for all sounds.
+	TheAudio->friend_getAudioSettings()->m_default3DSoundVolume = TheAudio->getAudioSettings()->m_defaultSoundVolume;
+#endif
+
 	// time to override the volume settings, default 3-D provider, and speaker setup with the
 	// ones stored from the prefs
 	OptionPreferences prefs;
@@ -1156,6 +1200,19 @@ void INI::parseAudioSettingsDefinition( INI *ini )
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
+
+//-------------------------------------------------------------------------------------------------
+/** AnimationSoundClientBehaviorGlobalSetting, a block of The Battle for Middle-earth */
+//-------------------------------------------------------------------------------------------------
+void INI::parseAnimationSoundGlobalSettingDefinition( INI *ini )
+{
+	static const FieldParse fieldParseTable[] =
+	{
+		{ "MinMicrophoneDistanceToDirty", INI::parseReal, NULL, offsetof( AudioSettings, m_minMicrophoneDistanceToDirty ) },
+		{ NULL, NULL, NULL, 0 }
+	};
+	ini->initFromINI(TheAudio->friend_getAudioSettings(), fieldParseTable);
+}
 
 //-------------------------------------------------------------------------------------------------
 void parseSpeakerType( INI *ini, void *instance, void *store, const void* userData )

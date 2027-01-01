@@ -33,6 +33,7 @@
 #define _AUDIOSETTINGS_H_
 
 #include "Common/AsciiString.h"
+#include "GameClient/Color.h"
 
 enum { MAX_HW_PROVIDERS = 4 };
 
@@ -90,6 +91,37 @@ struct AudioSettings
   //NOTE: The higher this value is, the lower normal sounds will be! If you specify a sound volume value of 25%, then sounds will play
 	//between 75% and 100%, not 100% to 125%!
   Real m_zoomSoundVolumePercentageAmount;	//The amount of sound volume dedicated to zooming.
+
+	// The Battle for Middle-earth. Of these, only the folder is used so far.
+	AsciiString m_ambientStreamFolder;
+	UnsignedInt m_mixaheadLatency;
+	UnsignedInt m_mixaheadLatencyDuringMovies;
+	UnsignedInt m_buffer3DLengthMS;
+	UnsignedInt m_buffer3DCallbackCallsPerBufferLength;
+	Int m_automaticSubtitleDurationMS;
+	Int m_automaticSubtitleWindowWidth;
+	Int m_automaticSubtitleLines;
+	Color m_automaticSubtitleWindowColor;
+	Color m_automaticSubtitleTextColor;
+	Int m_forceResetTimeSeconds;
+	Int m_emergencyResetTimeSeconds;
+	AsciiString m_musicScriptLibraryName;
+	Real m_positionDeltaForReverbRecheck;
+	Int m_ambientStreamHysteresisVolume;
+	Real m_defaultMovieVolume;
+	Real m_defaultAmbientVolume;
+	Real m_microphonePreferredFractionCameraToGround;
+	Real m_microphonePullTowardsTerrainLookAtPointPercent;
+	Real m_microphoneMinDistanceToCamera;
+	Real m_microphoneMaxDistanceToCamera;
+	Real m_livingWorldMicrophonePreferredFractionCameraToGround;
+	Real m_livingWorldMicrophonePullTowardsTerrainLookAtPointPercent;
+	Real m_livingWorldMicrophoneMinDistanceToCamera;
+	Real m_livingWorldMicrophoneMaxDistanceToCamera;
+	Real m_livingWorldZoomMinDistance;
+	Real m_livingWorldZoomMaxDistance;
+	Real m_livingWorldZoomSoundVolumePercentageAmount;
+	Real m_minMicrophoneDistanceToDirty;		// AnimationSoundClientBehaviorGlobalSetting
 };
 
 #endif // _AUDIOSETTINGS_H_

@@ -46,7 +46,9 @@ enum AudioType ENUM_INT
 {
 	AT_Music,
 	AT_Streaming,
-	AT_SoundEffect
+	AT_SoundEffect,
+	AT_AmbientStream,		///< The Battle for Middle-earth
+	AT_StreamedSound		///< The Battle for Middle-earth: a sound effect of a single, long file
 };
 
 extern char *theAudioPriorityNames[];
@@ -71,6 +73,8 @@ enum SoundType
 	ST_ALLIES								= 0x0040,
 	ST_ENEMIES							= 0x0080,
 	ST_EVERYONE							= 0x0100,	
+	ST_FAKE									= 0x0200,		///< The Battle for Middle-earth: has no file
+	ST_ONLY_DEFAULTS						= 0x0400,		///< The Battle for Middle-earth: only the defaults for others
 };
 
 extern char *theAudioControlNames[];
@@ -81,6 +85,29 @@ enum AudioControl
 	AC_ALL									= 0x0004,
 	AC_POSTDELAY						= 0x0008,
 	AC_INTERRUPT						= 0x0010,
+	// The Battle for Middle-earth, which has no ALL and POSTDELAY, and other values
+	AC_RANDOMSTART					= 0x0020,
+	AC_FADE_ON_KILL					= 0x0040,
+	AC_FADE_ON_START				= 0x0080,
+};
+
+/// The volume sliders of The Battle for Middle-earth
+extern char *theVolumeSliderNames[];
+enum VolumeSlider ENUM_INT
+{
+	VS_SOUNDFX,
+	VS_VOICE,
+	VS_MUSIC,
+	VS_AMBIENT,
+	VS_MOVIE,
+	VS_NONE
+};
+
+/// How much another slider is lowered while the sound plays
+struct VolumeSliderMultiplier
+{
+	VolumeSlider m_slider;
+	Real m_multiplier;
 };
 
 class DynamicAudioEventInfo;
@@ -120,6 +147,13 @@ public:
 	Real m_maxDistance;			// greater than this distance and the sound behaves as though it is muted
 
 	AudioType m_soundType;	// This should be either Music, Streaming or SoundEffect
+
+	// The Battle for Middle-earth. Nothing uses these yet.
+	Real m_playPercent;					// how likely it is that the sound plays at all
+	Real m_reverbEffectLevel;
+	Real m_dryLevel;
+	VolumeSlider m_submixSlider;	// the slider that the volume depends on
+	std::vector<VolumeSliderMultiplier> m_volumeSliderMultipliers;
 	
   
   // DynamicAudioEventInfo interfacing functions

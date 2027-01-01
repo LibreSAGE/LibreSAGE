@@ -98,6 +98,9 @@ static BlockParse theTypeTable[] =
 	{ NULL, "ReallyLowMHz",					parseReallyLowMHz },
 	{ NULL, "AudioLOD",							parseAudioLODDefinition },	// The Battle for Middle-earth
 	{ NULL, "AudioLowMHz",					parseAudioLowMHz },					// The Battle for Middle-earth
+	{ NULL, "StreamedSound",				INI::parseStreamedSoundDefinition },	// The Battle for Middle-earth
+	{ NULL, "AmbientStream",				INI::parseAmbientStreamDefinition },	// The Battle for Middle-earth
+	{ NULL, "AnimationSoundClientBehaviorGlobalSetting",	INI::parseAnimationSoundGlobalSettingDefinition },	// The Battle for Middle-earth
 	{ NULL, "MultiplayerStartingMoneyChoice",	INI::parseMultiplayerStartingMoneyChoiceDefinition },
 	{ NULL, "Weather",						INI::parseWeatherDefinition },
 #ifdef RTS_GAME_ZEROHOUR

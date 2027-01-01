@@ -67,6 +67,14 @@ const FieldParse MiscAudio::m_fieldParseTable[] =
 	{ "SabotageShutDownBuilding",							INI::parseAudioEventRTS, NULL, offsetof( MiscAudio, m_sabotageShutDownBuilding ) },
 	{ "SabotageResetTimeBuilding",						INI::parseAudioEventRTS, NULL, offsetof( MiscAudio, m_sabotageResetTimerBuilding ) },
   { "AircraftWheelScreech",									INI::parseAudioEventRTS, NULL, offsetof( MiscAudio, m_aircraftWheelScreech ) },
+
+	// The Battle for Middle-earth
+	{ "EnterCloseCombat", INI::parseAudioEventRTS, NULL, offsetof( MiscAudio, m_enterCloseCombat ) },
+	{ "ExitCloseCombat", INI::parseAudioEventRTS, NULL, offsetof( MiscAudio, m_exitCloseCombat ) },
+	{ "IncomingChatNotification", INI::parseAudioEventRTS, NULL, offsetof( MiscAudio, m_incomingChatNotification ) },
+	{ "EnabledHotKeyPressed", INI::parseAudioEventRTS, NULL, offsetof( MiscAudio, m_enabledHotKeyPressed ) },
+	{ "DisabledHotKeyPressed", INI::parseAudioEventRTS, NULL, offsetof( MiscAudio, m_disabledHotKeyPressed ) },
+	{ "LowLODShellMusic", INI::parseAudioEventRTS, NULL, offsetof( MiscAudio, m_lowLODShellMusic ) },
 	
 	{ 0, 0, 0, 0 }
 };

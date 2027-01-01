@@ -73,6 +73,14 @@ struct MiscAudio
 	AudioEventRTS m_sabotageShutDownBuilding;											///< When Saboteur hits a building 
 	AudioEventRTS m_sabotageResetTimerBuilding;											///< When Saboteur hits a building 
 	AudioEventRTS m_aircraftWheelScreech;									///< When a jet lands on a runway.
+
+	// The Battle for Middle-earth. Nothing plays these yet.
+	AudioEventRTS m_enterCloseCombat;	///< Units enter close combat.
+	AudioEventRTS m_exitCloseCombat;	///< Units leave close combat.
+	AudioEventRTS m_incomingChatNotification;	///< A chat message came in.
+	AudioEventRTS m_enabledHotKeyPressed;	///< The hot key of an enabled button was pressed.
+	AudioEventRTS m_disabledHotKeyPressed;	///< The hot key of a disabled button was pressed.
+	AudioEventRTS m_lowLODShellMusic;	///< Music of the shell with low details.
 };
 
 

@@ -212,6 +212,8 @@ public:
 	static void parseAnim2DDefinition( INI *ini );
 	static void parseAudioEventDefinition( INI *ini );
 	static void parseDialogDefinition( INI *ini );
+	static void parseStreamedSoundDefinition( INI *ini );
+	static void parseAmbientStreamDefinition( INI *ini );
 	static void parseMusicTrackDefinition( INI *ini );
 	static void parseWebpageURLDefinition( INI *ini );
 	static void parseHeaderTemplateDefinition( INI *ini );
@@ -248,6 +250,7 @@ public:
 	static void parseShellMenuSchemeDefinition( INI *ini );
 	static void parseCampaignDefinition( INI *ini );
 	static void parseAudioSettingsDefinition( INI *ini );
+	static void parseAnimationSoundGlobalSettingDefinition( INI *ini );
 	static void parseMiscAudio( INI *ini );
 	static void parseStaticGameLODDefinition( INI *ini);
 	static void parseDynamicGameLODDefinition( INI *ini);

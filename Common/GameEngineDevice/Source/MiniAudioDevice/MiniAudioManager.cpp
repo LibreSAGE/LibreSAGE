@@ -91,7 +91,7 @@ struct MiniPlayingAudio
 	explicit MiniPlayingAudio( AudioEventRTS *event, MiniAudioType type ) :
 		m_event(event),
 		m_type(type),
-		m_group(type == MAT_2D ? MAG_SOUND : type == MAT_3D ? MAG_SOUND_3D : isMusic() ? MAG_MUSIC : MAG_SPEECH),
+		m_group(type == MAT_2D ? MAG_SOUND : type == MAT_3D ? MAG_SOUND_3D : isMusic() ? MAG_MUSIC : isStreamedSound() ? MAG_SOUND : MAG_SPEECH),
 		m_lastCursor(0),
 		m_completedLoops(0),
 		m_framesFaded(0),
@@ -104,6 +104,8 @@ struct MiniPlayingAudio
 
 	const AudioEventInfo *getInfo( void ) const { return m_event->getAudioEventInfo(); }
 	Bool isMusic( void ) const { return getInfo()->m_soundType == AT_Music; }
+	/// A sound effect in spite of MAT_STREAM?
+	Bool isStreamedSound( void ) const { return getInfo()->m_soundType == AT_StreamedSound || getInfo()->m_soundType == AT_AmbientStream; }
 	Bool hasSound( void ) const { return !m_filename.isEmpty(); }
 
 	/// Does an AudioAffect mean this?
@@ -112,7 +114,7 @@ struct MiniPlayingAudio
 		switch (m_type) {
 			case MAT_2D: return BitCheck(which, AudioAffect_Sound) != 0;
 			case MAT_3D: return BitCheck(which, AudioAffect_Sound3D) != 0;
-			default: return BitCheck(which, isMusic() ? AudioAffect_Music : AudioAffect_Speech) != 0;
+			default: return BitCheck(which, isMusic() ? AudioAffect_Music : isStreamedSound() ? AudioAffect_Sound : AudioAffect_Speech) != 0;
 		}
 	}
 };
@@ -449,7 +451,8 @@ Bool MiniAudioManager::startPortion( MiniPlayingAudio *playing )
 		&& info->m_soundsEvening.empty() && info->m_soundsNight.empty() && info->m_delayMax <= 0;
 
 	ma_uint32 flags = pos ? 0 : MA_SOUND_FLAG_NO_SPATIALIZATION;
-	if (playing->m_group == MAG_MUSIC || (repeatsForever && !playing->m_requestStop)) {
+	const Bool loopsStream = playing->isStreamedSound() && (info->m_control & AC_LOOP);
+	if (playing->m_group == MAG_MUSIC || loopsStream || (repeatsForever && !playing->m_requestStop)) {
 		flags |= MA_SOUND_FLAG_LOOPING;
 	}
 	if (playing->m_type == MAT_STREAM) {
@@ -1275,6 +1278,8 @@ void MiniAudioManager::friend_forcePlayAudioEventRTS( const AudioEventRTS *event
 				return;
 			break;
 		case AT_SoundEffect:
+		case AT_AmbientStream:
+		case AT_StreamedSound:
 			if (!isOn(AudioAffect_Sound) || !isOn(AudioAffect_Sound3D))
 				return;
 			break;

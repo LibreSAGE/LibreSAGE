@@ -62,6 +62,7 @@ void INI::parseMusicTrackDefinition( INI* ini )
 	}
 
 	track->m_audioName = name;
+	track->m_type &= ~ST_ONLY_DEFAULTS;
 	track->m_soundType = AT_Music;
 
 	// parse the ini definition
@@ -89,6 +90,7 @@ void INI::parseAudioEventDefinition( INI* ini )
 	}
 
 	track->m_audioName = name;
+	track->m_type &= ~ST_ONLY_DEFAULTS;
 	track->m_soundType = AT_SoundEffect;
 
 	// parse the ini definition
@@ -116,16 +118,51 @@ void INI::parseDialogDefinition( INI* ini )
 	}
 
 	track->m_audioName = name;
+	track->m_type &= ~ST_ONLY_DEFAULTS;
 	track->m_soundType = AT_Streaming;
 
 	// parse the ini definition
 	ini->initFromINI( track, track->getFieldParse() );
 }  // end parseAudioEventDefinition
 
+//-------------------------------------------------------------------------------------------------
+/** The further kinds of The Battle for Middle-earth */
+//-------------------------------------------------------------------------------------------------
+static void parseStream( INI* ini, const char *defaultName, AudioType type )
+{
+	AsciiString name( ini->getNextToken() );
+	AudioEventInfo *track = TheAudio->newAudioEventInfo( name );
+	if (!track) {
+		return;
+	}
+
+	AudioEventInfo *defaultInfo = TheAudio->findAudioEventInfo( defaultName );
+	if (defaultInfo) {
+		(*track) = (*defaultInfo);
+	}
+
+	track->m_audioName = name;
+	track->m_type &= ~ST_ONLY_DEFAULTS;
+	track->m_soundType = type;
+	ini->initFromINI( track, track->getFieldParse() );
+}
+
+//-------------------------------------------------------------------------------------------------
+void INI::parseStreamedSoundDefinition( INI* ini )
+{
+	parseStream( ini, "DefaultStreamedSound", AT_StreamedSound );
+}
+
+//-------------------------------------------------------------------------------------------------
+void INI::parseAmbientStreamDefinition( INI* ini )
+{
+	parseStream( ini, "DefaultAmbientStream", AT_AmbientStream );
+}
 
 //-------------------------------------------------------------------------------------------------
 static void parseDelay( INI* ini, void *instance, void *store, const void* /*userData*/ );
 static void parsePitchShift( INI* ini, void *instance, void *store, const void* /*userData*/ );
+static void parseVolumeSliderMultiplier( INI* ini, void *instance, void *store, const void* /*userData*/ );
 
 //-------------------------------------------------------------------------------------------------
 const FieldParse AudioEventInfo::m_audioEventInfo[] = 
@@ -150,7 +187,27 @@ const FieldParse AudioEventInfo::m_audioEventInfo[] =
 	{ "MinRange",							INI::parseReal,						NULL,								offsetof( AudioEventInfo, m_minDistance) },
 	{ "MaxRange",							INI::parseReal,						NULL,								offsetof( AudioEventInfo, m_maxDistance) },
 	{ "LowPassCutoff",				INI::parsePercentToReal,	NULL,								offsetof( AudioEventInfo, m_lowPassFreq) },
+
+	// The Battle for Middle-earth
+	{ "PlayPercent",					INI::parsePercentToReal,	NULL,								offsetof( AudioEventInfo, m_playPercent) },
+	{ "ReverbEffectLevel",		INI::parsePercentToReal,	NULL,								offsetof( AudioEventInfo, m_reverbEffectLevel) },
+	{ "DryLevel",							INI::parsePercentToReal,	NULL,								offsetof( AudioEventInfo, m_dryLevel) },
+	{ "SubmixSlider",					INI::parseIndexList,			theVolumeSliderNames,	offsetof( AudioEventInfo, m_submixSlider) },
+	{ "VolumeSliderMultiplier",	parseVolumeSliderMultiplier,	NULL,					offsetof( AudioEventInfo, m_volumeSliderMultipliers) },
+
+	{ NULL, NULL, NULL, 0 }
 };
+
+//-------------------------------------------------------------------------------------------------
+/** VolumeSliderMultiplier = Slider:<name> Multiplier:<percent>, once for each slider */
+//-------------------------------------------------------------------------------------------------
+static void parseVolumeSliderMultiplier( INI* ini, void *instance, void *store, const void* /*userData*/ )
+{
+	VolumeSliderMultiplier multiplier;
+	multiplier.m_slider = (VolumeSlider)INI::scanIndexList( ini->getNextSubToken("Slider"), theVolumeSliderNames );
+	multiplier.m_multiplier = INI::scanPercentToReal( ini->getNextSubToken("Multiplier") );
+	((std::vector<VolumeSliderMultiplier> *)store)->push_back( multiplier );
+}
 
 //-------------------------------------------------------------------------------------------------
 static void parseDelay( INI* ini, void *instance, void *store, const void* /*userData*/ )
@@ -201,6 +258,8 @@ char *theSoundTypeNames[] =
 	"ALLIES",
 	"ENEMIES",
 	"EVERYONE",
+	"FAKE",
+	"DEFAULT",
 	NULL
 };
 
@@ -211,6 +270,20 @@ char *theAudioControlNames[] =
 	"ALL",
 	"POSTDELAY",
 	"INTERRUPT",
+	"RANDOMSTART",
+	"FADE_ON_KILL",
+	"FADE_ON_START",
+	NULL
+};
+
+char *theVolumeSliderNames[] =
+{
+	"SOUNDFX",
+	"VOICE",
+	"MUSIC",
+	"AMBIENT",
+	"MOVIE",
+	"NONE",
 	NULL
 };
 
