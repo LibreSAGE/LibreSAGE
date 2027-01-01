@@ -22,7 +22,7 @@ Of the modules that Zero Hour added, BFME registers only `ModelConditionUpgrade`
 
 `GameEngine.cpp` starts the subsystems in the order of the original. As in the original, `Data\INI\Default\SubsystemLegend.ini` says which files each of them loads.
 
-It loads `GameData.ini`, `GameLOD.ini`, `GameLODPresets.ini`, `Water.ini`, `Environment.ini`, `Language.ini`, the texts (`Lotr.csf`), the sounds (`AudioSettings.ini` to `MiscAudio.ini`), the sciences, upgrades, multiplayer settings, terrains, roads, ranks, kinds of computer players, `PlayerTemplate.ini` and `FXParticleSystem.ini`, and **stops with an error message at `FXList.ini`**, which has fields that are not known yet, such as `AttachToBone`. Nothing is shown before that but an empty window. Many values are read but not used yet; the comments at the members say so.
+It loads `GameData.ini`, `GameLOD.ini`, `GameLODPresets.ini`, `Water.ini`, `Environment.ini`, `Language.ini`, the texts (`Lotr.csf`), the sounds (`AudioSettings.ini` to `MiscAudio.ini`), the sciences, upgrades, multiplayer settings, terrains, roads, ranks, kinds of computer players, `PlayerTemplate.ini`, `FXParticleSystem.ini` and `FXList.ini`, and **stops with an error message at `Weapon.ini`**, which has fields that are not known yet, such as `MaxWeaponSpeed`. Nothing is shown before that but an empty window. Many values are read but not used yet; the comments at the members say so.
 
 Differences to Zero Hour that are done:
 
@@ -35,13 +35,14 @@ Differences to Zero Hour that are done:
 - Sciences with alternative prerequisites (`OR`), and up to 192 upgrades instead of 128.
 - Streamed sound effects (`StreamedSound`) and ambient streams, with their own folder. Nothing uses the sliders, the reverb and `PlayPercent` of the sounds yet, nor the sounds of large groups (`LargeGroupAudio.ini`).
 - A new particle system (`FXParticleSystem`), made of modules: one for the colors, one that draws and so on. So far it is only read: all 25 modules, but nothing creates particles from them, and the effects do not find them. Zero Hour's particle system is still there, without any systems, because the shared code uses it.
+- Nine new kinds of effects in `FXList.ini`, such as `DynamicDecal`, `TintDrawable` and `BuffNugget`, and new fields for the others. They are only read: the new kinds do nothing, and filters such as `ObjectFilter` and `RequiredSourceModelConditions` are ignored.
 
 Subsystems that are missing are listed in a comment in `GameEngine.cpp`.
 
 The original has 96 kinds of INI blocks, not counting those inside other blocks. Compared with the fields that its data uses:
 
 - **57 have no known gap**, but the comparison does not see inside blocks such as `Object` and its modules.
-- **9 are known, but lack fields:** `AIData`, `Armor`, `CommandButton`, `ControlBarScheme`, `FXList`, `Locomotor`, `MouseCursor`, `Weapon`, `Weather`.
+- **8 are known, but lack fields:** `AIData`, `Armor`, `CommandButton`, `ControlBarScheme`, `Locomotor`, `MouseCursor`, `Weapon`, `Weather`.
 - **30 are unknown:**
   - Sound: `MiscEvaData`, `NewEvaEvent`, `PredefinedEvaEvent`
   - Campaign map: `LivingWorldAnimObject`, `LivingWorldArmyIcon`, `LivingWorldCampaign`, `LivingWorldMapInfo`, `LivingWorldObject`, `LivingWorldPlayerArmy`, `LivingWorldRegionCampaign`, `LivingWorldSound`

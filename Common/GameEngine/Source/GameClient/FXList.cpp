@@ -94,6 +94,34 @@ void FXNugget::doFXObj(const Object* primary, const Object* secondary) const
 }
 
 //-------------------------------------------------------------------------------------------------
+/*static*/ const FieldParse *FXNugget::getFieldParse()
+{
+	static const FieldParse myFieldParse[] =
+	{
+		{ "ObjectFilter",											INI::parseAsciiStringVector,				NULL, offsetof( FXNugget, m_objectFilter ) },
+		{ "SourceObjectFilter",								INI::parseAsciiStringVector,				NULL, offsetof( FXNugget, m_sourceObjectFilter ) },
+		{ "RequiredSecondaryModelConditions",	ModelConditionFlags::parseFromINI,	NULL, offsetof( FXNugget, m_requiredSecondaryModelConditions ) },
+		{ "ExcludedSecondaryModelConditions",	ModelConditionFlags::parseFromINI,	NULL, offsetof( FXNugget, m_excludedSecondaryModelConditions ) },
+		{ "RequiredSourceModelConditions",		ModelConditionFlags::parseFromINI,	NULL, offsetof( FXNugget, m_requiredSourceModelConditions ) },
+		{ "ExcludedSourceModelConditions",		ModelConditionFlags::parseFromINI,	NULL, offsetof( FXNugget, m_excludedSourceModelConditions ) },
+		{ "StopIfNuggetPlayed",								INI::parseBool,											NULL, offsetof( FXNugget, m_stopIfNuggetPlayed ) },
+		{ 0, 0, 0, 0 }
+	};
+	return myFieldParse;
+}
+
+//-------------------------------------------------------------------------------------------------
+/// Read the block of a nugget, with the fields that every nugget has, and add it to the list.
+static void parseNugget(INI *ini, void *fxList, FXNugget *nugget, const FieldParse *fieldParse)
+{
+	MultiIniFieldParse p;
+	p.add(fieldParse);
+	p.add(FXNugget::getFieldParse());
+	ini->initFromINIMulti(nugget, p);
+	((FXList*)fxList)->addFXNugget(nugget);
+}
+
+//-------------------------------------------------------------------------------------------------
 class SoundFXNugget : public FXNugget
 {
 	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(SoundFXNugget, "SoundFXNugget")		
@@ -134,8 +162,7 @@ public:
 		};
 
 		SoundFXNugget* nugget = newInstance(SoundFXNugget);	
-		ini->initFromINI(nugget, myFieldParse);
-		((FXList*)instance)->addFXNugget(nugget);
+		parseNugget(ini, instance, nugget, myFieldParse);
 	}
 
 private:
@@ -239,8 +266,7 @@ public:
 		};
 
 		TracerFXNugget* nugget = newInstance( TracerFXNugget );	
-		ini->initFromINI(nugget, myFieldParse);
-		((FXList*)instance)->addFXNugget(nugget);
+		parseNugget(ini, instance, nugget, myFieldParse);
 	}
 
 private:
@@ -303,8 +329,7 @@ public:
 		};
 
 		RayEffectFXNugget* nugget = newInstance( RayEffectFXNugget ); 
-		ini->initFromINI(nugget, myFieldParse);
-		((FXList*)instance)->addFXNugget(nugget);
+		parseNugget(ini, instance, nugget, myFieldParse);
 	}
 
 private:
@@ -367,8 +392,7 @@ public:
 		};
 
 		LightPulseFXNugget* nugget = newInstance( LightPulseFXNugget );	
-		ini->initFromINI(nugget, myFieldParse);
-		((FXList*)instance)->addFXNugget(nugget);
+		parseNugget(ini, instance, nugget, myFieldParse);
 	}
 
 private:
@@ -412,8 +436,7 @@ public:
 		};
 
 		ViewShakeFXNugget* nugget = newInstance( ViewShakeFXNugget );	
-		ini->initFromINI(nugget, myFieldParse);
-		((FXList*)instance)->addFXNugget(nugget);
+		parseNugget(ini, instance, nugget, myFieldParse);
 	}
 
 protected:
@@ -475,8 +498,7 @@ public:
 		};
 
 		TerrainScorchFXNugget* nugget = newInstance( TerrainScorchFXNugget );	
-		ini->initFromINI(nugget, myFieldParse);
-		((FXList*)instance)->addFXNugget(nugget);
+		parseNugget(ini, instance, nugget, myFieldParse);
 	}
 
 protected:
@@ -521,7 +543,16 @@ public:
 		m_attachToObject = false;
 		m_createAtGroundHeight = FALSE;
 		m_useCallersRadius = FALSE;
+		m_ricochet = FALSE;
 		m_rotateX = m_rotateY = m_rotateZ = 0;
+		m_createBoneAtTarget = FALSE;
+		m_targetCoeff = 1.0f;
+		m_systemLife = -1;
+		m_useTargetOffset = FALSE;
+		m_setTargetMatrix = FALSE;
+		m_targetOffset.x = m_targetOffset.y = m_targetOffset.z = 0;
+		m_onlyIfOnLand = FALSE;
+		m_onlyIfOnWater = FALSE;
 	}
 
 	virtual void doFXPos(const Coord3D *primary, const Matrix3D* primaryMtx, const Real /*primarySpeed*/, const Coord3D * /*secondary*/, const Real overrideRadius ) const
@@ -582,12 +613,24 @@ public:
 			{ "AttachToObject",				INI::parseBool,							NULL, offsetof( ParticleSystemFXNugget, m_attachToObject ) },
 			{ "CreateAtGroundHeight",	INI::parseBool,							NULL, offsetof( ParticleSystemFXNugget, m_createAtGroundHeight ) },
 			{ "UseCallersRadius",			INI::parseBool,							NULL, offsetof( ParticleSystemFXNugget, m_useCallersRadius ) },
+
+			// The Battle for Middle-earth
+			{ "AttachToBone",							INI::parseAsciiString,							NULL, offsetof( ParticleSystemFXNugget, m_attachToBone ) },
+			{ "CreateBoneOverride",				INI::parseAsciiString,							NULL, offsetof( ParticleSystemFXNugget, m_createBoneOverride ) },
+			{ "CreateBoneAtTarget",				INI::parseBool,											NULL, offsetof( ParticleSystemFXNugget, m_createBoneAtTarget ) },
+			{ "TargetBoneOverride",				INI::parseAsciiString,							NULL, offsetof( ParticleSystemFXNugget, m_targetBoneOverride ) },
+			{ "TargetCoeff",							INI::parseReal,											NULL, offsetof( ParticleSystemFXNugget, m_targetCoeff ) },
+			{ "SystemLife",								INI::parseInt,											NULL, offsetof( ParticleSystemFXNugget, m_systemLife ) },
+			{ "UseTargetOffset",					INI::parseBool,											NULL, offsetof( ParticleSystemFXNugget, m_useTargetOffset ) },
+			{ "SetTargetMatrix",					INI::parseBool,											NULL, offsetof( ParticleSystemFXNugget, m_setTargetMatrix ) },
+			{ "TargetOffset",							INI::parseCoord3D,									NULL, offsetof( ParticleSystemFXNugget, m_targetOffset ) },
+			{ "OnlyIfOnLand",							INI::parseBool,											NULL, offsetof( ParticleSystemFXNugget, m_onlyIfOnLand ) },
+			{ "OnlyIfOnWater",						INI::parseBool,											NULL, offsetof( ParticleSystemFXNugget, m_onlyIfOnWater ) },
 			{ 0, 0, 0, 0 }
 		};
 
 		ParticleSystemFXNugget* nugget = newInstance( ParticleSystemFXNugget );	
-		ini->initFromINI(nugget, myFieldParse);
-		((FXList*)instance)->addFXNugget(nugget);
+		parseNugget(ini, instance, nugget, myFieldParse);
 	}
 
 protected:
@@ -679,6 +722,20 @@ private:
 	Bool						m_createAtGroundHeight;
 	Bool						m_useCallersRadius;
 	Bool						m_ricochet;
+
+	// The Battle for Middle-earth
+	/// @todo only read so far
+	AsciiString			m_attachToBone;
+	AsciiString			m_createBoneOverride;
+	Bool						m_createBoneAtTarget;
+	AsciiString			m_targetBoneOverride;
+	Real						m_targetCoeff;
+	Int							m_systemLife;						///< -1 = that of the particle system
+	Bool						m_useTargetOffset;
+	Bool						m_setTargetMatrix;
+	Coord3D					m_targetOffset;
+	Bool						m_onlyIfOnLand;
+	Bool						m_onlyIfOnWater;
 };  
 EMPTY_DTOR(ParticleSystemFXNugget)
 
@@ -727,8 +784,7 @@ public:
 		};
 
 		FXListAtBonePosFXNugget* nugget = newInstance( FXListAtBonePosFXNugget );	
-		ini->initFromINI(nugget, myFieldParse);
-		((FXList*)instance)->addFXNugget(nugget);
+		parseNugget(ini, instance, nugget, myFieldParse);
 	}
 
 protected:
@@ -764,26 +820,527 @@ private:
 EMPTY_DTOR(FXListAtBonePosFXNugget)
 
 //-------------------------------------------------------------------------------------------------
+// The Battle for Middle-earth
+//-------------------------------------------------------------------------------------------------
+
+//-------------------------------------------------------------------------------------------------
+/// Eva events, by their names in Eva.ini, for the players of each kind.
+class EvaEventFXNugget : public FXNugget
+{
+	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(EvaEventFXNugget, "EvaEventFXNugget")
+public:
+
+	EvaEventFXNugget()
+	{
+		m_evaEventOwner = m_evaEventAlly = m_evaEventEnemy = "None";
+	}
+
+	virtual void doFXPos(const Coord3D * /*primary*/, const Matrix3D* /*primaryMtx*/, const Real /*primarySpeed*/, const Coord3D * /*secondary*/, const Real /*overrideRadius*/ ) const
+	{
+		/// @todo only read so far
+	}
+
+	static void parse(INI *ini, void *instance, void* /*store*/, const void* /*userData*/)
+	{
+		static const FieldParse myFieldParse[] =
+		{
+			{ "EvaEventOwner",						INI::parseAsciiString,							NULL, offsetof( EvaEventFXNugget, m_evaEventOwner ) },
+			{ "EvaEventAlly",							INI::parseAsciiString,							NULL, offsetof( EvaEventFXNugget, m_evaEventAlly ) },
+			{ "EvaEventEnemy",						INI::parseAsciiString,							NULL, offsetof( EvaEventFXNugget, m_evaEventEnemy ) },
+			{ 0, 0, 0, 0 }
+		};
+
+		EvaEventFXNugget* nugget = newInstance( EvaEventFXNugget );
+		parseNugget(ini, instance, nugget, myFieldParse);
+	}
+
+private:
+	AsciiString			m_evaEventOwner;
+	AsciiString			m_evaEventAlly;
+	AsciiString			m_evaEventEnemy;
+};
+EMPTY_DTOR(EvaEventFXNugget)
+
+//-------------------------------------------------------------------------------------------------
+class CameraShakerVolumeFXNugget : public FXNugget
+{
+	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(CameraShakerVolumeFXNugget, "CameraShakerVolumeFXNugget")
+public:
+
+	CameraShakerVolumeFXNugget()
+	{
+		m_radius = m_durationSeconds = m_amplitudeDegrees = 0.0f;
+	}
+
+	virtual void doFXPos(const Coord3D * /*primary*/, const Matrix3D* /*primaryMtx*/, const Real /*primarySpeed*/, const Coord3D * /*secondary*/, const Real /*overrideRadius*/ ) const
+	{
+		/// @todo only read so far
+	}
+
+	static void parse(INI *ini, void *instance, void* /*store*/, const void* /*userData*/)
+	{
+		static const FieldParse myFieldParse[] =
+		{
+			{ "Radius",										INI::parseReal,											NULL, offsetof( CameraShakerVolumeFXNugget, m_radius ) },
+			{ "Duration_Seconds",					INI::parseReal,											NULL, offsetof( CameraShakerVolumeFXNugget, m_durationSeconds ) },
+			{ "Amplitude_Degrees",				INI::parseReal,											NULL, offsetof( CameraShakerVolumeFXNugget, m_amplitudeDegrees ) },
+			{ 0, 0, 0, 0 }
+		};
+
+		CameraShakerVolumeFXNugget* nugget = newInstance( CameraShakerVolumeFXNugget );
+		parseNugget(ini, instance, nugget, myFieldParse);
+	}
+
+private:
+	Real						m_radius;
+	Real						m_durationSeconds;
+	Real						m_amplitudeDegrees;
+};
+EMPTY_DTOR(CameraShakerVolumeFXNugget)
+
+//-------------------------------------------------------------------------------------------------
+class AttachedModelFXNugget : public FXNugget
+{
+	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(AttachedModelFXNugget, "AttachedModelFXNugget")
+public:
+
+	AttachedModelFXNugget()
+	{
+		m_randomlyRotate = FALSE;
+		m_expireTimer = 40;
+	}
+
+	virtual void doFXPos(const Coord3D * /*primary*/, const Matrix3D* /*primaryMtx*/, const Real /*primarySpeed*/, const Coord3D * /*secondary*/, const Real /*overrideRadius*/ ) const
+	{
+		/// @todo only read so far
+	}
+
+	static void parse(INI *ini, void *instance, void* /*store*/, const void* /*userData*/)
+	{
+		static const FieldParse myFieldParse[] =
+		{
+			{ "Modelname",								INI::parseAsciiString,							NULL, offsetof( AttachedModelFXNugget, m_modelName ) },
+			{ "RandomlyRotate",						INI::parseBool,											NULL, offsetof( AttachedModelFXNugget, m_randomlyRotate ) },
+			{ "ExpireTimer",							INI::parseInt,											NULL, offsetof( AttachedModelFXNugget, m_expireTimer ) },
+			{ 0, 0, 0, 0 }
+		};
+
+		AttachedModelFXNugget* nugget = newInstance( AttachedModelFXNugget );
+		parseNugget(ini, instance, nugget, myFieldParse);
+	}
+
+private:
+	AsciiString			m_modelName;
+	Bool						m_randomlyRotate;
+	Int							m_expireTimer;
+};
+EMPTY_DTOR(AttachedModelFXNugget)
+
+//-------------------------------------------------------------------------------------------------
+class CursorParticleSystemFXNugget : public FXNugget
+{
+	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(CursorParticleSystemFXNugget, "CursorParticleSystemFXNugget")
+public:
+
+	CursorParticleSystemFXNugget()
+	{
+		m_burstCount = 10;
+		m_particleLife.setRange(0, 0, GameClientRandomVariable::CONSTANT);
+		m_systemLife.setRange(0, 0, GameClientRandomVariable::CONSTANT);
+		m_driftVelX.setRange(0, 0, GameClientRandomVariable::CONSTANT);
+		m_driftVelY.setRange(0, 0, GameClientRandomVariable::CONSTANT);
+	}
+
+	virtual void doFXPos(const Coord3D * /*primary*/, const Matrix3D* /*primaryMtx*/, const Real /*primarySpeed*/, const Coord3D * /*secondary*/, const Real /*overrideRadius*/ ) const
+	{
+		/// @todo only read so far
+	}
+
+	static void parse(INI *ini, void *instance, void* /*store*/, const void* /*userData*/)
+	{
+		static const FieldParse myFieldParse[] =
+		{
+			{ "Anim2DTemplateName",				INI::parseAsciiString,							NULL, offsetof( CursorParticleSystemFXNugget, m_anim2DTemplateName ) },
+			{ "BurstCount",								INI::parseUnsignedInt,							NULL, offsetof( CursorParticleSystemFXNugget, m_burstCount ) },
+			{ "ParticleLife",							INI::parseGameClientRandomVariable,	NULL, offsetof( CursorParticleSystemFXNugget, m_particleLife ) },
+			{ "SystemLife",								INI::parseGameClientRandomVariable,	NULL, offsetof( CursorParticleSystemFXNugget, m_systemLife ) },
+			{ "DriftVelX",								INI::parseGameClientRandomVariable,	NULL, offsetof( CursorParticleSystemFXNugget, m_driftVelX ) },
+			{ "DriftVelY",								INI::parseGameClientRandomVariable,	NULL, offsetof( CursorParticleSystemFXNugget, m_driftVelY ) },
+			{ 0, 0, 0, 0 }
+		};
+
+		CursorParticleSystemFXNugget* nugget = newInstance( CursorParticleSystemFXNugget );
+		parseNugget(ini, instance, nugget, myFieldParse);
+	}
+
+private:
+	AsciiString			m_anim2DTemplateName;
+	UnsignedInt			m_burstCount;
+	GameClientRandomVariable	m_particleLife;
+	GameClientRandomVariable	m_systemLife;
+	GameClientRandomVariable	m_driftVelX;
+	GameClientRandomVariable	m_driftVelY;
+};
+EMPTY_DTOR(CursorParticleSystemFXNugget)
+
+//-------------------------------------------------------------------------------------------------
+class DynamicDecalFXNugget : public FXNugget
+{
+	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(DynamicDecalFXNugget, "DynamicDecalFXNugget")
+public:
+
+	DynamicDecalFXNugget()
+	{
+		m_shader = 0;
+		m_size = 0.0f;
+		m_color.red = m_color.green = m_color.blue = 0.0f;
+		m_offset.x = m_offset.y = 0.0f;
+		m_orientToObject = TRUE;
+		m_opacityStart = m_opacityPeak = m_opacityEnd = 0;
+		m_opacityFadeTimeOne = m_opacityPeakTime = m_opacityFadeTimeTwo = 0.0f;
+		m_startingDelay = m_lifetime = 0.0f;
+	}
+
+	virtual void doFXPos(const Coord3D * /*primary*/, const Matrix3D* /*primaryMtx*/, const Real /*primarySpeed*/, const Coord3D * /*secondary*/, const Real /*overrideRadius*/ ) const
+	{
+		/// @todo only read so far
+	}
+
+	static void parse(INI *ini, void *instance, void* /*store*/, const void* /*userData*/)
+	{
+		static const char *const shaderNames[] = { "ALPHA", "ADDITIVE", NULL };
+		static const FieldParse myFieldParse[] =
+		{
+			{ "DecalName",								INI::parseAsciiString,							NULL, offsetof( DynamicDecalFXNugget, m_decalName ) },
+			{ "Shader",										INI::parseIndexList,								shaderNames, offsetof( DynamicDecalFXNugget, m_shader ) },
+			{ "Size",											INI::parseReal,											NULL, offsetof( DynamicDecalFXNugget, m_size ) },
+			{ "Color",										INI::parseRGBColor,									NULL, offsetof( DynamicDecalFXNugget, m_color ) },
+			{ "Offset",										INI::parseCoord2D,									NULL, offsetof( DynamicDecalFXNugget, m_offset ) },
+			{ "OrientToObject",						INI::parseBool,											NULL, offsetof( DynamicDecalFXNugget, m_orientToObject ) },
+			{ "OpacityStart",							INI::parseUnsignedInt,							NULL, offsetof( DynamicDecalFXNugget, m_opacityStart ) },
+			{ "OpacityFadeTimeOne",				INI::parseReal,											NULL, offsetof( DynamicDecalFXNugget, m_opacityFadeTimeOne ) },
+			{ "OpacityPeak",							INI::parseUnsignedInt,							NULL, offsetof( DynamicDecalFXNugget, m_opacityPeak ) },
+			{ "OpacityPeakTime",					INI::parseReal,											NULL, offsetof( DynamicDecalFXNugget, m_opacityPeakTime ) },
+			{ "OpacityFadeTimeTwo",				INI::parseReal,											NULL, offsetof( DynamicDecalFXNugget, m_opacityFadeTimeTwo ) },
+			{ "OpacityEnd",								INI::parseUnsignedInt,							NULL, offsetof( DynamicDecalFXNugget, m_opacityEnd ) },
+			{ "StartingDelay",						INI::parseReal,											NULL, offsetof( DynamicDecalFXNugget, m_startingDelay ) },
+			{ "Lifetime",									INI::parseReal,											NULL, offsetof( DynamicDecalFXNugget, m_lifetime ) },
+			{ 0, 0, 0, 0 }
+		};
+
+		DynamicDecalFXNugget* nugget = newInstance( DynamicDecalFXNugget );
+		parseNugget(ini, instance, nugget, myFieldParse);
+	}
+
+private:
+	AsciiString			m_decalName;
+	Int							m_shader;
+	Real						m_size;
+	RGBColor				m_color;
+	Coord2D					m_offset;
+	Bool						m_orientToObject;
+	UnsignedInt			m_opacityStart;
+	Real						m_opacityFadeTimeOne;
+	UnsignedInt			m_opacityPeak;
+	Real						m_opacityPeakTime;
+	Real						m_opacityFadeTimeTwo;
+	UnsignedInt			m_opacityEnd;
+	Real						m_startingDelay;
+	Real						m_lifetime;
+};
+EMPTY_DTOR(DynamicDecalFXNugget)
+
+//-------------------------------------------------------------------------------------------------
+class LaserFXNugget : public FXNugget
+{
+	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(LaserFXNugget, "LaserFXNugget")
+public:
+
+	LaserFXNugget()
+	{
+		m_laserBackwards = FALSE;
+		m_targetPositionOffsetFallback.x = m_targetPositionOffsetFallback.y = m_targetPositionOffsetFallback.z = 0.0f;
+	}
+
+	virtual void doFXPos(const Coord3D * /*primary*/, const Matrix3D* /*primaryMtx*/, const Real /*primarySpeed*/, const Coord3D * /*secondary*/, const Real /*overrideRadius*/ ) const
+	{
+		/// @todo only read so far
+	}
+
+	static void parse(INI *ini, void *instance, void* /*store*/, const void* /*userData*/)
+	{
+		static const FieldParse myFieldParse[] =
+		{
+			{ "LaserName",								INI::parseAsciiString,							NULL, offsetof( LaserFXNugget, m_laserName ) },
+			{ "LaserBackwards",						INI::parseBool,											NULL, offsetof( LaserFXNugget, m_laserBackwards ) },
+			{ "TargetPositionOffsetFallback",	INI::parseCoord3D,									NULL, offsetof( LaserFXNugget, m_targetPositionOffsetFallback ) },
+			{ 0, 0, 0, 0 }
+		};
+
+		LaserFXNugget* nugget = newInstance( LaserFXNugget );
+		parseNugget(ini, instance, nugget, myFieldParse);
+	}
+
+private:
+	AsciiString			m_laserName;
+	Bool						m_laserBackwards;
+	Coord3D					m_targetPositionOffsetFallback;
+};
+EMPTY_DTOR(LaserFXNugget)
+
+//-------------------------------------------------------------------------------------------------
+class TintDrawableFXNugget : public FXNugget
+{
+	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(TintDrawableFXNugget, "TintDrawableFXNugget")
+public:
+
+	TintDrawableFXNugget()
+	{
+		m_color.red = m_color.green = m_color.blue = 1.0f;
+		m_preColorTime = 2000;
+		m_postColorTime = 2000;
+		m_sustainedColorTime = 1000;
+		m_frequency = 1.0f;
+		m_amplitude = 1.0f;
+	}
+
+	virtual void doFXPos(const Coord3D * /*primary*/, const Matrix3D* /*primaryMtx*/, const Real /*primarySpeed*/, const Coord3D * /*secondary*/, const Real /*overrideRadius*/ ) const
+	{
+		/// @todo only read so far
+	}
+
+	static void parse(INI *ini, void *instance, void* /*store*/, const void* /*userData*/)
+	{
+		static const FieldParse myFieldParse[] =
+		{
+			{ "Color",										parseTintColor,											NULL, offsetof( TintDrawableFXNugget, m_color ) },
+			{ "PreColorTime",							INI::parseUnsignedInt,							NULL, offsetof( TintDrawableFXNugget, m_preColorTime ) },
+			{ "PostColorTime",						INI::parseUnsignedInt,							NULL, offsetof( TintDrawableFXNugget, m_postColorTime ) },
+			{ "SustainedColorTime",				INI::parseUnsignedInt,							NULL, offsetof( TintDrawableFXNugget, m_sustainedColorTime ) },
+			{ "Frequency",								INI::parseReal,											NULL, offsetof( TintDrawableFXNugget, m_frequency ) },
+			{ "Amplitude",								INI::parseReal,											NULL, offsetof( TintDrawableFXNugget, m_amplitude ) },
+			{ 0, 0, 0, 0 }
+		};
+
+		TintDrawableFXNugget* nugget = newInstance( TintDrawableFXNugget );
+		parseNugget(ini, instance, nugget, myFieldParse);
+	}
+
+protected:
+
+	/// As INI::parseRGBColor, but the values can be negative: a tint can also take color away.
+	static void parseTintColor( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
+	{
+		static const char *const names[3] = { "R", "G", "B" };
+		Real colors[3];
+		for (Int i = 0; i < 3; i++)
+		{
+			Int color = INI::scanInt(ini->getNextSubToken(names[i]));
+			if (color < -255 || color > 255)
+				throw INI_INVALID_DATA;
+			colors[i] = color / 255.0f;
+		}
+		RGBColor *tint = (RGBColor *)store;
+		tint->red = colors[0];
+		tint->green = colors[1];
+		tint->blue = colors[2];
+	}
+
+private:
+	RGBColor				m_color;
+	UnsignedInt			m_preColorTime;
+	UnsignedInt			m_postColorTime;
+	UnsignedInt			m_sustainedColorTime;
+	Real						m_frequency;
+	Real						m_amplitude;
+};
+EMPTY_DTOR(TintDrawableFXNugget)
+
+//-------------------------------------------------------------------------------------------------
+class BuffFXNugget : public FXNugget
+{
+	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(BuffFXNugget, "BuffFXNugget")
+public:
+
+	BuffFXNugget()
+	{
+		m_buffType = 0;
+		m_isComplexBuff = FALSE;
+		m_buffThingTemplate = "INVALID_THING";
+		m_buffOrcTemplate = "INVALID_THING";
+		m_buffInfantryTemplate = "INVALID_THING";
+		m_buffCavalryTemplate = "INVALID_THING";
+		m_buffTrollTemplate = "INVALID_THING";
+		m_buffMumakilTemplate = "INVALID_THING";
+		m_buffLifeTime = 0;
+		m_extrusion = 1.0f;
+		m_color.red = 0.2f;
+		m_color.green = 0.4f;
+		m_color.blue = 1.0f;
+	}
+
+	virtual void doFXPos(const Coord3D * /*primary*/, const Matrix3D* /*primaryMtx*/, const Real /*primarySpeed*/, const Coord3D * /*secondary*/, const Real /*overrideRadius*/ ) const
+	{
+		/// @todo only read so far
+	}
+
+	static void parse(INI *ini, void *instance, void* /*store*/, const void* /*userData*/)
+	{
+		static const char *const buffTypeNames[] = { "DO_NOT_USE_THIS_TYPE", "Healing", "LeaderShip", "GloriousCharge", "Dominate", "Cursed", NULL };
+		static const FieldParse myFieldParse[] =
+		{
+			{ "BuffType",									INI::parseIndexList,								buffTypeNames, offsetof( BuffFXNugget, m_buffType ) },
+			{ "IsComplexBuff",						INI::parseBool,											NULL, offsetof( BuffFXNugget, m_isComplexBuff ) },
+			{ "BuffThingTemplate",				INI::parseAsciiString,							NULL, offsetof( BuffFXNugget, m_buffThingTemplate ) },
+			{ "BuffOrcTemplate",					INI::parseAsciiString,							NULL, offsetof( BuffFXNugget, m_buffOrcTemplate ) },
+			{ "BuffInfantryTemplate",			INI::parseAsciiString,							NULL, offsetof( BuffFXNugget, m_buffInfantryTemplate ) },
+			{ "BuffCavalryTemplate",			INI::parseAsciiString,							NULL, offsetof( BuffFXNugget, m_buffCavalryTemplate ) },
+			{ "BuffTrollTemplate",				INI::parseAsciiString,							NULL, offsetof( BuffFXNugget, m_buffTrollTemplate ) },
+			{ "BuffMumakilTemplate",			INI::parseAsciiString,							NULL, offsetof( BuffFXNugget, m_buffMumakilTemplate ) },
+			{ "BuffLifeTime",							INI::parseDurationUnsignedInt,			NULL, offsetof( BuffFXNugget, m_buffLifeTime ) },
+			{ "Extrusion",								INI::parseReal,											NULL, offsetof( BuffFXNugget, m_extrusion ) },
+			{ "Color",										INI::parseRGBColor,									NULL, offsetof( BuffFXNugget, m_color ) },
+			{ 0, 0, 0, 0 }
+		};
+
+		BuffFXNugget* nugget = newInstance( BuffFXNugget );
+		parseNugget(ini, instance, nugget, myFieldParse);
+	}
+
+private:
+	Int							m_buffType;
+	Bool						m_isComplexBuff;
+	AsciiString			m_buffThingTemplate;
+	AsciiString			m_buffOrcTemplate;
+	AsciiString			m_buffInfantryTemplate;
+	AsciiString			m_buffCavalryTemplate;
+	AsciiString			m_buffTrollTemplate;
+	AsciiString			m_buffMumakilTemplate;
+	UnsignedInt			m_buffLifeTime;
+	Real						m_extrusion;
+	RGBColor				m_color;
+};
+EMPTY_DTOR(BuffFXNugget)
+
+//-------------------------------------------------------------------------------------------------
+/// One line instead of a block: bone, particle system, FollowBone:Yes, FXTrigger:name. The last two are optional.
+class ParticleSysBoneFXNugget : public FXNugget
+{
+	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(ParticleSysBoneFXNugget, "ParticleSysBoneFXNugget")
+public:
+
+	ParticleSysBoneFXNugget() : m_followBone(FALSE), m_fxTrigger(0)
+	{
+	}
+
+	virtual void doFXPos(const Coord3D * /*primary*/, const Matrix3D* /*primaryMtx*/, const Real /*primarySpeed*/, const Coord3D * /*secondary*/, const Real /*overrideRadius*/ ) const
+	{
+		/// @todo only read so far
+	}
+
+	static void parse(INI *ini, void *instance, void* /*store*/, const void* /*userData*/)
+	{
+		static const char *const fxTriggerNames[] = { "NONE", "CATAPULT_ROCK", "TREBUCHET_ROCK", NULL };
+
+		AsciiString boneName = ini->getNextAsciiString();
+		boneName.toLower();
+		AsciiString particleSystem = ini->getNextToken();
+		Bool followBone = FALSE;
+		Int fxTrigger = 0;
+
+		const char *token = ini->getNextTokenOrNull(ini->getSepsColon());
+		if (token && stricmp(token, "FollowBone") == 0)
+		{
+			followBone = INI::scanBool(ini->getNextToken(ini->getSepsColon()));
+			token = ini->getNextTokenOrNull(ini->getSepsColon());
+		}
+		if (token && stricmp(token, "FXTrigger") == 0)
+			fxTrigger = INI::scanIndexList(ini->getNextToken(ini->getSepsColon()), fxTriggerNames);
+
+		ParticleSysBoneFXNugget* nugget = newInstance( ParticleSysBoneFXNugget );
+		nugget->m_boneName = boneName;
+		nugget->m_particleSystem = particleSystem;
+		nugget->m_followBone = followBone;
+		nugget->m_fxTrigger = fxTrigger;
+		((FXList*)instance)->addFXNugget(nugget);
+	}
+
+private:
+	AsciiString			m_boneName;
+	AsciiString			m_particleSystem;
+	Bool						m_followBone;
+	Int							m_fxTrigger;
+};
+EMPTY_DTOR(ParticleSysBoneFXNugget)
+
+//-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 
-static const FieldParse TheFXListFieldParse[] =
+/*static*/ const FieldParse *FXList::getFieldParse()
 {
-	{ "Sound",											SoundFXNugget::parse, 0, 0},		
-	{ "RayEffect",									RayEffectFXNugget::parse, 0, 0},		
-	{ "Tracer",											TracerFXNugget::parse, 0, 0},		
-	{ "LightPulse",									LightPulseFXNugget::parse, 0, 0},		
-	{ "ViewShake",									ViewShakeFXNugget::parse, 0, 0},		
-	{ "TerrainScorch",							TerrainScorchFXNugget::parse, 0, 0},		
-	{ "ParticleSystem",							ParticleSystemFXNugget::parse, 0, 0},		
-	{ "FXListAtBonePos",						FXListAtBonePosFXNugget::parse, 0, 0},		
-	{ NULL, NULL, 0, 0 }  // keep this last
-};
+	static const FieldParse myFieldParse[] =
+	{
+		{ "Sound",											SoundFXNugget::parse, 0, 0},
+		{ "RayEffect",									RayEffectFXNugget::parse, 0, 0},
+		{ "Tracer",											TracerFXNugget::parse, 0, 0},
+		{ "LightPulse",									LightPulseFXNugget::parse, 0, 0},
+		{ "ViewShake",									ViewShakeFXNugget::parse, 0, 0},
+		{ "TerrainScorch",							TerrainScorchFXNugget::parse, 0, 0},
+		{ "ParticleSystem",							ParticleSystemFXNugget::parse, 0, 0},
+		{ "FXListAtBonePos",						FXListAtBonePosFXNugget::parse, 0, 0},
+
+		// The Battle for Middle-earth
+		{ "EvaEvent",												EvaEventFXNugget::parse, 0, 0},
+		{ "CameraShakerVolume",							CameraShakerVolumeFXNugget::parse, 0, 0},
+		{ "AttachedModel",									AttachedModelFXNugget::parse, 0, 0},
+		{ "ParticleSysBone",								ParticleSysBoneFXNugget::parse, 0, 0},
+		{ "CursorParticleSystem",						CursorParticleSystemFXNugget::parse, 0, 0},
+		{ "DynamicDecal",										DynamicDecalFXNugget::parse, 0, 0},
+		{ "Laser",													LaserFXNugget::parse, 0, 0},
+		{ "TintDrawable",										TintDrawableFXNugget::parse, 0, 0},
+		{ "BuffNugget",											BuffFXNugget::parse, 0, 0},
+		{ "CullingInfo",										FXList::parseCullingInfo, 0, 0},
+		{ "PlayEvenIfShrouded",							INI::parseBool, NULL, offsetof( FXList, m_playEvenIfShrouded ) },
+		{ NULL, NULL, 0, 0 }  // keep this last
+	};
+	return myFieldParse;
+}
+
+//-------------------------------------------------------------------------------------------------
+/// CullingInfo = TrackingSeconds:5.0 StartCullingAbove:4 CullAllAbove:8
+/*static*/ void FXList::parseCullingInfo(INI *ini, void *instance, void * /*store*/, const void * /*userData*/)
+{
+	FXList *self = (FXList *)instance;
+	for (const char *token = ini->getNextTokenOrNull(ini->getSepsColon()); token; token = ini->getNextTokenOrNull(ini->getSepsColon()))
+	{
+		if (stricmp(token, "TrackingSeconds") == 0)
+			self->m_cullTrackingFrames = REAL_TO_UNSIGNEDINT(INI::scanReal(ini->getNextToken(ini->getSepsColon())) * LOGICFRAMES_PER_SECOND);
+		else if (stricmp(token, "StartCullingAbove") == 0)
+			self->m_cullTrackingMin = INI::scanInt(ini->getNextToken(ini->getSepsColon()));
+		else if (stricmp(token, "CullAllAbove") == 0)
+			self->m_cullTrackingMax = INI::scanInt(ini->getNextToken(ini->getSepsColon()));
+		else
+		{
+			DEBUG_CRASH(("bad colon spacing, or unexpected token %s in FXList::parseCullingInfo", token));
+			throw INI_INVALID_DATA;
+		}
+	}
+
+	if (self->m_cullTrackingMin == 0 || self->m_cullTrackingMax == 0)
+	{
+		DEBUG_CRASH(("StartCullingAbove and CullAllAbove must not be 0 in FXList::parseCullingInfo"));
+		throw INI_INVALID_DATA;
+	}
+	if (self->m_cullTrackingMax <= self->m_cullTrackingMin)
+		self->m_cullTrackingMax = self->m_cullTrackingMin + 1;
+}
 
 //-------------------------------------------------------------------------------------------------
 FXList::FXList()
 {
+	clear();
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -801,6 +1358,10 @@ void FXList::clear()
 			(*it)->deleteInstance();
 	}
 	m_nuggets.clear();
+	m_playEvenIfShrouded = FALSE;
+	m_cullTrackingFrames = 0;
+	m_cullTrackingMin = 0;
+	m_cullTrackingMax = 0;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -868,7 +1429,7 @@ const FXList *FXListStore::findFXList(const char* name) const
 	NameKeyType key = TheNameKeyGenerator->nameToKey(c);
 	FXList& fxl = TheFXListStore->m_fxmap[key];
 	fxl.clear();
-	ini->initFromINI(&fxl, TheFXListFieldParse);
+	ini->initFromINI(&fxl, FXList::getFieldParse());
 }
 
 //-------------------------------------------------------------------------------------------------

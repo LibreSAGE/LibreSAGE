@@ -35,6 +35,7 @@
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "Common/GameMemory.h"
+#include "Common/ModelState.h"
 #include "Common/NameKeyGenerator.h"
 #include "Common/STLTypedefs.h"
 
@@ -76,8 +77,11 @@ class FXNugget : public MemoryPoolObject
 	MEMORY_POOL_GLUE_ABC(FXNugget)
 public:
 
-	FXNugget() { }
+	FXNugget() : m_stopIfNuggetPlayed(FALSE) { }
 	//virtual ~FXNugget() { }
+
+	/// The fields that every nugget has. They came with The Battle for Middle-earth.
+	static const FieldParse *getFieldParse();
 
 	/**
 		The main guts of the system: actually perform the sound and/or video effects
@@ -92,6 +96,15 @@ public:
 	virtual void doFXObj(const Object* primary, const Object* secondary = NULL) const;
 
 private:
+
+	/// @todo only read so far: the nugget plays whatever these say
+	std::vector<AsciiString>	m_objectFilter;							///< the types of object it names, see ObjectFilter.cpp
+	std::vector<AsciiString>	m_sourceObjectFilter;				///< the same for the source
+	ModelConditionFlags				m_requiredSourceModelConditions;
+	ModelConditionFlags				m_excludedSourceModelConditions;
+	ModelConditionFlags				m_requiredSecondaryModelConditions;
+	ModelConditionFlags				m_excludedSecondaryModelConditions;
+	Bool											m_stopIfNuggetPlayed;
 
 };  
 EMPTY_DTOR(FXNugget)
@@ -142,6 +155,8 @@ public:
 		m_nuggets.push_back(fxn);
 	}
 
+	static const FieldParse *getFieldParse();
+
 	/// inline convenience method to avoid having to check for null.
 	inline static void doFXPos(const FXList* fx, const Coord3D *primary, const Matrix3D* primaryMtx = NULL, const Real primarySpeed = 0.0f, const Coord3D *secondary = NULL, const Real overrideRadius = 0.0f)
 	{
@@ -180,9 +195,18 @@ protected:
 
 private:
 
+	static void parseCullingInfo(INI *ini, void *instance, void *store, const void *userData);
+
 	typedef std::list< FXNugget* > FXNuggetList;
 
 	FXNuggetList m_nuggets;
+
+	// The Battle for Middle-earth
+	/// @todo only read so far
+	Bool				m_playEvenIfShrouded;
+	UnsignedInt	m_cullTrackingFrames;		///< the time in which the plays are counted
+	Int					m_cullTrackingMin;			///< plays from which on some are left out, 0 = never
+	Int					m_cullTrackingMax;			///< plays from which on all are left out
 
 };  
 
