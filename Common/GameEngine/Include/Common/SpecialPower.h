@@ -149,6 +149,11 @@ private:
 	Bool							m_sharedNSync;				///< If true, this is a special that is shared between all of a player's command centers
 	Bool							m_shortcutPower;		///< Is this shortcut power capable of being fired by the side panel?
 
+	// The Battle for Middle-earth
+	/// @todo only read so far
+	Int								m_lightPointCost;
+	AsciiString				m_palantirMovie;
+
 	static const FieldParse m_specialPowerFieldParse[];		///< the parse table
 
 };
