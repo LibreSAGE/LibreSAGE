@@ -65,7 +65,7 @@ include(version)
 
 option(RTS_BUILD_ZEROHOUR "Build Command & Conquer Generals Zero Hour (GeneralsMD)." ON)
 option(RTS_BUILD_GENERALS "Build Command & Conquer Generals." ON)
-# Not a game yet: only the libraries of the shared engine, compiled for BFME.
+# Not a game yet: the program stops while it loads the data (see BFME/README.md).
 option(RTS_BUILD_BFME "Build the engine of The Battle for Middle-earth." OFF)
 # The development tools of the games (WorldBuilder, GUIEdit, ...), except the 3ds Max
 # plugins. Most are Windows programs, several of them MFC applications; the console

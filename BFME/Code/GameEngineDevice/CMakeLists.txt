@@ -4,6 +4,18 @@ add_library(b_gameenginedevice STATIC)
 # The sources and headers the games share (Common/GameEngineDevice).
 rts_add_shared_sources(b_gameenginedevice c_gameenginedevice)
 
+# Zero Hour's version of the files that differ between the games, as in GameEngine.
+set(zerohour "${PROJECT_SOURCE_DIR}/GeneralsMD/Code")
+target_sources(b_gameenginedevice PRIVATE
+    "${zerohour}/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DModelDraw.cpp"
+    "${zerohour}/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadow.cpp"
+    "${zerohour}/GameEngineDevice/Source/W3DDevice/GameClient/W3DAssetManager.cpp"
+    "${zerohour}/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplay.cpp"
+    "${zerohour}/GameEngineDevice/Source/W3DDevice/GameClient/W3DScene.cpp"
+    "${zerohour}/GameEngineDevice/Source/W3DDevice/GameClient/W3dWaypointBuffer.cpp"
+)
+target_include_directories(b_gameenginedevice PUBLIC "${zerohour}/GameEngineDevice/Include")
+
 target_include_directories(b_gameenginedevice PRIVATE
     "${PROJECT_SOURCE_DIR}/Common/Main"
 )

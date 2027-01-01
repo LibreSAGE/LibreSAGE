@@ -10,7 +10,7 @@ Code/GameEngine/Source/Common/crc.cpp,wb,same path,G+ZH,,Common/GameEngine/Sourc
 Code/GameEngine/Source/Common/CRCDebug.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/CRCDebug.cpp,Common
 Code/GameEngine/Source/Common/Dict.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/Dict.cpp,Common
 Code/GameEngine/Source/Common/FCurve.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/Common/GameEngine.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/Common/GameEngine.cpp | GeneralsMD/Code/GameEngine/Source/Common/GameEngine.cpp,BFME
+Code/GameEngine/Source/Common/GameEngine.cpp,wb,same path,G+ZH,,BFME/Code/GameEngine/Source/Common/GameEngine.cpp | Generals/Code/GameEngine/Source/Common/GameEngine.cpp | GeneralsMD/Code/GameEngine/Source/Common/GameEngine.cpp,BFME
 Code/GameEngine/Source/Common/GameEngineControl.cpp,wb,new,,,,BFME
 Code/GameEngine/Source/Common/GameLOD.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/GameLOD.cpp,Common
 Code/GameEngine/Source/Common/GameSpyLoginPreferences.cpp,wb,new,,,,BFME
@@ -18,7 +18,7 @@ Code/GameEngine/Source/Common/GlobalData.cpp,wb,same path,G+ZH,,Common/GameEngin
 Code/GameEngine/Source/Common/GlobalData.h,wb,moved,G+ZH,GameEngine/Include/Common/GlobalData.h,Common/GameEngine/Include/Common/GlobalData.h,Common
 Code/GameEngine/Source/Common/INI/INICommandButton.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/INI/INICommandButton.cpp,Common
 Code/GameEngine/Source/Common/INI/INIControlBarScheme.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/INI/INIControlBarScheme.cpp,Common
-Code/GameEngine/Source/Common/INI/INIEnvironment.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/Common/INI/INIEnvironment.cpp,wb,new,,,BFME/Code/GameEngine/Source/Common/INI/INIEnvironment.cpp,BFME
 Code/GameEngine/Source/Common/INI/inihelp.cpp,wb,new,,,Common/GameEngine/Source/Common/INI/inihelp.cpp,Common
 Code/GameEngine/Source/Common/INI/INIMapCache.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/INI/INIMapCache.cpp,Common
 Code/GameEngine/Source/Common/INI/INIMappedImage.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/INI/INIMappedImage.cpp,Common
@@ -42,8 +42,8 @@ Code/GameEngine/Source/Common/RTS/Energy.cpp,wb,same path,G+ZH,,Common/GameEngin
 Code/GameEngine/Source/Common/RTS/Money.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/RTS/Money.cpp,Common
 Code/GameEngine/Source/Common/RTS/Player.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/Common/RTS/Player.cpp | GeneralsMD/Code/GameEngine/Source/Common/RTS/Player.cpp,BFME
 Code/GameEngine/Source/Common/RTS/Player.h,wb,moved,G+ZH,GameEngine/Include/Common/Player.h,Common/GameEngine/Include/Common/Player.h,Common
-Code/GameEngine/Source/Common/RTS/playeraitype.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/Common/RTS/playeraitype.h,wb,new,,,,BFME
+Code/GameEngine/Source/Common/RTS/playeraitype.cpp,wb,new,,,BFME/Code/GameEngine/Source/Common/RTS/playeraitype.cpp,BFME
+Code/GameEngine/Source/Common/RTS/playeraitype.h,wb,new,,,BFME/Code/GameEngine/Source/Common/RTS/playeraitype.h,BFME
 Code/GameEngine/Source/Common/RTS/PlayerList.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/RTS/PlayerList.cpp,Common
 Code/GameEngine/Source/Common/RTS/PlayerList.h,wb,moved,G+ZH,GameEngine/Include/Common/PlayerList.h,Common/GameEngine/Include/Common/PlayerList.h,Common
 Code/GameEngine/Source/Common/RTS/PlayerTemplate.h,wb,moved,G+ZH,GameEngine/Include/Common/PlayerTemplate.h,Common/GameEngine/Include/Common/PlayerTemplate.h,Common
@@ -285,7 +285,7 @@ Code/GameEngine/Source/GameLogic/AI/AIStates.cpp,game+wb,same path,G+ZH,,General
 Code/GameEngine/Source/GameLogic/AI/AITNGuard.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/AI/AITNGuard.cpp,Common
 Code/GameEngine/Source/GameLogic/AI/Squad.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/AI/Squad.cpp,Common
 Code/GameEngine/Source/GameLogic/AI/TurretAI.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/AI/TurretAI.cpp,Common
-Code/GameEngine/Source/GameLogic/LargeGroupAudio/LargeGroupAudio.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/LargeGroupAudio/LargeGroupAudio.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/LargeGroupAudio/LargeGroupAudio.cpp,BFME
 Code/GameEngine/Source/GameLogic/LargeGroupAudio/LargeGroupAudioKeyList.cpp,wb,new,,,,BFME
 Code/GameEngine/Source/GameLogic/Map/PolygonTrigger.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Map/PolygonTrigger.cpp,Common
 Code/GameEngine/Source/GameLogic/Map/SidesList.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Map/SidesList.cpp,Common
@@ -720,7 +720,7 @@ Code/Libraries/Source/shroudmanager/shroudmanager_impl.cpp,wb,new,,,,BFME
 Code/Libraries/Source/string/StringBase.cpp,wb,new,,,,Common
 Code/Libraries/Source/string/StringBase.h,wb,new,,,,Common
 Code/Libraries/Source/subsystem/SubsystemInterface.cpp,wb,moved,G+ZH,GameEngine/Source/Common/System/SubsystemInterface.cpp,Common/Libraries/Source/subsystem/SubsystemInterface.cpp,Common
-Code/Libraries/Source/subsystem/SubsystemLegend.cpp,wb,new,,,,Common
+Code/Libraries/Source/subsystem/SubsystemLegend.cpp,wb,new,,,Common/Libraries/Source/subsystem/SubsystemLegend.cpp,Common
 Code/Libraries/Source/sys_util/ReferenceCountedMultiThreadedObject.h,wb,new,,,,BFME
 Code/Libraries/Source/taintmanager/taintmanager_impl.cpp,wb,new,,,,BFME
 Code/Libraries/Source/templates/templates_referencecountedobject.h,wb,new,,,,BFME

@@ -1,21 +1,50 @@
 # The Battle for Middle-earth: source layout
 
-The folders for the source code that only The Battle for Middle-earth (BFME1) needs, laid out like the original as far as the shipped programs reveal it. There is no code here yet, only the build files.
+The source code that only The Battle for Middle-earth (BFME1) needs, laid out like the original as far as the shipped programs reveal it. Most folders still hold only the build files.
 
 ## Build
 
-The CMake option `RTS_BUILD_BFME` (off by default) compiles `Common/GameEngine` and `Common/GameEngineDevice` for BFME, with `RTS_GAME_BFME` defined:
+The CMake option `RTS_BUILD_BFME` (off by default) builds a program for BFME, with `RTS_GAME_BFME` defined:
 
 ```sh
-cmake --preset linux-x64-debug -DRTS_BUILD_BFME=ON
-cmake --build build/linux-x64-debug --target b_gameengine b_gameenginedevice b_sdl3device
+cmake --preset windows-x64 -DRTS_BUILD_BFME=ON
+cmake --build build/windows-x64 --target b_rts_sdl3
+build/windows-x64/BFME/Code/Run/RTS_SDL3.exe -win -dir <folder of the game>
 ```
 
-These are libraries; there is no program yet. About 65 source files that they call are still in `Generals` and `GeneralsMD`, such as `Object.cpp` and `AIStates.cpp`. They move to `Common` when BFME needs them. Nothing is copied into this folder: a file is either shared or new.
+So far it has been built and run only for 64-bit Windows. It compiles `Common/GameEngine` and `Common/GameEngineDevice` for BFME, and about 65 source files from their place in `GeneralsMD`, such as `Object.cpp` and `AIStates.cpp`. They move to `Common` when BFME needs changes in them. Nothing is copied: a file is either shared or new.
 
 Of the modules that Zero Hour added, BFME registers only `ModelConditionUpgrade`, the only one that is known to be in it.
 
 [FILES.csv](FILES.csv) lists the 917 known source files and where their counterparts are in this repository.
+
+## How far the program starts
+
+`GameEngine.cpp` starts the subsystems in the order of the original. As in the original, `Data\INI\Default\SubsystemLegend.ini` says which files each of them loads.
+
+It loads `GameData.ini`, `GameLOD.ini`, `GameLODPresets.ini`, `Water.ini`, `Environment.ini`, `Language.ini`, the texts (`Lotr.csf`), the sounds (`AudioSettings.ini` to `MiscAudio.ini`), the sciences, upgrades, multiplayer settings, terrains, roads, ranks, kinds of computer players and `PlayerTemplate.ini`, and **stops with an error message at `ParticleSystem.ini`**: BFME has a new particle system (`FXParticleSystem`). Nothing is shown before that but an empty window. Many values are read but not used yet; the comments at the members say so.
+
+Differences to Zero Hour that are done:
+
+- Most archives begin with `BIG4` instead of `BIGF`.
+- `#define NAME value` in INI files. NAME then stands for a number or a Yes/No.
+- The files of a language are in `Lang\<language>` instead of `Data\<language>`.
+- The user's files are in the folder `UserDataLeafName` of `GameData.ini`, in the application data folder (`%APPDATA%`) instead of the documents.
+- Five static and five dynamic levels of detail, and two for the sound.
+- Sciences with alternative prerequisites (`OR`), and up to 192 upgrades instead of 128.
+- Streamed sound effects (`StreamedSound`) and ambient streams, with their own folder. Nothing uses the sliders, the reverb and `PlayPercent` of the sounds yet, nor the sounds of large groups (`LargeGroupAudio.ini`).
+
+Subsystems that are missing are listed in a comment in `GameEngine.cpp`.
+
+The original has 96 kinds of INI blocks, not counting those inside other blocks. Compared with the fields that its data uses:
+
+- **56 have no known gap**, but the comparison does not see inside blocks such as `Object` and its modules.
+- **9 are known, but lack fields:** `AIData`, `Armor`, `CommandButton`, `ControlBarScheme`, `FXList`, `Locomotor`, `MouseCursor`, `Weapon`, `Weather`.
+- **31 are unknown:**
+  - Sound: `MiscEvaData`, `NewEvaEvent`, `PredefinedEvaEvent`
+  - Campaign map: `LivingWorldAnimObject`, `LivingWorldArmyIcon`, `LivingWorldCampaign`, `LivingWorldMapInfo`, `LivingWorldObject`, `LivingWorldPlayerArmy`, `LivingWorldRegionCampaign`, `LivingWorldSound`
+  - Objects and rules: `AerialPathfindNoFlyZone`, `ChildObject`, `EmotionNugget`, `ExperienceLevel`, `ExperienceScalarTable`, `FactionVictoryData`, `HouseColor`, `LightPointLevel`, `ModifierList`, `VictorySystemData`
+  - Display and input: `BannerType`, `BannerUI`, `CloudBreakEffect`, `DebugCommandMap`, `FontDefaultSettings`, `FontSubstitution`, `FXParticleSystem`, `OptionGroup`, `WaterTextureList`, `WeatherData`
 
 ## What is not here
 
@@ -38,7 +67,7 @@ Only from source paths that EA's compiler left in the programs:
 
 Names from decompilation projects are not used.
 
-A path is in a program only if the file uses an assertion, a memory pool or something similar. So the list is incomplete: **a missing file or folder does not mean that BFME did not have it.** The entry point (`Main`), `Win32Device` and `VideoDevice` left no paths and are not listed, although the game must have had something in their place.
+A path is in a program only if the file uses an assertion, a memory pool or something similar. So the list is incomplete: **a missing file or folder does not mean that BFME did not have it.** The entry point (`Main`), `Win32Device` and `VideoDevice` left no paths and are not listed, although the game must have had something in their place. `Code/Main` is here because Generals and Zero Hour have it.
 
 The programs mix upper and lower case (`Gui` and `GUI`, `Ai` and `AI`). Names that Generals also has are spelled as in this repository.
 

@@ -18,7 +18,7 @@
 */
 
 // SDL3Main.cpp ///////////////////////////////////////////////////////////////
-// Entry point of both games with the window of SDL3 (RTS_SDL3), as WinMain.cpp of each game.
+// Entry point of all games with the window of SDL3 (RTS_SDL3), as WinMain.cpp of each game.
 // What WndProc() does there is in the event loop of SDL3GameEngine.
 ///////////////////////////////////////////////////////////////////////////////
 
@@ -63,13 +63,23 @@ HWND ApplicationHWnd = NULL;  ///< the handle of ApplicationWindow, for the rend
 Win32Mouse *TheWin32Mouse = NULL;  ///< W3DGameClient names it; the mouse is TheSDL3Mouse
 #endif
 
+#ifdef RTS_GAME_BFME
+const Char *g_strFile = "data\\lotr.str";
+const Char *g_csfFile = "Lang\\%s\\Lotr.csf";
+#else
 const Char *g_strFile = "data\\Generals.str";
 const Char *g_csfFile = "data\\%s\\Generals.csf";
+#endif
 static char noAppPrefix[] = "";
 char *gAppPrefix = noAppPrefix; /// So WB can have a different debug log file name.
 
+#ifdef RTS_GAME_BFME
+#define GENERALS_GUID "E99E8455-CC9B-488a-BA22-0E8A8F74F9FA"
+#define GAME_TITLE "The Battle for Middle-earth"
+#else
 #define GENERALS_GUID "685EAFF2-3216-4265-B047-251C5F4B82F3"
 #define GAME_TITLE "Command and Conquer Generals"
+#endif
 #define DEFAULT_XRESOLUTION 800
 #define DEFAULT_YRESOLUTION 600
 
