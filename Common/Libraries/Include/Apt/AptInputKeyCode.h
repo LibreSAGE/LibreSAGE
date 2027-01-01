@@ -1,0 +1,73 @@
+// (c) 2004 Electronic Arts Inc.
+
+#ifndef _AptInputKeyCode_h_
+#define _AptInputKeyCode_h_
+
+enum AptInputType
+{
+    AptInputType_MouseButton0 =     0,
+    AptInputType_Left =             1,
+    AptInputType_Right =            2,
+    AptInputType_Home =             3,
+    AptInputType_End =              4,
+    AptInputType_Insert =           5,
+    AptInputType_Delete =           6,
+    AptInputType_Backspace =        8,
+    AptInputType_Enter =            13,
+    AptInputType_Up =               14,
+    AptInputType_Down =             15,
+    AptInputType_PgUp =             16,
+    AptInputType_PgDn =             17,
+    AptInputType_Tab =              18,
+    AptInputType_Escape =           19,
+    AptInputType_ASCII32 =          32,
+    AptInputType_ASCII126 =         126,
+    AptInputType_MouseMovement =    200,
+
+    // Conversions of the previous codes made by BUTTONACTIONCODE_TO_KEYCODE
+    AptKeycode_Left =             37,
+    AptKeycode_Right =            39,
+    AptKeycode_Home =             36,
+    AptKeycode_End =              35,
+    AptKeycode_Insert =           45,
+    AptKeycode_Delete =           46,
+    AptKeycode_Backspace =        8,
+    AptKeycode_Enter =            13,
+    AptKeycode_Up =               38,
+    AptKeycode_Down =             40,
+    AptKeycode_PgUp =             33,
+    AptKeycode_PgDn =             34,
+    AptKeycode_Tab =              9,
+    AptKeycode_Escape =           27,
+
+    // Key codes from AptInputType_PadSelect to AptInputType_PadR3 can be mapped as per game team requirements. These are not used in APT core.
+    AptInputType_PadSelect =        300,
+    AptInputType_PadBack =          300,
+    AptInputType_PadStart =         301,            // All = Start
+    AptInputType_PadCross =         302,
+    AptInputType_PadA =             302,
+    AptInputType_PadCircle =        303,
+    AptInputType_PadB =             303,
+    AptInputType_PadTriangle =      304,
+    AptInputType_PadX =             304,
+    AptInputType_PadSquare =        305,
+    AptInputType_PadY =             305,
+    AptInputType_PadL1 =            306,
+    AptInputType_PadBlack =         306,
+    AptInputType_PadR1 =            307,
+    AptInputType_PadWhite =         307,
+    AptInputType_PadZTrigger =      307,
+    AptInputType_PadL2 =            308,
+    AptInputType_PadL =             308,
+    AptInputType_PadR2 =            309,
+    AptInputType_PadR =             309,
+    AptInputType_PadL3 =            310,
+    AptInputType_PadR3 =            311,
+    AptInputType_Connected =        400,
+    AptInputType_Disconnected =     401,
+    AptInputType_LeftAnalogStick =  501,            // Actionscript should call a Key.getAnalogStickInfo() to get details of Analog input
+    AptInputType_RightAnalogStick = 502,            // Actionscript should call a Key.getAnalogStickInfo() to get details of Analog input
+    AptInputType_NumInputs
+};
+
+#endif

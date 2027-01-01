@@ -36,6 +36,11 @@ add_subdirectory(Source/subsystem)
 add_subdirectory(Source/file)
 add_subdirectory(Source/xfer)
 
+# The user interface of The Battle for Middle-earth. It needs a current compiler, so not with Visual C++ 6.0.
+if(NOT IS_VS6_BUILD)
+    add_subdirectory(Source/Apt)
+endif()
+
 # The renderer: with the DirectX 8 SDK on Windows, or with DXVK (RTS_DXVK).
 if(WIN32 OR RTS_DXVK)
     add_subdirectory(Source/WWVegas/WWUtil)

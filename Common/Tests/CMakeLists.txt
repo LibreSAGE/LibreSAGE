@@ -13,6 +13,25 @@ rts_add_test(c_compression_tests
     LIBRARIES c_compression_lib
 )
 
+# The user interface library of The Battle for Middle-earth (Common/Libraries/Source/Apt).
+if(NOT IS_VS6_BUILD)
+    rts_add_test(c_apt_tests
+        SOURCES apt_test.cpp
+        LIBRARIES c_apt
+    )
+    target_compile_definitions(c_apt_tests PRIVATE "RTS_SOURCE_DIR=\"${PROJECT_SOURCE_DIR}\"")
+    # The movies of the games are in .big files.
+    if(RTS_SDL3)
+        target_sources(c_apt_tests PRIVATE library_stubs.cpp)
+        target_link_libraries(c_apt_tests PRIVATE
+            c_file c_xfer c_subsystem c_string c_memorypool c_wwlib c_wwdebug
+            $<$<BOOL:${UNIX}>:rts_d3d8>
+            $<$<PLATFORM_ID:Windows>:winmm advapi32 wsock32>
+        )
+        target_compile_definitions(c_apt_tests PRIVATE RTS_SDL3 WIN32_LEAN_AND_MEAN)
+    endif()
+endif()
+
 # The libraries of the engine that need nothing of a game (Common/Libraries/Source/memorypool, string,
 # subsystem and xfer), with what the engine defines for them in library_stubs.cpp.
 rts_add_test(c_engine_library_tests

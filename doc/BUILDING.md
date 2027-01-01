@@ -52,7 +52,7 @@ Resources the tools and Generals' `RTS.RC` embed but EA did not release (Autorun
 
 ## Tests
 
-Unit tests with [GoogleTest](https://github.com/google/googletest) live in `Common/Tests`. Those that need the engine are built once per game, by `Generals/Code/Tests` and `GeneralsMD/Code/Tests`. They cover the parts that are portable already: `BaseType.h` and the compatibility headers, the compression codecs, helpers of the console tools, and the loaders of maps and models. The `linux-x64` and `windows-x86` presets build them (CMake option `RTS_BUILD_TESTS`, vcpkg manifest feature `tests`); VC6 does not, as GoogleTest needs C++17.
+Unit tests with [GoogleTest](https://github.com/google/googletest) live in `Common/Tests`. Those that need the engine are built once per game, by `Generals/Code/Tests` and `GeneralsMD/Code/Tests`. They cover the parts that are portable already: `BaseType.h` and the compatibility headers, the compression codecs, helpers of the console tools, the loaders of maps and models, and the Apt library of The Battle for Middle-earth. The `linux-x64`, `windows-x64` and `windows-x86` presets build them (CMake option `RTS_BUILD_TESTS`, vcpkg manifest feature `tests`); VC6 does not, as GoogleTest needs C++17.
 
 ```sh
 ctest --preset linux-x64      # or windows-x86
@@ -63,6 +63,8 @@ The data of the games is not in the repository. With the folders of the games in
 ```sh
 RTS_TEST_GENERALS=<folder of Generals> RTS_TEST_ZEROHOUR=<folder of Zero Hour> ctest --preset linux-x64
 ```
+
+In the same way, `apt_test.cpp` plays all Apt movies of The Battle for Middle-earth (`RTS_TEST_BFME`), The Battle for Middle-earth II (`RTS_TEST_BFME2`) and The Rise of the Witch-king (`RTS_TEST_ROTWK`).
 
 GitHub Actions (`linux.yml`, `msvc.yml` and `vc6.yml` in `.github/workflows`) builds with GCC on Linux, Visual Studio 2026 on Windows and Visual C++ 6.0, and runs the tests of the first two, with the maps and models of the games if it has access to them. The preset `linux-x64-coverage` (CMake option `RTS_COVERAGE`, for GCC and Clang) counts which lines the tests run, and [Codecov](https://codecov.io/gh/LibreSAGE/LibreSAGE) shows the result.
 
