@@ -252,22 +252,22 @@ Code/GameEngine/Source/GameClient/SmoothCameraHeightField.cpp,wb,new,,,,BFME
 Code/GameEngine/Source/GameClient/System/Anim2D.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/System/Anim2D.cpp,Common
 Code/GameEngine/Source/GameClient/System/CampaignManager.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/System/CampaignManager.cpp,Common
 Code/GameEngine/Source/GameClient/System/DebugDisplay.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/System/DebugDisplay.cpp,Common
-Code/GameEngine/Source/GameClient/System/FXParticleSystem.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameClient/System/FXParticleSystem.h,wb,new,,,,BFME
-Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsbutterflydrawmodule.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsdefaultdrawmodule.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemitterboxvolumemodule.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemittercylindervelocitymodule.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemittercylindervolumemodule.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemitterlinevolumemodule.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemitterspherevolumemodule.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemittervolumemodule.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpslightningdrawmodule.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsmodulecategory.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameClient/System/FXParticleSystem/FXPSModuleCategory.h,wb,new,,,,BFME
-Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsquaddrawmodule.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsstreakdrawmodule.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpswindmodule.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameClient/System/FXParticleSystem.cpp,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem.h,wb,new,,,BFME/Code/GameEngine/Source/GameClient/System/FXParticleSystem.h,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsbutterflydrawmodule.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsbutterflydrawmodule.cpp,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsdefaultdrawmodule.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsdefaultdrawmodule.cpp,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemitterboxvolumemodule.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemitterboxvolumemodule.cpp,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemittercylindervelocitymodule.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemittercylindervelocitymodule.cpp,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemittercylindervolumemodule.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemittercylindervolumemodule.cpp,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemitterlinevolumemodule.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemitterlinevolumemodule.cpp,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemitterspherevolumemodule.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemitterspherevolumemodule.cpp,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemittervolumemodule.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsemittervolumemodule.cpp,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpslightningdrawmodule.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpslightningdrawmodule.cpp,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsmodulecategory.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsmodulecategory.cpp,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/FXPSModuleCategory.h,wb,new,,,BFME/Code/GameEngine/Source/GameClient/System/FXParticleSystem/FXPSModuleCategory.h,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsquaddrawmodule.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsquaddrawmodule.cpp,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsstreakdrawmodule.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpsstreakdrawmodule.cpp,BFME
+Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpswindmodule.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameClient/System/FXParticleSystem/fxpswindmodule.cpp,BFME
 Code/GameEngine/Source/GameClient/Terrain/TerrainRoads.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/Terrain/TerrainRoads.cpp,Common
 Code/GameEngine/Source/GameClient/View.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/View.cpp,Common
 Code/GameEngine/Source/GameLogic/AI/AerialPathfind.cpp,game+wb,new,,,,BFME

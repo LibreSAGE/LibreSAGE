@@ -10,6 +10,22 @@ target_sources(b_gameengine PRIVATE
     Source/Common/INI/INIEnvironment.cpp
     Source/Common/RTS/playeraitype.cpp
     Source/Common/RTS/playeraitype.h
+    Source/GameClient/System/FXParticleSystem.cpp
+    Source/GameClient/System/FXParticleSystem.h
+    Source/GameClient/System/FXParticleSystem/fxpsbutterflydrawmodule.cpp
+    Source/GameClient/System/FXParticleSystem/fxpsdefaultdrawmodule.cpp
+    Source/GameClient/System/FXParticleSystem/fxpsemitterboxvolumemodule.cpp
+    Source/GameClient/System/FXParticleSystem/fxpsemittercylindervelocitymodule.cpp
+    Source/GameClient/System/FXParticleSystem/fxpsemittercylindervolumemodule.cpp
+    Source/GameClient/System/FXParticleSystem/fxpsemitterlinevolumemodule.cpp
+    Source/GameClient/System/FXParticleSystem/fxpsemitterspherevolumemodule.cpp
+    Source/GameClient/System/FXParticleSystem/fxpsemittervolumemodule.cpp
+    Source/GameClient/System/FXParticleSystem/fxpslightningdrawmodule.cpp
+    Source/GameClient/System/FXParticleSystem/fxpsmodulecategory.cpp
+    Source/GameClient/System/FXParticleSystem/FXPSModuleCategory.h
+    Source/GameClient/System/FXParticleSystem/fxpsquaddrawmodule.cpp
+    Source/GameClient/System/FXParticleSystem/fxpsstreakdrawmodule.cpp
+    Source/GameClient/System/FXParticleSystem/fxpswindmodule.cpp
     Source/GameLogic/LargeGroupAudio/LargeGroupAudio.cpp
 )
 

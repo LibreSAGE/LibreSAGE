@@ -74,6 +74,7 @@
 #include "Common/Registry.h"
 #include <subsystem/SubsystemLegend.h>
 #include "RTS/playeraitype.h"
+#include "../GameClient/System/FXParticleSystem.h"
 
 #include "GameLogic/Armor.h"
 #include "GameLogic/AI.h"
@@ -353,7 +354,10 @@ void GameEngine::init( int argc, char *argv[] )
 		initSubsystem(TheRankInfoStore,"TheRankInfoStore", MSGNEW("GameEngineSubsystem") RankInfoStore(), &xferCRC);
 		initSubsystem(ThePlayerAITypeSet,"ThePlayerAITypeSet", MSGNEW("GameEngineSubsystem") PlayerAITypeSet(), &xferCRC);
 		initSubsystem(ThePlayerTemplateStore,"ThePlayerTemplateStore", MSGNEW("GameEngineSubsystem") PlayerTemplateStore(), &xferCRC);
-		initSubsystem(TheParticleSystemManager,"TheFXParticleSystemManager", createParticleSystemManager(), NULL);
+		initSubsystem(TheFXParticleSystemManager,"TheFXParticleSystemManager", MSGNEW("GameEngineSubsystem") FXParticleSystem::ParticleSystemManager(), NULL);
+		// Zero Hour's manager, which the shared code uses. It knows no particle systems. The legend has an
+		// entry TheParticleSystemManager with Zero Hour's file, which the original does not read either.
+		initSubsystem(TheParticleSystemManager,"TheZeroHourParticleSystemManager", createParticleSystemManager(), NULL);
 		initSubsystem(TheFXListStore,"TheFXListStore", MSGNEW("GameEngineSubsystem") FXListStore(), &xferCRC);
 		initSubsystem(TheWeaponStore,"TheWeaponStore", MSGNEW("GameEngineSubsystem") WeaponStore(), &xferCRC);
 		initSubsystem(TheObjectCreationListStore,"TheObjectCreationListStore", MSGNEW("GameEngineSubsystem") ObjectCreationListStore(), &xferCRC);
