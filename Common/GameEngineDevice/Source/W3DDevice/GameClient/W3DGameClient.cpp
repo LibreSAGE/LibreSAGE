@@ -212,13 +212,13 @@ void W3DGameClient::adjustLOD( Int adj )
 		TheWritableGlobalData->m_textureReductionFactor = 0;
 
 	if (WW3D::Get_Texture_Reduction() != TheWritableGlobalData->m_textureReductionFactor)
-#ifdef RTS_GAME_ZEROHOUR
-	{	WW3D::Set_Texture_Reduction(TheWritableGlobalData->m_textureReductionFactor,32);
-#else
+#ifdef RTS_GAME_GENERALS
 	{	WW3D::Set_Texture_Reduction(TheWritableGlobalData->m_textureReductionFactor,6);
+#else
+	{	WW3D::Set_Texture_Reduction(TheWritableGlobalData->m_textureReductionFactor,32);
 #endif
 		TheGameLODManager->setCurrentTextureReduction(TheWritableGlobalData->m_textureReductionFactor);
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 		if( TheTerrainRenderObject ) 
   			TheTerrainRenderObject->setTextureLOD( TheWritableGlobalData->m_textureReductionFactor );
 #endif
@@ -230,7 +230,7 @@ void W3DGameClient::adjustLOD( Int adj )
 /**  Tell the terrain that an object moved, so it can knock down trees or crush grass
 		or whatever is appropriate. jba. */
 //-------------------------------------------------------------------------------------------------
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 void W3DGameClient::notifyTerrainObjectMoved(Object *obj)
 {
 	if (TheTerrainRenderObject) {

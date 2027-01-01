@@ -135,7 +135,7 @@ public:
 	UnsignedInt		m_unpackTime;
 	UnsignedInt		m_packTime;				
 	UnsignedInt		m_cashUpdateDelay;
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	UnsignedInt		m_cashUpdateDelayFast;
 #endif
 	UnsignedInt		m_regularCashAmount;
@@ -150,7 +150,7 @@ public:
 		m_unpackTime = 0;
 		m_packTime = 0;
 		m_cashUpdateDelay = 0;
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 		m_cashUpdateDelayFast = 0;
 #endif
 		m_regularCashAmount = 0;
@@ -171,7 +171,7 @@ public:
 			{ "PackTime",						INI::parseDurationUnsignedInt,	NULL, offsetof( HackInternetAIUpdateModuleData, m_packTime ) },
 			{ "PackUnpackVariationFactor", INI::parseReal,					NULL, offsetof( HackInternetAIUpdateModuleData, m_packUnpackVariationFactor ) },
 			{ "CashUpdateDelay",		INI::parseDurationUnsignedInt,	NULL, offsetof( HackInternetAIUpdateModuleData, m_cashUpdateDelay ) },
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 			{ "CashUpdateDelayFast",INI::parseDurationUnsignedInt,	NULL, offsetof( HackInternetAIUpdateModuleData, m_cashUpdateDelayFast ) },
 #endif
 			{ "RegularCashAmount",	INI::parseUnsignedInt,	NULL, offsetof( HackInternetAIUpdateModuleData, m_regularCashAmount ) },
@@ -206,17 +206,17 @@ public:
 	// virtual destructor prototype provided by memory pool declaration
 
  	virtual void aiDoCommand(const AICommandParms* parms);
-#ifdef RTS_GAME_ZEROHOUR
+#ifdef RTS_GAME_GENERALS
+	UnsignedInt getUnpackTime()					const { return getHackInternetAIUpdateModuleData()->m_unpackTime; }
+	UnsignedInt getPackTime()						const { return getHackInternetAIUpdateModuleData()->m_packTime; }
+	Real getPackUnpackVariationFactor() const { return getHackInternetAIUpdateModuleData()->m_packUnpackVariationFactor; }
+	UnsignedInt getCashUpdateDelay()		const { return getHackInternetAIUpdateModuleData()->m_cashUpdateDelay; }
+#else
 
 	Real getPackUnpackVariationFactor() const { return getHackInternetAIUpdateModuleData()->m_packUnpackVariationFactor; }
 	UnsignedInt getUnpackTime()					const;
 	UnsignedInt getPackTime()						const;
 	UnsignedInt getCashUpdateDelay()		const;
-#else
-	UnsignedInt getUnpackTime()					const { return getHackInternetAIUpdateModuleData()->m_unpackTime; }
-	UnsignedInt getPackTime()						const { return getHackInternetAIUpdateModuleData()->m_packTime; }
-	Real getPackUnpackVariationFactor() const { return getHackInternetAIUpdateModuleData()->m_packUnpackVariationFactor; }
-	UnsignedInt getCashUpdateDelay()		const { return getHackInternetAIUpdateModuleData()->m_cashUpdateDelay; }
 #endif
 	UnsignedInt getRegularCashAmount()	const { return getHackInternetAIUpdateModuleData()->m_regularCashAmount; }
 	UnsignedInt getVeteranCashAmount()	const { return getHackInternetAIUpdateModuleData()->m_veteranCashAmount; }

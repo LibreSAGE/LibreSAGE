@@ -159,10 +159,10 @@ public:
 																								 Player *player);
 
 	/// query if we can build at this location
-#ifdef RTS_GAME_ZEROHOUR
-	virtual LegalBuildCode isLocationClearOfObjects( const Coord3D *worldPos,
-#else
+#ifdef RTS_GAME_GENERALS
 	virtual Bool isLocationClearOfObjects( const Coord3D *worldPos,
+#else
+	virtual LegalBuildCode isLocationClearOfObjects( const Coord3D *worldPos,
 #endif
 																								 const ThingTemplate *build, 
 																								 Real angle,  // angle to construct 'build' a

@@ -69,7 +69,7 @@ Real ArmorTemplate::adjustDamage(DamageType t, Real damage) const
 { 
 	if (t == DAMAGE_UNRESISTABLE)
 		return damage;
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	if (t == DAMAGE_SUBDUAL_UNRESISTABLE)
 		return damage;
 #endif

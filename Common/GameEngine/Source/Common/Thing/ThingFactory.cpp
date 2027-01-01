@@ -431,7 +431,7 @@ AsciiString TheThingTemplateBeingParsedName;
 
 	thingTemplate->validate();
 	
-#ifdef RTS_GAME_ZEROHOUR	// Generals does not look up the prerequisites of a map.ini again
+#ifndef RTS_GAME_GENERALS	// Generals does not look up the prerequisites of a map.ini again
 	if( ini->getLoadType() == INI_LOAD_CREATE_OVERRIDES )
 	{
 		thingTemplate->resolveNames();

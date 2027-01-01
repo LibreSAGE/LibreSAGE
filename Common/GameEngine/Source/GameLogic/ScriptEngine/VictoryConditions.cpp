@@ -45,7 +45,7 @@
 #include "GameClient/GameText.h"
 #include "GameClient/GUICallbacks.h"
 #include "GameClient/MessageBox.h"
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 #include "GameClient/GameClient.h"
 #endif
 #include "GameLogic/GameLogic.h"
@@ -196,7 +196,7 @@ void VictoryConditions::update( void )
 			if (TheGameLogic->getFrame() > 1)
 			{
 				ThePartitionManager->revealMapForPlayerPermanently( p->getPlayerIndex() );
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 				TheGameClient->updateFakeDrawables();
 #endif
 				

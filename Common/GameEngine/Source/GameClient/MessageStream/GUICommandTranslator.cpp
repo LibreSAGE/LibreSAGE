@@ -457,10 +457,10 @@ GameMessageDisposition GUICommandTranslator::translateGameMessage(const GameMess
 					//Special weapons are now always context commands...
 					//---------------------------------------------------------------------------------------
 					case GUI_COMMAND_SPECIAL_POWER:
-#ifdef RTS_GAME_ZEROHOUR
-					case GUI_COMMAND_SPECIAL_POWER_FROM_SHORTCUT:
-#else
+#ifdef RTS_GAME_GENERALS
 					case GUI_COMMAND_SPECIAL_POWER_FROM_COMMAND_CENTER:
+#else
+					case GUI_COMMAND_SPECIAL_POWER_FROM_SHORTCUT:
 #endif
 					{
 						return KEEP_MESSAGE;
@@ -498,7 +498,7 @@ GameMessageDisposition GUICommandTranslator::translateGameMessage(const GameMess
 				// get out of GUI command mode if we completed the command one way or another
 				if( commandStatus == COMMAND_COMPLETE )
 				{
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 					TheInGameUI->setPreventLeftClickDeselectionInAlternateMouseModeForOneClick( TRUE );
 #endif
 					TheInGameUI->setGUICommand( NULL );

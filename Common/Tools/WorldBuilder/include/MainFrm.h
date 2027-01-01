@@ -51,7 +51,7 @@
 #include "CameraOptions.h"
 #include "ScorchOptions.h"
 #include "BuildList.h"
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 #include "RulerOptions.h"
 #endif
 
@@ -124,7 +124,7 @@ protected:  // control bar embedded members
 	CameraOptions				m_cameraOptions;
 	LayersList*					m_layersList;
 	ScriptDialog*				m_scriptDialog;
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	RulerOptions				m_rulerOptions;
 #endif
 	

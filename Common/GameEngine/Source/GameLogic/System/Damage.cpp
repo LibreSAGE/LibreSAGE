@@ -73,7 +73,9 @@ template<> const char* DamageTypeFlags::s_bitNameList[] =
 	"STEALTHJET_MISSILES",	
 	"MOLOTOV_COCKTAIL",	
 	"COMANCHE_VULCAN",	
-#ifdef RTS_GAME_ZEROHOUR
+#ifdef RTS_GAME_GENERALS
+	"FLESHY_SNIPER",	
+#else
 	"SUBDUAL_MISSILE",
 	"SUBDUAL_VEHICLE",
 	"SUBDUAL_BUILDING",
@@ -81,8 +83,6 @@ template<> const char* DamageTypeFlags::s_bitNameList[] =
 	"MICROWAVE",
 	"KILL_GARRISONED",
 	"STATUS",
-#else
-	"FLESHY_SNIPER",	
 #endif
 
 	NULL
@@ -93,9 +93,7 @@ DamageTypeFlags DAMAGE_TYPE_FLAGS_NONE; 	// inits to all zeroes
 // Zero Hour calls initDamageTypeFlags() after it has read the INI files. Modules that take their
 // default from DAMAGE_TYPE_FLAGS_ALL get no damage types there, and all of them in Generals. The
 // game logic depends on both.
-#ifdef RTS_GAME_ZEROHOUR
-DamageTypeFlags DAMAGE_TYPE_FLAGS_ALL;
-#else
+#ifdef RTS_GAME_GENERALS
 static DamageTypeFlags makeAllDamageTypeFlags()
 {
 	DamageTypeFlags flags;
@@ -104,6 +102,8 @@ static DamageTypeFlags makeAllDamageTypeFlags()
 }
 
 DamageTypeFlags DAMAGE_TYPE_FLAGS_ALL = makeAllDamageTypeFlags();
+#else
+DamageTypeFlags DAMAGE_TYPE_FLAGS_ALL;
 #endif
 
 void initDamageTypeFlags()
@@ -144,10 +144,10 @@ void DamageInfoInput::xfer( Xfer *xfer )
 {
 
 	// version
-#ifdef RTS_GAME_ZEROHOUR
-	XferVersion currentVersion = 3;
-#else
+#ifdef RTS_GAME_GENERALS
 	XferVersion currentVersion = 1;
+#else
+	XferVersion currentVersion = 3;
 #endif
 	XferVersion version = currentVersion;
 	xfer->xferVersion( &version, currentVersion );
@@ -171,7 +171,7 @@ void DamageInfoInput::xfer( Xfer *xfer )
 	// amount
 	xfer->xferReal( &m_amount );
 
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	// kill no matter what (old versions default to FALSE).
 	if( currentVersion >= 2 )
 	{

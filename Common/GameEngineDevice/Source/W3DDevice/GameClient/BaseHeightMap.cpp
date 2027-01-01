@@ -98,7 +98,7 @@
 #include "W3DDevice/GameClient/HeightMap.h"
 #include "W3DDevice/GameClient/FlatHeightMap.h"
 #include "W3DDevice/GameClient/W3DSmudge.h"
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 #include "W3DDevice/GameClient/W3DSnow.h"
 #endif
 
@@ -437,7 +437,7 @@ void BaseHeightMapRenderObjClass::ReleaseResources(void)
 	if (TheSmudgeManager)
 		TheSmudgeManager->ReleaseResources();
 
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	if (TheSnowManager)
 		((W3DSnowManager *)TheSnowManager)->ReleaseResources();
 #endif
@@ -491,7 +491,7 @@ void BaseHeightMapRenderObjClass::ReAcquireResources(void)
 	if (TheSmudgeManager)
 		TheSmudgeManager->ReAcquireResources();
 
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	if (TheSnowManager)
 		((W3DSnowManager *)TheSnowManager)->ReAcquireResources();
 #endif
@@ -908,13 +908,13 @@ Real BaseHeightMapRenderObjClass::getHeightMapHeight(Real x, Real y, Coord3D* no
 	float xdiv = x * MAP_XY_FACTOR_INV;
 	float ydiv = y * MAP_XY_FACTOR_INV;
 
-#ifdef RTS_GAME_ZEROHOUR
-	float ixf = FAST_REAL_FLOOR(xdiv);
-	float iyf = FAST_REAL_FLOOR(ydiv);
-#else
+#ifdef RTS_GAME_GENERALS
 	// The fast version is one off for negative whole numbers, and the simulation uses this height.
 	float ixf = floorf(xdiv);
 	float iyf = floorf(ydiv);
+#else
+	float ixf = FAST_REAL_FLOOR(xdiv);
+	float iyf = FAST_REAL_FLOOR(ydiv);
 #endif
 
 	float fx = xdiv - ixf; //get fraction

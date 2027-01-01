@@ -767,10 +767,10 @@ AsciiString GameSpyStagingRoom::generateLadderGameResultsPacket( void )
 		endFrame, numPlayers, m_isQM, TheGameState->realMapPathToPortableMapPath(getMap()).str());
 
 	AsciiString tempStr;
-#ifdef RTS_GAME_ZEROHOUR
-	tempStr.format("ladderIP=%s,ladderPort=%d", getLadderIP().str(), getLadderPort());
-#else
+#ifdef RTS_GAME_GENERALS
 	tempStr.format(",ladderIP=%s,ladderPort=%d", getLadderIP().str(), getLadderPort());
+#else
+	tempStr.format("ladderIP=%s,ladderPort=%d", getLadderIP().str(), getLadderPort());
 #endif
 	results.concat(tempStr);
 
@@ -807,12 +807,12 @@ AsciiString GameSpyStagingRoom::generateLadderGameResultsPacket( void )
 			playerStr.format(",buildingsKilled%d=%d,buildingsLost%d=%d,buildingsBuilt%d=%d",
 				playerID, buildingsKilled, playerID, buildingsLost, playerID, buildingsBuilt);
 			results.concat(playerStr);
-#ifdef RTS_GAME_ZEROHOUR
-			playerStr.format(",fps%d=%d,cash%d=%d,capturedTech%d=%d,discon%d=%d,side%d=%s",
-				playerID, fps, playerID, earnings, playerID, techCaptured, playerID, disconnected, playerID, p[i]->getPlayerTemplate()->getSide().str());
-#else
+#ifdef RTS_GAME_GENERALS
 			playerStr.format(",fps%d=%d,cash%d=%d,capturedTech%d=%d,discon%d=%d,side%d=%s,team%d=%d",
 				playerID, fps, playerID, earnings, playerID, techCaptured, playerID, disconnected, playerID, p[i]->getPlayerTemplate()->getSide().str(), playerID, slot->getTeamNumber());
+#else
+			playerStr.format(",fps%d=%d,cash%d=%d,capturedTech%d=%d,discon%d=%d,side%d=%s",
+				playerID, fps, playerID, earnings, playerID, techCaptured, playerID, disconnected, playerID, p[i]->getPlayerTemplate()->getSide().str());
 #endif
 			results.concat(playerStr);
 

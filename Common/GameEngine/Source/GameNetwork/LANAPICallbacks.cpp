@@ -206,7 +206,7 @@ void LANAPI::OnGameStart( void )
 		if (m_currentGame->amIHost())
     {
     	pref["Map"] = AsciiStringToQuotedPrintable(m_currentGame->getMap());
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
       pref.setSuperweaponRestricted( m_currentGame->getSuperweaponRestriction() > 0 );
       pref.setStartingCash( m_currentGame->getStartingCash() );
 #endif

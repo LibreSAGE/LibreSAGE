@@ -78,10 +78,10 @@ BOOL SelectMacrotexture::OnInitDialog()
 		char				findBuf[_MAX_PATH];
 		char				fileBuf[_MAX_PATH];
 
-#ifdef RTS_GAME_ZEROHOUR
-		strcpy(dirBuf, "..\\TestArt");
-#else
+#ifdef RTS_GAME_GENERALS
 		strcpy(dirBuf, "..\\Art\\TestModelsHere");
+#else
+		strcpy(dirBuf, "..\\TestArt");
 #endif
 		int len = strlen(dirBuf);
 

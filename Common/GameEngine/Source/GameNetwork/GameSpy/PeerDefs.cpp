@@ -535,7 +535,7 @@ void GameSpyInfo::markAsStagingRoomHost( void )
   // from the the create game dialog).
   // Interesting fact: oldFactionsOnly will be carried over correctly if I remove these
   // lines. UseStats won't be. I have no idea why.
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
   Int useStats = m_localStagingRoom.getUseStats();
   Bool oldFactionsOnly = m_localStagingRoom.oldFactionsOnly();
 #endif
@@ -544,7 +544,7 @@ void GameSpyInfo::markAsStagingRoomHost( void )
 	m_localStagingRoom.enterGame();
 	m_localStagingRoom.setSeed(GetTickCount());
   
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
   m_localStagingRoom.setUseStats( useStats );
   m_localStagingRoom.setOldFactionsOnly( oldFactionsOnly );
 #endif
@@ -878,10 +878,10 @@ seems like the only secure way to handle this issue since users can abort the pr
 before we can detect/log disconnections.*/
 void GameSpyInfo::updateAdditionalGameSpyDisconnections(Int count)
 {
-#ifdef RTS_GAME_ZEROHOUR
-	if (TheRecorder->isMultiplayer() && TheGameLogic->isInInternetGame() && TheGameSpyGame && TheGameSpyGame->getUseStats())
-#else
+#ifdef RTS_GAME_GENERALS
 	if (TheRecorder->isMultiplayer() && TheGameLogic->isInInternetGame())
+#else
+	if (TheRecorder->isMultiplayer() && TheGameLogic->isInInternetGame() && TheGameSpyGame && TheGameSpyGame->getUseStats())
 #endif
 	{	
 		Int localID = TheGameSpyInfo->getLocalProfileID();

@@ -31,7 +31,7 @@
 #include "TeamGeneric.h"
 #include "TeamIdentity.h"
 #include "TeamReinforcement.h"
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 #include "TeamObjectProperties.h"
 #endif
 #include "WorldBuilderDoc.h"
@@ -311,7 +311,7 @@ void CTeamsDialog::OnEditTemplate()
 	TeamGeneric generic;
 	generic.setTeamDict(m_sides.getTeamInfo(m_curTeam)->getDict());
 
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	TeamObjectProperties object(m_sides.getTeamInfo(m_curTeam)->getDict());
 #endif
 
@@ -319,7 +319,7 @@ void CTeamsDialog::OnEditTemplate()
 	editDialog.AddPage(&reinforcements);
 	editDialog.AddPage(&behavior);
 	editDialog.AddPage(&generic);
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	editDialog.AddPage(&object);
 #endif
 

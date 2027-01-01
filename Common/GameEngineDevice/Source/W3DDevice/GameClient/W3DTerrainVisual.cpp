@@ -1202,10 +1202,10 @@ void W3DTerrainVisual::xfer( Xfer *xfer )
 {
 
 	// version
-#ifdef RTS_GAME_ZEROHOUR
-	XferVersion currentVersion = 3;
-#else
+#ifdef RTS_GAME_GENERALS
 	XferVersion currentVersion = 2;	// The original Generals can't load 3, and there are no trees or props to store.
+#else
+	XferVersion currentVersion = 3;
 #endif
 	XferVersion version = currentVersion;
 	xfer->xferVersion( &version, currentVersion );

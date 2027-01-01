@@ -609,10 +609,10 @@ void WorldHeightMapEdit::saveToFile(DataChunkOutput &chunkWriter)
 	chunkWriter.closeDataChunk();
 
 	/***************BLEND TILE DATA ***************/
-#ifdef RTS_GAME_ZEROHOUR
-	chunkWriter.openDataChunk("BlendTileData", K_BLEND_TILE_VERSION_8);
-#else
+#ifdef RTS_GAME_GENERALS
 	chunkWriter.openDataChunk("BlendTileData", K_BLEND_TILE_VERSION_7);	// The original Generals can't read 8.
+#else
+	chunkWriter.openDataChunk("BlendTileData", K_BLEND_TILE_VERSION_8);
 #endif
 		chunkWriter.writeInt(m_dataSize);
 		chunkWriter.writeArrayOfBytes((char*)m_tileNdxes, m_dataSize*sizeof(Short));

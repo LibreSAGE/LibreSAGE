@@ -82,7 +82,9 @@ enum DamageType ENUM_INT
 	DAMAGE_STEALTHJET_MISSILES		= 28,	
 	DAMAGE_MOLOTOV_COCKTAIL				= 29,	
 	DAMAGE_COMANCHE_VULCAN				= 30,	
-#ifdef RTS_GAME_ZEROHOUR
+#ifdef RTS_GAME_GENERALS
+	DAMAGE_FLESHY_SNIPER					= 31,		// like DAMAGE_SNIPER, but (generally) does no damage to vehicles.
+#else
 	DAMAGE_SUBDUAL_MISSILE				= 31,	///< Damage that does not kill you, but produces some special effect based on your Body Module. Seperate HP from normal damage.
 	DAMAGE_SUBDUAL_VEHICLE				= 32,
 	DAMAGE_SUBDUAL_BUILDING				= 33,
@@ -90,8 +92,6 @@ enum DamageType ENUM_INT
 	DAMAGE_MICROWAVE							= 35, ///< Radiation that only affects infantry
 	DAMAGE_KILL_GARRISONED				= 36, ///< Kills Passengers up to the number specified in Damage
 	DAMAGE_STATUS									= 37, ///< Damage that gives a status condition, not that does hitpoint damage
-#else
-	DAMAGE_FLESHY_SNIPER					= 31,		// like DAMAGE_SNIPER, but (generally) does no damage to vehicles.
 #endif
 
 	// Please note: There is a string array DamageTypeFlags::s_bitNameList[]
@@ -121,7 +121,7 @@ inline DamageTypeFlags clearDamageTypeFlag(DamageTypeFlags flags, DamageType dt)
 	return flags;
 }
 
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 // Instead of checking against a single damage type, gather the question here so we can have more than one
 inline Bool IsSubdualDamage( DamageType type )
 {

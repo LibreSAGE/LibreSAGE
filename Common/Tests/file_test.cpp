@@ -248,10 +248,10 @@ TEST_F(FileTest, MakesTheNameKeysOfTheRetailGame)
 	TheFileSystem->doesFileExist("File_Test_Missing.txt");
 	TheFileSystem->doesFileExist("file_test_missing.TXT");
 	const Int second = (Int)TheNameKeyGenerator->nameToKey("FileTestSecond");
-#ifdef RTS_GAME_ZEROHOUR
+#ifdef RTS_GAME_GENERALS
+	EXPECT_EQ(second - first, 1);
+#else
 	EXPECT_EQ(second - first, 2);
 	EXPECT_EQ((Int)TheNameKeyGenerator->nameToLowercaseKey("file_test_missing.txt"), first + 1);
-#else
-	EXPECT_EQ(second - first, 1);
 #endif
 }

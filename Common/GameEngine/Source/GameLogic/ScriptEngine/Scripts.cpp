@@ -147,14 +147,14 @@ enum { K_SCRIPT_LIST_DATA_VERSION_1 = 1,
 			K_SCRIPT_CONDITION_VERSION_3 = 3,
 			K_SCRIPT_CONDITION_VERSION_4 = 4,
 			// The versions that get written. The original Generals can't read the ones with the internal names.
-#ifdef RTS_GAME_ZEROHOUR
-			K_SCRIPT_ACTION_VERSION_WRITTEN = K_SCRIPT_ACTION_VERSION_2,
-			K_SCRIPT_CONDITION_VERSION_WRITTEN = K_SCRIPT_CONDITION_VERSION_4,
-			K_SCRIPTS_DATA_VERSION_1 = 5,
-#else
+#ifdef RTS_GAME_GENERALS
 			K_SCRIPT_ACTION_VERSION_WRITTEN = K_SCRIPT_ACTION_VERSION_1,
 			K_SCRIPT_CONDITION_VERSION_WRITTEN = K_SCRIPT_CONDITION_VERSION_3,
 			K_SCRIPTS_DATA_VERSION_1 = 4,
+#else
+			K_SCRIPT_ACTION_VERSION_WRITTEN = K_SCRIPT_ACTION_VERSION_2,
+			K_SCRIPT_CONDITION_VERSION_WRITTEN = K_SCRIPT_CONDITION_VERSION_4,
+			K_SCRIPTS_DATA_VERSION_1 = 5,
 #endif
 			end_of_the_enumeration
 };
@@ -1761,7 +1761,7 @@ Bool Condition::ParseConditionDataChunk(DataChunkInput &file, DataChunkInfo *inf
 	conT->m_numTimesUsed++;
 	conT->m_firstMapUsed = TheGlobalData->m_mapName;
 #endif
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	// Generals runs them as they are, and its replays depend on it.
 	if (ct->getNumParameters() != pCondition->getNumParameters()) {
 		// Invalid script [3/20/2003]
@@ -2637,7 +2637,7 @@ ScriptAction *ScriptAction::ParseAction(DataChunkInput &file, DataChunkInfo *inf
 			break;
 	}
 
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	// Generals runs them as they are, and its replays depend on it.
 	if (at->getNumParameters() != pScriptAction->getNumParameters()) {
 		// Invalid script [3/20/2003]

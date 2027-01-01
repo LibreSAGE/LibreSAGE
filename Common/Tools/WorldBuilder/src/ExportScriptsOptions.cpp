@@ -70,7 +70,7 @@ void ExportScriptsOptions::OnOK()
 	m_triggers = pButton->GetCheck()==1;
 	pButton = (CButton*)GetDlgItem(IDC_ALL_SCRIPTS);
 	m_allScripts = pButton->GetCheck()==1;
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	pButton = (CButton*)GetDlgItem(IDC_SIDES);
 	m_sides = pButton->GetCheck()==1;
 #endif
@@ -93,7 +93,7 @@ BOOL ExportScriptsOptions::OnInitDialog()
 	pButton->SetCheck(m_allScripts?1:0);
 	pButton = (CButton*)GetDlgItem(IDC_SELECTED_SCRIPTS);
 	pButton->SetCheck(m_allScripts?0:1);
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	pButton = (CButton*)GetDlgItem(IDC_SIDES);
 	pButton->SetCheck(m_sides?1:0);
 #endif

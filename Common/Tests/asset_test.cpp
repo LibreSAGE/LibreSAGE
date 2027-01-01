@@ -352,7 +352,7 @@ TEST_F(MapTest, ReadsTheImpassableCells)
 		for (int y = 0; y < height; ++y)
 			for (int x = 0; x < width && x < checked; ++x)
 				ASSERT_EQ(heightMap->getCliffState(x, y) != 0, (x + 2 * y) % 5 == 0) << "width " << width << ": " << x << ", " << y;
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 		EXPECT_GE(checked, width);
 #endif
 		heightMap->Release_Ref();

@@ -581,7 +581,7 @@ StateReturnType AITNGuardReturnState::onEnter( void )
 	UnsignedInt now = TheGameLogic->getFrame();
 	m_nextReturnScanTime = now + GameLogicRandomValue(0, TheAI->getAiData()->m_guardEnemyReturnScanRate);
 
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	if (getMachineOwner()->getContainedBy()) {
 		// we are already inside our tunnel.  Return success. jba [8/24/2003]
 		return STATE_SUCCESS;

@@ -156,11 +156,11 @@ void RebuildHoleBehavior::startRebuildProcess( const ThingTemplate *rebuild, Obj
 	m_spawnerObjectID = spawnerID;
 
 	// start the spawning process for a worker
-#ifdef RTS_GAME_ZEROHOUR
+#ifdef RTS_GAME_GENERALS
+	newWorkerRespawnProcess( NULL );
+#else
 	Object *worker = TheGameLogic->findObjectByID(m_workerID);
 	newWorkerRespawnProcess( worker ); //Kill the worker if we have one.
-#else
-	newWorkerRespawnProcess( NULL );
 #endif
 
 } /// end startRebuildProcess
@@ -286,7 +286,7 @@ UpdateSleepTime RebuildHoleBehavior::update( void )
 					//Kris: Hacking the building to set the hole as the producer... so if the site dies, we 
 					//can transfer the attack back to the hole. The object has OBJECT_STATUS_RECONSTRUCTING
 					//which we check when the object dies.
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 					reconstructing->setProducer( hole );
 #endif
 

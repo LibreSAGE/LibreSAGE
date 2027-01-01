@@ -71,7 +71,7 @@ void ParticlePanelParticle::InitPanel( void )
 		bWorkin = finder.FindNextFile();
 		pWnd->AddString(finder.GetFileName());
 	}
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	pWnd->AddString("SMUDGE RESERVED");	//smudges don't use textures so we're hardcoding one to tell them apart.
 #endif
 }

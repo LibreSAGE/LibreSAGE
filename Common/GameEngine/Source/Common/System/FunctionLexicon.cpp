@@ -320,7 +320,7 @@ static FunctionLexicon::TableEntry winLayoutUpdateTable[] =
 	{ NAMEKEY_INVALID, "WOLLocaleSelectUpdate",					(void *)WOLLocaleSelectUpdate },
 	{ NAMEKEY_INVALID, "WOLLobbyMenuUpdate",						(void *)WOLLobbyMenuUpdate },
 	{ NAMEKEY_INVALID, "WOLGameSetupMenuUpdate",				(void *)WOLGameSetupMenuUpdate },
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	{ NAMEKEY_INVALID, "PopupHostGameUpdate",						(void *)PopupHostGameUpdate },
 #endif
 	{ NAMEKEY_INVALID, "WOLMapSelectMenuUpdate",				(void *)WOLMapSelectMenuUpdate },

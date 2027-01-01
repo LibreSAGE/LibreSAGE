@@ -49,7 +49,7 @@
 #include "W3DDevice/GameClient/Module/W3DTruckDraw.h"
 #include "W3DDevice/GameClient/Module/W3DTankTruckDraw.h"
 #include "W3DDevice/GameClient/Module/W3DTracerDraw.h"
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 #include "W3DDevice/GameClient/Module/W3DTreeDraw.h"
 #include "W3DDevice/GameClient/Module/W3DPropDraw.h"
 #endif
@@ -83,7 +83,7 @@ void W3DModuleFactory::init( void )
 	addModule( W3DTruckDraw );
 	addModule( W3DTracerDraw );
 	addModule( W3DTankTruckDraw );
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	addModule( W3DTreeDraw );
 	addModule( W3DPropDraw );
 #endif

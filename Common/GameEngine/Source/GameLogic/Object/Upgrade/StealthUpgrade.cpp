@@ -56,7 +56,7 @@ void StealthUpgrade::upgradeImplementation( )
 	me->setStatus( MAKE_OBJECT_STATUS_MASK( OBJECT_STATUS_CAN_STEALTH ) );
 	
 	//Grant stealth to spawns if applicable.
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	if( me->isKindOf( KINDOF_SPAWNS_ARE_THE_WEAPONS ) )
 	{
 		SpawnBehaviorInterface *sbInterface = me->getSpawnBehaviorInterface();

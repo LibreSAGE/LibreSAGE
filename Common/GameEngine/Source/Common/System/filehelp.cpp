@@ -41,7 +41,7 @@
 //============================================================================
 AsciiString FileSystem::getLookupKey(const Char *filename)
 {
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	// Zero Hour makes name keys of the files. Their numbers reach the game logic and have to be
 	// those of the retail game.
 	TheNameKeyGenerator->nameToLowercaseKey(filename);

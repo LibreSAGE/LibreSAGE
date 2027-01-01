@@ -931,7 +931,7 @@ void Network::quitGame() {
 		m_conMgr->quitGame();
 	}
 
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	// Blow up / Transfer your units when you quit.  Like a normal quit menu quit.
 	GameMessage *msg = TheMessageStream->appendMessage(GameMessage::MSG_SELF_DESTRUCT);
 	msg->appendBooleanArgument(TRUE);

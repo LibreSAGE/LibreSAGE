@@ -180,20 +180,20 @@ void DemoralizeSpecialPower::doSpecialPowerAtLocation( const Coord3D *loc, Real 
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-#ifdef RTS_GAME_ZEROHOUR
-void DemoralizeSpecialPower::doSpecialPowerAtObject( const Object *obj, Real angle, UnsignedInt commandOptions )
-#else
+#ifdef RTS_GAME_GENERALS
 void DemoralizeSpecialPower::doSpecialPowerAtObject( const Object *obj, UnsignedInt commandOptions )
+#else
+void DemoralizeSpecialPower::doSpecialPowerAtObject( const Object *obj, Real angle, UnsignedInt commandOptions )
 #endif
 {
 	if (getObject()->isDisabled())
 		return;
 
 	if( obj )
-#ifdef RTS_GAME_ZEROHOUR
-		doSpecialPowerAtLocation( obj->getPosition(), angle, commandOptions );
-#else
+#ifdef RTS_GAME_GENERALS
 		doSpecialPowerAtLocation( obj->getPosition(), INVALID_ANGLE, commandOptions );
+#else
+		doSpecialPowerAtLocation( obj->getPosition(), angle, commandOptions );
 #endif
 
 }  // end doSpecialPowerAtObject

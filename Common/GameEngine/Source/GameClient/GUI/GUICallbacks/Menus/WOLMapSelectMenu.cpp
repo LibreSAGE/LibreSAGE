@@ -147,7 +147,7 @@ void WOLMapSelectMenuInit( WindowLayout *layout, void *userData )
 	}
 
 	//if stats are enabled, only official maps can be used
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	if( TheGameSpyInfo->getCurrentStagingRoom()->getUseStats() )
 		usesSystemMapDir = true;
 #endif
@@ -161,15 +161,15 @@ void WOLMapSelectMenuInit( WindowLayout *layout, void *userData )
 
 	GameWindow *radioButtonSystemMaps = TheWindowManager->winGetWindowFromId( parent, radioButtonSystemMapsID );
 	GameWindow *radioButtonUserMaps = TheWindowManager->winGetWindowFromId( parent, radioButtonUserMapsID );
-#ifdef RTS_GAME_ZEROHOUR
+#ifdef RTS_GAME_GENERALS
+	if (usesSystemMapDir)
+#else
 	if( TheGameSpyInfo->getCurrentStagingRoom()->getUseStats() )
 	{	//disable unofficial maps if stats are being recorded
 		GadgetRadioSetSelection( radioButtonSystemMaps, FALSE );
 		radioButtonUserMaps->winEnable( FALSE );
 	}
 	else if (usesSystemMapDir)
-#else
-	if (usesSystemMapDir)
 #endif
 		GadgetRadioSetSelection( radioButtonSystemMaps, FALSE );
 	else

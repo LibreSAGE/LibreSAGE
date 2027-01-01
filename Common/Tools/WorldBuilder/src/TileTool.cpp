@@ -168,7 +168,7 @@ void TileTool::mouseMoved(TTrackingMode m, CPoint viewPt, WbView* pView, CWorldB
 		partialRange.hi.x = totalMaxX+1;
 		partialRange.lo.y = totalMinY;
 		partialRange.hi.y = totalMaxY+1;
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 		if (fullUpdate) {
 			m_htMapEditCopy->optimizeTiles(); // force to optimize tileset
 		}

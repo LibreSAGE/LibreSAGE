@@ -5257,7 +5257,7 @@ void ScriptEngine::init( void )
 		AsciiString str;
 		str.format("[%d]", i);
 		m_conditionTemplates[i].m_uiName.concat(str);	 
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 		// The simulation depends on the numbers of the name keys. Generals had no keys for these.
 		m_conditionTemplates[i].getInternalNameKey();
 #endif
@@ -5267,7 +5267,7 @@ void ScriptEngine::init( void )
 		AsciiString str;
 		str.format("[%d]", i);
 		m_actionTemplates[i].m_uiName.concat(str);
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 		m_actionTemplates[i].getInternalNameKey();
 #endif
 	}

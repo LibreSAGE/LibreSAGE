@@ -1524,13 +1524,13 @@ Object *Team::getTeamTargetObject(void)
 	Object *target = TheGameLogic->findObjectByID(m_commonAttackTarget);
 	if (target) {
 		//If the enemy unit is stealthed and not detected, then we can't attack it!
-#ifdef RTS_GAME_ZEROHOUR
+#ifdef RTS_GAME_GENERALS
+		if( target->testStatus( OBJECT_STATUS_STEALTHED ) && !target->testStatus( OBJECT_STATUS_DETECTED ) ) {
+#else
 	if( target->testStatus( OBJECT_STATUS_STEALTHED ) && 
 			!target->testStatus( OBJECT_STATUS_DETECTED ) &&
 			!target->testStatus( OBJECT_STATUS_DISGUISED ) )
 		{
-#else
-		if( target->testStatus( OBJECT_STATUS_STEALTHED ) && !target->testStatus( OBJECT_STATUS_DETECTED ) ) {
 #endif
 			target = NULL;
 		}
@@ -1539,7 +1539,7 @@ Object *Team::getTeamTargetObject(void)
 		target = NULL;
 	}
 	if (target && target->getContainedBy()) {
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 		target = NULL; // target entered a building or vehicle, so stop targeting.
 	}
 	if (target && target->isKindOf(KINDOF_AIRCRAFT)) {

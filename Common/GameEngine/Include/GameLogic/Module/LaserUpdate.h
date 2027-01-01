@@ -80,10 +80,10 @@ public:
 	// virtual destructor prototype provided by memory pool declaration
 
 	//Actually puts the laser in the world.
-#ifdef RTS_GAME_ZEROHOUR
-	void initLaser( const Object *parent, const Object *target, const Coord3D *startPos, const Coord3D *endPos, AsciiString parentBoneName, Int sizeDeltaFrames = 0 );
-#else
+#ifdef RTS_GAME_GENERALS
 	void initLaser( const Object *parent, const Coord3D *startPos, const Coord3D *endPos, Int sizeDeltaFrames = 0 );
+#else
+	void initLaser( const Object *parent, const Object *target, const Coord3D *startPos, const Coord3D *endPos, AsciiString parentBoneName, Int sizeDeltaFrames = 0 );
 #endif
 	void setDecayFrames( UnsignedInt decayFrames );
 

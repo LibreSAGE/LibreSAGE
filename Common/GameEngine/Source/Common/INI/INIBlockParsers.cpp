@@ -27,7 +27,7 @@
 
 #include "Common/INI.h"
 #include "Common/INIBlockParsers.h"
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 #include "GameLogic/ScriptEngine.h"
 #endif
 
@@ -98,6 +98,8 @@ static BlockParse theTypeTable[] =
 	{ NULL, "ReallyLowMHz",					parseReallyLowMHz },
 #ifdef RTS_GAME_ZEROHOUR
 	{ NULL, "ChallengeGenerals",				INI::parseChallengeModeDefinition },
+#endif
+#ifndef RTS_GAME_GENERALS
 	{ NULL, "MultiplayerStartingMoneyChoice",	INI::parseMultiplayerStartingMoneyChoiceDefinition },
 	{ NULL, "Weather",						INI::parseWeatherDefinition },
 	{ NULL, "ScriptAction",					ScriptEngine::parseScriptAction },

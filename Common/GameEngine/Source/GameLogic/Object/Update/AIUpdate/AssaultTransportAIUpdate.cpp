@@ -452,7 +452,7 @@ void AssaultTransportAIUpdate::retrieveMembers()
 			if( !contained )
 			{
 				//This contained member is healthy so order him to exit to start fighting!
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 				if (ai->getAIStateType() != AI_ENTER)
 #endif
 				{

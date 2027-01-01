@@ -336,10 +336,10 @@ void StructureCollapseUpdate::doPhaseStuff(StructureCollapsePhaseType scphase, c
 			const OCLVec& v = d->m_ocls[scphase];
 			DEBUG_ASSERTCRASH(idx>=0&&idx<v.size(),("bad idx"));
 			const ObjectCreationList* ocl = v[idx];
-#ifdef RTS_GAME_ZEROHOUR
-			ObjectCreationList::create(ocl, getObject(), target, NULL, getObject()->getOrientation() );
-#else
+#ifdef RTS_GAME_GENERALS
 			ObjectCreationList::create(ocl, getObject(), target, NULL);
+#else
+			ObjectCreationList::create(ocl, getObject(), target, NULL, getObject()->getOrientation() );
 #endif
 		}
 	}

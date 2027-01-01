@@ -136,12 +136,12 @@ extern NameKeyGenerator *TheNameKeyGenerator;  ///< just one namespace for now
 
 /// Key of a name in a map whose lookups ignore the case. The numbers of the name keys reach the game
 /// logic and have to be those of the retail game. Only Zero Hour makes name keys of files and images.
-#ifdef RTS_GAME_ZEROHOUR
-typedef NameKeyType NameLookupKey;
-inline NameLookupKey nameToLookupKey( const AsciiString& name ) { return TheNameKeyGenerator->nameToLowercaseKey( name ); }
-#else
+#ifdef RTS_GAME_GENERALS
 typedef AsciiString NameLookupKey;
 inline NameLookupKey nameToLookupKey( const AsciiString& name ) { AsciiString key = name; key.toLower(); return key; }
+#else
+typedef NameKeyType NameLookupKey;
+inline NameLookupKey nameToLookupKey( const AsciiString& name ) { return TheNameKeyGenerator->nameToLowercaseKey( name ); }
 #endif
 
 // typing "TheNameKeyGenerator->nameToKey()" is awfully wordy. Here are shorter synonyms:

@@ -146,7 +146,9 @@ public:
 	void SetVictorious( Bool victory ) { m_victorious = victory;	}
 
 	void setRankPoints( Int rankPoints ) { m_currentRankPoints = rankPoints; }
-#ifdef RTS_GAME_ZEROHOUR
+#ifdef RTS_GAME_GENERALS
+	Int getRankPoints() const { return m_currentRankPoints; }
+#else
 	Int getRankPoints() const { 
 		// All campaign missions, regular and generals' challenge now start each map at rank 0.
 		// This is because they weren't designed with rank persistence in mind, and were primarily
@@ -155,8 +157,6 @@ public:
 		// other than setting initial starting rank on map load, as it is currently.  08/09/03
 		return 0;
 	}
-#else
-	Int getRankPoints() const { return m_currentRankPoints; }
 #endif
 
 	GameDifficulty getGameDifficulty() const { return m_difficulty; }

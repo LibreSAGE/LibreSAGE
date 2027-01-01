@@ -565,13 +565,13 @@ public:
 	Bool getUnitsShouldHunt() const { return m_unitsShouldHunt; }
 	
 	/// All of our units are new spied upon; they sight for the given enemy
-#ifdef RTS_GAME_ZEROHOUR	// Zero Hour keeps track of the spying per object, Generals per player
-	void setUnitsVisionSpied( Bool setting, KindOfMaskType whichUnits, PlayerIndex byWhom );
-#else
+#ifdef RTS_GAME_GENERALS	// Zero Hour keeps track of the spying per object, Generals per player
 	void setUnitsVisionSpied( Bool setting, PlayerIndex byWhom );
 
 	/// This will be asked by units when they look to get extra people to sight for
 	PlayerMaskType getVisionSpiedMask() const;
+#else
+	void setUnitsVisionSpied( Bool setting, KindOfMaskType whichUnits, PlayerIndex byWhom );
 #endif
 
 	/// Destroy all of the teams for this player, causing him to DIE.

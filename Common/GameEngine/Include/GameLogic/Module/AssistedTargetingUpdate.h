@@ -43,24 +43,24 @@ public:
 	Int m_clipSize;
 	WeaponSlotType m_weaponSlot;
 
-#ifdef RTS_GAME_ZEROHOUR
-  AsciiString m_laserFromAssistedName;
-  AsciiString m_laserToTargetName;
-#else
+#ifdef RTS_GAME_GENERALS
 	ThingTemplate *m_laserFromAssisted;
 	ThingTemplate *m_laserToTarget;
+#else
+  AsciiString m_laserFromAssistedName;
+  AsciiString m_laserToTargetName;
 #endif
 
 	AssistedTargetingUpdateModuleData()
 	{
 		m_clipSize = 1;
 		m_weaponSlot = PRIMARY_WEAPON;
-#ifdef RTS_GAME_ZEROHOUR
-    m_laserFromAssistedName.clear();
-    m_laserToTargetName.clear();
-#else
+#ifdef RTS_GAME_GENERALS
 		m_laserFromAssisted = NULL;
 		m_laserToTarget = NULL;
+#else
+    m_laserFromAssistedName.clear();
+    m_laserToTargetName.clear();
 #endif
 	}
 
@@ -88,7 +88,7 @@ public:
 private:
 	void makeFeedbackLaser( const ThingTemplate *laserTemplate, const Object *from, const Object *to );
 
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	const ThingTemplate *m_laserFromAssisted;
 	const ThingTemplate *m_laserToTarget;
 #endif

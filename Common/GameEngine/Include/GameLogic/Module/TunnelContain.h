@@ -102,20 +102,20 @@ public:
 	virtual void onContaining( Object *obj, Bool wasSelected );		///< object now contains 'obj'
 	virtual void onRemoving( Object *obj );			///< object no longer contains 'obj'
 	virtual void onSelling();///< Container is being sold.  Tunnel responds by kicking people out if this is the last tunnel.
-#ifdef RTS_GAME_ZEROHOUR
+#ifdef RTS_GAME_GENERALS
+	virtual void orderAllPassengersToExit( CommandSourceType commandSource );
+#else
 	virtual void onCapture( Player *oldOwner, Player *newOwner ); // Need to change who we are registered with.
 
 	virtual void orderAllPassengersToExit( CommandSourceType commandSource, Bool instantly );
 	virtual void orderAllPassengersToIdle( CommandSourceType commandSource );
-#else
-	virtual void orderAllPassengersToExit( CommandSourceType commandSource );
 #endif
 
 	virtual Bool isValidContainerFor(const Object* obj, Bool checkCapacity) const;
 	virtual void addToContainList( Object *obj );		///< The part of AddToContain that inheritors can override (Can't do whole thing because of all the private stuff involved)
 	virtual void removeFromContain( Object *obj, Bool exposeStealthUnits = FALSE );	///< remove 'obj' from contain list
 	virtual void removeAllContained( Bool exposeStealthUnits = FALSE );				///< remove all objects on contain list
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
   virtual void harmAndForceExitAllContained( DamageInfo *info );
   virtual void killAllContained( void );				///< kill all objects on contain list
 #endif
@@ -133,7 +133,7 @@ public:
 
 	virtual void onDelete( void );
 	virtual void onCreate( void );
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	virtual void onObjectCreated();
 #endif
 	virtual void onBuildComplete();

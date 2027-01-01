@@ -238,10 +238,10 @@ protected:
 	virtual Bool isAGoodIdeaToBuildTeam( TeamPrototype *proto );		///< return true if team should be built
 	virtual void processBaseBuilding( void );		///< do base-building behaviors
 	virtual void processTeamBuilding( void );		///< do team-building behaviors
-#ifdef RTS_GAME_ZEROHOUR
- 	static Int getPlayerSuperweaponValue( Coord3D *center, Int playerNdx, Real radius, Bool includeMilitaryUnits = TRUE );
-#else
+#ifdef RTS_GAME_GENERALS
  	static Int getPlayerSuperweaponValue(Coord3D *center, Int playerNdx, Real radius);
+#else
+ 	static Int getPlayerSuperweaponValue( Coord3D *center, Int playerNdx, Real radius, Bool includeMilitaryUnits = TRUE );
 #endif
 // End of aiplayer interface. 
 
@@ -263,10 +263,10 @@ protected:
 	void updateBridgeRepair(void);
 	Bool dozerInQueue(void);
 	Object *findSupplyCenter(Int minSupplies);
-#ifdef RTS_GAME_ZEROHOUR
-	static void getPlayerStructureBounds(Region2D *bounds, Int playerNdx, Bool conservative = FALSE );
-#else
+#ifdef RTS_GAME_GENERALS
 	static void getPlayerStructureBounds(Region2D *bounds, Int playerNdx);
+#else
+	static void getPlayerStructureBounds(Region2D *bounds, Int playerNdx, Bool conservative = FALSE );
 #endif
 
 protected:	 

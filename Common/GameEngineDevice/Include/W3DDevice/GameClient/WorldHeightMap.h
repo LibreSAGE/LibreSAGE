@@ -248,12 +248,12 @@ public:  // height map info.
 	/// Bytes in a row of the flip and cliff flags, one bit for each cell.
 	static Int getFlagBytesPerRow(Int width)
 	{
-#ifdef RTS_GAME_ZEROHOUR
-		return (width+7)/8;
-#else
+#ifdef RTS_GAME_GENERALS
 		// Too short for most widths: the last cells share their bits with the next row. The pathfinder uses the
 		// cliff flags, so replays depend on it.
 		return (width+1)/8;
+#else
+		return (width+7)/8;
 #endif
 	}
 	/// Get height with the offset that HeightMapRenderObjClass uses built in.

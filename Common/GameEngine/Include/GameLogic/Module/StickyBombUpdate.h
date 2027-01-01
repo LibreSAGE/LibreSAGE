@@ -45,7 +45,7 @@ class StickyBombUpdateModuleData : public UpdateModuleData
 public:
 	AsciiString			m_attachToBone;
 	Real						m_offsetZ;
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	WeaponTemplate*	m_geometryBasedDamageWeaponTemplate;
 	FXList*					m_geometryBasedDamageFX;
 #endif
@@ -53,7 +53,7 @@ public:
 	StickyBombUpdateModuleData()
 	{
 		m_offsetZ = 10.0f;
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 		m_geometryBasedDamageWeaponTemplate = NULL;
 		m_geometryBasedDamageFX = NULL;
 #endif
@@ -66,7 +66,7 @@ public:
 		{
 			{ "AttachToTargetBone",				INI::parseAsciiString,		NULL, offsetof( StickyBombUpdateModuleData, m_attachToBone ) },
 			{ "OffsetZ",									INI::parseReal,						NULL, offsetof( StickyBombUpdateModuleData, m_offsetZ ) },
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 			{ "GeometryBasedDamageWeapon",INI::parseWeaponTemplate, NULL, offsetof( StickyBombUpdateModuleData, m_geometryBasedDamageWeaponTemplate ) },
 			{ "GeometryBasedDamageFX",		INI::parseFXList,					NULL, offsetof( StickyBombUpdateModuleData, m_geometryBasedDamageFX ) },
 #endif
@@ -92,10 +92,10 @@ public:
 
 	virtual UpdateSleepTime update();							///< called once per frame
 
-#ifdef RTS_GAME_ZEROHOUR
-	void initStickyBomb( Object *object, const Object *bomber, const Coord3D *specificPos = NULL );
-#else
+#ifdef RTS_GAME_GENERALS
 	void init( const Object *object, const Object *bomber );
+#else
+	void initStickyBomb( Object *object, const Object *bomber, const Coord3D *specificPos = NULL );
 #endif
 	void detonate();
 	Bool isTimedBomb() const { return m_dieFrame > 0; }

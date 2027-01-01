@@ -57,7 +57,7 @@
 #include "BuildListTool.h"
 #include "RampTool.h"
 #include "ScorchTool.h"
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 #include "RulerTool.h"
 #endif
 #include "Common/Debug.h"
@@ -102,10 +102,10 @@ public:
 
 protected:
 
-#ifdef RTS_GAME_ZEROHOUR
-	enum {NUM_VIEW_TOOLS=25};
-#else
+#ifdef RTS_GAME_GENERALS
 	enum {NUM_VIEW_TOOLS=24};
+#else
+	enum {NUM_VIEW_TOOLS=25};
 #endif
 
 	Tool							*m_tools[NUM_VIEW_TOOLS]; ///< array of tool pointers.
@@ -135,7 +135,7 @@ protected:
 	RampTool					m_rampTool;					///< Ramp tool.
 	ScorchTool				m_scorchTool;				///< Scorch tool.
 	BorderTool				m_borderTool;				///< Border tool.
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
 	RulerTool					m_rulerTool;				///< Ruler tool.
 #endif
 

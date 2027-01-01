@@ -160,7 +160,7 @@ UpdateSleepTime SlavedUpdate::update( void )
 		//Let's disable the drone so it crashes instead!
 		//Added special case code in physics falling to ensure death.
 		me->setDisabled( DISABLED_UNMANNED );
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
     if ( me->getAI() )
       me->getAI()->aiIdle( CMD_FROM_AI);
 #endif
@@ -728,7 +728,7 @@ void SlavedUpdate::startSlavedEffects( const Object *slaver )
 	getObject()->setStatus( MAKE_OBJECT_STATUS_MASK( OBJECT_STATUS_UNSELECTABLE ) );
 
 
-#ifdef RTS_GAME_ZEROHOUR
+#ifndef RTS_GAME_GENERALS
   if ( slaver->testStatus( OBJECT_STATUS_STEALTHED ) )
   {
     StealthUpdate *myStealth = getObject()->getStealth();

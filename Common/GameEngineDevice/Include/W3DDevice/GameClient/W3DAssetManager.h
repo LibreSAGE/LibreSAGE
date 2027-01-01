@@ -68,7 +68,13 @@ public:
 	virtual HAnimClass *	Get_HAnim(const char * name);
 	virtual bool Load_3D_Assets( const char * filename ); // This CANNOT be Bool, as it will not inherit properly if you make Bool == Int
 
-#ifdef RTS_GAME_ZEROHOUR
+#ifdef RTS_GAME_GENERALS
+	virtual TextureClass *			Get_Texture(
+		const char * filename, 
+		MipCountType mip_level_count=MIP_LEVELS_ALL,
+		WW3DFormat texture_format=WW3D_FORMAT_UNKNOWN,
+		bool allow_compression=true);
+#else
 	virtual TextureClass *	Get_Texture
 	(
 		const char * filename, 
@@ -78,12 +84,6 @@ public:
 		TextureBaseClass::TexAssetType type=TextureBaseClass::TEX_REGULAR,
 		bool allow_reduction=true
 	);
-#else
-	virtual TextureClass *			Get_Texture(
-		const char * filename, 
-		MipCountType mip_level_count=MIP_LEVELS_ALL,
-		WW3DFormat texture_format=WW3D_FORMAT_UNKNOWN,
-		bool allow_compression=true);
 #endif
 
 	//'Generals' customizations

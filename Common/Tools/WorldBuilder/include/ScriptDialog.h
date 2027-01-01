@@ -85,10 +85,10 @@ public:
 
 // Implementation
 public:
-#ifdef RTS_GAME_ZEROHOUR
-	static void updateWarnings(Bool forceUpdate=false);
-#else
+#ifdef RTS_GAME_GENERALS
 	static void updateWarnings(void);
+#else
+	static void updateWarnings(Bool forceUpdate=false);
 #endif
 	static void updateScriptWarning(Script *pScript);
 
