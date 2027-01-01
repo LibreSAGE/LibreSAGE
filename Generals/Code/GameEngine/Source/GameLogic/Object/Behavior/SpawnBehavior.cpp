@@ -43,6 +43,7 @@
 #include "GameClient/Drawable.h" //selection logic
 #include "GameClient/InGameUI.h" // selection logic
 #include "GameLogic/ExperienceTracker.h" //veterancy logic
+#include "GameLogic/Module/StealthUpdate.h"
 
 
 #define NONE_SPAWNED_YET (0xffffffff)
@@ -1076,3 +1077,87 @@ void SpawnBehavior::loadPostProcess( void )
 	BehaviorModule::loadPostProcess();
 
 }  // end loadPostProcess
+
+//-------------------------------------------------------------------------------------------------
+void SpawnBehavior::orderSlavesDisabledUntil( DisabledType type, UnsignedInt frame )
+{
+	for( objectIDListIterator it = m_spawnIDs.begin(); it != m_spawnIDs.end(); ++it )
+	{
+		Object *obj = TheGameLogic->findObjectByID( *it );
+		if( obj )
+		{
+			AIUpdateInterface *ai = obj->getAI();
+			if( ai )
+			{
+				ai->aiIdle( CMD_FROM_AI );
+			}
+			obj->setDisabledUntil( type, frame );
+		}
+	}
+}
+
+//-------------------------------------------------------------------------------------------------
+void SpawnBehavior::orderSlavesToClearDisabled( DisabledType type )
+{
+	for( objectIDListIterator it = m_spawnIDs.begin(); it != m_spawnIDs.end(); ++it )
+	{
+		Object *obj = TheGameLogic->findObjectByID( *it );
+		if( obj )
+		{
+			obj->clearDisabled( type );
+		}
+	}
+}
+
+//-------------------------------------------------------------------------------------------------
+void SpawnBehavior::giveSlavesStealthUpgrade( Bool grantStealth )
+{
+	for( objectIDListIterator it = m_spawnIDs.begin(); it != m_spawnIDs.end(); ++it )
+	{
+		Object *obj = TheGameLogic->findObjectByID( *it );
+		if( obj )
+		{
+			obj->setStatus( MAKE_OBJECT_STATUS_MASK( OBJECT_STATUS_CAN_STEALTH ), grantStealth );
+		}
+	}
+}
+
+//-------------------------------------------------------------------------------------------------
+Bool SpawnBehavior::areAllSlavesStealthed() const
+{
+	Object *currentSpawn;
+
+	for( std::list<ObjectID>::const_iterator iter = m_spawnIDs.begin(); iter != m_spawnIDs.end(); iter++)
+	{
+		currentSpawn = TheGameLogic->findObjectByID( (*iter) );
+		if( currentSpawn )
+		{
+      const StealthUpdate *stealthUpdate = currentSpawn->getStealth();
+			if( !stealthUpdate || !stealthUpdate->allowedToStealth() )
+			{
+				return FALSE;
+			}
+		}
+	}
+
+	return TRUE; //0 or more spawns are ALL stealthed... I suppose if you have NO spawns, then they are considered stealthed ;)
+}
+
+//-------------------------------------------------------------------------------------------------
+void SpawnBehavior::revealSlaves()
+{
+	Object *currentSpawn;
+
+	for( objectIDListIterator iter = m_spawnIDs.begin(); iter != m_spawnIDs.end(); iter++)
+	{
+		currentSpawn = TheGameLogic->findObjectByID( (*iter) );
+		if( currentSpawn )
+		{
+			StealthUpdate *stealthUpdate = currentSpawn->getStealth();
+			if( stealthUpdate )
+			{
+				stealthUpdate->markAsDetected();
+			}
+		}
+	}
+}

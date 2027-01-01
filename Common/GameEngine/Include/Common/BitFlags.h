@@ -48,8 +48,11 @@ class AsciiString;
 	converts ints into bitsets in a "wrong" way (ie, it treats the int as a mask, not an index).
 	So we wrap to correct this, but leave the bitset "exposed" so that we can use all the non-ctor
 	functions on it directly (since it doesn't overload operator= to do the "wrong" thing, strangley enough)
+
+	The names of the bits belong to the class. Two lists with the same number of bits would be one class
+	with one list of names, so a list that has as many bits as another one needs its own LIST.
 */
-template <size_t NUMBITS>
+template <size_t NUMBITS, int LIST = 0>
 class BitFlags
 {
 private:

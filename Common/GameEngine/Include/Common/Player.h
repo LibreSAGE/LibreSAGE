@@ -48,10 +48,8 @@
 #ifndef _PLAYER_H_
 #define _PLAYER_H_
 
-#ifdef RTS_GAME_ZEROHOUR
 #include "Common/GameCommon.h"
 #include "Common/AcademyStats.h"
-#endif
 #include "Common/Debug.h"
 #include "Common/Energy.h"
 #include "Common/GameType.h"
@@ -672,10 +670,8 @@ public:
 	void setCashBounty(Real percentage) { m_cashBountyPercent = percentage; }
 	void doBountyForKill(const Object* killer, const Object* victim);
 
-#ifdef RTS_GAME_ZEROHOUR
 	AcademyStats* getAcademyStats() { return &m_academyStats; }
 	const AcademyStats* getAcademyStats() const { return &m_academyStats; }
-#endif
 
 	//Set via logical message. Options menu sets the client value in global data. Player::update()
 	//detects a change, and posts a message. When the message gets processed, this value gets set.
@@ -799,9 +795,7 @@ private:
 	PlayerRelationMap			*m_playerRelations;						///< allies & enemies
 	TeamRelationMap				*m_teamRelations;							///< allies & enemies
 	
-#ifdef RTS_GAME_ZEROHOUR
 	AcademyStats					m_academyStats;				///< Keeps track of various statistics in order to provide advice to the player about how to improve playing.
-#endif
 
 	Bool									m_canBuildUnits;		///< whether the current player is allowed to build units
 	Bool									m_canBuildBase;			///< whether the current player is allowed to build Base buildings

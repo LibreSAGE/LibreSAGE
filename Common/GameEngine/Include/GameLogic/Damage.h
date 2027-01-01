@@ -83,16 +83,15 @@ enum DamageType ENUM_INT
 	DAMAGE_MOLOTOV_COCKTAIL				= 29,	
 	DAMAGE_COMANCHE_VULCAN				= 30,	
 #ifdef RTS_GAME_GENERALS
-	DAMAGE_FLESHY_SNIPER					= 31,		// like DAMAGE_SNIPER, but (generally) does no damage to vehicles.
-#else
-	DAMAGE_SUBDUAL_MISSILE				= 31,	///< Damage that does not kill you, but produces some special effect based on your Body Module. Seperate HP from normal damage.
-	DAMAGE_SUBDUAL_VEHICLE				= 32,
-	DAMAGE_SUBDUAL_BUILDING				= 33,
-	DAMAGE_SUBDUAL_UNRESISTABLE		= 34,
-	DAMAGE_MICROWAVE							= 35, ///< Radiation that only affects infantry
-	DAMAGE_KILL_GARRISONED				= 36, ///< Kills Passengers up to the number specified in Damage
-	DAMAGE_STATUS									= 37, ///< Damage that gives a status condition, not that does hitpoint damage
+	DAMAGE_FLESHY_SNIPER,					// like DAMAGE_SNIPER, but (generally) does no damage to vehicles.
 #endif
+	DAMAGE_SUBDUAL_MISSILE,	///< Damage that does not kill you, but produces some special effect based on your Body Module. Seperate HP from normal damage.
+	DAMAGE_SUBDUAL_VEHICLE,
+	DAMAGE_SUBDUAL_BUILDING,
+	DAMAGE_SUBDUAL_UNRESISTABLE,
+	DAMAGE_MICROWAVE, ///< Radiation that only affects infantry
+	DAMAGE_KILL_GARRISONED, ///< Kills Passengers up to the number specified in Damage
+	DAMAGE_STATUS, ///< Damage that gives a status condition, not that does hitpoint damage
 
 	// Please note: There is a string array DamageTypeFlags::s_bitNameList[]
 
@@ -121,7 +120,6 @@ inline DamageTypeFlags clearDamageTypeFlag(DamageTypeFlags flags, DamageType dt)
 	return flags;
 }
 
-#ifndef RTS_GAME_GENERALS
 // Instead of checking against a single damage type, gather the question here so we can have more than one
 inline Bool IsSubdualDamage( DamageType type )
 {
@@ -156,8 +154,6 @@ inline Bool IsHealthDamagingDamage( DamageType type )
 
 	return TRUE;
 }
-
-#endif
 
 inline void SET_ALL_DAMAGE_TYPE_BITS(DamageTypeFlags& m)
 {

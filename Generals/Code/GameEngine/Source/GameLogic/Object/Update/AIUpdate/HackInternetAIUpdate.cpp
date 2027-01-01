@@ -538,3 +538,28 @@ void HackInternetState::onExit( StateExitType status )
 	Object *owner = getMachineOwner();
 	owner->clearModelConditionState( MODELCONDITION_FIRING_A );
 }
+
+//-------------------------------------------------------------------------------------------------
+UnsignedInt HackInternetAIUpdate::getUnpackTime() const
+{
+	// Not yet contained at the time this is queried
+	return getHackInternetAIUpdateModuleData()->m_unpackTime;
+}
+
+//-------------------------------------------------------------------------------------------------
+UnsignedInt HackInternetAIUpdate::getPackTime() const
+{
+	if( getObject()->getContainedBy() != NULL )
+		return 0; //We don't need to pack if exiting a building
+
+	return getHackInternetAIUpdateModuleData()->m_packTime; 
+}
+
+//-------------------------------------------------------------------------------------------------
+UnsignedInt HackInternetAIUpdate::getCashUpdateDelay() const
+{
+	if( getObject()->getContainedBy() != NULL )
+		return getHackInternetAIUpdateModuleData()->m_cashUpdateDelayFast; 
+	else
+		return getHackInternetAIUpdateModuleData()->m_cashUpdateDelay; 
+}

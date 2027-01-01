@@ -230,7 +230,6 @@ void W3DGameClient::adjustLOD( Int adj )
 /**  Tell the terrain that an object moved, so it can knock down trees or crush grass
 		or whatever is appropriate. jba. */
 //-------------------------------------------------------------------------------------------------
-#ifndef RTS_GAME_GENERALS
 void W3DGameClient::notifyTerrainObjectMoved(Object *obj)
 {
 	if (TheTerrainRenderObject) {
@@ -238,6 +237,5 @@ void W3DGameClient::notifyTerrainObjectMoved(Object *obj)
 	}
 
 }  // end setTimeOfDay
-#endif
 
 

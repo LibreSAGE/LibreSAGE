@@ -77,9 +77,11 @@ OpenContainModuleData::OpenContainModuleData( void )
 	m_passengersInTurret = FALSE;
 	m_numberOfExitPaths = 1;
 	m_damagePercentageToUnits = 0;
+	m_isBurnedDeathToUnits = TRUE;
 	m_doorOpenTime = 1;
 	m_allowInsideKindOf.clear(); m_allowInsideKindOf.flip();		// everything is allowed
 	m_forbidInsideKindOf.clear();	// nothing is forbidden
+	m_weaponBonusPassedToPassengers = FALSE;
  	m_allowAlliesInside = TRUE;
  	m_allowEnemiesInside = TRUE;
  	m_allowNeutralInside = TRUE;
@@ -97,12 +99,14 @@ OpenContainModuleData::OpenContainModuleData( void )
 		{ "EnterSound",								INI::parseAudioEventRTS,		NULL, offsetof( OpenContainModuleData, m_enterSound ) },
 		{ "ExitSound",								INI::parseAudioEventRTS,		NULL, offsetof( OpenContainModuleData, m_exitSound ) },
 		{ "DamagePercentToUnits",			INI::parsePercentToReal,		NULL, offsetof( OpenContainModuleData, m_damagePercentageToUnits ) },
+		{ "BurnedDeathToUnits",				INI::parseBool,							NULL, offsetof( OpenContainModuleData, m_isBurnedDeathToUnits ) },
 		{ "AllowInsideKindOf",				KindOfMaskType::parseFromINI, NULL, offsetof( OpenContainModuleData, m_allowInsideKindOf ) },
 		{ "ForbidInsideKindOf",				KindOfMaskType::parseFromINI, NULL, offsetof( OpenContainModuleData, m_forbidInsideKindOf ) },
 		{ "PassengersAllowedToFire",	INI::parseBool, NULL, offsetof( OpenContainModuleData, m_passengersAllowedToFire ) },
 		{ "PassengersInTurret",				INI::parseBool, NULL, offsetof( OpenContainModuleData, m_passengersInTurret ) },
 		{ "NumberOfExitPaths",				INI::parseInt, NULL, offsetof( OpenContainModuleData, m_numberOfExitPaths ) },
 		{ "DoorOpenTime",							INI::parseDurationUnsignedInt, NULL, offsetof( OpenContainModuleData, m_doorOpenTime ) },
+ 		{ "WeaponBonusPassedToPassengers", INI::parseBool,	NULL, offsetof( OpenContainModuleData, m_weaponBonusPassedToPassengers ) },
  		{ "AllowAlliesInside",				INI::parseBool,	NULL, offsetof( OpenContainModuleData, m_allowAlliesInside ) },
  		{ "AllowEnemiesInside",				INI::parseBool,	NULL, offsetof( OpenContainModuleData, m_allowEnemiesInside ) },
  		{ "AllowNeutralInside",				INI::parseBool,	NULL, offsetof( OpenContainModuleData, m_allowNeutralInside ) },
@@ -144,6 +148,7 @@ OpenContain::OpenContain( Thing *thing, const ModuleData* moduleData ) : UpdateM
 	m_noFirePointsInArt = false;
 	m_whichExitPath = 1;
 	m_loadSoundsEnabled = TRUE;
+  m_passengerAllowedToFire = getOpenContainModuleData()->m_passengersAllowedToFire; 
 
 	for( Int i = 0; i < MAX_FIRE_POINTS; i++ )
 	{		
@@ -756,7 +761,7 @@ void OpenContain::onDie( const DamageInfo * damageInfo )
 	if( getOpenContainModuleData()->m_damagePercentageToUnits > 0 )
 	{
 		//Cycle through the units and apply damage to them!
-		processDamageToContained();
+		processDamageToContained(getDamagePercentageToUnits());
 	}
 
 	killRidersWhoAreNotFreeToExit();
@@ -1041,10 +1046,12 @@ void OpenContain::exitObjectInAHurry( Object *exitObj )
 
 
 //-------------------------------------------------------------------------------------------------
-Bool OpenContain::isPassengerAllowedToFire() const
+Bool OpenContain::isPassengerAllowedToFire( ObjectID id ) const
 {
-	const OpenContainModuleData *modData = getOpenContainModuleData();
-	if( ! modData->m_passengersAllowedToFire )
+//	const OpenContainModuleData *modData = getOpenContainModuleData();
+  //this flag is owned by opencontain, now, so that the upgrade can override the template data
+  //M Lorenzen, 5/6/03
+	if( ! m_passengerAllowedToFire )
 		return FALSE;// Just no, no matter what.
 
 	// If we are ourselves contained, our passengers need to check with them if they get past us
@@ -1261,11 +1268,11 @@ void OpenContain::markAllPassengersDetected( )
 void OpenContain::onSelling()
 {
 	// An OpenContain tells everyone to leave.
-	orderAllPassengersToExit(CMD_FROM_AI);
+	orderAllPassengersToExit( CMD_FROM_AI, FALSE );
 }
 
 //-------------------------------------------------------------------------------------------------
-void OpenContain::orderAllPassengersToExit( CommandSourceType commandSource )
+void OpenContain::orderAllPassengersToExit( CommandSourceType commandSource, Bool instantly )
 {
 	for( ContainedItemsList::const_iterator it = getContainedItemsList()->begin(); it != getContainedItemsList()->end(); )
 	{
@@ -1278,13 +1285,24 @@ void OpenContain::orderAllPassengersToExit( CommandSourceType commandSource )
 		
 		// call it
 		if( rider->getAI() )
-			rider->getAI()->aiExit( getObject(), commandSource );
+		{
+			if( instantly )
+			{
+				rider->getAI()->aiExitInstantly( getObject(), commandSource );
+			}
+			else 
+			{
+				rider->getAI()->aiExit( getObject(), commandSource );
+			}
+		}
 	}
 }
 
 //-------------------------------------------------------------------------------------------------
-void OpenContain::processDamageToContained()
+void OpenContain::processDamageToContained(Real percentDamage)
 {
+	const OpenContainModuleData *data = getOpenContainModuleData();
+
 	const ContainedItemsList* items = getContainedItemsList();
 	if( items )
 	{
@@ -1296,16 +1314,16 @@ void OpenContain::processDamageToContained()
 			Object *object = *it++;
 
 			//Calculate the damage to be inflicted on each unit.
-			Real damage = object->getBodyModule()->getMaxHealth() * getOpenContainModuleData()->m_damagePercentageToUnits;
+			Real damage = object->getBodyModule()->getMaxHealth() * percentDamage;
 
 			DamageInfo damageInfo;
 			damageInfo.in.m_damageType = DAMAGE_UNRESISTABLE;
-			damageInfo.in.m_deathType = DEATH_BURNED;
+			damageInfo.in.m_deathType = data->m_isBurnedDeathToUnits ? DEATH_BURNED : DEATH_NORMAL;
 			damageInfo.in.m_sourceID = getObject()->getID();
 			damageInfo.in.m_amount = damage;
 			object->attemptDamage( &damageInfo );
 
-			if( !object->isEffectivelyDead() && getOpenContainModuleData()->m_damagePercentageToUnits == 1.0f )
+			if( !object->isEffectivelyDead() && percentDamage == 1.0f )
 				object->kill(); // in case we are carrying flame proof troops we have been asked to kill
 
 			// TheSuperHackers #1019: Calls to Object::attemptDamage and Object::kill will not remove
@@ -1615,3 +1633,171 @@ void OpenContain::loadPostProcess( void )
 	m_xferContainIDList.clear();
 
 }  // end loadPostProcess
+
+//-------------------------------------------------------------------------------------------------
+void OpenContain::killAllContained( void )
+{
+	// TheSuperHackers #921: Empty m_containList straight away
+	// to prevent a potential child call to catastrophically modify the m_containList as well.
+	// This scenario can happen if the killed occupant(s) apply deadly damage on death
+	// to the host container, which then attempts to remove all remaining occupants
+	// on the death of the host container. This is reproducible by shooting with
+	// Neutron Shells on a GLA Technical containing GLA Terrorists.
+	ContainedItemsList list;
+	list.swap(m_containList);
+	m_containListSize = 0;
+
+	ContainedItemsList::iterator it = list.begin();
+
+ 	while ( it != list.end() )
+	{
+    Object *rider = *it;
+
+    DEBUG_ASSERTCRASH( rider, ("Contain list must not contain NULL element"));
+    if ( rider )
+    {
+	    it = list.erase(it);
+
+      onRemoving( rider );
+	    rider->onRemovedFrom( getObject() );
+      rider->kill();
+
+    }
+    else
+      ++it;
+
+	}  // end while
+
+
+  DEBUG_ASSERTCRASH( m_containListSize == 0, ("killallcontain just made a booboo, list size != zero.") );
+
+}
+
+//-------------------------------------------------------------------------------------------------
+void OpenContain::harmAndForceExitAllContained( DamageInfo *info )
+{
+	ContainedItemsList::iterator it = m_containList.begin();
+
+ 	while ( it != m_containList.end() )
+	{
+		Object *rider = *it;
+
+		DEBUG_ASSERTCRASH( rider, ("Contain list must not contain NULL element"));
+		if ( rider )
+		{
+		  removeFromContain( rider, true );
+		  rider->attemptDamage( info );
+		}
+
+		//Kris: Patch 1.03 -- Crash fix when neutral bunker on Alpine Assault is occupied with 10 demo general 
+		//infantry units with the suicide upgrade and US stealth fighters with bunker busters kill the guys inside.
+		//Causes recursive damage where a bunker buster destroys an infantry, the infantry explodes and blows up 
+		//another missile which kills everyone inside while the first missile is killing everyone. And the game blows up.
+		//Fix is to reset the list.
+		it = m_containList.begin();
+
+	}  // end while
+
+
+  DEBUG_ASSERTCRASH( m_containListSize == 0, ("harmAndForceExitAllContained just made a booboo, list size != zero.") );
+
+}
+
+//-------------------------------------------------------------------------------------------------
+Object* OpenContain::getClosestRider( const Coord3D *pos )
+{
+	Object *closest = NULL;
+	Real closestDistance;
+
+	for(ContainedItemsList::const_iterator it = m_containList.begin(); it != m_containList.end(); ++it)
+	{
+    Object *rider = *it;
+
+    if (rider)
+    {
+      Real distance = ThePartitionManager->getDistanceSquared( rider, pos, FROM_CENTER_2D );
+	    if( !closest || closestDistance > distance ) 
+	    {
+		    closest = rider;
+		    closestDistance = distance; 
+	    }
+    }
+
+  }
+
+   return closest; //Could be null!
+}
+
+//-------------------------------------------------------------------------------------------------
+void OpenContain::orderAllPassengersToIdle( CommandSourceType commandSource )
+{
+	for( ContainedItemsList::const_iterator it = getContainedItemsList()->begin(); it != getContainedItemsList()->end(); )
+	{
+		Object* rider = *it;
+		++it;
+		
+		if( rider->getAI() )
+		{
+			rider->getAI()->aiIdle( commandSource );
+		}
+	}
+}
+
+//-------------------------------------------------------------------------------------------------
+void OpenContain::orderAllPassengersToHackInternet( CommandSourceType commandSource )
+{
+	for( ContainedItemsList::const_iterator it = getContainedItemsList()->begin(); it != getContainedItemsList()->end(); )
+	{
+		Object* rider = *it;
+		++it;
+
+		if( rider->isKindOf( KINDOF_MONEY_HACKER ) )
+		{
+			AIUpdateInterface *ai = rider->getAI();
+			if( ai )
+			{
+				rider->getAI()->aiHackInternet( commandSource );
+			}
+		}
+	}
+}
+
+//-------------------------------------------------------------------------------------------------
+Bool OpenContain::isWeaponBonusPassedToPassengers() const
+{
+	return getOpenContainModuleData()->m_weaponBonusPassedToPassengers;
+}
+
+//-------------------------------------------------------------------------------------------------
+WeaponBonusConditionFlags OpenContain::getWeaponBonusPassedToPassengers() const
+{
+	// Our entire weapon bonus flag set is passed on.  Maybe that could be limited in the future.
+	return getObject()->getWeaponBonusCondition();
+}
+
+//-------------------------------------------------------------------------------------------------
+Real OpenContain::getDamagePercentageToUnits( void ) 
+{ 
+	return getOpenContainModuleData()->m_damagePercentageToUnits; 
+}
+
+//-------------------------------------------------------------------------------------------------
+void testForAttackingProc( Object *obj, void *userData )
+{	
+	Bool *info = (Bool*)userData;
+  if ( *info == TRUE )
+    return;
+
+  *info = ( obj->testStatus( OBJECT_STATUS_IS_ATTACKING ) );
+
+}
+
+//-------------------------------------------------------------------------------------------------
+Bool OpenContain::isAnyRiderAttacking( void ) const
+{
+  Bool wellIsHe = FALSE;
+
+	((ContainModuleInterface*)this)->iterateContained(testForAttackingProc, &wellIsHe, FALSE );
+
+  return wellIsHe;
+}

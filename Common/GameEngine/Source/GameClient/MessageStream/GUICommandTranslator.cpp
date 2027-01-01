@@ -457,11 +457,8 @@ GameMessageDisposition GUICommandTranslator::translateGameMessage(const GameMess
 					//Special weapons are now always context commands...
 					//---------------------------------------------------------------------------------------
 					case GUI_COMMAND_SPECIAL_POWER:
-#ifdef RTS_GAME_GENERALS
 					case GUI_COMMAND_SPECIAL_POWER_FROM_COMMAND_CENTER:
-#else
 					case GUI_COMMAND_SPECIAL_POWER_FROM_SHORTCUT:
-#endif
 					{
 						return KEEP_MESSAGE;
 						break;

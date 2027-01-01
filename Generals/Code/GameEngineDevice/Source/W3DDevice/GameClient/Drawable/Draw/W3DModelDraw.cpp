@@ -273,7 +273,7 @@ inline Bool isCommonMaintainFrameFlagSet(Int a, Int b)
 // Note: these values are saved in save files, so you MUST NOT REMOVE OR CHANGE
 // existing values!
 //
-static char *TerrainDecalTextureName[TERRAIN_DECAL_MAX-1]=
+static char *TerrainDecalTextureName[TERRAIN_DECAL_MAX]=
 {
 #ifdef ALLOW_DEMORALIZE
 	"DM_RING",//demoralized
@@ -285,6 +285,10 @@ static char *TerrainDecalTextureName[TERRAIN_DECAL_MAX-1]=
 	"EXHordeB",//enthusiastic vehicle
 	"EXHordeB_UP", //enthusiastic vehicle with nationalism
 	"EXJunkCrate",//Marks a crate as special
+	"EXHordeC_UP", //enthusiastic with fanaticism 
+	"EXChemSuit", //Marks a unit as having chemical suit on
+	"",	//dummy entry for TERRAIN_DECAL_NONE
+	"" //dummy entry for TERRAIN_DECAL_SHADOW_TEXTURE
 };
 
 const UnsignedInt NO_NEXT_DURATION = 0xffffffff;
@@ -2697,7 +2701,10 @@ void W3DModelDraw::setTerrainDecal(TerrainDecalType type)
 
 	//decalInfo.m_type = SHADOW_ADDITIVE_DECAL;//temporary kluge to test graphics
 
-	strcpy(decalInfo.m_ShadowName,TerrainDecalTextureName[type]);
+	if (type == TERRAIN_DECAL_SHADOW_TEXTURE)
+		strcpy(decalInfo.m_ShadowName,tmplate->getShadowTextureName().str());
+	else
+		strcpy(decalInfo.m_ShadowName,TerrainDecalTextureName[type]);
 	decalInfo.m_sizeX = tmplate->getShadowSizeX();
 	decalInfo.m_sizeY = tmplate->getShadowSizeY();
 	decalInfo.m_offsetX = tmplate->getShadowOffsetX();

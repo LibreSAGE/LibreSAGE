@@ -140,6 +140,7 @@ END_MESSAGE_MAP()
 LayersList::LayersList(UINT nIDTemplate, CWnd *parentWnd) : CDialog(nIDTemplate, parentWnd)
 { 
 	mTree = NULL;
+	m_activatedLayer = false;
 	resetLayers();
 }
 

@@ -1544,3 +1544,32 @@ Bool Radar::isPriorityVisible( RadarPriorityType priority ) const
 	}  // end switch
 
 }  // end isPriorityVisible
+
+//-------------------------------------------------------------------------------------------------
+Bool Radar::radarToWorld2D( const ICoord2D *radar, Coord3D *world )
+{
+	Int x, y;
+
+	// sanity
+	if( radar == NULL || world == NULL )
+		return FALSE;
+
+	// get the coords
+	x = radar->x;
+	y = radar->y;
+
+	// more sanity
+	if( x < 0 )
+		x = 0;
+	if( x >= RADAR_CELL_WIDTH )
+		x = RADAR_CELL_WIDTH - 1;
+	if( y < 0 )
+		y = 0;
+	if( y >= RADAR_CELL_HEIGHT )
+		y = RADAR_CELL_HEIGHT - 1;
+
+	// translate to world
+	world->x = x * m_xSample;
+	world->y = y * m_ySample;
+  return TRUE;
+}

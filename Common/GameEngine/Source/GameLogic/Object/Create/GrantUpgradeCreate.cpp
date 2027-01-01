@@ -107,9 +107,7 @@ void GrantUpgradeCreate::onCreate( void )
 				getObject()->giveUpgrade( upgradeTemplate );
 			}
 			
-#ifdef RTS_GAME_ZEROHOUR
 			player->getAcademyStats()->recordUpgrade( upgradeTemplate, TRUE );
-#endif
 		}
 	}
 

@@ -306,6 +306,7 @@ LocomotorTemplate::LocomotorTemplate()
 	m_extra2DFriction = 0.0f;
 
 	m_accelPitchLimit = 0;
+	m_decelPitchLimit = 0;
 	m_bounceKick = 0;
 
 //	m_pitchStiffness = 0;
@@ -348,6 +349,10 @@ LocomotorTemplate::LocomotorTemplate()
 	m_wanderWidthFactor = 0.0f;
 	m_wanderLengthFactor = 1.0f;
 	m_wanderAboutPointRadius = 0.0f;
+	m_rudderCorrectionDegree    = 0.0f;
+	m_rudderCorrectionRate      = 0.0f;	
+	m_elevatorCorrectionDegree  = 0.0f;
+	m_elevatorCorrectionRate    = 0.0f;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -456,6 +461,7 @@ const FieldParse* LocomotorTemplate::getFieldParse() const
 		{ "ZAxisBehavior", INI::parseIndexList, TheLocomotorBehaviorZNames, offsetof(LocomotorTemplate, m_behaviorZ) },		
 		{ "Appearance", INI::parseIndexList, TheLocomotorAppearanceNames, offsetof(LocomotorTemplate, m_appearance) },		\
 		{ "GroupMovementPriority", INI::parseIndexList, TheLocomotorPriorityNames, offsetof(LocomotorTemplate, m_movePriority) },		\
+		{ "DecelerationPitchLimit", INI::parseAngleReal, NULL, offsetof(LocomotorTemplate, m_decelPitchLimit) },
 
 		{ "AccelerationPitchLimit", INI::parseAngleReal, NULL, offsetof(LocomotorTemplate, m_accelPitchLimit) },		
 		{ "BounceAmount", INI::parseAngularVelocityReal, NULL, offsetof(LocomotorTemplate, m_bounceKick) },		
@@ -492,6 +498,10 @@ const FieldParse* LocomotorTemplate::getFieldParse() const
 		{ "WanderWidthFactor", INI::parseReal, NULL, offsetof(LocomotorTemplate, m_wanderWidthFactor) },		
 		{ "WanderLengthFactor",				 INI::parseReal, NULL, offsetof(LocomotorTemplate, m_wanderLengthFactor) },
 		{ "WanderAboutPointRadius",				 INI::parseReal, NULL, offsetof(LocomotorTemplate, m_wanderAboutPointRadius) },
+		{ "RudderCorrectionDegree",		 INI::parseReal, NULL, offsetof(LocomotorTemplate, m_rudderCorrectionDegree) },
+		{ "RudderCorrectionRate",			 INI::parseReal, NULL, offsetof(LocomotorTemplate, m_rudderCorrectionRate) },
+		{ "ElevatorCorrectionDegree",	 INI::parseReal, NULL, offsetof(LocomotorTemplate, m_elevatorCorrectionDegree) },
+		{ "ElevatorCorrectionRate",		 INI::parseReal, NULL, offsetof(LocomotorTemplate, m_elevatorCorrectionRate) },
 
 		{ NULL, NULL, NULL, 0 }  // keep this last	
 	

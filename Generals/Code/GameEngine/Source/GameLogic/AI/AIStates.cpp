@@ -50,6 +50,7 @@
 
 #include "GameLogic/AIDock.h"
 #include "GameLogic/AIGuard.h"
+#include "GameLogic/AIGuardRetaliate.h"
 #include "GameLogic/AITNGuard.h"
 #include "GameLogic/AIStateMachine.h"
 #include "GameLogic/AIPathfind.h"
@@ -716,8 +717,10 @@ AIStateMachine::AIStateMachine( Object *obj, AsciiString name ) : StateMachine( 
 	defineState( AI_DOCK,												newInstance(AIDockState)( this ), AI_IDLE, AI_IDLE );
 	defineState( AI_ENTER,											newInstance(AIEnterState)( this ), AI_IDLE, AI_IDLE );
 	defineState( AI_EXIT,												newInstance(AIExitState)( this ), AI_IDLE, AI_IDLE );
+	defineState( AI_EXIT_INSTANTLY,							newInstance(AIExitInstantlyState)( this ), AI_IDLE, AI_IDLE );
 	defineState( AI_GUARD,											newInstance(AIGuardState)( this ), AI_IDLE, AI_IDLE );
 	defineState( AI_GUARD_TUNNEL_NETWORK,				newInstance(AITunnelNetworkGuardState)( this ), AI_IDLE, AI_IDLE );
+	defineState( AI_GUARD_RETALIATE,						newInstance(AIGuardRetaliateState)( this ), AI_IDLE, AI_IDLE );
 	defineState( AI_HUNT,												newInstance(AIHuntState)( this ), AI_IDLE, AI_IDLE );
 	defineState( AI_ATTACK_AREA,								newInstance(AIAttackAreaState)( this ), AI_IDLE, AI_IDLE );
 	defineState( AI_FACE_OBJECT,								newInstance(AIFaceState)( this, true ), AI_IDLE, AI_IDLE );
@@ -6928,4 +6931,235 @@ StateReturnType AIFaceState::update()
 	}
 
 	return STATE_CONTINUE;
+}
+
+//-------------------------------------------------------------------------------------------------
+void AIExitInstantlyState::crc( Xfer *xfer )
+{
+}  // end crc
+
+// ------------------------------------------------------------------------------------------------
+/** Xfer Method */
+// ------------------------------------------------------------------------------------------------
+void AIExitInstantlyState::xfer( Xfer *xfer )
+{
+  // version
+  XferVersion currentVersion = 1;
+  XferVersion version = currentVersion;
+  xfer->xferVersion( &version, currentVersion );
+
+	xfer->xferObjectID(&m_entryToClear);
+}  // end xfer
+
+// ------------------------------------------------------------------------------------------------
+/** Load post process */
+// ------------------------------------------------------------------------------------------------
+void AIExitInstantlyState::loadPostProcess( void )
+{
+}  // end loadPostProcess
+
+//----------------------------------------------------------------------------------------------------------
+StateReturnType AIExitInstantlyState::onEnter()
+{
+	m_entryToClear = INVALID_ID;
+
+	Object* obj = getMachineOwner();
+	Object* goal = getMachineGoalObject();
+	if (goal)
+	{
+		ContainModuleInterface* contain = goal->getContain();
+		if (contain)
+		{
+			contain->onObjectWantsToEnterOrExit(obj, WANTS_TO_EXIT);
+			m_entryToClear = goal->getID();
+		}
+
+		DEBUG_ASSERTCRASH(obj, ("obj must not be null here"));
+
+		//GS.  The goal of unified ExitInterfaces dies a horrible death.  I can't ask Object for the exit,
+		// as removeFromContain is only in the Contain type.  I'm spliting the names in shame.
+		ExitInterface* goalExitInterface = goal->getContain() ? goal->getContain()->getContainExitInterface() : NULL;
+		if( goalExitInterface == NULL )
+			return STATE_FAILURE;
+
+		goalExitInterface->exitObjectViaDoor( obj, DOOR_1 );
+
+		return STATE_CONTINUE;// Not success, because exitViaDoor has changed us to FollowPath, and if we say Success, our machine will think FollowPath succeeded
+	}
+	else
+	{
+		return STATE_FAILURE;
+	}
+}
+
+//----------------------------------------------------------------------------------------------------------
+StateReturnType AIExitInstantlyState::update()
+{
+	if( getMachine()->getCurrentStateID() != getID() )
+	{
+		return STATE_CONTINUE;// Not success, because exitViaDoor has changed us to FollowPath, and if we say Success, our machine will think FollowPath succeeded
+	}
+	return STATE_SUCCESS;
+}
+
+//----------------------------------------------------------------------------------------------------------
+void AIExitInstantlyState::onExit( StateExitType status )
+{
+	Object* obj = getMachineOwner();
+
+	// use this, rather than getMachineGoalObject, in case the goal
+	// is killed while we were waiting...
+	if (m_entryToClear != INVALID_ID)
+	{
+		Object* goal = TheGameLogic->findObjectByID(m_entryToClear);
+		if (goal)
+		{
+			ContainModuleInterface* contain = goal->getContain();
+			if (contain)
+			{
+				contain->onObjectWantsToEnterOrExit(obj, WANTS_NEITHER);
+			}
+		}
+	}
+}
+
+//-------------------------------------------------------------------------------------------------
+AIGuardRetaliateState::~AIGuardRetaliateState()
+{
+	if (m_guardRetaliateMachine)	{
+		m_guardRetaliateMachine->halt();
+		m_guardRetaliateMachine->deleteInstance();
+	}
+}
+
+
+#ifdef STATE_MACHINE_DEBUG
+//----------------------------------------------------------------------------------------------------------
+AsciiString AIGuardRetaliateState::getName(  ) const
+{
+	AsciiString name = m_name;
+	name.concat("/");
+	if( m_guardRetaliateMachine ) 
+	{
+		name.concat(m_guardRetaliateMachine->getCurrentStateName());
+	}
+	else 
+	{
+		name.concat("*NULL guardRetaliateMachine");
+	}
+	return name;
+}
+#endif
+// ------------------------------------------------------------------------------------------------
+/** CRC */
+// ------------------------------------------------------------------------------------------------
+void AIGuardRetaliateState::crc( Xfer *xfer )
+{
+}  // end crc
+
+// ------------------------------------------------------------------------------------------------
+/** Xfer Method */
+// ------------------------------------------------------------------------------------------------
+void AIGuardRetaliateState::xfer( Xfer *xfer )
+{
+  // version
+  XferVersion currentVersion = 1;
+  XferVersion version = currentVersion;
+  xfer->xferVersion( &version, currentVersion );
+
+	Bool hasMachine = m_guardRetaliateMachine!=NULL;
+	
+	xfer->xferBool(&hasMachine);
+
+	if (hasMachine && m_guardRetaliateMachine==NULL)	
+	{
+		// create new state machine for guard behavior
+		m_guardRetaliateMachine = newInstance(AIGuardRetaliateMachine)( getMachineOwner());
+	}
+	if (hasMachine) 
+	{
+		xfer->xferSnapshot(m_guardRetaliateMachine);	
+	}
+
+}  // end xfer
+
+// ------------------------------------------------------------------------------------------------
+/** Load post process */
+// ------------------------------------------------------------------------------------------------
+void AIGuardRetaliateState::loadPostProcess( void )
+{
+}  // end loadPostProcess
+
+
+//----------------------------------------------------------------------------------------------------------
+//Is our retaliate state in an attack sub-state?
+Bool AIGuardRetaliateState::isAttack() const
+{
+	if( m_guardRetaliateMachine )
+	{
+		return m_guardRetaliateMachine->isInAttackState();
+	}
+	return FALSE;
+}
+
+
+//----------------------------------------------------------------------------------------------------------
+/**
+ * Guard location.
+ */
+
+StateReturnType AIGuardRetaliateState::onEnter()
+{
+
+	Object *obj = getMachineOwner();
+	AIUpdateInterface *ai = obj->getAI();
+
+	m_guardRetaliateMachine = newInstance(AIGuardRetaliateMachine)( getMachineOwner());
+#ifdef STATE_MACHINE_DEBUG
+	m_guardRetaliateMachine->setDebugOutput(getMachine()->getWantsDebugOutput());
+#endif
+	// tell the guarding machine what it is guarding with
+	m_guardRetaliateMachine->setTargetPositionToGuard( ai->getGoalPosition() );
+
+	Object *goalObject = ai->getGoalObject();
+	if( goalObject )
+	{
+		m_guardRetaliateMachine->setNemesisID( goalObject->getID() );
+	}
+
+	// now that essential parameters are set, set the machine's initial state
+	return m_guardRetaliateMachine->initDefaultState();
+}
+
+//----------------------------------------------------------------------------------------------------------
+void AIGuardRetaliateState::onExit( StateExitType status )
+{
+	m_guardRetaliateMachine->deleteInstance();
+	m_guardRetaliateMachine = NULL;
+
+	Object *obj = getMachineOwner();
+	obj->getAI()->clearGuardTargetType();
+}
+
+//----------------------------------------------------------------------------------------------------------
+StateReturnType AIGuardRetaliateState::update()
+{
+	//DEBUG_LOG(("AIGuardRetaliateState frame %d: %08lx\n",TheGameLogic->getFrame(),getMachineOwner()));
+
+	if (m_guardRetaliateMachine == NULL) 
+	{
+		return STATE_FAILURE; // We actually already exited.
+	}
+
+	// if all of our weapons are out of ammo, can't attack.
+	// (this can happen for units which never auto-reload, like the Raptor)
+	Object* owner = getMachineOwner();	
+	if( owner->getAI()->getJetAIUpdate() && owner->isOutOfAmmo() && !owner->isKindOf(KINDOF_PROJECTILE) && !owner->getTemplate()->isEnterGuard())
+	{
+		DEBUG_CRASH(("Hmm, this should probably never happen, since this case should be intercepted by JetAIUpdate\n"));
+		return STATE_FAILURE;
+	}
+
+	StateReturnType ret = m_guardRetaliateMachine->updateStateMachine();
+	return ret;
 }

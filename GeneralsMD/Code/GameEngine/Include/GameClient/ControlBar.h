@@ -218,6 +218,7 @@ enum GUICommandType ENUM_INT
 	GUI_COMMAND_SELECT_ALL_UNITS_OF_TYPE,
 
 	// add more commands here, don't forget to update the string command list below too ...
+	GUI_COMMAND_SPECIAL_POWER_FROM_COMMAND_CENTER,
 
 	GUI_COMMAND_NUM_COMMANDS							// keep this last
 };
@@ -266,6 +267,7 @@ static const char *TheGuiCommandNames[] =
 	"SPECIAL_POWER_CONSTRUCT",					
 	"SPECIAL_POWER_CONSTRUCT_FROM_SHORTCUT", 
 	"SELECT_ALL_UNITS_OF_TYPE",
+	"SPECIAL_POWER_FROM_COMMAND_CENTER",
 
 	NULL
 };

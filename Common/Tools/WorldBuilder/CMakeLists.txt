@@ -11,7 +11,7 @@ target_sources(${RTS_GAME_PREFIX}_worldbuilder PRIVATE
     src/BaseBuildProps.cpp
     src/BlendEdgeTool.cpp
     src/BlendMaterial.cpp
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/src/BorderTool.cpp"
+    src/BorderTool.cpp
     src/brushoptions.cpp
     src/BrushTool.cpp
     src/BuildList.cpp
@@ -27,7 +27,7 @@ target_sources(${RTS_GAME_PREFIX}_worldbuilder PRIVATE
     "${RTS_GAME_DIR}/Tools/WorldBuilder/src/EditCondition.cpp"
     src/EditCoordParameter.cpp
     src/EditGroup.cpp
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/src/EditObjectParameter.cpp"
+    src/EditObjectParameter.cpp
     "${RTS_GAME_DIR}/Tools/WorldBuilder/src/EditParameter.cpp"
     src/EulaDialog.cpp
     src/ExportScriptsOptions.cpp
@@ -44,7 +44,7 @@ target_sources(${RTS_GAME_PREFIX}_worldbuilder PRIVATE
     src/ImpassableOptions.cpp
     "${RTS_GAME_DIR}/Tools/WorldBuilder/src/LayersList.cpp"
     src/LightOptions.cpp
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/src/MainFrm.cpp"
+    src/MainFrm.cpp
     "${RTS_GAME_DIR}/Tools/WorldBuilder/src/mapobjectprops.cpp"
     src/MapPreview.cpp
     src/MapSettings.cpp
@@ -100,7 +100,7 @@ target_sources(${RTS_GAME_PREFIX}_worldbuilder PRIVATE
     "${RTS_GAME_DIR}/Tools/WorldBuilder/src/wbview.cpp"
     "${RTS_GAME_DIR}/Tools/WorldBuilder/src/wbview3d.cpp"
     src/WHeightMapEdit.cpp
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/src/WorldBuilder.cpp"
+    src/WorldBuilder.cpp
     "${RTS_GAME_DIR}/Tools/WorldBuilder/src/WorldBuilderDoc.cpp"
     src/WorldBuilderView.cpp
     include/addplayerdialog.h
@@ -118,14 +118,14 @@ target_sources(${RTS_GAME_PREFIX}_worldbuilder PRIVATE
     include/CellWidth.h
     include/CFixTeamOwnerDialog.h
     include/ContourOptions.h
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/include/CUndoable.h"
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/include/DrawObject.h"
+    include/CUndoable.h
+    include/DrawObject.h
     include/EditAction.h
     include/EditCondition.h
     include/EditCoordParameter.h
     include/EditGroup.h
     include/EditObjectParameter.h
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/include/EditParameter.h"
+    include/EditParameter.h
     include/euladialog.h
     include/ExportScriptsOptions.h
     include/EyedropperTool.h
@@ -139,7 +139,7 @@ target_sources(${RTS_GAME_PREFIX}_worldbuilder PRIVATE
     include/GroveTool.h
     include/HandScrollTool.h
     include/ImpassableOptions.h
-    "${RTS_GAME_DIR}/Tools/WorldBuilder/include/LayersList.h"
+    include/LayersList.h
     include/LightOptions.h
     include/MainFrm.h
     "${PROJECT_SOURCE_DIR}/Common/GameEngine/Include/Common/MapObject.h"

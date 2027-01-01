@@ -27,9 +27,7 @@
 
 #include "Common/INI.h"
 #include "Common/INIBlockParsers.h"
-#ifndef RTS_GAME_GENERALS
 #include "GameLogic/ScriptEngine.h"
-#endif
 
 extern void parseReallyLowMHz( INI* ini);		// GameLOD.cpp
 
@@ -96,15 +94,13 @@ static BlockParse theTypeTable[] =
 	{ NULL, "LODPreset",						INI::parseLODPreset },
 	{ NULL, "BenchProfile",					INI::parseBenchProfile },
 	{ NULL, "ReallyLowMHz",					parseReallyLowMHz },
+	{ NULL, "MultiplayerStartingMoneyChoice",	INI::parseMultiplayerStartingMoneyChoiceDefinition },
+	{ NULL, "Weather",						INI::parseWeatherDefinition },
 #ifdef RTS_GAME_ZEROHOUR
 	{ NULL, "ChallengeGenerals",				INI::parseChallengeModeDefinition },
 #endif
-#ifndef RTS_GAME_GENERALS
-	{ NULL, "MultiplayerStartingMoneyChoice",	INI::parseMultiplayerStartingMoneyChoiceDefinition },
-	{ NULL, "Weather",						INI::parseWeatherDefinition },
 	{ NULL, "ScriptAction",					ScriptEngine::parseScriptAction },
 	{ NULL, "ScriptCondition",				ScriptEngine::parseScriptCondition },
-#endif
 
 	{ NULL, NULL, NULL },		// keep this last!
 };

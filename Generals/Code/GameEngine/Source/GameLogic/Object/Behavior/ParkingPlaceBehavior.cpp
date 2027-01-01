@@ -391,7 +391,7 @@ void ParkingPlaceBehavior::releaseSpace(ObjectID id)
 }
 
 //-------------------------------------------------------------------------------------------------
-ObjectID ParkingPlaceBehavior::getRunwayReservation(Int runway)
+ObjectID ParkingPlaceBehavior::getRunwayReservation( Int runway, RunwayReservationType type )
 {
 	buildInfo();
 	purgeDead();
@@ -1027,3 +1027,67 @@ void ParkingPlaceBehavior::loadPostProcess( void )
 	//setWakeFrame(getObject(), UPDATE_SLEEP_NONE); 
 
 }  // end loadPostProcess
+
+//-------------------------------------------------------------------------------------------------
+Int ParkingPlaceBehavior::getSpaceIndex( ObjectID id ) const
+{
+	if( id == INVALID_ID )
+	{
+		return -1;
+	}
+
+	Int index = 0;
+	for( std::vector<ParkingPlaceInfo>::const_iterator it = m_spaces.begin(); it != m_spaces.end(); it++, index++ )
+	{
+		if (it->m_objectInSpace == id)
+		{
+			return index;
+		}
+	}
+	return -1;
+}
+
+//-------------------------------------------------------------------------------------------------
+void ParkingPlaceBehavior::calcPPInfo( ObjectID id, PPInfo *info )
+{
+
+	ParkingPlaceInfo* ppi = findPPI( id );
+	if( !ppi )
+	{
+		//Utter failure.
+		return;
+	}
+	const RunwayInfo& rr = m_runways[ ppi->m_runway ];
+
+	if( info )
+	{
+		const ParkingPlaceBehaviorModuleData* d = getParkingPlaceBehaviorModuleData();
+		info->parkingSpace = d->m_parkInHangars ? ppi->m_hangarStart : ppi->m_location;
+		info->runwayPrep = ppi->m_prep;
+		info->parkingOrientation = d->m_parkInHangars ? ppi->m_hangarStartOrient : ppi->m_orientation;
+		info->runwayStart = rr.m_start;
+		info->runwayEnd = rr.m_end;
+		info->runwayApproach = rr.m_end;
+		//const Real APPROACH_DIST = 0.5f;	// no, too short, planes may not have enough space to drop altitude
+		const Real APPROACH_DIST = 0.75f;
+		info->runwayApproach.x += (rr.m_end.x - rr.m_start.x) * APPROACH_DIST;
+		info->runwayApproach.y += (rr.m_end.y - rr.m_start.y) * APPROACH_DIST;
+		info->runwayApproach.z = rr.m_end.z + d->m_approachHeight + d->m_landingDeckHeightOffset;
+		info->runwayExit = info->runwayApproach;
+		info->hangarInternal = ppi->m_hangarStart;
+		info->hangarInternalOrient = ppi->m_hangarStartOrient;
+
+		//Cache the runway's takeoff distance used by JetAIUpdate for calculating lift.
+		Coord3D vector = info->runwayStart;
+		vector.sub( &info->runwayEnd );
+		info->runwayTakeoffDist = vector.length();
+
+		for (std::vector<RunwayInfo>::iterator it = m_runways.begin(); it != m_runways.end(); ++it)
+		{
+			if (it->m_inUseBy == id && it->m_wasInLine)
+			{
+				info->runwayStart = info->runwayPrep;
+			}
+		}
+	}
+}

@@ -511,23 +511,15 @@ void INI::parseVeterancyLevelFlags(INI* ini, void* /*instance*/, void* store, co
 //-------------------------------------------------------------------------------------------------
 void INI::parseDamageTypeFlags(INI* ini, void* /*instance*/, void* store, const void* /*userData*/)
 {
-#ifdef RTS_GAME_GENERALS
-	DamageTypeFlags flags = DAMAGE_TYPE_FLAGS_ALL;
-#else
 	DamageTypeFlags flags = DAMAGE_TYPE_FLAGS_NONE;
 	flags.flip();
-#endif
 
 	for (const char* token = ini->getNextToken(); token; token = ini->getNextTokenOrNull())
 	{
 		if (stricmp(token, "ALL") == 0)
 		{
-#ifdef RTS_GAME_GENERALS
-			flags = DAMAGE_TYPE_FLAGS_ALL;
-#else
 			flags = DAMAGE_TYPE_FLAGS_NONE;
 			flags.flip();
-#endif
 			continue;
 		}
 		if (stricmp(token, "NONE") == 0)

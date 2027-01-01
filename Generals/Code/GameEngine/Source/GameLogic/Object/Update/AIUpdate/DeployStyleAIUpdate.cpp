@@ -62,6 +62,7 @@ DeployStyleAIUpdate::DeployStyleAIUpdate( Thing *thing, const ModuleData* module
 	m_hasOutsideCommand = false;
 	m_state = READY_TO_MOVE;
 	m_frameToWakeForDeploy = 0;
+	m_frameToWaitForDeploy = 0;
 	reset();
 } 
 
@@ -346,7 +347,7 @@ UpdateSleepTime DeployStyleAIUpdate::update( void )
 }
 
 //-------------------------------------------------------------------------------------------------
-void DeployStyleAIUpdate::setMyState( DeployStateTypes stateID )
+void DeployStyleAIUpdate::setMyState( DeployStateTypes stateID, Bool reverseDeploy )
 {
 	m_state = stateID;
 	Object *self = getObject();

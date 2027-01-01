@@ -144,7 +144,10 @@ protected:
 	StealthLookType calcStealthedStatusForPlayer(const Object* obj, const Player* player);
 	Bool canDisguise() const { return getStealthUpdateModuleData()->m_teamDisguised; }
 	Real getRevealDistanceFromTarget() const { return getStealthUpdateModuleData()->m_revealDistanceFromTarget; }
+public:
 	Bool allowedToStealth() const;
+
+protected:
 	void hintDetectableWhileUnstealthed( void ) ;
 
 	void changeVisualDisguise();

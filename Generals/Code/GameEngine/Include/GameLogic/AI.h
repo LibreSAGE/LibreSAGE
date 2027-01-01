@@ -193,6 +193,7 @@ public:
 	Real m_skirmishGroupFudgeValue;	
 
 	Real m_maxRecruitDistance; // Maximum distance away that units can be recruited.
+	Real m_skirmishBaseDefenseExtraDistance; ///< instead of building base defenses right on the template bounding circle, push them out this much.
 	Real m_repulsedDistance; // How far a repulsed unit will run past vision range before stopping.
 	Bool m_enableRepulsors; // Is repulsion enabled?
 
@@ -219,6 +220,10 @@ public:
 
 	Real  m_aiDozerBoredRadiusModifier;  // Modifies ai dozers scan range so the move out farther than human ones.
 	Bool	m_aiCrushesInfantry; // If true, AI vehicles will attempt to crush infantry.
+
+	// Retaliate params. [8/25/2003]
+	Real	m_maxRetaliateDistance; // If attacker is > this distance, don't retaliate. [8/25/2003]
+	Real	m_retaliateFriendsRadius; // If we have friends within this radius, get them to help retaliate. [8/25/2003]
 
 	AISideInfo *m_sideInfo;
 
@@ -388,6 +393,9 @@ enum AICommandType	// Stored in save file, do not reorder/renumber.  jba.
 	AICMD_FOLLOW_PATH_APPEND,
 	AICMD_MOVE_TO_POSITION_EVEN_IF_SLEEPING,	// same as AICMD_MOVE_TO_POSITION, but even AI_SLEEP units respond.
 	AICMD_GUARD_TUNNEL_NETWORK,
+	AICMD_EVACUATE_INSTANTLY,
+	AICMD_EXIT_INSTANTLY,
+	AICMD_GUARD_RETALIATE,
 
 	AICMD_NUM_COMMANDS	// keep last
 };
@@ -678,6 +686,32 @@ public:
 	{
 		AICommandParms parms(AICMD_DOCK, cmdSource);
 		parms.m_obj = obj;
+		aiDoCommand(&parms);
+	}
+
+	inline void aiGuardRetaliate( Object *victim, const Coord3D *pos, Int maxShotsToFire, CommandSourceType cmdSource )
+	{
+		AICommandParms parms(AICMD_GUARD_RETALIATE, cmdSource);
+		parms.m_obj = victim;
+		parms.m_pos = *pos;
+		parms.m_intValue = maxShotsToFire;
+		aiDoCommand(&parms);
+	}
+
+	inline void aiExitInstantly( Object *objectToExit, CommandSourceType cmdSource )
+	{
+		AICommandParms parms(AICMD_EXIT_INSTANTLY, cmdSource);
+		parms.m_obj = objectToExit;
+		aiDoCommand(&parms);
+	}
+
+	inline void aiEvacuateInstantly( Bool exposeStealthUnits, CommandSourceType cmdSource )
+	{
+		AICommandParms parms(AICMD_EVACUATE_INSTANTLY, cmdSource);
+		if( exposeStealthUnits )
+			parms.m_intValue = 1;
+		else
+			parms.m_intValue = 0;
 		aiDoCommand(&parms);
 	}
 

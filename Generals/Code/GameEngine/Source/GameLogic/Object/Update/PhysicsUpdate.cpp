@@ -102,9 +102,17 @@ static Real heightToSpeed(Real height)
 } 
 
 //-------------------------------------------------------------------------------------------------
+const Real DEFAULT_SHOCK_YAW = 0.05f;
+const Real DEFAULT_SHOCK_PITCH = 0.025f;
+const Real DEFAULT_SHOCK_ROLL = 0.025f;
+
 PhysicsBehaviorModuleData::PhysicsBehaviorModuleData()
 {
 	m_mass = DEFAULT_MASS;
+	m_shockResistance = 0.0f;
+	m_shockMaxYaw = DEFAULT_SHOCK_YAW;
+	m_shockMaxPitch = DEFAULT_SHOCK_PITCH;
+	m_shockMaxRoll = DEFAULT_SHOCK_ROLL;
 	m_forwardFriction = DEFAULT_FORWARD_FRICTION;
 	m_lateralFriction = DEFAULT_LATERAL_FRICTION;
 	m_ZFriction = DEFAULT_Z_FRICTION;
@@ -198,6 +206,7 @@ PhysicsBehavior::PhysicsBehavior( Thing *thing, const ModuleData* moduleData ) :
 	m_motiveForceExpires = 0;
 
 	m_flags = 0;
+	m_originalAllowBounce = FALSE;
 	m_extraBounciness = 0.0f;
 	m_extraFriction = 0.0f;
 

@@ -89,6 +89,7 @@
 #include "GameLogic/Module/SpecialAbilityUpdate.h"
 #include "GameLogic/Module/ToppleUpdate.h"
 #include "GameLogic/Module/UpdateModule.h"
+#include "GameLogic/Module/StickyBombUpdate.h"
 #include "GameLogic/Module/UpgradeModule.h"
 
 #include "GameLogic/Object.h"
@@ -2721,10 +2722,13 @@ void Object::friend_bindToDrawable( Drawable *draw )
 		for (int i = 0; i < WEAPONSET_COUNT; ++i)
 		{
 			ModelConditionFlagType mcs = TheWeaponSetTypeToModelConditionTypeMap[i];
-			if (m_curWeaponSetFlags.test(i))
-				set.set(mcs);
-			else
-				clr.set(mcs);
+			if( mcs != MODELCONDITION_INVALID )
+			{
+				if (m_curWeaponSetFlags.test(i))
+					set.set(mcs);
+				else
+					clr.set(mcs);
+			}
 		}
 		if (TheGlobalData)
 		{
@@ -5440,3 +5444,64 @@ void Object::leaveGroup( void )
 	}
 }
 
+//-------------------------------------------------------------------------------------------------
+enum
+{
+	BOOBY_TRAP_SCAN_RANGE = 25
+};
+Bool Object::checkAndDetonateBoobyTrap(const Object *victim)
+{
+	if( !testStatus(OBJECT_STATUS_BOOBY_TRAPPED) )
+		return FALSE;
+
+	PartitionFilterAcceptByKindOf kindFilter(MAKE_KINDOF_MASK(KINDOF_BOOBY_TRAP), KINDOFMASK_NONE);
+	PartitionFilterSameMapStatus filterMapStatus(this);
+	PartitionFilter *filters[3];
+	filters[0] = &kindFilter;
+	filters[1] = &filterMapStatus;
+	filters[2] = NULL;
+
+	ObjectIterator *iter = ThePartitionManager->iterateObjectsInRange( getPosition(), BOOBY_TRAP_SCAN_RANGE + getGeometryInfo().getBoundingCircleRadius(), 
+		FROM_CENTER_2D, filters, ITER_SORTED_NEAR_TO_FAR );
+	MemoryPoolObjectHolder hold(iter);// This is the magic thing that frees the dynamically made iter in its destructor
+
+	Object *ourBoobyTrap = NULL;
+	for( Object *other = iter->first(); other; other = iter->next() )
+	{
+		if( other->getProducerID() == getID() )// Sticky bombs call the thing they are on their producer for just such an occasion
+		{
+			ourBoobyTrap = other;
+			break;
+		}
+	}
+
+	if( ourBoobyTrap )
+	{
+		static NameKeyType key_StickyBombUpdate = NAMEKEY( "StickyBombUpdate" );
+		StickyBombUpdate *update = (StickyBombUpdate*)ourBoobyTrap->findUpdateModule( key_StickyBombUpdate );
+		if( update )
+		{
+			if( victim && ourBoobyTrap->getControllingPlayer()->getRelationship(victim->getTeam()) == ALLIES )
+				return FALSE;// Friends don't touch friends boobies.
+
+			update->detonate();
+			return TRUE;// Booby Trapped status will be cleared by stickybomb, as they set it
+		}
+	}
+
+	return FALSE;
+}
+
+//-------------------------------------------------------------------------------------------------
+ProjectileUpdateInterface* Object::getProjectileUpdateInterface() const
+{
+	for (BehaviorModule** m = m_behaviors; *m; ++m)
+	{
+		ProjectileUpdateInterface *pui = (*m)->getProjectileUpdateInterface();
+		if( pui )
+		{
+			return pui;
+		}
+	}
+	return NULL;
+}

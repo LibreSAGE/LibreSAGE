@@ -5,9 +5,11 @@ set(sources
     Source/W3DDevice/Common/Thing/W3DModuleFactory.cpp
     Source/W3DDevice/Common/Thing/W3DThingFactory.cpp
     Source/W3DDevice/Common/System/W3DFunctionLexicon.cpp
+    Source/W3DDevice/Common/System/W3DRadar.cpp
     Source/W3DDevice/Common/W3DConvert.cpp
     Source/W3DDevice/GameClient/Drawable/Draw/W3DDebrisDraw.cpp
     Source/W3DDevice/GameClient/Drawable/Draw/W3DDefaultDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/Draw/W3DDependencyModelDraw.cpp
     Source/W3DDevice/GameClient/Drawable/Draw/W3DOverlordTankDraw.cpp
     Source/W3DDevice/GameClient/Drawable/Draw/W3DPoliceCarDraw.cpp
     Source/W3DDevice/GameClient/Drawable/Draw/W3DProjectileStreamDraw.cpp
@@ -49,6 +51,7 @@ set(sources
     Source/Win32Device/Common/Win32CDManager.cpp
     Source/Win32Device/Common/Win32OSDisplay.cpp
     Source/Win32Device/GameClient/Win32DIKeyboard.cpp
+    Source/Win32Device/GameClient/Win32Mouse.cpp
     Source/VideoDevice/Bink/BinkVideoPlayer.cpp
     Include/W3DDevice/GameLogic/W3DGameLogic.h
     Include/W3DDevice/GameLogic/W3DGhostObject.h
@@ -123,6 +126,7 @@ set(sources
     Source/W3DDevice/GameClient/BaseHeightMap.cpp
     Source/W3DDevice/GameClient/Drawable/Draw/W3DPropDraw.cpp
     Source/W3DDevice/GameClient/Drawable/Draw/W3DTreeDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/Draw/W3DTruckDraw.cpp
     Source/W3DDevice/GameClient/FlatHeightMap.cpp
     Source/W3DDevice/GameClient/HeightMap.cpp
     Source/W3DDevice/GameClient/Shadow/W3DProjectedShadow.cpp
@@ -163,8 +167,10 @@ set(sources
     Source/W3DDevice/GameClient/W3DDisplayStringManager.cpp
     Source/W3DDevice/GameClient/W3DFileSystem.cpp
     Source/W3DDevice/GameClient/W3DGameClient.cpp
+    Source/W3DDevice/GameClient/W3DSnow.cpp
     Include/MilesAudioDevice/MilesAudioManager.h
     Include/W3DDevice/GameClient/W3DDisplayStringManager.h
+    Include/W3DDevice/GameClient/W3DSnow.h
 )
 
 rts_add_shared_library(c_gameenginedevice ${sources})
@@ -172,6 +178,7 @@ rts_add_shared_library(c_gameenginedevice ${sources})
 # The devices with SDL3 (RTS_SDL3).
 set(sources
     Source/SDL3Device/Common/SDL3CDManager.cpp
+    Source/SDL3Device/Common/SDL3GameEngine.cpp
     Source/SDL3Device/Common/SDL3OSDisplay.cpp
     Source/SDL3Device/GameClient/SDL3AnimatedCursor.cpp
     Source/SDL3Device/GameClient/SDL3Keyboard.cpp

@@ -104,10 +104,8 @@ protected:
 	// exists primarily for TransportContain to override
 	virtual void killRidersWhoAreNotFreeToExit();
 	virtual Bool isSpecificRiderFreeToExit(Object* obj);
-#ifndef RTS_GAME_GENERALS
 	virtual Bool isPassengerAllowedToFire( ObjectID id = INVALID_ID ) const;	///< Hey, can I shoot out of this container?
 	void letRidersUpgradeWeaponSet( void );
-#endif
 
 	virtual void createPayload();
 

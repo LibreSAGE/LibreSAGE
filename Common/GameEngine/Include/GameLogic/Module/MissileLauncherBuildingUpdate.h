@@ -36,11 +36,7 @@
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "Common/AudioEventRTS.h"
 #include "Common/INI.h"
-#ifdef RTS_GAME_GENERALS
-#include "GameLogic/Module/UpdateModule.h"
-#else
 #include "GameLogic/Module/SpecialPowerUpdateModule.h"
-#endif
 class DamageInfo;
 class SpecialPowerTemplate;
 class SpecialPowerModule;
@@ -95,11 +91,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-#ifdef RTS_GAME_GENERALS
-class MissileLauncherBuildingUpdate : public UpdateModule, public SpecialPowerUpdateInterface
-#else
 class MissileLauncherBuildingUpdate : public SpecialPowerUpdateModule
-#endif
 {
 
 	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE( MissileLauncherBuildingUpdate, "MissileLauncherBuildingUpdate" )
@@ -111,14 +103,6 @@ public:
 	// virtual destructor prototype provided by memory pool declaration
 
 	//SpecialPowerUpdateInterface pure virtual implementations
-#ifdef RTS_GAME_GENERALS
-	virtual void initiateIntentToDoSpecialPower(const SpecialPowerTemplate *specialPowerTemplate, const Object *targetObj, const Coord3D *targetPos, UnsignedInt commandOptions, Int locationCount );
-	virtual Bool isSpecialAbility() const { return false; }
-	virtual Bool isSpecialPower() const { return true; }
-	virtual Bool isActive() const { return m_doorState != m_timeoutState; }
-	SpecialPowerTemplate* getTemplate() const;
-	virtual Bool doesSpecialPowerHaveOverridableDestinationActive() const { return false; }
-#else
 	virtual Bool initiateIntentToDoSpecialPower(const SpecialPowerTemplate *specialPowerTemplate, const Object *targetObj, const Coord3D *targetPos, const Waypoint *way, UnsignedInt commandOptions );
 	virtual Bool isSpecialAbility() const { return false; }
 	virtual Bool isSpecialPower() const { return true; }
@@ -126,7 +110,6 @@ public:
 	SpecialPowerTemplate* getTemplate() const;
 	virtual Bool doesSpecialPowerHaveOverridableDestinationActive() const { return false; } //Is it active now?
 	virtual Bool doesSpecialPowerHaveOverridableDestination() const { return false; }	//Does it have it, even if it's not active?
-#endif
 	virtual void setSpecialPowerOverridableDestination( const Coord3D *loc ) {}
 
 	virtual SpecialPowerUpdateInterface* getSpecialPowerUpdateInterface() { return this; }

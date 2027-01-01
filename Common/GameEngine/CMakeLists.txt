@@ -49,6 +49,7 @@ set(sources
     Source/Common/INI/INIAnimation.cpp
     Source/Common/INI/INIAudioEventInfo.cpp
     Source/Common/INI/INIBlockParsers.cpp
+    Source/Common/INI/INICommandButton.cpp
     Source/Common/INI/inihelp.cpp
     Source/Common/INI/INICommandSet.cpp
     Source/Common/INI/INIControlBarScheme.cpp
@@ -56,6 +57,7 @@ set(sources
     Source/Common/INI/INIDamageFX.cpp
     Source/Common/INI/INIDrawGroupInfo.cpp
     Source/Common/INI/INIGameData.cpp
+    Source/Common/INI/INIMapCache.cpp
     Source/Common/INI/INIMapData.cpp
     Source/Common/INI/INIModel.cpp
     Source/Common/INI/INIObject.cpp
@@ -71,12 +73,16 @@ set(sources
     Source/Common/INI/INIWebpageURL.cpp
     Source/Common/Audio/AudioRequest.cpp
     Source/Common/Audio/GameSounds.cpp
+    Source/Common/RTS/AcademyStats.cpp
+    Source/Common/RTS/Energy.cpp
     Source/Common/RTS/Handicap.cpp
     Source/Common/RTS/MissionStats.cpp
+    Source/Common/RTS/Money.cpp
     Source/Common/RTS/ResourceGatheringManager.cpp
     Source/Common/RTS/ScoreKeeper.cpp
     Source/Common/Bezier/BezFwdIterator.cpp
     Source/Common/Bezier/BezierSegment.cpp
+    Source/Common/BitFlags.cpp
     Source/Common/Dict.cpp
     Source/Common/DiscreteCircle.cpp
     Source/Common/GameMain.cpp
@@ -84,6 +90,7 @@ set(sources
     Source/Common/PartitionSolver.cpp
     Source/Common/TerrainTypes.cpp
     Source/Common/version.cpp
+    Include/Common/AcademyStats.h
     Include/Common/AudioAffect.h
     Include/Common/AudioEventRTS.h
     Include/Common/AudioHandleSpecialValues.h
@@ -149,6 +156,7 @@ set(sources
     Include/Common/Version.h
     Include/Common/XferCRC.h
     Source/GameLogic/Object/Collide/CrateCollide/ConvertToCarBombCrateCollide.cpp
+    Source/GameLogic/Object/Collide/CrateCollide/ConvertToHijackedVehicleCrateCollide.cpp
     Source/GameLogic/Object/Collide/CrateCollide/MoneyCrateCollide.cpp
     Source/GameLogic/Object/Update/AutoDepositUpdate.cpp
     Source/GameNetwork/WOLBrowser/WebBrowser.cpp
@@ -171,6 +179,7 @@ set(sources
     Source/GameNetwork/LANGameInfo.cpp
     Source/GameNetwork/GameMessageParser.cpp
     Source/GameNetwork/IPEnumeration.cpp
+    Include/GameLogic/Module/ActiveBody.h
     Include/GameLogic/Module/AutoDepositUpdate.h
     Include/GameNetwork/WOLBrowser/FEBDispatch.h
     Include/GameNetwork/WOLBrowser/WebBrowser.h
@@ -195,6 +204,7 @@ set(sources
     Include/GameNetwork/FrameData.h
     Include/GameNetwork/FrameDataManager.h
     Include/GameNetwork/FrameMetrics.h
+    Include/GameNetwork/GameInfo.h
     Include/GameNetwork/GameMessageParser.h
     Include/GameNetwork/GameSpyGameInfo.h
     Include/GameNetwork/GameSpyOverlay.h
@@ -233,6 +243,7 @@ set(sources
     Source/GameClient/GUI/Gadget/GadgetVerticalSlider.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/CreditsMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/DifficultySelect.cpp
+    Source/GameClient/GUI/GUICallbacks/Menus/DisconnectWindow.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/DownloadMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/EstablishConnectionsWindow.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/KeyboardOptionsMenu.cpp
@@ -265,6 +276,7 @@ set(sources
     Source/GameClient/GUI/ControlBar/ControlBarResizer.cpp
     Source/GameClient/GUI/EstablishConnectionsMenu/EstablishConnectionsMenu.cpp
     Source/GameClient/GUI/AnimateWindowManager.cpp
+    Source/GameClient/GUI/DisconnectMenu/DisconnectMenu.cpp
     Source/GameClient/GUI/GameFont.cpp
     Source/GameClient/GUI/GameWindowGlobal.cpp
     Source/GameClient/GUI/HeaderTemplate.cpp
@@ -352,14 +364,20 @@ set(sources
     Include/GameClient/WindowVideoManager.h
     Include/GameClient/WindowXlat.h
     Include/GameClient/WinInstanceData.h
+    Source/GameLogic/AI/AI.cpp
+    Source/GameLogic/AI/AIGuardRetaliate.cpp
     Source/GameLogic/AI/AIDock.cpp
     Source/GameLogic/AI/AITNGuard.cpp
     Source/GameLogic/AI/Squad.cpp
+    Source/GameLogic/AI/TurretAI.cpp
+    Source/GameLogic/Object/Behavior/AutoHealBehavior.cpp
     Source/GameLogic/Object/Behavior/BehaviorModule.cpp
     Source/GameLogic/Object/Behavior/BridgeBehavior.cpp
     Source/GameLogic/Object/Behavior/BridgeScaffoldBehavior.cpp
     Source/GameLogic/Object/Behavior/BridgeTowerBehavior.cpp
+    Source/GameLogic/Object/Behavior/DumbProjectileBehavior.cpp
     Source/GameLogic/Object/Behavior/FireWeaponWhenDamagedBehavior.cpp
+    Source/GameLogic/Object/Behavior/FireWeaponWhenDeadBehavior.cpp
     Source/GameLogic/Object/Behavior/InstantDeathBehavior.cpp
     Source/GameLogic/Object/Update/NeutronMissileSlowDeathUpdate.cpp
     Source/GameLogic/Object/Behavior/OverchargeBehavior.cpp
@@ -369,6 +387,7 @@ set(sources
     Source/GameLogic/Object/Behavior/SupplyWarehouseCripplingBehavior.cpp
     Source/GameLogic/Object/Body/BodyModule.cpp
     Source/GameLogic/Object/Body/HighlanderBody.cpp
+    Source/GameLogic/Object/Body/HiveStructureBody.cpp
     Source/GameLogic/Object/Body/ImmortalBody.cpp
     Source/GameLogic/Object/Body/InactiveBody.cpp
     Source/GameLogic/Object/Body/StructureBody.cpp
@@ -390,6 +409,7 @@ set(sources
     Source/GameLogic/Object/Create/VeterancyGainCreate.cpp
     Source/GameLogic/Object/Damage/BoneFXDamage.cpp
     Source/GameLogic/Object/Damage/DamageModule.cpp
+    Source/GameLogic/Object/Damage/TransitionDamageFX.cpp
     Source/GameLogic/Object/Die/CreateCrateDie.cpp
     Source/GameLogic/Object/Die/CrushDie.cpp
     Source/GameLogic/Object/Die/DamDie.cpp
@@ -402,7 +422,10 @@ set(sources
     Source/GameLogic/Object/Update/ProductionExitUpdate/DefaultProductionExitUpdate.cpp
     Source/GameLogic/Object/Update/ProductionExitUpdate/QueueProductionExitUpdate.cpp
     Source/GameLogic/Object/Update/ProductionExitUpdate/SpawnPointProductionExitUpdate.cpp
+    Source/GameLogic/Object/Update/ProductionExitUpdate/SupplyCenterProductionExitUpdate.cpp
+    Source/GameLogic/Object/Update/DockUpdate/DockUpdate.cpp
     Source/GameLogic/Object/Update/DockUpdate/PrisonDockUpdate.cpp
+    Source/GameLogic/Object/Update/DockUpdate/RailedTransportDockUpdate.cpp
     Source/GameLogic/Object/Update/DockUpdate/RepairDockUpdate.cpp
     Source/GameLogic/Object/Update/DockUpdate/SupplyWarehouseDockUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate/POWTruckAIUpdate.cpp
@@ -410,9 +433,12 @@ set(sources
     Source/GameLogic/Object/Update/AIUpdate/WanderAIUpdate.cpp
     Source/GameLogic/Object/Update/AutoFindHealingUpdate.cpp
     Source/GameLogic/Object/Update/BaseRenerateUpdate.cpp
+    Source/GameLogic/Object/Update/BattlePlanUpdate.cpp
+    Source/GameLogic/Object/Update/BoneFXUpdate.cpp
     Source/GameLogic/Object/Update/CheckpointUpdate.cpp
     Source/GameLogic/Object/Update/CleanupHazardUpdate.cpp
     Source/GameLogic/Object/Update/DeletionUpdate.cpp
+    Source/GameLogic/Object/Update/DemoTrapUpdate.cpp
     Source/GameLogic/Object/Update/DynamicGeometryInfoUpdate.cpp
     Source/GameLogic/Object/Update/DynamicShroudClearingRangeUpdate.cpp
     Source/GameLogic/Object/Update/EnemyNearUpdate.cpp
@@ -429,6 +455,7 @@ set(sources
     Source/GameLogic/Object/Update/UpdateModule.cpp
     Source/GameLogic/Object/Upgrade/ActiveShroudUpgrade.cpp
     Source/GameLogic/Object/Upgrade/ArmorUpgrade.cpp
+    Source/GameLogic/Object/Upgrade/CommandSetUpgrade.cpp
     Source/GameLogic/Object/Upgrade/CostModifierUpgrade.cpp
     Source/GameLogic/Object/Upgrade/ExperienceScalarUpgrade.cpp
     Source/GameLogic/Object/Upgrade/LocomotorSetUpgrade.cpp
@@ -559,6 +586,8 @@ set(sources
     Include/GameLogic/Module/WeaponBonusUpgrade.h
     Include/GameLogic/Module/WeaponSetUpgrade.h
     Include/GameLogic/AIDock.h
+    Include/GameLogic/AIGuard.h
+    Include/GameLogic/AIGuardRetaliate.h
     Include/GameLogic/AIPlayer.h
     Include/GameLogic/Armor.h
     Include/GameLogic/CaveSystem.h
@@ -582,14 +611,17 @@ set(sources
     Source/Common/System/DisabledTypes.cpp
     Source/Common/INI/INIMappedImage.cpp
     Source/Common/INI/INIMiscAudio.cpp
+    Source/Common/INI/INIMultiplayer.cpp
     Source/Common/Audio/GameMusic.cpp
     Source/Common/RTS/PlayerList.cpp
+    Source/Common/RTS/PlayerTemplate.cpp
     Source/Common/RTS/ProductionPrerequisite.cpp
     Source/Common/crc.cpp
     Source/Common/CRCDebug.cpp
     Source/Common/DamageFX.cpp
     Source/Common/GameLOD.cpp
     Source/Common/MiniLog.cpp
+    Source/Common/MultiplayerSettings.cpp
     Source/Common/RandomValue.cpp
     Source/Common/Recorder.cpp
     Source/Common/StatsCollector.cpp
@@ -597,6 +629,7 @@ set(sources
     Source/GameLogic/Object/Behavior/JetSlowDeathBehavior.cpp
     Source/GameLogic/Object/Behavior/MinefieldBehavior.cpp
     Source/GameLogic/Object/Behavior/PoisonedBehavior.cpp
+    Source/GameLogic/Object/Behavior/PropagandaTowerBehavior.cpp
     Source/GameLogic/Object/Behavior/RebuildHoleBehavior.cpp
     Source/GameLogic/Object/Behavior/SlowDeathBehavior.cpp
     Source/GameLogic/Object/Behavior/TechBuildingBehavior.cpp
@@ -608,11 +641,15 @@ set(sources
     Source/GameLogic/Object/SpecialPower/DemoralizeSpecialPower.cpp
     Source/GameLogic/Object/SpecialPower/SpecialAbility.cpp
     Source/GameLogic/Object/Update/AIUpdate/AssaultTransportAIUpdate.cpp
+    Source/GameLogic/Object/Update/AIUpdate/DozerAIUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate/TransportAIUpdate.cpp
+    Source/GameLogic/Object/Update/AIUpdate/WorkerAIUpdate.cpp
     Source/GameLogic/Object/Update/FireSpreadUpdate.cpp
     Source/GameLogic/Object/Update/FirestormDynamicGeometryInfoUpdate.cpp
+    Source/GameLogic/Object/Update/FireWeaponUpdate.cpp
     Source/GameLogic/Object/Update/FlammableUpdate.cpp
     Source/GameLogic/Object/Update/HijackerUpdate.cpp
+    Source/GameLogic/Object/Update/HordeUpdate.cpp
     Source/GameLogic/Object/Update/MissileLauncherBuildingUpdate.cpp
     Source/GameLogic/Object/Update/MobMemberSlavedUpdate.cpp
     Source/GameLogic/Object/Update/NeutronMissileUpdate.cpp
@@ -620,6 +657,7 @@ set(sources
     Source/GameLogic/Object/Update/ProductionUpdate.cpp
     Source/GameLogic/Object/Update/ProneUpdate.cpp
     Source/GameLogic/Object/Update/SlavedUpdate.cpp
+    Source/GameLogic/Object/Update/SpecialPowerUpdateModule.cpp
     Source/GameLogic/Object/Update/StructureCollapseUpdate.cpp
     Source/GameLogic/Object/Update/StructureToppleUpdate.cpp
     Source/GameLogic/Object/Update/WaveGuideUpdate.cpp
@@ -627,12 +665,14 @@ set(sources
     Source/GameLogic/Object/Helper/ObjectHelper.cpp
     Source/GameLogic/Object/Helper/ObjectRepulsorHelper.cpp
     Source/GameLogic/Object/Armor.cpp
+    Source/GameLogic/Object/FiringTracker.cpp
     Source/GameLogic/ScriptEngine/ScriptEngine.cpp
     Source/GameLogic/ScriptEngine/Scripts.cpp
     Source/GameLogic/ScriptEngine/VictoryConditions.cpp
     Source/GameClient/MessageStream/GUICommandTranslator.cpp
     Source/GameClient/MessageStream/HintSpy.cpp
     Source/GameClient/MessageStream/HotKey.cpp
+    Source/GameClient/MessageStream/LookAtXlat.cpp
     Source/GameClient/Drawable/Update/SwayClientUpdate.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/GameInfoWindow.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/MapSelectMenu.cpp
@@ -650,8 +690,10 @@ set(sources
     Source/GameClient/GameText.cpp
     Source/GameClient/GlobalLanguage.cpp
     Source/GameClient/LanguageFilter.cpp
+    Source/GameClient/Snow.cpp
     Source/GameClient/Water.cpp
     Source/GameNetwork/GameSpy/Thread/BuddyThread.cpp
+    Source/GameNetwork/GameSpy/Chat.cpp
     Source/GameNetwork/GameSpy/GSConfig.cpp
     Source/GameNetwork/DisconnectManager.cpp
     Source/GameNetwork/FileTransfer.cpp
@@ -738,6 +780,7 @@ set(sources
     Include/GameClient/Display.h
     Include/GameClient/Gadget.h
     Include/GameClient/GadgetCheckBox.h
+    Include/GameClient/GameClient.h
     Include/GameClient/GameWindow.h
     Include/GameClient/GameWindowManager.h
     Include/GameClient/GameWindowTransitions.h
@@ -749,21 +792,25 @@ set(sources
     Include/GameClient/Shell.h
     Include/GameNetwork/GameSpy/PeerThread.h
     Include/GameNetwork/GameSpy/LobbyUtils.h
+    Include/GameNetwork/GameSpy/MainMenuUtils.h
     Include/GameNetwork/GUIUtil.h
     Include/GameNetwork/NetworkUtil.h
     Include/GameNetwork/udp.h
     Include/Precompiled/PreRTS.h
     Source/Common/RTS/Science.cpp
+    Source/Common/RTS/SpecialPower.cpp
     Source/Common/RTS/Team.cpp
     Source/GameLogic/System/RankInfo.cpp
     Source/GameClient/System/Image.cpp
     Include/Common/AsciiString.h
     Include/GameClient/Image.h
+    Include/GameClient/ParticleSys.h
     Include/GameClient/Water.h
     Source/GameClient/System/Smudge.cpp
     Source/GameClient/Terrain/TerrainVisual.cpp
     Include/Common/MapObject.h
     Include/GameClient/Smudge.h
+    Include/GameClient/Snow.h
     Include/GameClient/TerrainVisual.h
     Source/Common/Audio/AudioEventRTS.cpp
     Source/Common/Audio/GameAudio.cpp
@@ -776,11 +823,13 @@ set(sources
     Source/GameClient/GUI/ControlBar/ControlBarStructureInventory.cpp
     Source/GameClient/GUI/GameWindowManagerScript.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/PopupSaveLoad.cpp
+    Source/GameClient/GUI/GUICallbacks/Menus/WOLLobbyMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/WOLMapSelectMenu.cpp
     Source/GameClient/GUI/Shell/Shell.cpp
     Source/GameClient/MessageStream/WindowXlat.cpp
     Source/GameNetwork/LANAPI.cpp
     Source/GameNetwork/LANAPICallbacks.cpp
+    Source/GameNetwork/LANAPIhandlers.cpp
     Source/GameNetwork/NetPacket.cpp
     Source/GameNetwork/GameSpy/LadderDefs.cpp
     Source/GameNetwork/GameSpy/PeerDefs.cpp
@@ -792,6 +841,8 @@ set(sources
     Include/Common/CustomMatchPreferences.h
     Include/Common/Energy.h
     Include/Common/GameAudio.h
+    Include/Common/GameCommon.h
+    Include/Common/GlobalData.h
     Include/Common/PerfTimer.h
     Include/Common/SparseMatchFinder.h
     Source/Common/RTS/TunnelTracker.cpp
@@ -799,21 +850,32 @@ set(sources
     Source/Common/System/Upgrade.cpp
     Source/Common/System/filehelp.cpp
     Source/Common/System/FunctionLexicon.cpp
+    Source/Common/System/KindOf.cpp
+    Source/Common/System/registry.cpp
     Source/Common/System/SaveGame/GameState.cpp
+    Source/Common/System/SaveGame/GameStateMap.cpp
     Source/Common/System/xferhelp.cpp
     Source/Common/Thing/ThingFactory.cpp
     Source/GameClient/GUI/ControlBar/ControlBarMultiSelect.cpp
+    Source/GameClient/GUI/ControlBar/ControlBarOCLTimer.cpp
     Source/GameLogic/Object/Collide/FireWeaponCollide.cpp
     Source/GameLogic/Object/Create/GrantUpgradeCreate.cpp
     Source/GameLogic/Object/Die/DieModule.cpp
+    Source/GameLogic/Object/Die/RebuildHoleExposeDie.cpp
     Source/GameLogic/Object/Upgrade/StatusBitsUpgrade.cpp
     Source/GameLogic/Object/Upgrade/StealthUpgrade.cpp
     Source/GameLogic/Object/Upgrade/SubObjectsUpgrade.cpp
+    Source/GameLogic/Object/Upgrade/UpgradeModule.cpp
     Source/GameLogic/System/Damage.cpp
+    Source/GameLogic/Map/PolygonTrigger.cpp
+    Source/GameLogic/Map/SidesList.cpp
     Include/Common/ObjectStatusTypes.h
     Include/Common/ThingFactory.h
     Include/Common/Upgrade.h
     Include/Common/INI.h
+    Include/Common/KindOf.h
+    Include/Common/ModelState.h
+    Include/Common/MultiplayerSettings.h
     Include/Common/Xfer.h
     Include/Common/xferhelp.h
     Include/GameLogic/Damage.h
@@ -822,26 +884,54 @@ set(sources
     Include/Common/ThingTemplate.h
     Include/GameLogic/Weapon.h
     Include/GameLogic/GameLogic.h
+    Include/GameLogic/Locomotor.h
     Include/GameLogic/Module/AIUpdate.h
     Include/GameLogic/Module/AssistedTargetingUpdate.h
     Include/GameLogic/Module/AutoHealBehavior.h
     Include/GameLogic/Module/BattlePlanUpdate.h
+    Include/GameLogic/Module/BehaviorModule.h
+    Include/GameLogic/Module/BodyModule.h
+    Include/GameLogic/Module/ChinookAIUpdate.h
+    Include/GameLogic/Module/ContainModule.h
+    Include/GameLogic/Module/CrateCollide.h
+    Include/GameLogic/Module/DefaultProductionExitUpdate.h
+    Include/GameLogic/Module/DeployStyleAIUpdate.h
     Include/GameLogic/Module/FireOCLAfterWeaponCooldownUpdate.h
     Include/GameLogic/Module/FireWeaponWhenDamagedBehavior.h
     Include/GameLogic/Module/FireWeaponWhenDeadBehavior.h
+    Include/GameLogic/Module/GarrisonContain.h
+    Include/GameLogic/Module/GenerateMinefieldBehavior.h
     Include/GameLogic/Module/HackInternetAIUpdate.h
+    Include/GameLogic/Module/JetAIUpdate.h
     Include/GameLogic/Module/LaserUpdate.h
     Include/GameLogic/Module/MissileAIUpdate.h
     Include/GameLogic/Module/MissileLauncherBuildingUpdate.h
+    Include/GameLogic/Module/OCLUpdate.h
+    Include/GameLogic/Module/OpenContain.h
+    Include/GameLogic/Module/ParkingPlaceBehavior.h
+    Include/GameLogic/Module/OverlordContain.h
+    Include/GameLogic/Module/ParticleUplinkCannonUpdate.h
+    Include/GameLogic/Module/PhysicsUpdate.h
     Include/GameLogic/Module/RailroadGuideAIUpdate.h
+    Include/GameLogic/Module/SpawnBehavior.h
+    Include/GameLogic/Module/SpecialAbilityUpdate.h
+    Include/GameLogic/Module/SpecialPowerModule.h
+    Include/GameLogic/Module/SpecialPowerUpdateModule.h
     Include/GameLogic/Module/StickyBombUpdate.h
     Include/GameLogic/Module/TransportContain.h
     Include/GameLogic/Module/TunnelContain.h
+    Include/GameLogic/Module/UpdateModule.h
+    Include/GameLogic/Module/UpgradeModule.h
     Include/Common/Player.h
+    Include/Common/PlayerTemplate.h
+    Include/Common/SkirmishBattleHonors.h
+    Include/Common/SpecialPowerType.h
     Include/Common/UserPreferences.h
     Include/Common/WellKnownKeys.h
     Include/GameLogic/Object.h
+    Include/GameLogic/PartitionManager.h
     Include/GameLogic/PolygonTrigger.h
+    Include/GameLogic/WeaponSet.h
     Include/GameLogic/WeaponSetType.h
 )
 

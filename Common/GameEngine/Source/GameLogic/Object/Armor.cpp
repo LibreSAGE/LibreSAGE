@@ -69,10 +69,8 @@ Real ArmorTemplate::adjustDamage(DamageType t, Real damage) const
 { 
 	if (t == DAMAGE_UNRESISTABLE)
 		return damage;
-#ifndef RTS_GAME_GENERALS
 	if (t == DAMAGE_SUBDUAL_UNRESISTABLE)
 		return damage;
-#endif
 
 	damage *= m_damageCoefficient[t];
 

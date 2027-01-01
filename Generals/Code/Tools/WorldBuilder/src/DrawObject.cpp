@@ -136,6 +136,7 @@ DrawObject::~DrawObject(void)
 }
 
 DrawObject::DrawObject(void) :
+	m_lineRenderer(NULL),
 	m_drawObjects(true),
 	m_drawPolygonAreas(true),
 	m_indexBuffer(NULL),

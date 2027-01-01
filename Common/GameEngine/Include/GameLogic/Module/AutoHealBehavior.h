@@ -61,13 +61,9 @@ public:
 	UnsignedInt						m_startHealingDelay;	///< how long since our last damage till autoheal starts.
 	Real									m_radius; //If non-zero, then it becomes a area effect.
 	Bool									m_affectsWholePlayer; ///< I have more than a range, I try to affect everything the player owns
-#ifndef RTS_GAME_GENERALS
 	Bool									m_skipSelfForHealing; ///< Don't heal myself.
-#endif
 	KindOfMaskType				m_kindOf;	//Only these types can heal -- defaults to everything.
-#ifndef RTS_GAME_GENERALS
 	KindOfMaskType				m_forbiddenKindOf;	//Only these types can heal -- defaults to everything.
-#endif
 	const ParticleSystemTemplate*				m_radiusParticleSystemTmpl;					//Optional particle system meant to apply to entire effect for entire duration.
 	const ParticleSystemTemplate*				m_unitHealPulseParticleSystemTmpl;	//Optional particle system applying to each object getting healed each heal pulse.
 
@@ -82,13 +78,9 @@ public:
 		m_radiusParticleSystemTmpl = NULL;
 		m_unitHealPulseParticleSystemTmpl = NULL;
 		m_affectsWholePlayer = FALSE;
-#ifndef RTS_GAME_GENERALS
 		m_skipSelfForHealing = FALSE;
-#endif
 		SET_ALL_KINDOFMASK_BITS( m_kindOf );
-#ifndef RTS_GAME_GENERALS
 		m_forbiddenKindOf.clear();
-#endif
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p) 
@@ -101,16 +93,12 @@ public:
 			{ "HealingDelay",			INI::parseDurationUnsignedInt,				NULL, offsetof( AutoHealBehaviorModuleData, m_healingDelay ) },
 			{ "Radius",						INI::parseReal,												NULL, offsetof( AutoHealBehaviorModuleData, m_radius ) },
 			{ "KindOf",						KindOfMaskType::parseFromINI,											NULL, offsetof( AutoHealBehaviorModuleData, m_kindOf ) },		
-#ifndef RTS_GAME_GENERALS
 			{ "ForbiddenKindOf",	KindOfMaskType::parseFromINI,											NULL, offsetof( AutoHealBehaviorModuleData, m_forbiddenKindOf ) },
-#endif
 			{ "RadiusParticleSystemName",					INI::parseParticleSystemTemplate,	NULL, offsetof( AutoHealBehaviorModuleData, m_radiusParticleSystemTmpl ) },
 			{ "UnitHealPulseParticleSystemName",	INI::parseParticleSystemTemplate,	NULL, offsetof( AutoHealBehaviorModuleData, m_unitHealPulseParticleSystemTmpl ) },
 			{ "StartHealingDelay",			INI::parseDurationUnsignedInt,				NULL, offsetof( AutoHealBehaviorModuleData, m_startHealingDelay ) },
 			{ "AffectsWholePlayer",			INI::parseBool,												NULL, offsetof( AutoHealBehaviorModuleData, m_affectsWholePlayer ) },
-#ifndef RTS_GAME_GENERALS
 			{ "SkipSelfForHealing",			INI::parseBool,												NULL, offsetof( AutoHealBehaviorModuleData, m_skipSelfForHealing ) },
-#endif
 			{ 0, 0, 0, 0 }
 		};
 
@@ -172,13 +160,11 @@ protected:
 		getAutoHealBehaviorModuleData()->m_upgradeMuxData.performUpgradeFX(getObject());
 	}
 
-#ifndef RTS_GAME_GENERALS
 	virtual void processUpgradeRemoval()
 	{
 		// I can't take it any more.  Let the record show that I think the UpgradeMux multiple inheritence is CRAP.
 		getAutoHealBehaviorModuleData()->m_upgradeMuxData.muxDataProcessUpgradeRemoval(getObject());
 	}
-#endif
 
 	virtual Bool requiresAllActivationUpgrades() const
 	{

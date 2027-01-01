@@ -75,9 +75,9 @@ ParticleInfo::ParticleInfo( void )
 {
 	//Added By Sadullah Nader
 	//Initializations inserted
-	m_angleZ = 0.0f;
+	m_angleX = m_angleY = m_angleZ = 0.0f;
 	m_angularDamping = 0.0f;
-	m_angularRateZ = 0.0f;
+	m_angularRateX = m_angularRateY = m_angularRateZ = 0.0f;
 	m_colorScale =0.0f;
   m_size = 0.0f;
 	m_sizeRate = 0.0f;
@@ -257,6 +257,7 @@ Particle::Particle( ParticleSystem *system, const ParticleInfo *info )
 {
 	m_system = system;
 
+	m_drawable = NULL;
 	m_isCulled = FALSE;
 	m_accel.x = 0.0f;
 	m_accel.y = 0.0f;
@@ -265,7 +266,11 @@ Particle::Particle( ParticleSystem *system, const ParticleInfo *info )
 	m_vel = info->m_vel;
 	m_pos = info->m_pos;
 
+	m_angleX = info->m_angleX;
+	m_angleY = info->m_angleY;
 	m_angleZ = info->m_angleZ;
+	m_angularRateX = info->m_angularRateX;
+	m_angularRateY = info->m_angularRateY;
 
 	//Added By Sadullah Nader
 	//Initializations inserted

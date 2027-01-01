@@ -119,7 +119,6 @@ Bool ConvertToCarBombCrateCollide::executeCrateBehavior( Object *other )
 	if (ai && ai->getGoalObject() != other)
 		return false;
 
-#ifndef RTS_GAME_GENERALS
 	if( other && other->checkAndDetonateBoobyTrap(obj) )
 	{
 		// Whoops, it was mined.  Cancel if it or us is now dead.
@@ -128,7 +127,6 @@ Bool ConvertToCarBombCrateCollide::executeCrateBehavior( Object *other )
 			return false;
 		}
 	}
-#endif
 
 	other->setWeaponSetFlag( WEAPONSET_CARBOMB );
 

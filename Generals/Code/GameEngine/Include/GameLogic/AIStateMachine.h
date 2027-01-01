@@ -42,6 +42,7 @@
 
 // FORWARD DECLARATIONS ///////////////////////////////////////////////////////////////////////////
 class AIGuardMachine;
+class AIGuardRetaliateMachine;
 class AITNGuardMachine;
 class Weapon;
 class Team;
@@ -104,6 +105,8 @@ enum AIStateType ENUM_INT
 	AI_MOVE_AWAY_FROM_REPULSORS,							///< Civilians are running away from repulsors. (enemies or dead civs, usually) jba
 	AI_WANDER_IN_PLACE,												///< Civilians just wander around a spot, rather than along a path.
 	AI_BUSY,																	///< This is a state that things will be in when they are busy doing random stuff that doesn't require AI interaction.
+	AI_EXIT_INSTANTLY,												///< exit this obj, without waiting -- do it in the onEnter! This frame!
+	AI_GUARD_RETALIATE,												///< attacks attacker but with restrictions (hybrid of attack and guard).
 	NUM_AI_STATES
 };
 
@@ -1151,6 +1154,52 @@ protected:
 
 private:
 	AIGuardMachine *m_guardMachine;					///< state sub-machine for guard behavior
+};
+
+//-----------------------------------------------------------------------------------------------------------
+class AIExitInstantlyState : public State
+{
+	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(AIExitInstantlyState, "AIExitInstantlyState")		
+protected:
+	ObjectID m_entryToClear;
+protected:
+	// snapshot interface
+	virtual void crc( Xfer *xfer );
+	virtual void xfer( Xfer *xfer );
+	virtual void loadPostProcess();
+public:
+	AIExitInstantlyState( StateMachine *machine ) : State( machine, "AIExitInstantlyState" ) { }
+	virtual StateReturnType onEnter();
+	virtual StateReturnType update();
+	virtual void onExit( StateExitType status );
+};
+EMPTY_DTOR(AIExitInstantlyState)
+
+//-----------------------------------------------------------------------------------------------------------
+/**
+ * Guard retaliate against object (hybrid attack / guard)
+ */
+class AIGuardRetaliateState : public State
+{
+	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(AIGuardRetaliateState, "AIGuardRetaliateState")		
+public:
+	AIGuardRetaliateState( StateMachine *machine ) : State( machine, "AIGuardRetaliateState" ), m_guardRetaliateMachine(NULL) {}
+	//~AIGuardRetaliateState();
+	virtual Bool isAttack() const;
+	virtual StateReturnType onEnter();
+	virtual void onExit( StateExitType status );
+	virtual StateReturnType update();
+#ifdef STATE_MACHINE_DEBUG
+	virtual AsciiString getName() const ;
+#endif
+protected:
+	// snapshot interface
+	virtual void crc( Xfer *xfer );
+	virtual void xfer( Xfer *xfer );
+	virtual void loadPostProcess();
+
+private:
+	AIGuardRetaliateMachine *m_guardRetaliateMachine;					///< state sub-machine for retaliate behavior
 };
 
 //-----------------------------------------------------------------------------------------------------------

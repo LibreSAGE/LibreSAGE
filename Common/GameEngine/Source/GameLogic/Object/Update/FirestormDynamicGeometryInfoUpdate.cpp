@@ -31,9 +31,7 @@
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
-#ifndef RTS_GAME_GENERALS
 #include "Common/Player.h"
-#endif
 #include "Common/Xfer.h"
 
 #include "GameClient/GameClient.h"
@@ -168,9 +166,7 @@ UpdateSleepTime FirestormDynamicGeometryInfoUpdate::update( void )
 		// effects have been fired
 		m_effectsFired = TRUE;
 
-#ifdef RTS_GAME_ZEROHOUR
 		getObject()->getControllingPlayer()->getAcademyStats()->recordFirestormCreated();
-#endif
 
 	}
 

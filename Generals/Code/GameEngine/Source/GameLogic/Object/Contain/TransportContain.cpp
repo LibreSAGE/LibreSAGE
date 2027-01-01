@@ -44,6 +44,7 @@
 #include "GameLogic/Module/StealthUpdate.h"
 #include "GameLogic/Module/TransportContain.h"
 #include "GameLogic/Object.h"
+#include "GameLogic/Weapon.h"
 
 #ifdef _INTERNAL
 // for occasional debugging...
@@ -61,6 +62,7 @@ TransportContainModuleData::TransportContainModuleData()
 	m_orientLikeContainerOnExit = false;
 	m_keepContainerVelocityOnExit = false;
 	m_goAggressiveOnExit = FALSE;
+  m_armedRidersUpgradeWeaponSet = FALSE;
 	m_armedRidersUpgradeWeaponSet = FALSE;
 	m_resetMoodCheckTimeOnExit = true;
 	m_destroyRidersWhoAreNotFreeToExit = false;
@@ -68,6 +70,7 @@ TransportContainModuleData::TransportContainModuleData()
 	m_initialPayload.count = 0;
 	m_healthRegen = 0.0f;
 	m_exitDelay = 0;
+	m_isDelayExitInAir = FALSE;
 	m_isDelayExitInAir = FALSE;
 
 	//
@@ -111,6 +114,8 @@ void TransportContainModuleData::buildFieldParse(MultiIniFieldParse& p)
 		{ "InitialPayload", parseInitialPayload, NULL, 0 },
 		{ "HealthRegen%PerSec", INI::parseReal, NULL, offsetof( TransportContainModuleData, m_healthRegen ) },
 		{ "ExitDelay",	INI::parseDurationUnsignedInt,		NULL, offsetof( TransportContainModuleData, m_exitDelay ) },
+		{ "ArmedRidersUpgradeMyWeaponSet",	INI::parseBool,		NULL, offsetof( TransportContainModuleData, m_armedRidersUpgradeWeaponSet ) },
+		{ "DelayExitInAir",	INI::parseBool,		NULL, offsetof( TransportContainModuleData, m_isDelayExitInAir ) },
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);
@@ -510,7 +515,7 @@ void TransportContain::onCapture( Player *oldOwner, Player *newOwner )
 		else
 		{
 			//Use standard
-			orderAllPassengersToExit( CMD_FROM_AI );
+			orderAllPassengersToExit( CMD_FROM_AI, FALSE );
 		}
 	}
 }
@@ -563,3 +568,67 @@ void TransportContain::loadPostProcess( void )
 	OpenContain::loadPostProcess();
 
 }  // end loadPostProcess
+
+//-------------------------------------------------------------------------------------------------
+void TransportContain::letRidersUpgradeWeaponSet( void )
+{
+
+  const TransportContainModuleData * d = getTransportContainModuleData();
+
+  if ( ! d->m_armedRidersUpgradeWeaponSet )
+    return;
+
+  Object *self = getObject();
+  if ( self == NULL )
+    return;
+
+  Bool anyRiderHasViableWeapon = FALSE;
+
+	const ContainedItemsList* riderList = getContainedItemsList();
+	if( riderList )
+	{
+		ContainedItemsList::const_iterator it;
+		it = riderList->begin();
+
+		while( it != riderList->end() )
+		{
+			Object *rider = *it;
+
+			//Advance to the next iterator
+			it++;
+
+      if ( rider )
+      {
+		if(rider->isKindOf(KINDOF_INFANTRY) == false)
+			continue;
+        Weapon *weapon = NULL;
+        for ( Int w = PRIMARY_WEAPON; w < WEAPONSLOT_COUNT; ++ w )
+        {
+          weapon = rider->getWeaponInWeaponSlot( (WeaponSlotType)w );
+          if ( weapon )
+          {
+            if ( weapon->getTemplate()->isContactWeapon() == FALSE && weapon->isDamageWeapon() == TRUE ) // THIS MAY NEED TO CHECK MORE WEAPON ATTRIBUTES TO WORK BEST
+            {
+              anyRiderHasViableWeapon = TRUE;
+              break;
+            }
+          }
+        }
+      }//end if rider
+
+    }
+  }
+
+  if ( anyRiderHasViableWeapon )
+  	self->setWeaponSetFlag( WEAPONSET_PLAYER_UPGRADE );
+  else
+  	self->clearWeaponSetFlag( WEAPONSET_PLAYER_UPGRADE );
+
+}
+
+//-------------------------------------------------------------------------------------------------
+Bool TransportContain::isPassengerAllowedToFire( ObjectID id ) const
+{
+	// Generals does not look at the passenger or at the container of this container.
+	return OpenContain::isPassengerAllowedToFire( id );
+}

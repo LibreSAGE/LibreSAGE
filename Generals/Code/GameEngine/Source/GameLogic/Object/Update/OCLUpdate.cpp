@@ -46,6 +46,7 @@ OCLUpdateModuleData::OCLUpdateModuleData()
 	m_maxDelay = 0;
 	m_ocl = NULL;
 	m_isCreateAtEdge = FALSE;
+	m_isFactionTriggered = FALSE;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -70,6 +71,8 @@ OCLUpdate::OCLUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModul
 {
 	m_nextCreationFrame = 0;
 	m_timerStartedFrame = 0;
+	m_isFactionNeutral = TRUE;
+	m_currentPlayerColor = 0;
 }
 
 //-------------------------------------------------------------------------------------------------

@@ -74,6 +74,14 @@ template<> const char* WeaponSetFlags::s_bitNameList[] =
 	"VEHICLE_HIJACK",
 	"CARBOMB",
 	"MINE_CLEARING_DETAIL",
+	"WEAPON_RIDER1",
+	"WEAPON_RIDER2",
+	"WEAPON_RIDER3",
+	"WEAPON_RIDER4",
+	"WEAPON_RIDER5",
+	"WEAPON_RIDER6",
+	"WEAPON_RIDER7",
+	"WEAPON_RIDER8",
 
 	NULL
 };

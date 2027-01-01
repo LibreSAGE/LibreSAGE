@@ -2588,7 +2588,16 @@ void AIUpdateInterface::aiDoCommand(const AICommandParms* parms)
 			case AICMD_MOVE_TO_OBJECT:
 			case AICMD_IDLE:
 			case AICMD_ENTER:
-			case AICMD_EXIT:
+			case AICMD_GUARD_RETALIATE:
+			privateGuardRetaliate( parms->m_obj, &parms->m_pos, parms->m_intValue, parms->m_cmdSource );
+			break;
+		case AICMD_EXIT_INSTANTLY:
+			privateExitInstantly( parms->m_obj, parms->m_cmdSource );
+			break;
+		case AICMD_EVACUATE_INSTANTLY:
+			privateEvacuateInstantly( parms->m_intValue, parms->m_cmdSource );
+			break;
+		case AICMD_EXIT:
 				break;
 
 			default:
@@ -3719,7 +3728,7 @@ void AIUpdateInterface::privateEvacuate( Int exposeStealthUnits, CommandSourceTy
 		{
 			contain->markAllPassengersDetected();
 		}
-		contain->orderAllPassengersToExit( cmdSource );
+		contain->orderAllPassengersToExit( cmdSource, FALSE );
 	}
 }
 
@@ -5020,4 +5029,67 @@ Int AIUpdateInterface::friend_getWaypointGoalPathSize() const
 		return 0;
 
 	return getStateMachine()->getGoalPathSize(); 
+}
+
+//-------------------------------------------------------------------------------------------------
+void AIUpdateInterface::privateGuardRetaliate( Object *victim, const Coord3D *pos, Int maxShotsToFire, CommandSourceType cmdSource )
+{
+	if (!victim) {
+		return;
+	}
+
+	getStateMachine()->clear();
+	getStateMachine()->setGoalObject( victim );
+	setGoalPositionClipped( pos, cmdSource );
+	setLastCommandSource( cmdSource );
+	getStateMachine()->setState( AI_GUARD_RETALIATE );
+
+	// do this after setting it as the current state, as the max-shots-to-fire is reset in AttackState::onEnter()
+	Weapon* weapon = getObject()->getCurrentWeapon();
+	if (weapon)
+		weapon->setMaxShotCount(maxShotsToFire);
+}
+
+//-------------------------------------------------------------------------------------------------
+void AIUpdateInterface::privateExitInstantly( Object *objectToExit, CommandSourceType cmdSource )
+{
+	Object *us = getObject();
+	if (!objectToExit)
+	{
+		objectToExit = us->getContainedBy();
+	}
+
+	if (!objectToExit)
+		return;
+
+  if ( objectToExit->isDisabledByType( DISABLED_SUBDUED ) )
+    return;
+
+	// we must go thru this state (rather than calling exitObjectViaDoor directly!), 
+	// because a few containers might need to delay to allow
+	// us to exit (eg, Chinooks must land), meaning we might have to wait a bit, and coordinate
+	// with the container by actually NOTIFYING it that we want to exit...
+	getStateMachine()->clear();
+	getStateMachine()->setGoalObject( objectToExit );
+	setLastCommandSource( cmdSource );
+	getStateMachine()->setState( AI_EXIT_INSTANTLY );
+}
+
+//-------------------------------------------------------------------------------------------------
+void AIUpdateInterface::privateEvacuateInstantly( Int exposeStealthUnits, CommandSourceType cmdSource )
+{
+
+  if ( getObject()->isDisabledByType( DISABLED_SUBDUED ) )
+    return;
+
+
+	ContainModuleInterface *contain = getObject()->getContain();
+	if( contain )
+	{
+		if( exposeStealthUnits )
+		{
+			contain->markAllPassengersDetected();
+		}
+		contain->orderAllPassengersToExit( cmdSource, TRUE );
+	}
 }

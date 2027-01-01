@@ -75,7 +75,7 @@ template<> const char* DamageTypeFlags::s_bitNameList[] =
 	"COMANCHE_VULCAN",	
 #ifdef RTS_GAME_GENERALS
 	"FLESHY_SNIPER",	
-#else
+#endif
 	"SUBDUAL_MISSILE",
 	"SUBDUAL_VEHICLE",
 	"SUBDUAL_BUILDING",
@@ -83,7 +83,6 @@ template<> const char* DamageTypeFlags::s_bitNameList[] =
 	"MICROWAVE",
 	"KILL_GARRISONED",
 	"STATUS",
-#endif
 
 	NULL
 };

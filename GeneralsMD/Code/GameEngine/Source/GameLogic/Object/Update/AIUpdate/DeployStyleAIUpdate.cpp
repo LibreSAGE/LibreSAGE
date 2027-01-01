@@ -61,6 +61,16 @@ DeployStyleAIUpdate::DeployStyleAIUpdate( Thing *thing, const ModuleData* module
 {
 	m_state = READY_TO_MOVE;
 	m_frameToWaitForDeploy = 0;
+	m_hasOutsideCommand = FALSE;
+	m_frameToWakeForDeploy = 0;
+	m_designatedTargetID = INVALID_ID;
+	m_attackObjectID = INVALID_ID;
+	m_position.zero();
+	m_isAttackMultiple = FALSE;
+	m_isAttackObject = FALSE;
+	m_isAttackPosition = FALSE;
+	m_isGuardingPosition = FALSE;
+	m_overriddenAttack = FALSE;
 } 
 
 //-------------------------------------------------------------------------------------------------

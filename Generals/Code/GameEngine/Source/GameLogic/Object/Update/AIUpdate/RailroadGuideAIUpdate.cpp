@@ -856,7 +856,7 @@ void RailroadBehavior::disembark(void)
 	ContainModuleInterface *contain = getObject()->getContain();
 	if (contain)
 	{
-		contain->orderAllPassengersToExit( CMD_FROM_AI );
+		contain->orderAllPassengersToExit( CMD_FROM_AI, FALSE );
 	}
 
 	

@@ -70,6 +70,7 @@ GenerateMinefieldBehaviorModuleData::GenerateMinefieldBehaviorModuleData()
 	m_onDeath = false;
 	m_borderOnly = true;
 	m_alwaysCircular = false;
+	m_upgradable = false;
 	m_smartBorder = false;
 	m_smartBorderSkipInterior = true;
 	m_randomJitter = 0.0f;
@@ -107,6 +108,7 @@ GenerateMinefieldBehavior::GenerateMinefieldBehavior( Thing *thing, const Module
 {
 	m_target.zero();
 	m_generated = false;
+	m_upgraded = false;
 	m_hasTarget = false;
 }
 

@@ -1524,14 +1524,10 @@ Object *Team::getTeamTargetObject(void)
 	Object *target = TheGameLogic->findObjectByID(m_commonAttackTarget);
 	if (target) {
 		//If the enemy unit is stealthed and not detected, then we can't attack it!
-#ifdef RTS_GAME_GENERALS
-		if( target->testStatus( OBJECT_STATUS_STEALTHED ) && !target->testStatus( OBJECT_STATUS_DETECTED ) ) {
-#else
 	if( target->testStatus( OBJECT_STATUS_STEALTHED ) && 
 			!target->testStatus( OBJECT_STATUS_DETECTED ) &&
 			!target->testStatus( OBJECT_STATUS_DISGUISED ) )
 		{
-#endif
 			target = NULL;
 		}
 	}

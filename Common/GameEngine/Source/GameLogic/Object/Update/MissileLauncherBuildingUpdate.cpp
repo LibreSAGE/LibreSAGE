@@ -50,11 +50,7 @@
 #endif
 
 //-------------------------------------------------------------------------------------------------
-#ifdef RTS_GAME_GENERALS
-MissileLauncherBuildingUpdate::MissileLauncherBuildingUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
-#else
 MissileLauncherBuildingUpdate::MissileLauncherBuildingUpdate( Thing *thing, const ModuleData* moduleData ) : SpecialPowerUpdateModule( thing, moduleData )
-#endif
 {
 	m_doorState = DOOR_CLOSED;
 	m_timeoutState = DOOR_CLOSED;
@@ -209,11 +205,7 @@ void MissileLauncherBuildingUpdate::switchToState(DoorStateType dst)
 }
 
 //-------------------------------------------------------------------------------------------------
-#ifdef RTS_GAME_GENERALS
-void MissileLauncherBuildingUpdate::initiateIntentToDoSpecialPower( const SpecialPowerTemplate *specialPowerTemplate, const Object *targetObj, const Coord3D *targetPos, UnsignedInt commandOptions, Int locationCount )
-#else
 Bool MissileLauncherBuildingUpdate::initiateIntentToDoSpecialPower( const SpecialPowerTemplate *specialPowerTemplate, const Object *targetObj, const Coord3D *targetPos, const Waypoint *way, UnsignedInt commandOptions )
-#endif
 {
 #ifndef RTS_GAME_GENERALS
 	if( m_specialPowerModule->getSpecialPowerTemplate() != specialPowerTemplate )
@@ -224,9 +216,7 @@ Bool MissileLauncherBuildingUpdate::initiateIntentToDoSpecialPower( const Specia
 	DEBUG_ASSERTCRASH(!TheGlobalData->m_specialPowerUsesDelay || m_doorState == DOOR_OPEN, ("door is not fully open when specialpower is fired!"));
 	switchToState(DOOR_WAITING_TO_CLOSE);
 //	getObject()->getControllingPlayer()->getAcademyStats()->recordSpecialPowerUsed( specialPowerTemplate );
-#ifndef RTS_GAME_GENERALS
 	return TRUE;
-#endif
 }
 
 //-------------------------------------------------------------------------------------------------

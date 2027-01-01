@@ -283,3 +283,25 @@ void UpgradeMuxData::getUpgradeActivationMasks(UpgradeMaskType& activation, Upgr
 	activation = m_activationMask;
 	conflicting = m_conflictingMask;
 }
+
+//-------------------------------------------------------------------------------------------------
+void UpgradeMuxData::muxDataProcessUpgradeRemoval(Object* obj) const
+{
+	if( !m_removalUpgradeNames.empty() )
+	{
+		std::vector<AsciiString>::const_iterator it;
+		for( it = m_removalUpgradeNames.begin();
+					it != m_removalUpgradeNames.end();
+					it++)
+		{
+			const UpgradeTemplate* theTemplate = TheUpgradeCenter->findUpgrade( *it );
+			if( !theTemplate && !it->isEmpty() && !it->isNone())
+			{
+				DEBUG_CRASH(("An upgrade module references %s, which is not an Upgrade", it->str()));
+				throw INI_INVALID_DATA;
+			}
+
+			obj->removeUpgrade(theTemplate);
+		}
+	}
+}

@@ -50,6 +50,8 @@
 #include "GameLogic/Object.h"
 #include "GameLogic/Damage.h"
 #include "GameLogic/TerrainLogic.h"
+#include "GameLogic/PartitionManager.h"
+#include "GameLogic/Module/ContainModule.h"
 #include "GameLogic/Module/AIUpdate.h"
 #include "GameLogic/Module/ActiveBody.h"
 #include "GameLogic/Module/BridgeBehavior.h"
@@ -129,6 +131,9 @@ ActiveBodyModuleData::ActiveBodyModuleData()
 {
 	m_maxHealth = 0;
 	m_initialHealth = 0;
+	m_subdualDamageCap = 0;
+	m_subdualDamageHealRate = 0;
+	m_subdualDamageHealAmount = 0;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -141,6 +146,9 @@ void ActiveBodyModuleData::buildFieldParse(MultiIniFieldParse& p)
 	{
 		{ "MaxHealth",						INI::parseReal,						NULL,		offsetof( ActiveBodyModuleData, m_maxHealth ) },
 		{ "InitialHealth",				INI::parseReal,						NULL,		offsetof( ActiveBodyModuleData, m_initialHealth ) },
+		{ "SubdualDamageCap",					INI::parseReal,									NULL,		offsetof( ActiveBodyModuleData, m_subdualDamageCap ) },
+		{ "SubdualDamageHealRate",		INI::parseDurationUnsignedInt,	NULL,		offsetof( ActiveBodyModuleData, m_subdualDamageHealRate ) },
+		{ "SubdualDamageHealAmount",	INI::parseReal,									NULL,		offsetof( ActiveBodyModuleData, m_subdualDamageHealAmount ) },
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);
@@ -163,6 +171,7 @@ ActiveBody::ActiveBody( Thing *thing, const ModuleData* moduleData ) :
 	m_particleSystems(NULL),
 	m_indestructible(false)
 {
+	m_currentSubdualDamage = 0;
 	m_currentHealth = getActiveBodyModuleData()->m_initialHealth;
 	m_prevHealth = getActiveBodyModuleData()->m_initialHealth;
 	m_maxHealth = getActiveBodyModuleData()->m_maxHealth;
@@ -1314,3 +1323,148 @@ void ActiveBody::loadPostProcess( void )
 	BodyModule::loadPostProcess();
 
 }  // end loadPostProcess
+
+//-------------------------------------------------------------------------------------------------
+void ActiveBody::internalAddSubdualDamage( Real delta )
+{
+	const ActiveBodyModuleData *data = getActiveBodyModuleData();
+
+	m_currentSubdualDamage += delta;
+	m_currentSubdualDamage = min(m_currentSubdualDamage, data->m_subdualDamageCap);
+}
+
+//-------------------------------------------------------------------------------------------------
+Bool ActiveBody::canBeSubdued() const
+{
+	// Any body with subdue listings can be subdued.
+	return getActiveBodyModuleData()->m_subdualDamageCap > 0;
+}
+
+//-------------------------------------------------------------------------------------------------
+void ActiveBody::onSubdualChange( Bool isNowSubdued )
+{
+	if( !getObject()->isKindOf(KINDOF_PROJECTILE) )
+	{
+		Object *me = getObject();
+		
+		if( isNowSubdued )
+		{
+			me->setDisabled(DISABLED_SUBDUED);
+
+      ContainModuleInterface *contain = me->getContain();
+      if ( contain )
+        contain->orderAllPassengersToIdle( CMD_FROM_AI );
+
+		}
+		else
+		{
+			me->clearDisabled(DISABLED_SUBDUED);
+
+			if( me->isKindOf( KINDOF_FS_INTERNET_CENTER ) )
+			{
+				//Kris: October 20, 2003 - Patch 1.01
+				//Any unit inside an internet center is a hacker! Order
+				//them to start hacking again.
+				ContainModuleInterface *contain = me->getContain();
+				if ( contain )
+					contain->orderAllPassengersToHackInternet( CMD_FROM_AI );
+			}
+		}
+	}
+	else if( isNowSubdued )// There is no coming back from being jammed, and projectiles can't even heal, but this makes it clear.
+	{
+		ProjectileUpdateInterface *pui = getObject()->getProjectileUpdateInterface();
+		if( pui )
+		{
+			pui->projectileNowJammed();
+		}
+	}
+}
+
+//-------------------------------------------------------------------------------------------------
+Bool ActiveBody::isSubdued() const
+{
+	return m_maxHealth <= m_currentSubdualDamage;
+}
+
+//-------------------------------------------------------------------------------------------------
+UnsignedInt ActiveBody::getSubdualDamageHealRate() const
+{
+	return getActiveBodyModuleData()->m_subdualDamageHealRate;
+}
+
+//-------------------------------------------------------------------------------------------------
+Real ActiveBody::getSubdualDamageHealAmount() const
+{
+	return getActiveBodyModuleData()->m_subdualDamageHealAmount;
+}
+
+//-------------------------------------------------------------------------------------------------
+Bool ActiveBody::hasAnySubdualDamage() const
+{
+	return m_currentSubdualDamage > 0;
+}
+
+//-------------------------------------------------------------------------------------------------
+Bool ActiveBody::shouldRetaliateAgainstAggressor(Object *obj, Object *damager)
+{
+	/* This considers whether obj should invoke his friends to retaliate against damager.
+		 Note that obj could be a structure, so we don't actually check whether obj will 
+		 retaliate, as in many cases he wouldn't. */
+	if (damager==NULL) {
+		return false;
+	}
+	if (damager->isAirborneTarget()) {
+		return false; // Don't retaliate against aircraft. [8/25/2003]
+	}
+	if (damager->getRelationship( obj ) != ENEMIES) {
+		return false; // only retaliate against enemies.
+	}
+	Real distSqr = ThePartitionManager->getDistanceSquared(obj, damager, FROM_BOUNDINGSPHERE_2D);
+	if (distSqr > sqr(TheAI->getAiData()->m_maxRetaliateDistance)) {
+		return false;
+	}
+	// Only human players retaliate. [8/25/2003]
+	if (obj->getControllingPlayer()->getPlayerType() != PLAYER_HUMAN) {
+		return false;
+	}
+	// Drones never retaliate. [8/25/2003]
+	if (obj->isKindOf(KINDOF_DRONE)) {
+		return false;
+	}
+	return true;
+}
+
+//-------------------------------------------------------------------------------------------------
+Bool ActiveBody::shouldRetaliate(Object *obj)
+{
+	// Cannot retaliate objects dont. [8/25/2003]
+	if (obj->isKindOf(KINDOF_CANNOT_RETALIATE)) {
+		return false;
+	}	
+	if (obj->isKindOf( KINDOF_IMMOBILE )) {
+		return false;
+	}
+	// Drones never retaliate. [8/25/2003]
+	if (obj->isKindOf(KINDOF_DRONE)) {
+		return false;
+	}
+	// Any unit that isn't idle won't retaliate. [8/25/2003]
+	if (obj->getAI()) {
+		if (!obj->getAI()->isIdle()) {
+			return false;
+		}
+	} else {
+		return false; // Non-ai can't retaliate. [8/26/2003]
+	}
+	// Stealthed units don't retaliate unless they're detected. [8/25/2003]
+	if ( obj->getStatusBits().test( OBJECT_STATUS_STEALTHED ) && 
+		!obj->getStatusBits().test( OBJECT_STATUS_DETECTED ) ) {
+		return false; 
+	}
+	// If we're using an ability, don't stop. [8/25/2003]
+	if (obj->testStatus(OBJECT_STATUS_IS_USING_ABILITY)) {
+		return false;
+	}	
+	return true;
+}

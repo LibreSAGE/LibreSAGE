@@ -149,13 +149,11 @@ protected:
 		getFireWeaponWhenDamagedBehaviorModuleData()->m_upgradeMuxData.performUpgradeFX(getObject());
 	}
 
-#ifndef RTS_GAME_GENERALS
 	virtual void processUpgradeRemoval()
 	{
 		// I can't take it any more.  Let the record show that I think the UpgradeMux multiple inheritence is CRAP.
 		getFireWeaponWhenDamagedBehaviorModuleData()->m_upgradeMuxData.muxDataProcessUpgradeRemoval(getObject());
 	}
-#endif
 
 	virtual Bool requiresAllActivationUpgrades() const
 	{

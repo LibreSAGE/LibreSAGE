@@ -155,9 +155,7 @@ class STLSpecialAlloc;
 #include "Common/NameKeyGenerator.h"
 #include "GameClient/ClientRandomValue.h"
 #include "GameLogic/LogicRandomValue.h"
-#ifndef RTS_GAME_GENERALS
 #include "Common/ObjectStatusTypes.h"
-#endif
 
 #include "Common/Thing.h"
 #include "Common/UnicodeString.h"

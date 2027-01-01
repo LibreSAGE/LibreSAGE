@@ -98,9 +98,7 @@
 #include "W3DDevice/GameClient/HeightMap.h"
 #include "W3DDevice/GameClient/FlatHeightMap.h"
 #include "W3DDevice/GameClient/W3DSmudge.h"
-#ifndef RTS_GAME_GENERALS
 #include "W3DDevice/GameClient/W3DSnow.h"
-#endif
 
 #ifdef _INTERNAL
 // for occasional debugging...
@@ -437,10 +435,8 @@ void BaseHeightMapRenderObjClass::ReleaseResources(void)
 	if (TheSmudgeManager)
 		TheSmudgeManager->ReleaseResources();
 
-#ifndef RTS_GAME_GENERALS
 	if (TheSnowManager)
 		((W3DSnowManager *)TheSnowManager)->ReleaseResources();
-#endif
 
 	//Release any resources that may be used by custom pixel/vertex shaders
 	W3DShaderManager::shutdown();
@@ -491,10 +487,8 @@ void BaseHeightMapRenderObjClass::ReAcquireResources(void)
 	if (TheSmudgeManager)
 		TheSmudgeManager->ReAcquireResources();
 
-#ifndef RTS_GAME_GENERALS
 	if (TheSnowManager)
 		((W3DSnowManager *)TheSnowManager)->ReAcquireResources();
-#endif
 
 	//Waypoint buffers are done dynamically. One line, one node (just rendered multiple times accessing other data).
 	//Internally creates it if needed.

@@ -462,7 +462,7 @@ void Player::init(const PlayerTemplate* pt)
 
 		if( m_money.countMoney() == 0 )
 		{
-			m_money.deposit( TheGlobalData->m_defaultStartingCash, FALSE );
+			m_money.deposit( TheGlobalData->m_defaultStartingCash.countMoney(), FALSE );
 		}
 
 		m_playerDisplayName.clear();
@@ -524,6 +524,8 @@ void Player::init(const PlayerTemplate* pt)
 			tof->deleteInstance();
 	}
 
+
+	getAcademyStats()->init( this );
 }
 
 //=============================================================================
@@ -720,6 +722,9 @@ void Player::update()
 			team->updateGenericScripts();
 		}
 	}
+
+	//Update the academy stats (this only checks applicable things that require a polling method)
+	getAcademyStats()->update();
 }
 
 //=============================================================================

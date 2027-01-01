@@ -1653,6 +1653,7 @@ JetAIUpdateModuleData::JetAIUpdateModuleData()
 	m_needsRunway = true;
 	m_keepsParkingSpaceWhenAirborne = true;
 	m_takeoffDistForMaxLift = 0.0f;
+	m_takeoffSpeedForMaxLift = 1.0f;
 	m_minHeight = 0.0f;
 	m_parkingOffset = 0.0f;
 	m_sneakyOffsetWhenAttacking = 0.0f;

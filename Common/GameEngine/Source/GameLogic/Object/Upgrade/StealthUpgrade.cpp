@@ -56,7 +56,6 @@ void StealthUpgrade::upgradeImplementation( )
 	me->setStatus( MAKE_OBJECT_STATUS_MASK( OBJECT_STATUS_CAN_STEALTH ) );
 	
 	//Grant stealth to spawns if applicable.
-#ifndef RTS_GAME_GENERALS
 	if( me->isKindOf( KINDOF_SPAWNS_ARE_THE_WEAPONS ) )
 	{
 		SpawnBehaviorInterface *sbInterface = me->getSpawnBehaviorInterface();
@@ -65,7 +64,6 @@ void StealthUpgrade::upgradeImplementation( )
 			sbInterface->giveSlavesStealthUpgrade( TRUE );
 		}
 	}
-#endif
 }
 
 // ------------------------------------------------------------------------------------------------

@@ -328,6 +328,10 @@ void GameInfo::reset( void )
 	}
 
 	m_preorderMask = 0;
+	m_useStats = TRUE;
+	m_oldFactionsOnly = FALSE;
+	m_superweaponRestriction = 0;
+	m_startingCash = TheGlobalData->m_defaultStartingCash;
 }
 
 Bool GameInfo::isPlayerPreorder(Int index)

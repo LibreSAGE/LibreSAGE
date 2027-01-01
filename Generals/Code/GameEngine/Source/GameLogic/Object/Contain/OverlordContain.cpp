@@ -36,6 +36,8 @@
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 #include "Common/Player.h"
 #include "Common/Xfer.h"
+#include "Common/ThingTemplate.h"
+#include "Common/ThingFactory.h"
 #include "GameClient/ControlBar.h"
 #include "GameClient/Drawable.h"
 #include "GameLogic/Module/BodyModule.h"
@@ -47,6 +49,7 @@
 // ------------------------------------------------------------------------------------------------
 OverlordContainModuleData::OverlordContainModuleData()
 {
+	m_experienceSinkForRider = TRUE;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -57,6 +60,8 @@ void OverlordContainModuleData::buildFieldParse(MultiIniFieldParse& p)
 
 	static const FieldParse dataFieldParse[] = 
 	{
+    { "PayloadTemplateName",  INI::parseAsciiStringVectorAppend, NULL, offsetof(OverlordContainModuleData, m_payloadTemplateNameData) },
+    { "ExperienceSinkForRider",  INI::parseBool, NULL, offsetof(OverlordContainModuleData, m_experienceSinkForRider) },
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);
@@ -496,3 +501,70 @@ void OverlordContain::loadPostProcess( void )
 	TransportContain::loadPostProcess();
 
 }  // end loadPostProcess
+
+//-------------------------------------------------------------------------------------------------
+void OverlordContain::onObjectCreated( void )
+{
+  OverlordContain::createPayload();
+}
+
+//-------------------------------------------------------------------------------------------------
+void OverlordContain::createPayload()
+{
+	OverlordContainModuleData* self = (OverlordContainModuleData*)getOverlordContainModuleData();
+
+
+  // Any number of different passengers can be loaded here at init time
+	Object* object = getObject();
+	ContainModuleInterface *contain = object->getContain();
+	if( contain )
+  {
+		contain->enableLoadSounds( FALSE );
+
+	  TemplateNameList list = self->m_payloadTemplateNameData;
+	  TemplateNameIterator iter = list.begin();
+	  while ( iter != list.end() )
+	  {
+		  const ThingTemplate* temp = TheThingFactory->findTemplate( *iter );
+		  if (temp)
+		  {
+			  Object* payload = TheThingFactory->newObject( temp, object->getTeam() ); 
+
+			  if( contain->isValidContainerFor( payload, true ) )
+			  {
+				  contain->addToContain( payload );
+			  }
+			  else
+			  {
+				  DEBUG_CRASH( ( "OverlordContain::createPayload: %s is full, or not valid for the payload %s!", object->getName().str(), self->m_initialPayload.name.str() ) );
+			  }
+
+      }
+
+      ++iter;
+    }
+
+		contain->enableLoadSounds( TRUE );
+
+  } // endif contain
+
+	m_payloadCreated = TRUE;
+
+}
+
+//-------------------------------------------------------------------------------------------------
+void OverlordContain::killAllContained( void )
+{
+	// This is a game call meant to clear actual passengers.  We don't want it to kill our turret.  That'd be wierd.
+	if( getRedirectedContain() )
+	{
+		getRedirectedContain()->killAllContained();
+	}
+}
+
+//-------------------------------------------------------------------------------------------------
+Bool OverlordContain::isPassengerAllowedToFire( ObjectID id ) const
+{
+	// Generals does not look at the passenger or at the container of this container.
+	return TransportContain::isPassengerAllowedToFire( id );
+}

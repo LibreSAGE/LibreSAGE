@@ -28,6 +28,7 @@
 
 #define DEFINE_VETERANCY_NAMES				// for TheVeterancyNames[]
 
+#include "Common/Player.h"
 #include "Common/ActionManager.h"
 #include "Common/DrawModule.h"
 #include "Common/GameState.h"
@@ -834,6 +835,7 @@ ChinookAIUpdateModuleData::ChinookAIUpdateModuleData()
 	m_ropeWobbleLen = 10.0f;
 	m_ropeWobbleAmp = 1.0f;
 	m_ropeWobbleRate = 0.1f;
+	m_upgradedSupplyBoost = 0;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1252,3 +1254,15 @@ void ChinookAIUpdate::loadPostProcess( void )
 {
 	SupplyTruckAIUpdate::loadPostProcess();
 }  // end loadPostProcess
+
+//-------------------------------------------------------------------------------------------------
+Int ChinookAIUpdate::getUpgradedSupplyBoost() const
+{
+	Player *player = getObject()->getControllingPlayer();
+	static const UpgradeTemplate *supplyLinesTemplate = TheUpgradeCenter->findUpgrade( "Upgrade_AmericaSupplyLines" );
+		
+	if (player && supplyLinesTemplate && player->hasUpgradeComplete(supplyLinesTemplate))
+		return getChinookAIUpdateModuleData()->m_upgradedSupplyBoost;
+	else
+		return 0;
+}

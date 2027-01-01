@@ -45,6 +45,7 @@
 #include "GameLogic/AI.h"
 #include "GameLogic/AIPathfind.h"
 #include "GameLogic/Locomotor.h"
+#include "GameLogic/Module/SpecialPowerUpdateModule.h"
 #include "GameLogic/Module/AIUpdate.h"
 #include "GameLogic/Module/BodyModule.h"
 #include "GameLogic/Module/ContainModule.h"
@@ -2303,7 +2304,7 @@ void AIGroup::groupEvacuate( CommandSourceType cmdSource )
 			ContainModuleInterface *contain = (*i)->getContain();
 			if( contain )
 			{
-				contain->orderAllPassengersToExit( cmdSource );
+				contain->orderAllPassengersToExit( cmdSource, FALSE );
 			}
 		}
 	}

@@ -155,11 +155,7 @@ void JetSlowDeathBehavior::onDie( const DamageInfo *damageInfo )
 	Object *us = getObject();
 	
 	// if the jet is on the ground we do just our ground fx death
-#ifdef RTS_GAME_GENERALS
-	if( us->isSignificantlyAboveTerrain() == FALSE )
-#else
 	if( us->isSignificantlyAboveTerrain() == FALSE || us->getStatusBits().test( OBJECT_STATUS_DECK_HEIGHT_OFFSET ) )
-#endif
 	{
 		const JetSlowDeathBehaviorModuleData *modData = getJetSlowDeathBehaviorModuleData();
 		
@@ -181,9 +177,7 @@ void JetSlowDeathBehavior::onDie( const DamageInfo *damageInfo )
 
 	}  // end else
 
-#ifndef RTS_GAME_GENERALS
 	getObject()->clearStatus( MAKE_OBJECT_STATUS_MASK( OBJECT_STATUS_DECK_HEIGHT_OFFSET ) );
-#endif
 
 }  // end onDie
 

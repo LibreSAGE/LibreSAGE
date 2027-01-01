@@ -77,6 +77,9 @@ MissileAIUpdateModuleData::MissileAIUpdateModuleData()
 	m_garrisonHitKillCount = 0;
 	m_garrisonHitKillFX = NULL;
 	m_lockDistance = 75.0f;	
+	m_distanceScatterWhenJammed = 75.0f;
+    m_detonateCallsKill = FALSE;
+    m_killSelfDelay   = 3; // just long enough for the contrail to catch up to me
 }
 
 //-----------------------------------------------------------------------------
@@ -96,11 +99,14 @@ void MissileAIUpdateModuleData::buildFieldParse(MultiIniFieldParse& p)
 		{ "IgnitionFX",							INI::parseFXList,		NULL, offsetof( MissileAIUpdateModuleData, m_ignitionFX ) },
 		{ "UseWeaponSpeed",				  INI::parseBool,			NULL, offsetof( MissileAIUpdateModuleData, m_useWeaponSpeed ) },
 		{ "DetonateOnNoFuel",			  INI::parseBool,			NULL, offsetof( MissileAIUpdateModuleData, m_detonateOnNoFuel ) },
+		{ "DistanceScatterWhenJammed",INI::parseReal,		NULL, offsetof( MissileAIUpdateModuleData, m_distanceScatterWhenJammed ) },
 
 		{ "GarrisonHitKillRequiredKindOf", KindOfMaskType::parseFromINI, NULL, offsetof( MissileAIUpdateModuleData, m_garrisonHitKillKindof ) },
 		{ "GarrisonHitKillForbiddenKindOf", KindOfMaskType::parseFromINI, NULL, offsetof( MissileAIUpdateModuleData, m_garrisonHitKillKindofNot ) },
 		{ "GarrisonHitKillCount", INI::parseUnsignedInt, NULL, offsetof( MissileAIUpdateModuleData, m_garrisonHitKillCount ) },
 		{ "GarrisonHitKillFX", INI::parseFXList, NULL, offsetof( MissileAIUpdateModuleData, m_garrisonHitKillFX ) },
+    { "DetonateCallsKill", INI::parseBool,   NULL, offsetof( MissileAIUpdateModuleData, m_detonateCallsKill ) },
+    { "KillSelfDelay",     INI::parseDurationUnsignedInt, NULL, offsetof( MissileAIUpdateModuleData, m_killSelfDelay ) },
 		{ 0, 0, 0, 0 }
 	};
 
@@ -819,3 +825,45 @@ void MissileAIUpdate::loadPostProcess( void )
  // extend base class
 	AIUpdateInterface::loadPostProcess();
 }  // end loadPostProcess
+
+//-------------------------------------------------------------------------------------------------
+void MissileAIUpdate::setFramesTillCountermeasureDiversionOccurs( UnsignedInt frames )
+{
+	UnsignedInt now = TheGameLogic->getFrame();
+	m_framesTillDecoyed = now + frames;
+}
+
+//-------------------------------------------------------------------------------------------------
+void MissileAIUpdate::projectileNowJammed()
+{
+	if( m_isJammed )
+		return; // Already jammed
+
+	const MissileAIUpdateModuleData *data = getMissileAIUpdateModuleData();
+
+	getObject()->setModelConditionState(MODELCONDITION_JAMMED);
+
+	Coord3D targetPosition;
+	if( m_isTrackingTarget && getGoalObject() )
+		targetPosition = *getGoalObject()->getPosition();
+	else
+		targetPosition = *getGoalPosition();
+
+	Real scatter = data->m_distanceScatterWhenJammed;
+	targetPosition.x += GameLogicRandomValue(-scatter, scatter);
+	targetPosition.y += GameLogicRandomValue(-scatter, scatter);
+	targetPosition.z = TheTerrainLogic->getLayerHeight(	targetPosition.x, 
+																											targetPosition.y, 
+																											TheTerrainLogic->getHighestLayerForDestination(&targetPosition) );
+
+	getStateMachine()->setGoalObject(NULL);
+	// Projectiles are expressly forbidden from getting AIIdle.  Who am I to argue.
+	// I need to do something though, because I can no longer give a new move command 
+	// while moving because of the big state machine crash fix.
+	// 
+	aiMoveToPosition( &targetPosition, CMD_FROM_AI );
+
+	m_isTrackingTarget = FALSE;
+	m_originalTargetPos = targetPosition;
+	m_victimID = INVALID_ID;
+}

@@ -430,8 +430,8 @@ void GameClient::init( void )
 void GameClient::reset( void )
 {
 	Drawable *draw, *nextDraw;
-	m_drawableHash.clear();
-	m_drawableHash.resize(DRAWABLE_HASH_SIZE);
+	m_drawableVector.clear();
+	m_drawableVector.resize(DRAWABLE_HASH_SIZE, NULL);
 	
 	// need to reset the in game UI to clear drawables before they are destroyed
 	TheInGameUI->reset();
@@ -753,21 +753,24 @@ void GameClient::iterateDrawablesInRegion( Region3D *region, GameClientFuncPtr u
 	}
 }
 
-/** -----------------------------------------------------------------------------------------------
- * Given an object id, return the associated object.
- * For efficiency, a small Least Recently Used cache is incorporated.
- * This method is the primary interface for accessing objects, and should be used
- * instead of pointers to "attach" objects to each other.
- */
-Drawable* GameClient::findDrawableByID( const DrawableID id )
+/**Helper function to update fake GLA structures to become visible to certain players.
+We should only call this during critical moments, such as changing teams, changing to
+observer, etc.*/
+void GameClient::updateFakeDrawables(void)
 {
-	DrawablePtrHashIt it = m_drawableHash.find(id);
-	if (it == m_drawableHash.end()) {
-		// no such drawable	
-		return NULL;
-	}
+	for( Drawable *draw = getDrawableList(); draw; draw = draw->getNextDrawable() )
+	{
+		const Object *object=draw->getObject();
 
-	return (*it).second;
+		if( object && object->isKindOf( KINDOF_FS_FAKE ) )
+		{	
+			Relationship rel=ThePlayerList->getLocalPlayer()->getRelationship(object->getTeam());
+			if (rel == ALLIES || rel == NEUTRAL)
+				draw->setTerrainDecal(TERRAIN_DECAL_SHADOW_TEXTURE);
+			else
+				draw->setTerrainDecal(TERRAIN_DECAL_NONE);
+		}
+	}
 }
 
 /** -----------------------------------------------------------------------------------------------
@@ -818,7 +821,11 @@ void GameClient::addDrawableToLookupTable(Drawable *draw )
 		return;
 
 	// add to lookup
-	m_drawableHash[ draw->getID() ] = draw;
+	DrawableID newID = draw->getID();
+	while( newID >= m_drawableVector.size() ) // Fail case is hella rare, so faster to double up on size() call
+		m_drawableVector.resize(m_drawableVector.size() * 2, NULL);
+
+	m_drawableVector[ newID ] = draw;
 
 }  // end addDrawableToLookupTable
 
@@ -833,7 +840,7 @@ void GameClient::removeDrawableFromLookupTable( Drawable *draw )
 		return;
 
 	// remove from table
-	m_drawableHash.erase( draw->getID() );
+	m_drawableVector[ draw->getID() ] = NULL;
 
 }  // end removeDrawableFromLookupTable
 

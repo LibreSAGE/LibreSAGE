@@ -81,14 +81,14 @@ void StickyBombUpdate::onObjectCreated()
 			Object *target = ai->getGoalObject();
 			if( target )
 			{
-				init( target, NULL);
+				initStickyBomb( target, NULL);
 			}
 		}
 	}
 }
 
 //-------------------------------------------------------------------------------------------------
-void StickyBombUpdate::init( const Object *target, const Object *bomber)
+void StickyBombUpdate::initStickyBomb( Object *target, const Object *bomber, const Coord3D *specificPos )
 {
 	//Store the target.
 	m_targetID = target ? target->getID() : INVALID_ID;
@@ -127,7 +127,12 @@ void StickyBombUpdate::init( const Object *target, const Object *bomber)
 
 		// make this exception, if bomber has placed bomb on a structure
 		// let the bomb just stay where it was first put, so a mine clearing unit can get to it later
-		if(target->isKindOf( KINDOF_IMMOBILE ) && bomber )
+		if( specificPos )
+		{
+			pos = *specificPos;
+			pos.z = TheTerrainLogic->getGroundHeight(pos.x, pos.y);
+		}
+		else if(target->isKindOf( KINDOF_IMMOBILE ) && bomber )
 		{
 			pos = *bomber->getPosition();
 			pos.z = TheTerrainLogic->getGroundHeight(pos.x, pos.y);

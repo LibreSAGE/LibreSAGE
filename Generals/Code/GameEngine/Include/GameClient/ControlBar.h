@@ -208,6 +208,9 @@ enum GUICommandType ENUM_INT
 	GUI_COMMAND_SPECIAL_POWER_FROM_COMMAND_CENTER,			///< do a special power from localPlayer's command center, regardless of selection
 
 	// add more commands here, don't forget to update the string command list below too ...
+	GUI_COMMAND_SPECIAL_POWER_FROM_SHORTCUT,
+	GUI_COMMAND_SPECIAL_POWER_CONSTRUCT,
+	GUI_COMMAND_SPECIAL_POWER_CONSTRUCT_FROM_SHORTCUT,
 
 	GUI_COMMAND_NUM_COMMANDS							// keep this last
 };
@@ -252,6 +255,9 @@ static const char *TheGuiCommandNames[] =
 #endif
 	"PLACE_BEACON",
 	"SPECIAL_POWER_FROM_COMMAND_CENTER",
+	"SPECIAL_POWER_FROM_SHORTCUT",
+	"SPECIAL_POWER_CONSTRUCT",
+	"SPECIAL_POWER_CONSTRUCT_FROM_SHORTCUT",
 
 	NULL
 };
