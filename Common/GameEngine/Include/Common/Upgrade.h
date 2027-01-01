@@ -57,7 +57,11 @@ enum UpgradeStatusType ENUM_INT
 };
 
 //The maximum number of upgrades. 
+#ifdef RTS_GAME_BFME
+#define UPGRADE_MAX_COUNT 192
+#else
 #define UPGRADE_MAX_COUNT 128
+#endif
 
 typedef BitFlags<UPGRADE_MAX_COUNT>	UpgradeMaskType;
 
@@ -219,6 +223,13 @@ protected:
 
 	AsciiString m_buttonImageName;			///< "Queue" images to show in the build queue
 	const Image *m_buttonImage;
+
+	// The Battle for Middle-earth. Nothing uses these yet.
+	AsciiString m_tooltipLabel;
+	AsciiString m_upgradeFXName;
+	AsciiString m_cursorName;
+	Bool m_persistsInCampaign;
+	Bool m_noUpgradeDiscount;
 
 	/// INI field table
 	static const FieldParse m_upgradeFieldParseTable[];		///< the parse table

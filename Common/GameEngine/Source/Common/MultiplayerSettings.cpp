@@ -59,6 +59,13 @@ const FieldParse MultiplayerSettings::m_multiplayerSettingsFieldParseTable[] =
 	{ "InitialCreditsMin",				INI::parseInt,	NULL,	offsetof( MultiplayerSettings, m_initialCreditsMin ) },
 	{ "InitialCreditsMax",				INI::parseInt,	NULL,	offsetof( MultiplayerSettings, m_initialCreditsMax ) },
 
+	// The Battle for Middle-earth
+	{ "InitialCreditsVeryLow", INI::parseInt, NULL, offsetof( MultiplayerSettings, m_initialCredits[0] ) },
+	{ "InitialCreditsLow", INI::parseInt, NULL, offsetof( MultiplayerSettings, m_initialCredits[1] ) },
+	{ "InitialCreditsMedium", INI::parseInt, NULL, offsetof( MultiplayerSettings, m_initialCredits[2] ) },
+	{ "InitialCreditsHigh", INI::parseInt, NULL, offsetof( MultiplayerSettings, m_initialCredits[3] ) },
+	{ "InitialCreditsVeryHigh", INI::parseInt, NULL, offsetof( MultiplayerSettings, m_initialCredits[4] ) },
+
 	{ "StartCountdownTimer",			INI::parseInt,	NULL,	offsetof( MultiplayerSettings, m_startCountdownTimerSeconds ) },
 	{ "MaxBeaconsPerPlayer",			INI::parseInt,	NULL,	offsetof( MultiplayerSettings, m_maxBeaconsPerPlayer ) },
 	{ "UseShroud",								INI::parseBool,	NULL,	offsetof( MultiplayerSettings, m_isShroudInMultiplayer ) },
@@ -81,6 +88,8 @@ MultiplayerSettings::MultiplayerSettings()
 	//Initializations inserted
 	m_initialCreditsMax = 10000;
 	m_maxBeaconsPerPlayer = 3;
+	for (Int i = 0; i < 5; ++i)
+		m_initialCredits[i] = 0;
 	//
 
 	m_startCountdownTimerSeconds = 0;

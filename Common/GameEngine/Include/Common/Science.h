@@ -38,6 +38,7 @@
 #include "Common/NameKeyGenerator.h"
 #include "Common/UnicodeString.h"
 
+class INI;
 class Player;
 
 //-------------------------------------------------------------------------------------------------
@@ -60,19 +61,20 @@ private:
 	ScienceType						m_science;
 	UnicodeString					m_name;
 	UnicodeString					m_description;
-	ScienceVec						m_rootSciences;			// this is calced at runtime, NOT read from INI
-	ScienceVec						m_prereqSciences;
+	std::vector<ScienceVec>	m_prereqSciences;		///< any of these is enough. Only The Battle for Middle-earth has more than one
 	Int										m_sciencePurchasePointCost;
+	Int										m_sciencePurchasePointCostMP;	///< The Battle for Middle-earth, in multiplayer games. Not used yet
 	Bool									m_grantable;
 
 	ScienceInfo() :
 		m_science(SCIENCE_INVALID),
 		m_sciencePurchasePointCost(0),	// 0 means "cannot be purchased"
+		m_sciencePurchasePointCostMP(0),
 		m_grantable(true)
 	{
 	}
 
-	void addRootSciences(ScienceVec& v) const;
+	static void parsePrerequisites( INI* ini, void *instance, void *store, const void* userData );
 };
 EMPTY_DTOR(ScienceInfo);
 

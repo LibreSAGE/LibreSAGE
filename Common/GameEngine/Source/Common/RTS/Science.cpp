@@ -124,24 +124,30 @@ std::vector<AsciiString> ScienceStore::friend_getScienceNames() const
 }
 
 //-----------------------------------------------------------------------------
-void ScienceInfo::addRootSciences(ScienceVec& v) const
+/** PrerequisiteSciences = None, or <science> [<science> ...] [OR <science> ...] */
+/*static*/ void ScienceInfo::parsePrerequisites( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
 {
-	if (m_prereqSciences.empty())
+	std::vector<ScienceVec>* alternatives = (std::vector<ScienceVec>*)store;
+	alternatives->clear();
+
+	ScienceVec sciences;
+	for (const char *token = ini->getNextTokenOrNull(); token != NULL; token = ini->getNextTokenOrNull())
 	{
-		// we're a root. add ourselves.
-		if (std::find(v.begin(), v.end(), m_science) == v.end())
-			v.push_back(m_science);
-	}
-	else
-	{
-		// we're not a root. add the roots of all our prereqs.
-		for (ScienceVec::const_iterator it = m_prereqSciences.begin(); it != m_prereqSciences.end(); ++it)
+		if (stricmp(token, "None") == 0)
 		{
-			const ScienceInfo* si = TheScienceStore->findScienceInfo(*it);
-			if (si)
-				si->addRootSciences(v);
+			alternatives->clear();
+			return;
 		}
+		if (stricmp(token, "OR") == 0)
+		{
+			alternatives->push_back(sciences);
+			sciences.clear();
+			continue;
+		}
+		sciences.push_back(INI::scanScience( token ));
 	}
+	if (!sciences.empty())
+		alternatives->push_back(sciences);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -171,8 +177,9 @@ const ScienceInfo* ScienceStore::findScienceInfo(ScienceType st) const
 
 		static const FieldParse myFieldParse[] = 
 		{
-			{ "PrerequisiteSciences", INI::parseScienceVector, NULL, offsetof( ScienceInfo, m_prereqSciences ) },
+			{ "PrerequisiteSciences", ScienceInfo::parsePrerequisites, NULL, offsetof( ScienceInfo, m_prereqSciences ) },
 			{ "SciencePurchasePointCost", INI::parseInt, NULL, offsetof( ScienceInfo, m_sciencePurchasePointCost ) },
+			{ "SciencePurchasePointCostMP", INI::parseInt, NULL, offsetof( ScienceInfo, m_sciencePurchasePointCostMP ) },	// The Battle for Middle-earth
 			{ "IsGrantable", INI::parseBool, NULL, offsetof( ScienceInfo, m_grantable ) },
 			{ "DisplayName", INI::parseAndTranslateLabel, NULL, offsetof( ScienceInfo, m_name) },
 			{ "Description", INI::parseAndTranslateLabel, NULL, offsetof( ScienceInfo, m_description) },
@@ -230,7 +237,6 @@ const ScienceInfo* ScienceStore::findScienceInfo(ScienceType st) const
 
 		ini->initFromINI(info, myFieldParse);
 		info->m_science = st;
-		info->addRootSciences(info->m_rootSciences);
 	}
 }
 
@@ -284,14 +290,19 @@ Bool ScienceStore::playerHasPrereqsForScience(const Player* player, ScienceType 
 	const ScienceInfo* si = findScienceInfo(st);
 	if (si)
 	{
-		for (ScienceVec::const_iterator it2 = si->m_prereqSciences.begin(); it2 != si->m_prereqSciences.end(); ++it2)
+		if (si->m_prereqSciences.empty())
+			return true;
+
+		for (size_t i = 0; i < si->m_prereqSciences.size(); ++i)
 		{
-			if (!player->hasScience(*it2))
-			{
-				return false;
-			}
+			const ScienceVec& sciences = si->m_prereqSciences[i];
+			Bool hasAll = true;
+			for (ScienceVec::const_iterator it2 = sciences.begin(); hasAll && it2 != sciences.end(); ++it2)
+				hasAll = player->hasScience(*it2);
+			if (hasAll)
+				return true;
 		}
-		return true;
+		return false;
 	}
 	else
 	{
@@ -305,14 +316,20 @@ Bool ScienceStore::playerHasRootPrereqsForScience(const Player* player, ScienceT
 	const ScienceInfo* si = findScienceInfo(st);
 	if (si)
 	{
-		for (ScienceVec::const_iterator it2 = si->m_rootSciences.begin(); it2 != si->m_rootSciences.end(); ++it2)
+		// a science without prerequisites is a root
+		if (si->m_prereqSciences.empty())
+			return player->hasScience(st);
+
+		for (size_t i = 0; i < si->m_prereqSciences.size(); ++i)
 		{
-			if (!player->hasScience(*it2))
-			{
-				return false;
-			}
+			const ScienceVec& sciences = si->m_prereqSciences[i];
+			Bool hasAll = true;
+			for (ScienceVec::const_iterator it2 = sciences.begin(); hasAll && it2 != sciences.end(); ++it2)
+				hasAll = playerHasRootPrereqsForScience(player, *it2);
+			if (hasAll)
+				return true;
 		}
-		return true;
+		return false;
 	}
 	else
 	{

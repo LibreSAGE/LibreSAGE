@@ -156,6 +156,8 @@ enum GameSpyColors {
 	GSCOLOR_MAP_UNSELECTED,
 	GSCOLOR_MOTD,
 	GSCOLOR_MOTD_HEADING,
+	GSCOLOR_OFFLINE_PLAYER_BUDDY,			///< The Battle for Middle-earth
+	GSCOLOR_OFFLINE_PLAYER_IGNORED,		///< The Battle for Middle-earth
 	GSCOLOR_MAX
 };
 

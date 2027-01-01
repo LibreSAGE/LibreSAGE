@@ -124,6 +124,14 @@ const FieldParse UpgradeTemplate::m_upgradeFieldParseTable[] =
 	{ "ResearchSound",			INI::parseAudioEventRTS,	NULL, offsetof( UpgradeTemplate, m_researchSound ) }, 
 	{ "UnitSpecificSound",	INI::parseAudioEventRTS,	NULL, offsetof( UpgradeTemplate, m_unitSpecificSound ) }, 
 	{ "AcademyClassify",		INI::parseIndexList,			TheAcademyClassificationTypeNames, offsetof( UpgradeTemplate, m_academyClassificationType ) },
+
+	// The Battle for Middle-earth
+	{ "Tooltip", INI::parseAsciiString, NULL, offsetof( UpgradeTemplate, m_tooltipLabel ) },
+	{ "UpgradeFX", INI::parseAsciiString, NULL, offsetof( UpgradeTemplate, m_upgradeFXName ) },
+	{ "Cursor", INI::parseAsciiString, NULL, offsetof( UpgradeTemplate, m_cursorName ) },
+	{ "PersistsInCampaign", INI::parseBool, NULL, offsetof( UpgradeTemplate, m_persistsInCampaign ) },
+	{ "NoUpgradeDiscount", INI::parseBool, NULL, offsetof( UpgradeTemplate, m_noUpgradeDiscount ) },
+
 	{ NULL,						NULL,												 NULL, 0 }  // keep this last
 
 };
@@ -142,6 +150,8 @@ UpgradeTemplate::UpgradeTemplate( void )
 	m_next = NULL;
 	m_prev = NULL;
 	m_buttonImage = NULL;
+	m_persistsInCampaign = FALSE;
+	m_noUpgradeDiscount = FALSE;
 	m_academyClassificationType = (AcademyClassificationType)0;	// ACT_NONE, which only Zero Hour has
 
 }  // end UpgradeTemplate

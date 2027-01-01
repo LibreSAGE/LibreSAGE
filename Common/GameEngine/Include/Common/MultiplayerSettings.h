@@ -128,6 +128,7 @@ public:
 private:
 	Int m_initialCreditsMin;
 	Int m_initialCreditsMax;
+	Int m_initialCredits[5];	///< The Battle for Middle-earth: very low to very high. Not used yet
 	Int m_startCountdownTimerSeconds;
 	Int m_maxBeaconsPerPlayer;
 	Bool m_isShroudInMultiplayer;

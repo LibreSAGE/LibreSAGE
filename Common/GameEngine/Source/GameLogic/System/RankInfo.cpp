@@ -128,6 +128,13 @@ void RankInfoStore::friend_parseRankDefinition( INI* ini )
 		{
 			{ "RankName", INI::parseAndTranslateLabel, NULL, offsetof( RankInfo, m_rankName ) },
 			{ "SkillPointsNeeded", INI::parseInt, NULL, offsetof( RankInfo, m_skillPointsNeeded ) },
+			// The Battle for Middle-earth
+			{ "SkillPointsNeededDefault", INI::parseInt, NULL, offsetof( RankInfo, m_skillPointsNeeded ) },
+			{ "SkillPointsNeededCampaign", INI::parseInt, NULL, offsetof( RankInfo, m_skillPointsNeededBy[0] ) },
+			{ "SkillPointsNeededGondor", INI::parseInt, NULL, offsetof( RankInfo, m_skillPointsNeededBy[1] ) },
+			{ "SkillPointsNeededRohan", INI::parseInt, NULL, offsetof( RankInfo, m_skillPointsNeededBy[2] ) },
+			{ "SkillPointsNeededMordor", INI::parseInt, NULL, offsetof( RankInfo, m_skillPointsNeededBy[3] ) },
+			{ "SkillPointsNeededIsengard", INI::parseInt, NULL, offsetof( RankInfo, m_skillPointsNeededBy[4] ) },
 			{ "SciencesGranted", INI::parseScienceVector, NULL, offsetof( RankInfo, m_sciencesGranted ) },
 			{ "SciencePurchasePointsGranted", INI::parseUnsignedInt, NULL, offsetof( RankInfo, m_sciencePurchasePointsGranted ) },
 			{ 0, 0, 0, 0 }

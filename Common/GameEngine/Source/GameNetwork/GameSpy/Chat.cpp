@@ -75,6 +75,8 @@ static const FieldParse GameSpyColorFieldParse[] =
 	{ "MapUnselected",			INI::parseColorInt,	NULL,	OFFSET(GSCOLOR_MAP_UNSELECTED) },
 	{ "MOTD",								INI::parseColorInt,	NULL,	OFFSET(GSCOLOR_MOTD) },
 	{ "MOTDHeading",				INI::parseColorInt,	NULL,	OFFSET(GSCOLOR_MOTD_HEADING) },
+	{ "OfflinePlayerBuddy",	INI::parseColorInt,	NULL,	OFFSET(GSCOLOR_OFFLINE_PLAYER_BUDDY) },
+	{ "OfflinePlayerIgnored",	INI::parseColorInt,	NULL,	OFFSET(GSCOLOR_OFFLINE_PLAYER_IGNORED) },
 
 	{ NULL,					NULL,						NULL,						0 }  // keep this last
 
@@ -116,6 +118,8 @@ Color GameSpyColor[GSCOLOR_MAX] =
 	GameMakeColor(255,255,255,255),	// GSCOLOR_MAP_UNSELECTED,
 	GameMakeColor(255,255,255,255),	// GSCOLOR_MOTD,
 	GameMakeColor(255,255,  0,255),	// GSCOLOR_MOTD_HEADING,
+	GameMakeColor(255,  0,128,128),	// GSCOLOR_OFFLINE_PLAYER_BUDDY,
+	GameMakeColor(128,128,128,128),	// GSCOLOR_OFFLINE_PLAYER_IGNORED,
 };
 
 Bool GameSpyInfo::sendChat( UnicodeString message, Bool isAction, GameWindow *playerListbox )

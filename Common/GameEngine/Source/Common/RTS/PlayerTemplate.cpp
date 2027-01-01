@@ -124,6 +124,24 @@
 		{ "MedallionHilite",						INI::parseAsciiString,					NULL, offsetof( PlayerTemplate, m_strMedallionHilite ) },
 		{ "MedallionSelect",						INI::parseAsciiString,					NULL, offsetof( PlayerTemplate, m_strMedallionSelected ) },
 
+		// The Battle for Middle-earth
+		{ "IntrinsicSciencesMP", INI::parseScienceVector, NULL, offsetof( PlayerTemplate, m_intrinsicSciencesMP ) },
+		{ "PurchaseScienceCommandSet", INI::parseAsciiString, NULL, offsetof( PlayerTemplate, m_purchaseScienceCommandSet ) },
+		{ "PurchaseScienceCommandSetMP", INI::parseAsciiString, NULL, offsetof( PlayerTemplate, m_purchaseScienceCommandSetMP ) },
+		{ "LightPointsUpSound", INI::parseAudioEventRTS, NULL, offsetof( PlayerTemplate, m_lightPointsUpSound ) },
+		{ "ObjectiveAddedSound", INI::parseAudioEventRTS, NULL, offsetof( PlayerTemplate, m_objectiveAddedSound ) },
+		{ "ObjectiveCompletedSound", INI::parseAudioEventRTS, NULL, offsetof( PlayerTemplate, m_objectiveCompletedSound ) },
+		{ "InitialUpgrades", INI::parseAsciiStringVector, NULL, offsetof( PlayerTemplate, m_initialUpgrades ) },
+		{ "DefaultPlayerAIType", INI::parseAsciiString, NULL, offsetof( PlayerTemplate, m_defaultPlayerAIType ) },
+		{ "SpellBook", INI::parseAsciiString, NULL, offsetof( PlayerTemplate, m_spellBook ) },
+		{ "SpellBookMp", INI::parseAsciiString, NULL, offsetof( PlayerTemplate, m_spellBookMp ) },
+		{ "MaxLevelMP", INI::parseInt, NULL, offsetof( PlayerTemplate, m_maxLevelMP ) },
+		{ "MaxLevelSP", INI::parseInt, NULL, offsetof( PlayerTemplate, m_maxLevelSP ) },
+		{ "Evil", INI::parseBool, NULL, offsetof( PlayerTemplate, m_evil ) },
+		{ "BuildableHeroesMP", INI::parseAsciiStringVector, NULL, offsetof( PlayerTemplate, m_buildableHeroesMP ) },
+		{ "SpellStoreCurrentPowerLabel", INI::parseAsciiString, NULL, offsetof( PlayerTemplate, m_spellStoreCurrentPowerLabel ) },
+		{ "SpellStoreMaximumPowerLabel", INI::parseAsciiString, NULL, offsetof( PlayerTemplate, m_spellStoreMaximumPowerLabel ) },
+
 		{ NULL,											NULL,																				NULL, 0 },
 	};
 
@@ -200,6 +218,9 @@ PlayerTemplate::PlayerTemplate() :
 	m_observer(false),
 	m_playableSide(false),
   m_oldFaction(false),
+	m_maxLevelMP(0),
+	m_maxLevelSP(0),
+	m_evil(false),
 	m_intrinsicSPP(0),
 	m_specialPowerShortcutButtonCount(0)
 {

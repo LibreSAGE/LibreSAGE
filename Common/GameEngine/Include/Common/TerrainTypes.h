@@ -37,6 +37,9 @@
 #include "Common/SubsystemInterface.h"
 
 // FORWARD DECLARATIONS ///////////////////////////////////////////////////////////////////////////
+#include "Common/STLTypedefs.h"
+
+class INI;
 struct FieldParse;
 
 //-------------------------------------------------------------------------------------------------
@@ -207,6 +210,18 @@ protected:
 	TerrainType *m_next;							///< next in terrain list
 
 	// for parsing from INI
+	// The Battle for Middle-earth. Nothing uses these yet.
+	struct TerrainObject
+	{
+		AsciiString m_name;
+		Int m_amount;										///< the meaning is not known
+	};
+	std::vector<AsciiString> m_categories;			///< pairs as in Class = Type Grass NEXT Region Edoras
+	std::vector<TerrainObject> m_terrainObjects;
+
+	static void parseClass( INI *ini, void *instance, void *store, const void *userData );
+	static void parseTerrainObject( INI *ini, void *instance, void *store, const void *userData );
+
 	static const FieldParse m_terrainTypeFieldParseTable[];		///< the parse table for INI definition
 
 };

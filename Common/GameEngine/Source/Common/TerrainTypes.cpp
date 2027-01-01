@@ -45,12 +45,48 @@ const FieldParse TerrainType::m_terrainTypeFieldParseTable[] =
 
 	{ "Texture",		INI::parseAsciiString,			NULL,		offsetof( TerrainType, m_texture ) },
 	{ "BlendEdges", INI::parseBool,							NULL,		offsetof( TerrainType, m_blendEdgeTexture ) },
-	{ "Class",			INI::parseIndexList,				terrainTypeNames, offsetof( TerrainType, m_class ) },
+	{ "Class",			TerrainType::parseClass,		NULL,		offsetof( TerrainType, m_class ) },
 	{ "RestrictConstruction", INI::parseBool,		NULL,		offsetof( TerrainType, m_restrictConstruction ) },
+	{ "TerrainObject",	TerrainType::parseTerrainObject,	NULL,	offsetof( TerrainType, m_terrainObjects ) },	// The Battle for Middle-earth
 
 	{ NULL,					NULL,												NULL,		0 },
 
 };
+
+//-------------------------------------------------------------------------------------------------
+/** Class = <name>, or in The Battle for Middle-earth: Class = Type <name> [NEXT Region <name> ...] */
+//-------------------------------------------------------------------------------------------------
+void TerrainType::parseClass( INI *ini, void *instance, void *store, const void * /*userData*/ )
+{
+	std::vector<AsciiString>& categories = ((TerrainType *)instance)->m_categories;
+	categories.clear();
+
+	AsciiString token( ini->getNextToken() );
+	const char *value = ini->getNextTokenOrNull();
+	if (value == NULL)
+	{
+		*(Int *)store = INI::scanIndexList( token.str(), terrainTypeNames );
+		return;
+	}
+
+	categories.push_back( token );
+	for (; value != NULL; value = ini->getNextTokenOrNull())
+	{
+		if (stricmp( value, "NEXT" ) != 0)
+			categories.push_back( value );
+	}
+}
+
+//-------------------------------------------------------------------------------------------------
+/** TerrainObject = <object> <number>, as often as needed */
+//-------------------------------------------------------------------------------------------------
+void TerrainType::parseTerrainObject( INI *ini, void * /*instance*/, void *store, const void * /*userData*/ )
+{
+	TerrainObject object;
+	object.m_name = ini->getNextToken();
+	object.m_amount = INI::scanInt( ini->getNextToken() );
+	((std::vector<TerrainObject> *)store)->push_back( object );
+}
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

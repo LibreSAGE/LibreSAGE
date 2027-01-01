@@ -55,6 +55,7 @@
 #include "Common/Money.h"
 #include "Common/Science.h"
 #include "Common/AsciiString.h"
+#include "Common/AudioEventRTS.h"
 #include "Common/UnicodeString.h"
 #include "Common/NameKeyGenerator.h"
 #include "Common/STLTypedefs.h"
@@ -196,6 +197,24 @@ private:
 	AsciiString			m_generalImage;				///< The icon overlayed on the rank image in My Persona
 
 	AsciiString			m_beaconTemplate;				///< ThingTemplate name for beacons
+
+	// The Battle for Middle-earth. Nothing uses these yet.
+	ScienceVec m_intrinsicSciencesMP;
+	AsciiString m_purchaseScienceCommandSet;
+	AsciiString m_purchaseScienceCommandSetMP;
+	AudioEventRTS m_lightPointsUpSound;
+	AudioEventRTS m_objectiveAddedSound;
+	AudioEventRTS m_objectiveCompletedSound;
+	std::vector<AsciiString> m_initialUpgrades;
+	AsciiString m_defaultPlayerAIType;
+	AsciiString m_spellBook;
+	AsciiString m_spellBookMp;
+	Int m_maxLevelMP;
+	Int m_maxLevelSP;
+	Bool m_evil;
+	std::vector<AsciiString> m_buildableHeroesMP;
+	AsciiString m_spellStoreCurrentPowerLabel;
+	AsciiString m_spellStoreMaximumPowerLabel;
 
 	AsciiString m_strGeneralFeatures;		///< used in loadscreens
 	AsciiString m_strMedallionNormal;

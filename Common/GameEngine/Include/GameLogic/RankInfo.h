@@ -47,6 +47,7 @@ class RankInfo : public Overridable
 public:
 	UnicodeString		m_rankName;
 	Int							m_skillPointsNeeded;
+	Int							m_skillPointsNeededBy[5];				///< The Battle for Middle-earth: campaign, Gondor, Rohan, Mordor, Isengard. Not used yet
 	Int							m_sciencePurchasePointsGranted;
 	ScienceVec			m_sciencesGranted;
 };
