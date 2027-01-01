@@ -139,6 +139,7 @@ protected:
 	}
 	virtual void TearDown()
 	{
+		INI::clearMacros();
 		SDL_RemovePath(TEST_FILE);
 		theValues = NULL;
 		theBlockName.clear();
@@ -302,6 +303,24 @@ TEST_F(IniTest, Errors)
 	// The reader works again after an error.
 	loadFields("Integer = 5");
 	EXPECT_EQ(m_values.integer, 5);
+}
+
+// The Battle for Middle-earth: #define stands for a number or a Yes/No, also in files loaded later
+TEST_F(IniTest, Macros)
+{
+	load("#define HEALTH 250\n#define SPEED -1.5\n#define SHARE 40%\n#define ALLOWED Yes\n");
+	load("IniTestBlock Macros\n Integer = HEALTH\n UnsignedInt = HEALTH\n Real = SPEED\n Percent = SHARE\n Yes = ALLOWED\n Text = HEALTH\nEnd\n");
+	EXPECT_EQ(m_values.integer, 250);
+	EXPECT_EQ(m_values.unsignedInt, 250u);
+	EXPECT_FLOAT_EQ(m_values.real, -1.5f);
+	EXPECT_FLOAT_EQ(m_values.percent, 0.4f);
+	EXPECT_TRUE(m_values.yes);
+	EXPECT_STREQ(m_values.text.str(), "HEALTH");
+
+	EXPECT_ANY_THROW(load("#define HEALTH 300\n"));	// twice
+	EXPECT_ANY_THROW(load("#define EMPTY\n"));
+	INI::clearMacros();
+	EXPECT_ANY_THROW(load("IniTestBlock Macros\n Integer = HEALTH\nEnd\n"));
 }
 
 TEST_F(IniTest, KeepsTheFirstOfTwoEqualBlocks)

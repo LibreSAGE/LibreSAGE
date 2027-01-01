@@ -398,6 +398,11 @@ public:
 
 	static Bool scanBool(const char* token);
 
+	/// the value of a macro made with #define (The Battle for Middle-earth), or the token itself
+	static const char *preprocessMacro( const char *token );
+	static void parseMacroDefinition( INI *ini );
+	static void clearMacros( void );		///< forget them all; call it before the memory manager ends
+
 protected:
 
 	static Bool isValidINIFilename( const char *filename ); ///< is this a valid .ini filename		

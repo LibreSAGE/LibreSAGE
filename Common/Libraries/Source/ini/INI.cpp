@@ -61,9 +61,17 @@
 static Xfer *s_xfer = NULL;
 
 /// the blocks we can have in INI files, see registerBlockParses
-BlockParse *theBlockParseList = NULL;
+static BlockParse theINIMacroBlock = { NULL, "#define", INI::parseMacroDefinition };
+BlockParse *theBlockParseList = &theINIMacroBlock;
 
 Bool theINILinesEndWithSpace = FALSE;
+
+/// #define NAME value (The Battle for Middle-earth). From then on, also in the files loaded later,
+/// NAME can be written where a number or a Yes/No is expected.
+typedef std::map< AsciiString, AsciiString, std::less<AsciiString> > INIMacroMap;
+
+/// Made by the first #define: as a global object it would outlive the memory manager
+static INIMacroMap *theINIMacros = NULL;
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -572,6 +580,7 @@ void INI::parseBitInInt32( INI *ini, void *instance, void *store, const void* us
 //-------------------------------------------------------------------------------------------------
 /*static*/ Bool INI::scanBool(const char* token)
 {
+	token = preprocessMacro( token );
 	// translate string yes/no into TRUE/FALSE
 	if( stricmp( token, "yes" ) == 0 )
 		return TRUE;
@@ -1179,9 +1188,60 @@ void INI::initFromINIMulti( void *what, const MultiIniFieldParse& parseTableList
 }
 
 //-------------------------------------------------------------------------------------------------
+/** The value of a macro, or the token itself */
+//-------------------------------------------------------------------------------------------------
+/*static*/ const char *INI::preprocessMacro( const char *token )
+{
+	if( theINIMacros == NULL || (*token >= '0' && *token <= '9') )
+		return token;
+
+	INIMacroMap::const_iterator it = theINIMacros->find( AsciiString( token ) );
+	return it != theINIMacros->end() ? it->second.str() : token;
+}
+
+//-------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------
+/*static*/ void INI::clearMacros( void )
+{
+	delete theINIMacros;
+	theINIMacros = NULL;
+}
+
+//-------------------------------------------------------------------------------------------------
+/** The errors are those of the original. It also has one for names that are not in uppercase, but
+	* its own data has GANDALF_FORCE_ATTaCK_DAMAGE */
+//-------------------------------------------------------------------------------------------------
+/*static*/ void INI::parseMacroDefinition( INI *ini )
+{
+	if( ini->getFilename().endsWithNoCase( "map.ini" ) )
+	{
+		DEBUG_CRASH(( "[LINE: %d - FILE: '%s'] MACROs not allowed in map.ini.\n", ini->getLineNum(), ini->getFilename().str() ));
+		throw INI_INVALID_DATA;
+	}
+
+	AsciiString name = ini->getNextToken();
+	const char *value = ini->getNextTokenOrNull();
+	if( value == NULL )
+	{
+		DEBUG_CRASH(( "[LINE: %d - FILE: '%s'] Error parsing MACRO. %s has no value\n", ini->getLineNum(), ini->getFilename().str(), name.str() ));
+		throw INI_INVALID_DATA;
+	}
+
+	if( theINIMacros == NULL )
+		theINIMacros = new INIMacroMap;
+	if( theINIMacros->find( name ) != theINIMacros->end() )
+	{
+		DEBUG_CRASH(( "[LINE: %d - FILE: '%s'] Duplicate MACRO names. %s.\n", ini->getLineNum(), ini->getFilename().str(), name.str() ));
+		throw INI_INVALID_DATA;
+	}
+	(*theINIMacros)[ name ] = value;
+}
+
+//-------------------------------------------------------------------------------------------------
 /*static*/ Int INI::scanInt(const char* token)
 {
 	Int value;
+	token = preprocessMacro( token );
 	if (sscanf( token, "%d", &value ) != 1)
 		throw INI_INVALID_DATA;
 	return value;
@@ -1191,6 +1251,7 @@ void INI::initFromINIMulti( void *what, const MultiIniFieldParse& parseTableList
 /*static*/ UnsignedInt INI::scanUnsignedInt(const char* token)
 {
 	UnsignedInt value;
+	token = preprocessMacro( token );
 	if (sscanf( token, "%u", &value ) != 1)	// unsigned int is %u, not %d
 		throw INI_INVALID_DATA;
 	return value;
@@ -1200,6 +1261,7 @@ void INI::initFromINIMulti( void *what, const MultiIniFieldParse& parseTableList
 /*static*/ Real INI::scanReal(const char* token)
 {
 	Real value;
+	token = preprocessMacro( token );
 	if (sscanf( token, "%f", &value ) != 1)
 		throw INI_INVALID_DATA;
 	return value;
@@ -1209,6 +1271,7 @@ void INI::initFromINIMulti( void *what, const MultiIniFieldParse& parseTableList
 /*static*/ Real INI::scanPercentToReal(const char* token)
 {
 	Real value;
+	token = preprocessMacro( token );
 	if (sscanf( token, "%f", &value ) != 1)
 		throw INI_INVALID_DATA;
 	// VC6 compiled the division by 100 as this multiplication, and retail values depend on its rounding.
