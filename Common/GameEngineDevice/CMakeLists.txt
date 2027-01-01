@@ -169,9 +169,13 @@ set(sources
     Source/W3DDevice/GameClient/W3DGameClient.cpp
     Source/W3DDevice/GameClient/W3DSnow.cpp
     Source/W3DDevice/GameClient/W3DParticleSys.cpp
+    Source/W3DDevice/GameClient/W3DView.cpp
+    Source/W3DDevice/GameClient/camerashakesystem.cpp
     Include/MilesAudioDevice/MilesAudioManager.h
     Include/W3DDevice/GameClient/W3DDisplayStringManager.h
     Include/W3DDevice/GameClient/W3DSnow.h
+    Include/W3DDevice/GameClient/W3DView.h
+    Include/W3DDevice/GameClient/camerashakesystem.h
 )
 
 rts_add_shared_library(c_gameenginedevice ${sources})

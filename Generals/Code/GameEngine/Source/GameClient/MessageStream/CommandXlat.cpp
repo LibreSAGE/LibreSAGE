@@ -2214,7 +2214,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 		case GameMessage::MSG_META_SELECT_MATCHING_UNITS:
 		{
 
-			TheInGameUI->selectMatchingUnits();
+			TheInGameUI->selectUnitsMatchingCurrentSelection();
 
 			disp = DESTROY_MESSAGE;
 			break;

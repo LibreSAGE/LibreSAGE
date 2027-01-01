@@ -1,5 +1,5 @@
 /*
-**	Command & Conquer Generals(tm)
+**	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
 **
 **	This program is free software: you can redistribute it and/or modify
@@ -39,6 +39,13 @@
 #include "Common/StateMachine.h"
 
 #include "GameLogic/TerrainLogic.h"
+
+// In Generals only AIAttackState and AIGuardRetaliateState count as an attack for AIUpdateInterface::isAttacking.
+#ifdef RTS_GAME_GENERALS
+#define STATE_IS_ATTACK(isAttack) FALSE
+#else
+#define STATE_IS_ATTACK(isAttack) (isAttack)
+#endif
 
 // FORWARD DECLARATIONS ///////////////////////////////////////////////////////////////////////////
 class AIGuardMachine;
@@ -107,6 +114,7 @@ enum AIStateType ENUM_INT
 	AI_BUSY,																	///< This is a state that things will be in when they are busy doing random stuff that doesn't require AI interaction.
 	AI_EXIT_INSTANTLY,												///< exit this obj, without waiting -- do it in the onEnter! This frame!
 	AI_GUARD_RETALIATE,												///< attacks attacker but with restrictions (hybrid of attack and guard).
+
 	NUM_AI_STATES
 };
 
@@ -461,6 +469,7 @@ public:
 		// we're setting m_isInitialApproach to true in the constructor because we want the first pass 
 		// through this state to allow a unit to attack incidental targets (if it is turreted)
 	}
+	virtual Bool isAttack() const { return STATE_IS_ATTACK( TRUE ); }
 	virtual StateReturnType onEnter();
 	virtual void onExit( StateExitType status );
 	virtual StateReturnType update();
@@ -509,6 +518,7 @@ public:
 		// we're setting m_isInitialApproach to true in the constructor because we want the first pass 
 		// through this state to allow a unit to attack incidental targets (if it is turreted)
 	}
+	virtual Bool isAttack() const { return STATE_IS_ATTACK( TRUE ); }
 	virtual StateReturnType onEnter();
 	virtual void onExit( StateExitType status );
 	virtual StateReturnType update();
@@ -578,6 +588,7 @@ public:
 	AIAttackMoveToState( StateMachine *machine );
 	//virtual ~AIAttackMoveToState();
 
+	virtual Bool isAttack() const { return STATE_IS_ATTACK( m_attackMoveMachine ? m_attackMoveMachine->isInAttackState() : FALSE ); }
 	virtual StateReturnType onEnter();
 	virtual void onExit( StateExitType status );
 	virtual StateReturnType update();
@@ -686,6 +697,9 @@ class AIAttackFollowWaypointPathState : public AIFollowWaypointPathState
 public:
 	AIAttackFollowWaypointPathState( StateMachine *machine, Bool asGroup );
 	//virtual ~AIAttackFollowWaypointPathState();
+	
+	virtual Bool isAttack() const { return STATE_IS_ATTACK( m_attackFollowMachine ? m_attackFollowMachine->isInAttackState() : FALSE ); }
+
 	virtual StateReturnType onEnter();
 	virtual void onExit( StateExitType status );
 	virtual StateReturnType update();
@@ -900,6 +914,7 @@ public:
 		m_setLocomotor(false)
 	{ 
 	}
+	virtual Bool isAttack() const { return STATE_IS_ATTACK( TRUE ); }
 	virtual StateReturnType onEnter();
 	virtual void onExit( StateExitType status );
 	virtual StateReturnType update();
@@ -952,6 +967,7 @@ public:
 		m_att(att) 
 	{ 
 	}
+	virtual Bool isAttack() const { return STATE_IS_ATTACK( TRUE ); }
 	virtual StateReturnType update();
 	virtual void onExit( StateExitType status );
 	virtual StateReturnType onEnter();
@@ -981,6 +997,7 @@ public:
 	AIAttackState( StateMachine *machine, Bool follow, Bool attackingObject, Bool forceAttacking, AttackExitConditionsInterface* attackParameters);
 	//~AIAttackState();
 
+	virtual Bool isAttack() const { return TRUE; }
 	virtual StateReturnType onEnter();
 	virtual void onExit( StateExitType status );
 	virtual StateReturnType update();
@@ -995,8 +1012,6 @@ public:
 	virtual AsciiString getName() const ;
 #endif
 
-	virtual Bool isAttack() const { return TRUE; }
-
 protected:
 	// snapshot interface
 	virtual void crc( Xfer *xfer );
@@ -1005,7 +1020,7 @@ protected:
 
 private:
 
-	void chooseWeapon();
+	Bool chooseWeapon();
 
 	AttackStateMachine*							m_attackMachine;						///< state sub-machine for attack behavior
 	AttackExitConditionsInterface*	m_attackParameters;					///< these are not owned by this, and will not be deleted on destruction
@@ -1026,6 +1041,7 @@ public:
 			State( machine , "AIAttackSquadState") {	}
 	//~AIAttackSquadState();
 
+	virtual Bool isAttack() const { return STATE_IS_ATTACK( m_attackSquadMachine ? m_attackSquadMachine->isInAttackState() : FALSE ); }
 	virtual StateReturnType onEnter( void );
 	virtual void onExit( StateExitType status );
 	virtual StateReturnType update( void );
@@ -1069,6 +1085,7 @@ class AIDockState : public State
 public:
 	AIDockState( StateMachine *machine ) : State( machine, "AIDockState" ), m_dockMachine(NULL), m_usingPrecisionMovement(FALSE) { }
 	//~AIDockState();
+	virtual Bool isAttack() const { return STATE_IS_ATTACK( m_dockMachine ? m_dockMachine->isInAttackState() : FALSE ); }
 	virtual StateReturnType onEnter();
 	virtual void onExit( StateExitType status );
 	virtual StateReturnType update();
@@ -1128,35 +1145,6 @@ public:
 EMPTY_DTOR(AIExitState)
 
 //-----------------------------------------------------------------------------------------------------------
-/**
- * Guard location
- */
-class AIGuardState : public State
-{
-	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(AIGuardState, "AIGuardState")		
-public:
-	AIGuardState( StateMachine *machine ) : State( machine, "AIGuardState" ), m_guardMachine(NULL) 
-	{
-		m_guardMachine = NULL;
-	}
-	//~AIGuardState();
-	virtual StateReturnType onEnter();
-	virtual void onExit( StateExitType status );
-	virtual StateReturnType update();
-#ifdef STATE_MACHINE_DEBUG
-	virtual AsciiString getName() const ;
-#endif
-protected:
-	// snapshot interface
-	virtual void crc( Xfer *xfer );
-	virtual void xfer( Xfer *xfer );
-	virtual void loadPostProcess();
-
-private:
-	AIGuardMachine *m_guardMachine;					///< state sub-machine for guard behavior
-};
-
-//-----------------------------------------------------------------------------------------------------------
 class AIExitInstantlyState : public State
 {
 	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(AIExitInstantlyState, "AIExitInstantlyState")		
@@ -1174,6 +1162,38 @@ public:
 	virtual void onExit( StateExitType status );
 };
 EMPTY_DTOR(AIExitInstantlyState)
+
+
+//-----------------------------------------------------------------------------------------------------------
+/**
+ * Guard location
+ */
+class AIGuardState : public State
+{
+	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(AIGuardState, "AIGuardState")		
+public:
+	AIGuardState( StateMachine *machine ) : State( machine, "AIGuardState" ), m_guardMachine(NULL) 
+	{
+		m_guardMachine = NULL;
+	}
+	//~AIGuardState();
+	virtual Bool isAttack() const;
+	virtual Bool isGuardIdle() const;
+	virtual StateReturnType onEnter();
+	virtual void onExit( StateExitType status );
+	virtual StateReturnType update();
+#ifdef STATE_MACHINE_DEBUG
+	virtual AsciiString getName() const ;
+#endif
+protected:
+	// snapshot interface
+	virtual void crc( Xfer *xfer );
+	virtual void xfer( Xfer *xfer );
+	virtual void loadPostProcess();
+
+private:
+	AIGuardMachine *m_guardMachine;					///< state sub-machine for guard behavior
+};
 
 //-----------------------------------------------------------------------------------------------------------
 /**
@@ -1215,6 +1235,7 @@ public:
 		m_guardMachine = NULL;
 	}
 	//~AIGuardState();
+	virtual Bool isAttack() const;
 	virtual StateReturnType onEnter();
 	virtual void onExit( StateExitType status );
 	virtual StateReturnType update();
@@ -1244,6 +1265,7 @@ public:
 		m_nextEnemyScanTime = 0;
 	}
 	//~AIHuntState();
+	virtual Bool isAttack() const;
 	virtual StateReturnType onEnter();
 	virtual void onExit( StateExitType status );
 	virtual StateReturnType update();
@@ -1274,6 +1296,7 @@ public:
 	AIAttackAreaState( StateMachine *machine ) : State( machine, "AIAttackAreaState" ), m_attackMachine(NULL), 
 		m_nextEnemyScanTime(0) { }
 	//~AIAttackAreaState();
+	virtual Bool isAttack() const { return STATE_IS_ATTACK( m_attackMachine ? m_attackMachine->isInAttackState() : FALSE ); }
 	virtual StateReturnType onEnter();
 	virtual void onExit( StateExitType status );
 	virtual StateReturnType update();

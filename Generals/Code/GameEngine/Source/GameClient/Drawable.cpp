@@ -33,6 +33,7 @@
 #include "Common/AudioSettings.h"
 #include "Common/BitFlagsIO.h"
 #include "Common/BuildAssistant.h"
+#include "Common/DynamicAudioEventInfo.h"
 #include "Common/ClientUpdateModule.h"
 #include "Common/DrawModule.h"
 #include "Common/GameAudio.h"
@@ -82,8 +83,8 @@
 //#pragma MESSAGE("************************************** WARNING, optimization disabled for debugging purposes")
 #endif
 
-#define VERY_TRANSPARENT_HEATVISION (0.001f)
-#define HEATVISION_FADE_SCALAR (0.8f)
+#define VERY_TRANSPARENT_MATERIAL_PASS_OPACITY (0.001f)
+#define MATERIAL_PASS_OPACITY_FADE_SCALAR (0.8f)
 
 static const char *TheDrawableIconNames[] = 
 {
@@ -154,6 +155,27 @@ void DrawableIconInfo::killIcon(DrawableIconType t)
 	}
 }
 
+/** 
+ * Returns a special DynamicAudioEventInfo which can be used to mark a sound as "no sound".
+ * E.g. if m_customSoundAmbientInfo equals the value returned from this function, we
+ * know it really means don't allow an ambient sound to be attached. 
+ *
+ * OK, so it's a bit of a hack, but it saves memory in every Drawable
+ */
+static DynamicAudioEventInfo  * getNoSoundMarker()
+{
+  static DynamicAudioEventInfo  * marker = NULL;
+   
+  if ( marker == NULL )
+  {
+    // Initialize first time function is called
+    marker = newInstance( DynamicAudioEventInfo  );
+  }
+
+  return marker;
+}
+
+
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 DrawableLocoInfo::DrawableLocoInfo()
@@ -178,6 +200,9 @@ DrawableLocoInfo::DrawableLocoInfo()
 	m_wheelInfo.m_framesAirborneCounter = 0;
 	m_wheelInfo.m_framesAirborne = 0;
 	m_wheelInfo.m_wheelAngle = 0;
+
+  m_yawModulator = 0.0f;
+  m_pitchModulator = 0.0f;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -408,10 +433,13 @@ Drawable::Drawable( const ThingTemplate *thingTemplate, DrawableStatus statusBit
 
 	m_hidden = false;
 	m_hiddenByStealth = false;
-	m_heatVisionOpacity = 0.0f;
+	m_secondMaterialPassOpacity = 0.0f;
 	m_drawableFullyObscuredByShroud = false;
 
 	m_ambientSoundEnabled = TRUE;
+	m_ambientSoundEnabledFromScript = TRUE;
+	m_customSoundAmbientInfo = NULL;
+	m_receivesDynamicLights = TRUE;
 
 	//
 	// allocate any modules we need to, we should keep
@@ -536,6 +564,54 @@ Drawable::~Drawable()
 	{
 		m_locoInfo->deleteInstance();
 		m_locoInfo = NULL;
+	}
+}
+
+//-------------------------------------------------------------------------------------------------
+DrawModule** Drawable::getDrawModulesNonDirty() 
+{ 
+	DrawModule** dm = (DrawModule**)getModuleList(MODULETYPE_DRAW); 
+	return dm;
+}
+
+//-------------------------------------------------------------------------------------------------
+// Called just after the level loads. Only called for NEW games, not save games.
+void Drawable::onLevelStart()
+{
+  // Make sure the current ambient sound is playing if it should be playing. Needed because
+  // the call to startAmbientSound in the constructor is too early to
+  // actually start the sound if the constructor is called during level load. 
+  if( m_ambientSoundEnabled && m_ambientSoundEnabledFromScript && 
+      ( m_ambientSound == NULL || 
+        ( !m_ambientSound->m_event.getEventName().isEmpty() && !m_ambientSound->m_event.isCurrentlyPlaying() ) ) )
+  {
+    // Unlike the check in the update() function, we want to do this for looping & one-shot sounds equally
+    startAmbientSound();
+  }
+}
+
+//-------------------------------------------------------------------------------------------------
+void Drawable::imitateStealthLook( Drawable& otherDraw )
+{
+  m_stealthOpacity = otherDraw.friend_getStealthOpacity();
+  m_explicitOpacity = otherDraw.friend_getExplicitOpacity();
+  m_effectiveStealthOpacity = otherDraw.friend_getEffectiveStealthOpacity();
+  m_hidden = otherDraw.isDrawableEffectivelyHidden();
+  m_hiddenByStealth = otherDraw.isDrawableEffectivelyHidden();
+  m_stealthLook = otherDraw.getStealthLook();
+  m_secondMaterialPassOpacity = otherDraw.getSecondMaterialPassOpacity();
+
+}
+
+//Kris: Manually set a drawable's current animation to specific frame.
+//-------------------------------------------------------------------------------------------------
+void Drawable::setAnimationFrame( int frame )
+{
+	for (DrawModule** dm = getDrawModules(); *dm; ++dm)
+	{
+		ObjectDrawInterface* di = (*dm)->getObjectDrawInterface();
+		if (di)
+			di->setAnimationFrame( frame );
 	}
 }
 
@@ -1295,6 +1371,10 @@ Bool Drawable::calcPhysicsXform(PhysicsXformInfo& info)
 		{
 			switch (locomotor->getAppearance())
 			{
+				case LOCO_MOTORCYCLE:
+					calcPhysicsXformMotorcycle( locomotor, info );
+					hasPhysicsXform = TRUE;
+					break;
 				case LOCO_WHEELS_FOUR:
 					calcPhysicsXformWheels(locomotor, info);
 					hasPhysicsXform = true;
@@ -2063,6 +2143,302 @@ void Drawable::calcPhysicsXformWheels( const Locomotor *locomotor, PhysicsXformI
 }
 
 //-------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------
+void Drawable::calcPhysicsXformMotorcycle( const Locomotor *locomotor, PhysicsXformInfo& info )
+{
+	if (m_locoInfo == NULL)
+		m_locoInfo = newInstance(DrawableLocoInfo);
+
+	const Real ACCEL_PITCH_LIMIT = locomotor->getAccelPitchLimit();
+	const Real DECEL_PITCH_LIMIT = locomotor->getDecelPitchLimit();
+	const Real BOUNCE_ANGLE_KICK = locomotor->getBounceKick();
+	const Real PITCH_STIFFNESS = locomotor->getPitchStiffness();
+	const Real ROLL_STIFFNESS =  locomotor->getRollStiffness();
+	const Real PITCH_DAMPING = locomotor->getPitchDamping();
+	const Real ROLL_DAMPING = locomotor->getRollDamping();
+	const Real FORWARD_ACCEL_COEFF = locomotor->getForwardAccelCoef();	
+	const Real LATERAL_ACCEL_COEFF = locomotor->getLateralAccelCoef();	
+	const Real UNIFORM_AXIAL_DAMPING = locomotor->getUniformAxialDamping();	
+
+	const Real MAX_SUSPENSION_EXTENSION = locomotor->getMaxWheelExtension(); //-2.3f;
+//	const Real MAX_SUSPENSION_COMPRESSION = locomotor->getMaxWheelCompression(); //1.4f;
+	const Real WHEEL_ANGLE = locomotor->getWheelTurnAngle(); //PI/8;
+
+	const Bool DO_WHEELS = locomotor->hasSuspension();
+
+	// get object from logic
+	Object *obj = getObject();
+	if (obj == NULL)
+		return;
+
+	AIUpdateInterface *ai = obj->getAIUpdateInterface();
+	if (ai == NULL)
+		return ;
+
+	// get object physics state
+	PhysicsBehavior *physics = obj->getPhysics();
+	if (physics == NULL)
+		return ;
+
+	// get our position and direction vector
+	const Coord3D *pos = getPosition();
+	const Coord3D *dir = getUnitDirectionVector2D();
+	const Coord3D *accel = physics->getAcceleration();
+
+	// compute perpendicular (2d)
+	Coord3D perp;
+	perp.x = -dir->y;
+	perp.y = dir->x;
+	perp.z = 0.0f;
+
+	// find pitch and roll of terrain under chassis
+	Coord3D normal;
+	Real hheight = TheTerrainLogic->getLayerHeight( pos->x, pos->y, obj->getLayer(), &normal );
+
+	Real dot = normal.x * dir->x + normal.y * dir->y;
+	Real groundPitch = dot * (PI/2.0f);
+
+	dot = normal.x * perp.x + normal.y * perp.y;
+	Real groundRoll = dot * (PI/2.0f);
+
+	Bool airborne = obj->isSignificantlyAboveTerrain();
+
+	if (airborne) 
+	{
+		if (DO_WHEELS) 
+		{	
+			// Wheels extend when airborne.
+			m_locoInfo->m_wheelInfo.m_framesAirborne = 0;
+			m_locoInfo->m_wheelInfo.m_framesAirborneCounter++;
+			if (pos->z - hheight > -MAX_SUSPENSION_EXTENSION) 
+			{
+				m_locoInfo->m_wheelInfo.m_rearLeftHeightOffset += (MAX_SUSPENSION_EXTENSION - m_locoInfo->m_wheelInfo.m_rearLeftHeightOffset)/2.0f;
+				m_locoInfo->m_wheelInfo.m_rearRightHeightOffset = m_locoInfo->m_wheelInfo.m_rearLeftHeightOffset;
+			} 
+			else 
+			{
+				m_locoInfo->m_wheelInfo.m_rearLeftHeightOffset += (0 - m_locoInfo->m_wheelInfo.m_rearLeftHeightOffset)/2.0f;
+				m_locoInfo->m_wheelInfo.m_rearRightHeightOffset = m_locoInfo->m_wheelInfo.m_rearLeftHeightOffset;
+			}
+		}
+		// Calculate suspension info.
+		Real length = obj->getGeometryInfo().getMajorRadius();
+		//Real width = obj->getGeometryInfo().getMinorRadius();
+		Real pitchHeight = length*Sin(m_locoInfo->m_pitch + m_locoInfo->m_accelerationPitch - groundPitch);	
+		//Real rollHeight = width*Sin(m_locoInfo->m_roll + m_locoInfo->m_accelerationRoll - groundRoll);
+		info.m_totalZ = fabs(pitchHeight)/4;// + fabs(rollHeight)/4;
+		//return; // maintain the same orientation while we fly through the air.
+	}
+
+	// Bouncy.
+	Real curSpeed = physics->getVelocityMagnitude();
+#if 1 
+	Real maxSpeed = ai->getCurLocomotorSpeed();
+	if (!airborne && curSpeed > maxSpeed/10) 
+	{
+		Real factor = curSpeed/maxSpeed;
+		if (fabs(m_locoInfo->m_pitchRate)<factor*BOUNCE_ANGLE_KICK/4 && fabs(m_locoInfo->m_rollRate)<factor*BOUNCE_ANGLE_KICK/8) 
+		{
+			// do the bouncy. 
+			switch (GameClientRandomValue(0,3)) 
+			{
+			case 0:
+				m_locoInfo->m_pitchRate -= BOUNCE_ANGLE_KICK*factor;
+				m_locoInfo->m_rollRate -= BOUNCE_ANGLE_KICK*factor/2;
+				break;
+			case 1:
+				m_locoInfo->m_pitchRate += BOUNCE_ANGLE_KICK*factor;
+				m_locoInfo->m_rollRate -= BOUNCE_ANGLE_KICK*factor/2;
+				break;
+			case 2:
+				m_locoInfo->m_pitchRate -= BOUNCE_ANGLE_KICK*factor;
+				m_locoInfo->m_rollRate += BOUNCE_ANGLE_KICK*factor/2;
+				break;
+			case 3:
+				m_locoInfo->m_pitchRate += BOUNCE_ANGLE_KICK*factor;
+				m_locoInfo->m_rollRate += BOUNCE_ANGLE_KICK*factor/2;
+				break;
+			}
+		}
+	}
+
+#endif
+
+	// process chassis suspension dynamics - damp back towards groundPitch
+
+	// the ground can only push back if we're touching it
+	if (!airborne)
+	{
+		m_locoInfo->m_pitchRate += ((-PITCH_STIFFNESS * (m_locoInfo->m_pitch - groundPitch)) + (-PITCH_DAMPING * m_locoInfo->m_pitchRate));		// spring/damper
+		m_locoInfo->m_rollRate += ((-ROLL_STIFFNESS * (m_locoInfo->m_roll - groundRoll)) + (-ROLL_DAMPING * m_locoInfo->m_rollRate));		// spring/damper
+	}
+	else
+	{
+		//Autolevel
+		m_locoInfo->m_pitchRate += ( (-PITCH_STIFFNESS * m_locoInfo->m_pitch) + (-PITCH_DAMPING * m_locoInfo->m_pitchRate) );		// spring/damper
+		m_locoInfo->m_rollRate += ( (-ROLL_STIFFNESS * m_locoInfo->m_roll) + (-ROLL_DAMPING * m_locoInfo->m_rollRate) );		// spring/damper
+	}
+
+	m_locoInfo->m_pitch += m_locoInfo->m_pitchRate * UNIFORM_AXIAL_DAMPING;
+	m_locoInfo->m_roll += m_locoInfo->m_rollRate   * UNIFORM_AXIAL_DAMPING;
+
+	// process chassis acceleration dynamics - damp back towards zero
+
+	m_locoInfo->m_accelerationPitchRate += ((-PITCH_STIFFNESS * (m_locoInfo->m_accelerationPitch)) + (-PITCH_DAMPING * m_locoInfo->m_accelerationPitchRate));		// spring/damper
+	m_locoInfo->m_accelerationPitch += m_locoInfo->m_accelerationPitchRate;
+
+	m_locoInfo->m_accelerationRollRate += ((-ROLL_STIFFNESS * m_locoInfo->m_accelerationRoll) + (-ROLL_DAMPING * m_locoInfo->m_accelerationRollRate));		// spring/damper
+	m_locoInfo->m_accelerationRoll += m_locoInfo->m_accelerationRollRate;
+
+	// compute total pitch and roll of tank
+	info.m_totalPitch = m_locoInfo->m_pitch + m_locoInfo->m_accelerationPitch;
+
+
+  // THis logic had recently been added to Drawable::applyPhysicsXform(), which was naughty, since it clamped the roll in every drawable in the game
+  // Now only motorcycles enjoy this constraint
+  Real unclampedRoll = m_locoInfo->m_roll + m_locoInfo->m_accelerationRoll;
+  info.m_totalRoll = (unclampedRoll > 0.5f && unclampedRoll < -0.5f ? unclampedRoll : 0.0f);
+
+	if( airborne )
+	{
+	}
+
+	if (physics->isMotive()) 
+	{
+		// cause the chassis to pitch & roll in reaction to acceleration/deceleration
+		Real forwardAccel = dir->x * accel->x + dir->y * accel->y;
+		m_locoInfo->m_accelerationPitchRate += -(FORWARD_ACCEL_COEFF * forwardAccel);
+
+		Real lateralAccel = -dir->y * accel->x + dir->x * accel->y;
+		m_locoInfo->m_accelerationRollRate += -(LATERAL_ACCEL_COEFF * lateralAccel);
+	}
+
+	// limit acceleration pitch and roll
+
+	if (m_locoInfo->m_accelerationPitch > DECEL_PITCH_LIMIT)
+		m_locoInfo->m_accelerationPitch = DECEL_PITCH_LIMIT;
+	else if (m_locoInfo->m_accelerationPitch < -ACCEL_PITCH_LIMIT)
+		m_locoInfo->m_accelerationPitch = -ACCEL_PITCH_LIMIT;
+
+	if (m_locoInfo->m_accelerationRoll > DECEL_PITCH_LIMIT)
+		m_locoInfo->m_accelerationRoll = DECEL_PITCH_LIMIT;
+	else if (m_locoInfo->m_accelerationRoll < -ACCEL_PITCH_LIMIT)
+		m_locoInfo->m_accelerationRoll = -ACCEL_PITCH_LIMIT;
+
+	info.m_totalZ = 0;
+
+	// Calculate suspension info.
+	Real length = obj->getGeometryInfo().getMajorRadius();
+	Real width = obj->getGeometryInfo().getMinorRadius();
+	Real pitchHeight = length*Sin(info.m_totalPitch-groundPitch);
+	Real rollHeight = width*Sin(info.m_totalRoll-groundRoll);
+	if (DO_WHEELS) 
+	{	
+		// calculate each wheel position
+		m_locoInfo->m_wheelInfo.m_framesAirborne = m_locoInfo->m_wheelInfo.m_framesAirborneCounter;
+		m_locoInfo->m_wheelInfo.m_framesAirborneCounter = 0;
+		TWheelInfo newInfo = m_locoInfo->m_wheelInfo;
+		PhysicsTurningType rotation = physics->getTurning();
+		if (rotation == TURN_NEGATIVE) {
+			newInfo.m_wheelAngle = -WHEEL_ANGLE;
+		} else if (rotation == TURN_POSITIVE) {
+			newInfo.m_wheelAngle = WHEEL_ANGLE;
+		}	else {
+			newInfo.m_wheelAngle = 0;
+		}
+		if (physics->getForwardSpeed2D() < 0.0f) {
+			// if we're moving backwards, the wheels rotate in the opposite direction.
+			newInfo.m_wheelAngle = -newInfo.m_wheelAngle;
+		}
+
+		//
+		///@todo Steven/John ... please review this and make sure it makes sense (CBD)
+		// we're going to add the angle to the current wheel rotation ... but we're going to 
+		// divide that number to add small angles.  This allows for "smoother" wheel turning
+		// transitions ... and when the AI has things move in a straight line, since it's
+		// constantly telling the object to go left, go straight, go right, go straight,
+		// etc, this smaller angle we'll be adding covers the constant wheel shifting 
+		// left and right when moving in a relatively straight line
+		//
+		#define WHEEL_SMOOTHNESS 10.0f  // higher numbers add smaller angles, make it more "smooth"
+		m_locoInfo->m_wheelInfo.m_wheelAngle += (newInfo.m_wheelAngle - m_locoInfo->m_wheelInfo.m_wheelAngle)/WHEEL_SMOOTHNESS;
+
+		const Real SPRING_FACTOR = 0.9f;
+		if (pitchHeight<0) 
+		{	
+			// Front raising up
+			newInfo.m_frontLeftHeightOffset		= SPRING_FACTOR*(pitchHeight/3+pitchHeight/2);
+			newInfo.m_rearLeftHeightOffset		= -pitchHeight/2 + pitchHeight/4;
+			newInfo.m_frontRightHeightOffset	= newInfo.m_frontLeftHeightOffset;
+			newInfo.m_rearRightHeightOffset		= newInfo.m_rearLeftHeightOffset;
+		}	
+		else 
+		{	
+			// Back raising up.
+			newInfo.m_frontLeftHeightOffset		= (-pitchHeight/4+pitchHeight/2);
+			newInfo.m_rearLeftHeightOffset		= SPRING_FACTOR*(-pitchHeight/2 + -pitchHeight/3);
+			newInfo.m_frontRightHeightOffset	= newInfo.m_frontLeftHeightOffset;
+			newInfo.m_rearRightHeightOffset		= newInfo.m_rearLeftHeightOffset;
+		}
+		/*
+		if (rollHeight>0) {	// Right raising up
+			newInfo.m_frontRightHeightOffset += -SPRING_FACTOR*(rollHeight/3+rollHeight/2);
+			newInfo.m_rearLeftHeightOffset += rollHeight/2 - rollHeight/4;
+		}	else {	// Left raising up.
+			newInfo.m_frontRightHeightOffset += -rollHeight/2 + rollHeight/4;
+			newInfo.m_rearLeftHeightOffset += SPRING_FACTOR*(rollHeight/3+rollHeight/2);
+		}
+		*/
+		if (newInfo.m_frontLeftHeightOffset < m_locoInfo->m_wheelInfo.m_frontLeftHeightOffset) 
+		{
+			// If it's going down, dampen the movement a bit
+			m_locoInfo->m_wheelInfo.m_frontLeftHeightOffset += (newInfo.m_frontLeftHeightOffset - m_locoInfo->m_wheelInfo.m_frontLeftHeightOffset)/2.0f;
+			m_locoInfo->m_wheelInfo.m_frontRightHeightOffset = m_locoInfo->m_wheelInfo.m_frontLeftHeightOffset;
+		}	
+		else 
+		{
+			m_locoInfo->m_wheelInfo.m_frontLeftHeightOffset = newInfo.m_frontLeftHeightOffset;
+			m_locoInfo->m_wheelInfo.m_frontRightHeightOffset = newInfo.m_frontLeftHeightOffset;
+		}
+		if (newInfo.m_rearLeftHeightOffset < m_locoInfo->m_wheelInfo.m_rearLeftHeightOffset) 
+		{
+			// If it's going down, dampen the movement a bit
+			m_locoInfo->m_wheelInfo.m_rearLeftHeightOffset += (newInfo.m_rearLeftHeightOffset - m_locoInfo->m_wheelInfo.m_rearLeftHeightOffset)/2.0f;
+			m_locoInfo->m_wheelInfo.m_rearRightHeightOffset = m_locoInfo->m_wheelInfo.m_rearLeftHeightOffset;
+		}	
+		else 
+		{
+			m_locoInfo->m_wheelInfo.m_rearLeftHeightOffset = newInfo.m_rearLeftHeightOffset;
+			m_locoInfo->m_wheelInfo.m_rearRightHeightOffset = newInfo.m_rearLeftHeightOffset;
+		}
+		//m_locoInfo->m_wheelInfo = newInfo;
+		if (m_locoInfo->m_wheelInfo.m_frontLeftHeightOffset<MAX_SUSPENSION_EXTENSION) 
+		{
+			m_locoInfo->m_wheelInfo.m_frontLeftHeightOffset = MAX_SUSPENSION_EXTENSION;
+			m_locoInfo->m_wheelInfo.m_frontRightHeightOffset = MAX_SUSPENSION_EXTENSION;
+		}
+		if (m_locoInfo->m_wheelInfo.m_rearLeftHeightOffset<MAX_SUSPENSION_EXTENSION) 
+		{
+			m_locoInfo->m_wheelInfo.m_rearLeftHeightOffset = MAX_SUSPENSION_EXTENSION;
+			m_locoInfo->m_wheelInfo.m_rearRightHeightOffset = MAX_SUSPENSION_EXTENSION;
+		}
+	}
+	// If we are > 22 degrees, need to raise height;
+	Real divisor = 4;
+	Real pitch = fabs(info.m_totalPitch-groundPitch);
+
+	if (pitch>PI/8) {
+		divisor = ((4*PI/8) + (1*(pitch-PI/8)))/pitch;
+	} 
+	
+	if( !airborne )
+	{
+		info.m_totalZ += fabs(pitchHeight)/divisor;
+		info.m_totalZ += fabs(rollHeight)/divisor;
+	}
+}
+
+//-------------------------------------------------------------------------------------------------
 /** decodes the current previous damage type and sets the ambient sound set from that. */
 //-------------------------------------------------------------------------------------------------
 const AudioEventRTS& Drawable::getAmbientSoundByDamage(BodyDamageType dt)
@@ -2114,7 +2490,7 @@ void Drawable::setStealthLook(StealthLookType look)
 		{
 			case STEALTHLOOK_NONE:
 				m_hiddenByStealth = false;
-				m_heatVisionOpacity = 0.0f;
+				m_secondMaterialPassOpacity = 0.0f;
 				break;
 
 			case STEALTHLOOK_VISIBLE_FRIENDLY:
@@ -2152,16 +2528,16 @@ void Drawable::setStealthLook(StealthLookType look)
 			/** @todo srj -- evil hack here... this whole heat-vision thing is fucked.
 				don't want it on mines but no good way to do that. hack for now. */
 				if (look == STEALTHLOOK_VISIBLE_FRIENDLY_DETECTED && !isKindOf(KINDOF_MINE))
-					m_heatVisionOpacity = 1.0f;
+					m_secondMaterialPassOpacity = 1.0f;
 				else
-					m_heatVisionOpacity = 0.0f;
+					m_secondMaterialPassOpacity = 0.0f;
 
 				break;
 			}
 			
 			case STEALTHLOOK_DISGUISED_ENEMY:
 				m_hiddenByStealth = false;
-				m_heatVisionOpacity = 0.0f;
+				m_secondMaterialPassOpacity = 0.0f;
 				break;
 
 			// this is for the non-controllingplayer that can see me anyway
@@ -2170,14 +2546,14 @@ void Drawable::setStealthLook(StealthLookType look)
 				/** @todo srj -- evil hack here... this whole heat-vision thing is fucked.
 					don't want it on mines but no good way to do that. hack for now. */
 				if (isKindOf(KINDOF_MINE))
-					m_heatVisionOpacity = 0.0f;
+					m_secondMaterialPassOpacity = 0.0f;
 				else
-					m_heatVisionOpacity = 1.0f;// Draw() will fade until it is set to 1 again
+					m_secondMaterialPassOpacity = 1.0f;// Draw() will fade until it is set to 1 again
 				break;
 
 			case STEALTHLOOK_INVISIBLE:
 				m_hiddenByStealth = true;
-				m_heatVisionOpacity = 0.0f;
+				m_secondMaterialPassOpacity = 0.0f;
 				break;
 		}
 		m_stealthLook = look;
@@ -2193,11 +2569,11 @@ void Drawable::draw( View *view )
 {
 
 	if ( getObject() && getObject()->isEffectivelyDead() )
-		m_heatVisionOpacity = 0.0f;//dead folks don't stealth anyway
-	else if ( m_heatVisionOpacity > VERY_TRANSPARENT_HEATVISION )// keep fading any heatvision unless something has set it to zero
-		m_heatVisionOpacity *= HEATVISION_FADE_SCALAR;
+		m_secondMaterialPassOpacity = 0.0f;//dead folks don't stealth anyway
+	else if ( m_secondMaterialPassOpacity > VERY_TRANSPARENT_MATERIAL_PASS_OPACITY )// keep fading any heatvision unless something has set it to zero
+		m_secondMaterialPassOpacity *= MATERIAL_PASS_OPACITY_FADE_SCALAR;
 	else
-		m_heatVisionOpacity = 0.0f;
+		m_secondMaterialPassOpacity = 0.0f;
 
 
 
@@ -3829,6 +4205,7 @@ void Drawable::clearCaptionText( void )
 	m_captionDisplayString = NULL;
 }
 
+
 //-------------------------------------------------------------------------------------------------
 UnicodeString Drawable::getCaptionText( void )
 {
@@ -3854,64 +4231,162 @@ void	Drawable::setTimeOfDay(TimeOfDay tod)
 	replaceModelConditionFlags(c);
 }
 
+/** 
+ * If you wish to change some parameters of the default ambient sound, but keep the rest, 
+ * this function will give you the default ambient sound's info
+ */
+const AudioEventInfo * Drawable::getBaseSoundAmbientInfo() const
+{
+  const AudioEventRTS * baseAmbient = getTemplate()->getSoundAmbient();
+  if ( baseAmbient )
+    return baseAmbient->getAudioEventInfo();
+
+  return NULL;
+}
+
+/** 
+ * Produce a unique-across-entire-level name for this audio event
+ */
+void Drawable::mangleCustomAudioName( DynamicAudioEventInfo * audioToMangle ) const
+{
+  AsciiString customizedName;
+  customizedName.format( " CUSTOM %d ", (Int)getID() ); // Note space at beginning prevents collision with any names from INI file
+  customizedName.concat( audioToMangle->m_audioName );
+  audioToMangle->overrideAudioName( customizedName );
+}
+
+/** 
+ * Force the Drawable to not ever get an ambient sound attached to it (except possibly for RUBBLE)
+ */
+void Drawable::setCustomSoundAmbientOff()
+{
+  clearCustomSoundAmbient( false );
+  
+  m_customSoundAmbientInfo = getNoSoundMarker();  
+}
+
+/** 
+ * Force the Drawable to use the sound described by customAmbientInfo as its ambient sound.
+ * The Drawable expects TheAudio to own the actual info pointer
+ */
+void Drawable::setCustomSoundAmbientInfo( DynamicAudioEventInfo * customAmbientInfo )
+{
+  clearCustomSoundAmbient( false );
+
+  // This is mostly to make sure no one delete's the no sound marker, causing it to be 
+  // recycled as a new no sound marker
+  DEBUG_ASSERTCRASH( customAmbientInfo != getNoSoundMarker(), ("No sound marker passed as custom ambient") );
+
+  // Set name to something different so we don't get confused
+ 
+  m_customSoundAmbientInfo = customAmbientInfo;
+
+  startAmbientSound(); // Note: checks for enabled flag
+}
+
+/** 
+ * Return to using default ambient sound
+ */
+void Drawable::clearCustomSoundAmbient( bool restartSound )
+{
+  if ( m_ambientSound )
+  {
+    // Make sure sound doesn't keep a reference to the deleted pointer
+    m_ambientSound->m_event.setAudioEventInfo( NULL );
+  }
+
+  // Stop using old info
+  stopAmbientSound();
+
+  m_customSoundAmbientInfo = NULL;
+  
+  if ( restartSound )
+  {
+    startAmbientSound(); // Note: checks for enabled flag
+  }
+}
+
 //-------------------------------------------------------------------------------------------------
 /** Attach and start playing an ambient sound to this drawable */
 //-------------------------------------------------------------------------------------------------
-void Drawable::startAmbientSound(BodyDamageType dt, TimeOfDay tod)
+void Drawable::startAmbientSound(BodyDamageType dt, TimeOfDay tod, Bool onlyIfPermanent)
 {
 	stopAmbientSound();
 
-	//Get the specific ambient sound for the damage type.
-	const AudioEventRTS& audio = getAmbientSoundByDamage(dt);
-	Bool trySound = FALSE;
-	if( audio.getEventName().isNotEmpty() )
-	{
-		if (m_ambientSound == NULL)
-			m_ambientSound = newInstance(DynamicAudioEventRTS);
+  Bool trySound = FALSE;
 
-		(m_ambientSound->m_event) = audio;
-		trySound = TRUE;
-	}
-	else if( dt != BODY_PRISTINE && dt != BODY_RUBBLE )
-	{
-		//If the ambient sound was absent in the case of non-pristine damage types,
-		//try getting the pristine one. Most of our cases actually specify just the
-		//pristine sound and want to use it for all states (except dead/rubble).
-		const AudioEventRTS& pristineAudio = getAmbientSoundByDamage( BODY_PRISTINE );
-		if( pristineAudio.getEventName().isNotEmpty() )
-		{
-			if (m_ambientSound == NULL)
-				m_ambientSound = newInstance(DynamicAudioEventRTS);
-			(m_ambientSound->m_event) = pristineAudio;
-			trySound = TRUE;
-		}
-	}
+  // Look for customized sound info
+  if ( dt != BODY_RUBBLE && m_customSoundAmbientInfo != NULL )
+  {
+    if ( m_customSoundAmbientInfo != getNoSoundMarker() )
+    {
+      if (m_ambientSound == NULL)
+        m_ambientSound = newInstance(DynamicAudioEventRTS);
+
+      // Make sure m_event will accept the custom info
+      m_ambientSound->m_event.setEventName( m_customSoundAmbientInfo->m_audioName );
+      m_ambientSound->m_event.setAudioEventInfo( m_customSoundAmbientInfo );
+      trySound = TRUE;
+    }       
+  }
+  else
+  {
+    // Didn't get customized sound
+    //Get the specific ambient sound for the damage type.
+	  const AudioEventRTS& audio = getAmbientSoundByDamage(dt);
+	  if( audio.getEventName().isNotEmpty() )
+	  {
+		  if (m_ambientSound == NULL)
+			  m_ambientSound = newInstance(DynamicAudioEventRTS);
+
+		  (m_ambientSound->m_event) = audio;
+		  trySound = TRUE;
+	  }
+	  else if( dt != BODY_PRISTINE && dt != BODY_RUBBLE )
+	  {
+		  //If the ambient sound was absent in the case of non-pristine damage types,
+		  //try getting the pristine one. Most of our cases actually specify just the
+		  //pristine sound and want to use it for all states (except dead/rubble).
+		  const AudioEventRTS& pristineAudio = getAmbientSoundByDamage( BODY_PRISTINE );
+		  if( pristineAudio.getEventName().isNotEmpty() )
+		  {
+			  if (m_ambientSound == NULL)
+				  m_ambientSound = newInstance(DynamicAudioEventRTS);
+			  (m_ambientSound->m_event) = pristineAudio;
+			  trySound = TRUE;
+		  }
+	  }
+  }
+  
 	
 	if( trySound && m_ambientSound )
 	{
 		const AudioEventInfo *info = m_ambientSound->m_event.getAudioEventInfo();
 		if( info )
 		{
-			if( BitCheck( info->m_type, ST_GLOBAL) || info->m_priority == AP_CRITICAL )
-			{
-				//Play it anyways.
-				m_ambientSound->m_event.setDrawableID(getID());
-				m_ambientSound->m_event.setTimeOfDay(tod);
-				m_ambientSound->m_event.setPlayingHandle(TheAudio->addAudioEvent( &m_ambientSound->m_event ));
-			}
-			else
-			{
-				//Check if it's close enough to try playing (optimization)
-				Coord3D vector = *getPosition();
-				vector.sub( TheAudio->getListenerPosition() );
-				Real distSqr = vector.lengthSqr();
-				if( distSqr < sqr( info->m_maxDistance ) )
-				{
-					m_ambientSound->m_event.setDrawableID(getID());
-					m_ambientSound->m_event.setTimeOfDay(tod);
-					m_ambientSound->m_event.setPlayingHandle(TheAudio->addAudioEvent( &m_ambientSound->m_event ));
-				}
-			}
+      if ( !onlyIfPermanent || info->isPermanentSound() )
+      {
+			  if( BitCheck( info->m_type, ST_GLOBAL) || info->m_priority == AP_CRITICAL )
+			  {
+				  //Play it anyways.
+				  m_ambientSound->m_event.setDrawableID(getID());
+				  m_ambientSound->m_event.setTimeOfDay(tod);
+				  m_ambientSound->m_event.setPlayingHandle(TheAudio->addAudioEvent( &m_ambientSound->m_event ));
+			  }
+			  else
+			  {
+				  //Check if it's close enough to try playing (optimization)
+				  Coord3D vector = *getPosition();
+				  vector.sub( TheAudio->getListenerPosition() );
+				  Real distSqr = vector.lengthSqr();
+				  if( distSqr < sqr( info->m_maxDistance ) )
+				  {
+					  m_ambientSound->m_event.setDrawableID(getID());
+					  m_ambientSound->m_event.setTimeOfDay(tod);
+					  m_ambientSound->m_event.setPlayingHandle(TheAudio->addAudioEvent( &m_ambientSound->m_event ));
+				  }
+			  }
+      }
 		}
 		else
 		{
@@ -3925,16 +4400,20 @@ void Drawable::startAmbientSound(BodyDamageType dt, TimeOfDay tod)
 //-------------------------------------------------------------------------------------------------
 // Attach and start playing an ambient sound to this drawable. Calculates states automatically.
 //-------------------------------------------------------------------------------------------------
-void Drawable::startAmbientSound()
+void Drawable::startAmbientSound( Bool onlyIfPermanent )
 {
-	stopAmbientSound();
+  // Must go through enableAmbientSound() if sound is disabled
+  if ( !m_ambientSoundEnabled || !m_ambientSoundEnabledFromScript )
+    return;
+  
+  stopAmbientSound();
 	BodyDamageType bodyCondition = BODY_PRISTINE;
 	Object *obj = getObject();
 	if( obj )
 	{
 		bodyCondition = obj->getBodyModule()->getDamageState();
 	}
-	startAmbientSound( bodyCondition, TheGlobalData->m_timeOfDay );
+	startAmbientSound( bodyCondition, TheGlobalData->m_timeOfDay, onlyIfPermanent );
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -3947,6 +4426,7 @@ void	Drawable::stopAmbientSound( void )
 }
 
 //-------------------------------------------------------------------------------------------------
+// Enable and disable ambient sound from the game logic
 void Drawable::enableAmbientSound( Bool enable )
 {
 	if( m_ambientSoundEnabled == enable )
@@ -3957,12 +4437,36 @@ void Drawable::enableAmbientSound( Bool enable )
 	m_ambientSoundEnabled = enable;
 	if( enable )
 	{
-		startAmbientSound();
+    if ( m_ambientSoundEnabledFromScript )
+    {
+      startAmbientSound();
+    }
 	}
 	else
 	{
 		stopAmbientSound();
 	}
+}
+
+//-------------------------------------------------------------------------------------------------
+// Enable and disable sound because the map designer wants us too
+void Drawable::enableAmbientSoundFromScript( Bool enable )
+{
+  // Note: deliberately skipping if( m_ambientSoundEnabledFromScript == enable ) check here
+  // Allow ENABLE_OBJECT_SOUND to trigger one-shot attached sound multiple times
+
+  m_ambientSoundEnabledFromScript = enable;
+  if( enable )
+  {
+    if ( m_ambientSoundEnabled )
+    {
+      startAmbientSound();
+    }
+  }
+  else
+  {
+    stopAmbientSound();
+  }
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -4512,7 +5016,7 @@ void Drawable::xfer( Xfer *xfer )
 	xfer->xferBool( &m_hiddenByStealth );
 
 	// heat vision opacity
-	xfer->xferReal( &m_heatVisionOpacity );
+	xfer->xferReal( &m_secondMaterialPassOpacity );
 
 	// instance is identity
 	xfer->xferBool( &m_instanceIsIdentity );

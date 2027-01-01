@@ -771,12 +771,12 @@ void ScriptActions::doCreateReinforcements(const AsciiString& team, const AsciiS
 //-------------------------------------------------------------------------------------------------
 /** doMoveCameraTo */
 //-------------------------------------------------------------------------------------------------
-void ScriptActions::doMoveCameraTo(const AsciiString& waypoint, Real sec, Real cameraStutterSec)
+void ScriptActions::doMoveCameraTo(const AsciiString& waypoint, Real sec, Real cameraStutterSec, Real easeIn, Real easeOut)
 {
 	for (Waypoint *way = TheTerrainLogic->getFirstWaypoint(); way; way = way->getNext()) {
 		if (way->getName() == waypoint) {
 			Coord3D destination = *way->getLocation();
-			TheTacticalView->moveCameraTo(&destination, sec*1000, cameraStutterSec*1000, true);			
+			TheTacticalView->moveCameraTo(&destination, sec*1000, cameraStutterSec*1000, true, easeIn*1000.0f, easeOut*1000.0f);			
 			break;
 		}
 	}
@@ -785,17 +785,17 @@ void ScriptActions::doMoveCameraTo(const AsciiString& waypoint, Real sec, Real c
 //-------------------------------------------------------------------------------------------------
 /** doZoomCamera */
 //-------------------------------------------------------------------------------------------------
-void ScriptActions::doZoomCamera( Real zoom, Real sec)
+void ScriptActions::doZoomCamera( Real zoom, Real sec, Real easeIn, Real easeOut)
 {
-	TheTacticalView->zoomCamera(zoom, sec * 1000);
+	TheTacticalView->zoomCamera(zoom, sec * 1000, easeIn*1000.0f, easeOut*1000.0f);
 }
 
 //-------------------------------------------------------------------------------------------------
 /** doPitchCamera */
 //-------------------------------------------------------------------------------------------------
-void ScriptActions::doPitchCamera(Real pitch, Real sec)
+void ScriptActions::doPitchCamera(Real pitch, Real sec, Real easeIn, Real easeOut)
 {
-	TheTacticalView->pitchCamera(pitch, sec * 1000);
+	TheTacticalView->pitchCamera(pitch, sec * 1000, easeIn*1000.0f, easeOut*1000.0f);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -824,10 +824,10 @@ void ScriptActions::doSetupCamera(const AsciiString& waypoint, Real zoom, Real p
 	Waypoint *lookat = TheTerrainLogic->getWaypointByName(lookAtWaypoint); 
 	if (lookat==NULL) return;
 	Coord3D destination = *lookat->getLocation();
-	TheTacticalView->moveCameraTo(&pos, 0, 0, true);			
+	TheTacticalView->moveCameraTo(&pos, 0, 0, true, 0.0f, 0.0f);			
 	TheTacticalView->cameraModLookToward(&destination);			
-	TheTacticalView->cameraModFinalPitch(pitch);
-	TheTacticalView->cameraModFinalZoom(zoom);
+	TheTacticalView->cameraModFinalPitch(pitch, 0.0f, 0.0f);
+	TheTacticalView->cameraModFinalZoom(zoom, 0.0f, 0.0f);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -890,12 +890,12 @@ void ScriptActions::doModCameraMoveToSelection(void)
 //-------------------------------------------------------------------------------------------------
 /** doResetCamera */
 //-------------------------------------------------------------------------------------------------
-void ScriptActions::doResetCamera(const AsciiString& waypoint, Real sec)
+void ScriptActions::doResetCamera(const AsciiString& waypoint, Real sec, Real easeIn, Real easeOut)
 {
 	for (Waypoint *way = TheTerrainLogic->getFirstWaypoint(); way; way = way->getNext()) {
 		if (way->getName() == waypoint) {
 			Coord3D destination = *way->getLocation();
-			TheTacticalView->resetCamera(&destination, sec*1000);			
+			TheTacticalView->resetCamera(&destination, sec*1000, easeIn*1000.0f, easeOut*1000.0f);			
 			break;
 		}
 	}
@@ -904,40 +904,40 @@ void ScriptActions::doResetCamera(const AsciiString& waypoint, Real sec)
 //-------------------------------------------------------------------------------------------------
 /** doRotateCamera */
 //-------------------------------------------------------------------------------------------------
-void ScriptActions::doRotateCamera(Real rotations, Real sec)
+void ScriptActions::doRotateCamera(Real rotations, Real sec, Real easeIn, Real easeOut)
 {
-	TheTacticalView->rotateCamera(rotations, sec*1000);			
+	TheTacticalView->rotateCamera(rotations, sec*1000, easeIn*1000.0f, easeOut*1000.0f);			
 }
 
 //-------------------------------------------------------------------------------------------------
 /** doRotateCameraTowardObject */
 //-------------------------------------------------------------------------------------------------
-void ScriptActions::doRotateCameraTowardObject(const AsciiString& unitName, Real sec, Real holdSec)
+void ScriptActions::doRotateCameraTowardObject(const AsciiString& unitName, Real sec, Real holdSec, Real easeIn, Real easeOut)
 {
 	const Object *unit = TheScriptEngine->getUnitNamed(unitName);
 	if (!unit)
 		return;
-	TheTacticalView->rotateCameraTowardObject(unit->getID(), sec*1000, holdSec*1000);			
+	TheTacticalView->rotateCameraTowardObject(unit->getID(), sec*1000, holdSec*1000, easeIn*1000.0f, easeOut*1000.0f);			
 }
 
 //-------------------------------------------------------------------------------------------------
 /** doRotateCameraTowardWaypoint */
 //-------------------------------------------------------------------------------------------------
-void ScriptActions::doRotateCameraTowardWaypoint(const AsciiString& waypointName, Real sec)
+void ScriptActions::doRotateCameraTowardWaypoint(const AsciiString& waypointName, Real sec, Real easeIn, Real easeOut, Bool reverseRotation)
 {
 	Waypoint *way = TheTerrainLogic->getWaypointByName(waypointName);
 	if (way==NULL) return;
-	TheTacticalView->rotateCameraTowardPosition(way->getLocation(), sec*1000);			
+	TheTacticalView->rotateCameraTowardPosition(way->getLocation(), sec*1000, easeIn*1000.0f, easeOut*1000.0f, reverseRotation);			
 }
 
 //-------------------------------------------------------------------------------------------------
 /** doMoveAlongWaypointPath */
 //-------------------------------------------------------------------------------------------------
-void ScriptActions::doMoveCameraAlongWaypointPath(const AsciiString& waypoint, Real sec, Real cameraStutterSec)
+void ScriptActions::doMoveCameraAlongWaypointPath(const AsciiString& waypoint, Real sec, Real cameraStutterSec, Real easeIn, Real easeOut)
 {
 	for (Waypoint *way = TheTerrainLogic->getFirstWaypoint(); way; way = way->getNext()) {
 		if (way->getName() == waypoint) {
-			TheTacticalView->moveCameraAlongWaypointPath(way, sec*1000, cameraStutterSec*1000, true);			
+			TheTacticalView->moveCameraAlongWaypointPath(way, sec*1000, cameraStutterSec*1000, true, easeIn*1000.0f, easeOut*1000.0f);			
 			break;
 		}
 	}
@@ -4670,7 +4670,7 @@ void ScriptActions::doForceObjectSelection(const AsciiString& teamName, const As
 
 	if (centerInView) {
 		Coord3D pos = *bestGuess->getPosition();
-		TheTacticalView->moveCameraTo(&pos, 0, 0, FALSE);
+		TheTacticalView->moveCameraTo(&pos, 0, 0, FALSE, 0.0f, 0.0f);
 	}
 }
 
@@ -5964,16 +5964,16 @@ void ScriptActions::executeAction( ScriptAction *pAction )
 			doPlaySoundEffect(pAction->getParameter(0)->getString());
 			return;
 		case ScriptAction::MOVE_CAMERA_TO: 
-			doMoveCameraTo(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getReal(), pAction->getParameter(2)->getReal());
+			doMoveCameraTo(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getReal(), pAction->getParameter(2)->getReal(), 0.0f, 0.0f);
 			return;
 		case ScriptAction::SETUP_CAMERA: 
 			doSetupCamera(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getReal(), pAction->getParameter(2)->getReal(), pAction->getParameter(3)->getString());
 			return;
 		case ScriptAction::ZOOM_CAMERA: 
-			doZoomCamera(pAction->getParameter(0)->getReal(), pAction->getParameter(1)->getReal());
+			doZoomCamera(pAction->getParameter(0)->getReal(), pAction->getParameter(1)->getReal(), 0.0f, 0.0f);
 			return;
 		case ScriptAction::PITCH_CAMERA:
-			doPitchCamera(pAction->getParameter(0)->getReal(), pAction->getParameter(1)->getReal());
+			doPitchCamera(pAction->getParameter(0)->getReal(), pAction->getParameter(1)->getReal(), 0.0f, 0.0f);
 			return;
 		case ScriptAction::CAMERA_FOLLOW_NAMED:
 			doCameraFollowNamed(pAction->getParameter(0)->getString(), (pAction->getParameter(1) && pAction->getParameter(1)->getInt() != 0));
@@ -5991,19 +5991,19 @@ void ScriptActions::executeAction( ScriptAction *pAction )
 			doModCameraFinalLookToward(pAction->getParameter(0)->getString());
 			return;
 		case ScriptAction::MOVE_CAMERA_ALONG_WAYPOINT_PATH: 
-			doMoveCameraAlongWaypointPath(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getReal(), pAction->getParameter(2)->getReal());
+			doMoveCameraAlongWaypointPath(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getReal(), pAction->getParameter(2)->getReal(), 0.0f, 0.0f);
 			return;
 		case ScriptAction::ROTATE_CAMERA: 
-			doRotateCamera(pAction->getParameter(0)->getReal(), pAction->getParameter(1)->getReal());
+			doRotateCamera(pAction->getParameter(0)->getReal(), pAction->getParameter(1)->getReal(), 0.0f, 0.0f);
 			return;
 		case ScriptAction::CAMERA_LOOK_TOWARD_OBJECT:
-			doRotateCameraTowardObject(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getReal(), pAction->getParameter(2)->getReal());
+			doRotateCameraTowardObject(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getReal(), pAction->getParameter(2)->getReal(), 0.0f, 0.0f);
 			return;
 		case ScriptAction::CAMERA_LOOK_TOWARD_WAYPOINT:
-			doRotateCameraTowardWaypoint(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getReal());
+			doRotateCameraTowardWaypoint(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getReal(), 0.0f, 0.0f, FALSE);
 			return;
 		case ScriptAction::RESET_CAMERA: 
-			doResetCamera(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getReal());
+			doResetCamera(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getReal(), 0.0f, 0.0f);
 			return;
 		case ScriptAction::MOVE_CAMERA_TO_SELECTION: 
 			doModCameraMoveToSelection();
@@ -6015,10 +6015,10 @@ void ScriptActions::executeAction( ScriptAction *pAction )
 			TheTacticalView->cameraModFreezeAngle();
 			return;
 		case ScriptAction::CAMERA_MOD_SET_FINAL_ZOOM: 
-			TheTacticalView->cameraModFinalZoom(pAction->getParameter(0)->getReal());
+			TheTacticalView->cameraModFinalZoom(pAction->getParameter(0)->getReal(), 0.0f, 0.0f);
 			return;
 		case ScriptAction::CAMERA_MOD_SET_FINAL_PITCH: 
-			TheTacticalView->cameraModFinalPitch(pAction->getParameter(0)->getReal());
+			TheTacticalView->cameraModFinalPitch(pAction->getParameter(0)->getReal(), 0.0f, 0.0f);
 			return;
 		case ScriptAction::CAMERA_MOD_SET_FINAL_SPEED_MULTIPLIER: 
 			TheTacticalView->cameraModFinalTimeMultiplier(pAction->getParameter(0)->getInt());

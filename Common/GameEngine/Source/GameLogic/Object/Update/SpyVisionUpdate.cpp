@@ -115,22 +115,26 @@ void SpyVisionUpdate::setDisabledUntilFrame( UnsignedInt frame )
 //-------------------------------------------------------------------------------------------------
 void SpyVisionUpdate::onCapture( Player *oldOwner, Player *newOwner ) 
 { 
+#ifndef RTS_GAME_GENERALS
 	if( m_currentlyActive )
 	{
 		// If on, flick the switch real fast to get everything to update for the new owner
 		doActivationWork( oldOwner, FALSE );
 		doActivationWork( newOwner, TRUE );
 	}
+#endif
 }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 void SpyVisionUpdate::onDisabledEdge( Bool nowDisabled )
 {
+#ifndef RTS_GAME_GENERALS	// Generals keeps spying while the object is disabled
 	if( nowDisabled )
 		setDisabledUntilFrame(UINT_MAX);
 	else
 		setDisabledUntilFrame(0);
+#endif
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -249,7 +253,11 @@ void SpyVisionUpdate::xfer( Xfer *xfer )
 {
 
 	// version
+#ifdef RTS_GAME_GENERALS
+	XferVersion currentVersion = 1;
+#else
 	XferVersion currentVersion = 2;
+#endif
 	XferVersion version = currentVersion;
 	xfer->xferVersion( &version, currentVersion );
 
@@ -259,7 +267,11 @@ void SpyVisionUpdate::xfer( Xfer *xfer )
 	// deactivate frame
 	xfer->xferUnsignedInt( &m_deactivateFrame );
 
+#ifdef RTS_GAME_GENERALS	// not in the saved games of Generals
+	m_currentlyActive = m_deactivateFrame != 0;
+#else
 	xfer->xferBool( &m_currentlyActive );
+#endif
 
 	if( version >= 2 )
 	{

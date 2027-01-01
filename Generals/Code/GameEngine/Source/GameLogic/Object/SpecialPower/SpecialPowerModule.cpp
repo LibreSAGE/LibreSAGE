@@ -500,11 +500,11 @@ void SpecialPowerModule::aboutToDoSpecialPower( const Coord3D *location )
 	//Player *localPlayer = ThePlayerList->getLocalPlayer();
 	//if (localPlayer != getObject()->getControllingPlayer() && localPlayer->getRelationship(getObject()->getTeam()) != ENEMIES) {
 		if (type == SPECIAL_PARTICLE_UPLINK_CANNON)
-			TheEva->setShouldPlay(EVA_SuperweaponLaunched_ParticleCannon);
+			TheEva->setShouldPlay(EVA_SuperweaponLaunched_Enemy_ParticleCannon);
 		else if (type == SPECIAL_NEUTRON_MISSILE)
-			TheEva->setShouldPlay(EVA_SuperweaponLaunched_Nuke);
+			TheEva->setShouldPlay(EVA_SuperweaponLaunched_Enemy_Nuke);
 		else if (type == SPECIAL_SCUD_STORM)
-			TheEva->setShouldPlay(EVA_SuperweaponLaunched_ScudStorm);
+			TheEva->setShouldPlay(EVA_SuperweaponLaunched_Enemy_ScudStorm);
 	//}
 
 	// get module data

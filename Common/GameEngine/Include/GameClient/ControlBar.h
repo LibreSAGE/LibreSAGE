@@ -406,16 +406,30 @@ private:
 /** Command sets are collections of configurable command buttons.  They are used in the
 	* command context sensitive window in the battle user interface */
 //-------------------------------------------------------------------------------------------------
+#ifdef RTS_GAME_GENERALS	// as many as the windows of the game have buttons
+enum { MAX_COMMANDS_PER_SET = 12 };  // user interface max button limit for commands
+#else
 enum { MAX_COMMANDS_PER_SET = 18 };  // user interface max is 14 (but internally it's 18 for script only buttons!)
+#endif
 enum { MAX_RIGHT_HUD_UPGRADE_CAMEOS = 5};
 enum { 
+#ifdef RTS_GAME_GENERALS
+			 MAX_PURCHASE_SCIENCE_RANK_1 = 3,
+			 MAX_PURCHASE_SCIENCE_RANK_3 = 12,
+			 MAX_PURCHASE_SCIENCE_RANK_8 = 1,
+#else
 			 MAX_PURCHASE_SCIENCE_RANK_1 = 4,
 			 MAX_PURCHASE_SCIENCE_RANK_3 = 15,
 			 MAX_PURCHASE_SCIENCE_RANK_8 = 4,
+#endif
 			};
 enum { MAX_STRUCTURE_INVENTORY_BUTTONS = 10 }; // there are this many physical buttons in "inventory" windows for structures
 enum { MAX_BUILD_QUEUE_BUTTONS = 9 };// physical button count for the build queue
+#ifdef RTS_GAME_GENERALS
+enum { MAX_SPECIAL_POWER_SHORTCUTS = 5};
+#else
 enum { MAX_SPECIAL_POWER_SHORTCUTS = 11};
+#endif
 class CommandSet : public Overridable
 {
 

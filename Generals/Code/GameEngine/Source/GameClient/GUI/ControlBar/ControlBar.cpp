@@ -695,6 +695,42 @@ void CommandButton::copyImagesFrom( const CommandButton *button, Bool markUIDirt
 	}
 }
 
+//-------------------------------------------------------------------------------------------------
+// bleah. shouldn't be const, but is. sue me. (Kris) -snork!
+void CommandButton::copyButtonTextFrom( const CommandButton *button, Bool shortcutButton, Bool markUIDirtyIfChanged ) const
+{
+	//This function was added to change the strings when you upgrade from a DaisyCutter to a MOAB. All other special
+	//powers are the same.
+	Bool change = FALSE;
+	if( shortcutButton )
+	{
+		//Not the best code, but conflicting label means shortcut label (most won't have any string specified).
+		if( button->getConflictingLabel().isNotEmpty() && m_textLabel.compare( button->getConflictingLabel() ) )
+		{
+			m_textLabel = button->getConflictingLabel();
+			change = TRUE;
+		}
+	}
+	else
+	{	
+		//Copy the text from the purchase science button if it exists (most won't).
+		if( button->getTextLabel().isNotEmpty() && m_textLabel.compare( button->getTextLabel() ) )
+		{
+			m_textLabel = button->getTextLabel();
+			change = TRUE;
+		}
+	}
+	if( button->getDescriptionLabel().isNotEmpty() && m_descriptionLabel.compare( button->getDescriptionLabel() ) )
+	{
+		m_descriptionLabel = button->getDescriptionLabel();
+		change = TRUE;
+	}
+	if( markUIDirtyIfChanged && change )
+	{
+		TheControlBar->markUIDirty();
+	}
+}
+
 
 //-------------------------------------------------------------------------------------------------
 /** Parse a single command button definition */
@@ -795,6 +831,14 @@ ControlBar::ControlBar( void )
 	{
 		m_commonCommands[i] = 0;
 	}
+	for( i = 0; i < MAX_SPECIAL_POWER_SHORTCUTS; i++ )
+	{
+		m_shortcutDisplayStrings[i] = NULL;
+	}
+#if defined( _INTERNAL ) || defined( _DEBUG )
+	m_lastFrameMarkedDirty = 0;
+	m_consecutiveDirtyFrames = 0;
+#endif
 	
 	m_currContext = CB_CONTEXT_NONE;
 	m_defaultControlBarPosition.x = m_defaultControlBarPosition.y = 0;
@@ -941,6 +985,115 @@ ControlBar::~ControlBar( void )
 
 	m_radarAttackGlowWindow = NULL;
 }  // end ~ControlBar
+
+/// mark the UI as dirty so the context of everything is re-evaluated
+void ControlBar::markUIDirty( void )
+{ 
+  m_UIDirty = TRUE;
+
+#if defined( _INTERNAL ) || defined( _DEBUG )
+	UnsignedInt now = TheGameLogic->getFrame();
+	if( now == m_lastFrameMarkedDirty )
+	{
+		//Do nothing.
+	}
+	else if( now == m_lastFrameMarkedDirty + 1 )
+	{
+		m_consecutiveDirtyFrames++;
+	}
+	else
+	{
+		m_consecutiveDirtyFrames = 1;
+	}
+	m_lastFrameMarkedDirty = now;
+
+	if( m_consecutiveDirtyFrames > 20 )
+	{
+		DEBUG_CRASH( ("Serious flaw in interface system! Either new code or INI has caused the interface to be marked dirty every frame. This problem actually causes the interface to completely lockup not allowing you to click normal game buttons.") );
+	}
+
+#endif
+}
+
+//-------------------------------------------------------------------------------------------------
+Bool ControlBar::hasAnyShortcutSelection() const
+{
+	for( Int i = 0; i < m_currentlyUsedSpecialPowersButtons; i++ )
+	{
+		GameWindow *win;
+		const CommandButton *command;
+
+		win = m_specialPowerShortcutButtons[ i ];
+		if( win->winIsHidden() == TRUE )
+			continue;
+
+		// get the command from the control
+		command = (const CommandButton *)GadgetButtonGetData(win);
+		if( !command )
+			continue;
+
+		if( command->getCommandType() == GUI_COMMAND_SELECT_ALL_UNITS_OF_TYPE )
+		{
+			//We found one, so we'll always show shortcuts!
+			return TRUE;
+		}
+	}
+	return FALSE;
+}
+
+//-------------------------------------------------------------------------------------------------
+void ControlBar::drawSpecialPowerShortcutMultiplierText()
+{
+	for( Int i = 0; i < m_currentlyUsedSpecialPowersButtons; i++ )
+	{
+		GameWindow *win;
+		const CommandButton *command;
+		// get the window
+		win = m_specialPowerShortcutButtons[ i ];
+
+		if( win->winIsHidden() == TRUE )
+			continue;
+		// get the command from the control
+		command = (const CommandButton *)GadgetButtonGetData(win);
+		//command = (const CommandButton *)win->winGetUserData();
+		if( command == NULL )
+			continue;
+
+		//draw superweapon ready multipliers
+		for( int i = 0; i < MAX_SPECIAL_POWER_SHORTCUTS; i++ )
+		{
+			if( !m_shortcutDisplayStrings[ i ] )
+			{
+				//m_shortcutDisplayStrings[ i ] = TheDisplayStringManager->newDisplayString();
+				//m_shortcutDisplayStrings[ i ]->setFont( TheFontLibrary->getFont( "Arial", 16, false ) );
+			}
+			
+			const SpecialPowerTemplate *spTemplate = command->getSpecialPowerTemplate();
+			Int numReady = 0;
+			if( spTemplate )
+			{
+				numReady = ThePlayerList->getLocalPlayer()->countReadyShortcutSpecialPowersOfType( spTemplate->getSpecialPowerType() );
+			}
+			if( numReady > 1 ) // Lorenzen changed... Displaying a "1" is superfluous
+			{
+				UnicodeString unibuffer;
+				unibuffer.format( L"%d", numReady );
+				
+				GadgetButtonSetText( win, unibuffer );
+
+				//m_shortcutDisplayStrings[ i ]->setText( unibuffer );
+				//TheControlBar->m_shortcutDisplayStrings[ i ]->draw( 600, i * 40 + 40, GameMakeColor(255,255,255,255), GameMakeColor(0,0,0,0), 0, 0 );
+			}
+			else
+			{
+				UnicodeString unibuffer;
+				GadgetButtonSetText( win, unibuffer );
+				//TheDisplayStringManager->freeDisplayString( m_shortcutDisplayStrings[ i ] );
+				//m_shortcutDisplayStrings[ i ] = NULL;
+			}
+		}
+	}
+}
 void ControlBarPopupDescriptionUpdateFunc( WindowLayout *layout, void *param );
 
 //-------------------------------------------------------------------------------------------------

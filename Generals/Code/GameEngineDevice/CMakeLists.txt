@@ -7,9 +7,7 @@ target_sources(g_gameenginedevice PRIVATE
     Source/W3DDevice/GameClient/W3DAssetManager.cpp
     Source/W3DDevice/GameClient/W3DDisplay.cpp
     Source/W3DDevice/GameClient/W3DScene.cpp
-    Source/W3DDevice/GameClient/W3DView.cpp
     Source/W3DDevice/GameClient/W3dWaypointBuffer.cpp
-    Include/W3DDevice/GameClient/W3DView.h
 )
 
 # The sources and headers both games share (Common/GameEngineDevice).

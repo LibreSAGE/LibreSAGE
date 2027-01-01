@@ -1238,6 +1238,73 @@ Object* Player::findNaturalCommandCenter()
 }
 
 //-------------------------------------------------------------------------------------------------
+struct PlayerObjectFindInfo
+{
+	Player* player;
+	Object* obj;
+	SpecialPowerType spType;
+	const ThingTemplate *thing;
+	UnsignedInt lowestReadyFrame;
+	UnsignedInt highestPercentage;
+	UnsignedInt numReady;
+};
+
+//-------------------------------------------------------------------------------------------------
+static void doCountSpecialPowersReady( Object *obj, void *userData )
+{
+	PlayerObjectFindInfo* info = (PlayerObjectFindInfo*)userData;
+
+	if( !obj->testStatus( OBJECT_STATUS_UNDER_CONSTRUCTION ) 
+			&& !obj->testStatus( OBJECT_STATUS_SOLD ) 
+			&& !obj->isEffectivelyDead() )
+	{
+		if( obj->hasSpecialPower( info->spType ) )
+		{
+			SpecialPowerModuleInterface *spmInterface = obj->findSpecialPowerModuleInterface( info->spType );
+			if( spmInterface && !spmInterface->isScriptOnly() )
+			{
+
+	      if( spmInterface->getSpecialPowerTemplate()->isSharedNSync() && info->numReady == 1 )
+				{
+					//Shared powers don't stack after the first one is counted.
+					return;
+				}
+				
+				UnsignedInt readyFrame = spmInterface->getReadyFrame();
+
+#if defined(_DEBUG) || defined(_INTERNAL) || defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)
+				// Everything is ready if timers are debug off'd
+				if( ! TheGlobalData->m_specialPowerUsesDelay )
+					readyFrame = 0;
+#endif
+
+				// A disabled guy should only be considered as a last resort.  We do not want him counted here
+				// so that Disabled guys do not go in to the number on the shortcut button.
+				if( obj->isDisabled() )
+					readyFrame = UINT_MAX - 10;
+
+				if( readyFrame < TheGameLogic->getFrame())
+				{
+					//This special power is ready now and matches, so simply return the
+					//first one.
+					info->numReady++;
+				}
+			}
+		}
+	}
+}
+
+//-------------------------------------------------------------------------------------------------
+Int Player::countReadyShortcutSpecialPowersOfType( SpecialPowerType spType )
+{
+	PlayerObjectFindInfo info;
+	info.spType = spType; 
+	info.numReady = 0;
+	iterateObjects( doCountSpecialPowersReady, &info );
+	return info.numReady;
+}
+
+//-------------------------------------------------------------------------------------------------
 /** Difficulty level for this player */
 //-------------------------------------------------------------------------------------------------
 GameDifficulty Player::getPlayerDifficulty(void) const
@@ -1405,13 +1472,13 @@ void Player::onStructureConstructionComplete( Object *builder, Object *structure
 
 	// We need to play some EVA sounds.
 	if (structure->hasSpecialPower(SPECIAL_PARTICLE_UPLINK_CANNON))
-		TheEva->setShouldPlay(EVA_SuperweaponDetected_ParticleCannon);
+		TheEva->setShouldPlay(EVA_SuperweaponDetected_Enemy_ParticleCannon);
 
 	if (structure->hasSpecialPower(SPECIAL_NEUTRON_MISSILE))
-		TheEva->setShouldPlay(EVA_SuperweaponDetected_Nuke);
+		TheEva->setShouldPlay(EVA_SuperweaponDetected_Enemy_Nuke);
 		
 	if (structure->hasSpecialPower(SPECIAL_SCUD_STORM))
-		TheEva->setShouldPlay(EVA_SuperweaponDetected_ScudStorm);
+		TheEva->setShouldPlay(EVA_SuperweaponDetected_Enemy_ScudStorm);
 
 }  // end onStructureConstructionComplete
 
@@ -3480,7 +3547,8 @@ static void callHandleShroud( Object *obj, void * )
 }
 
 // ------------------------------------------------------------------------------------------------
-void Player::setUnitsVisionSpied( Bool setting, PlayerIndex byWhom )
+// Generals counts per player, so it always spies on all units.
+void Player::setUnitsVisionSpied( Bool setting, KindOfMaskType whichUnits, PlayerIndex byWhom )
 {
 	Bool needRefresh = FALSE; // If this setting is an edge trigger on the reference count, I need 
 	// to tell all of my guys to handleShroud so they will start/stop looking for the new team.

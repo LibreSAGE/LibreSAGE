@@ -1133,7 +1133,7 @@ Bool SpawnBehavior::areAllSlavesStealthed() const
 		if( currentSpawn )
 		{
       const StealthUpdate *stealthUpdate = currentSpawn->getStealth();
-			if( !stealthUpdate || !stealthUpdate->allowedToStealth() )
+			if( !stealthUpdate || !stealthUpdate->allowedToStealth( currentSpawn ) )
 			{
 				return FALSE;
 			}

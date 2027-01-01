@@ -1517,10 +1517,10 @@ ObjectID PathfindCell::getObstacleID(void) const
 /**
  * Flag this cell as an obstacle, from the given one.
  */
-void PathfindCell::setTypeAsObstacle( Object *obstacle, Bool isFence, const ICoord2D &pos )
+Bool PathfindCell::setTypeAsObstacle( Object *obstacle, Bool isFence, const ICoord2D &pos )
 {
 	if (m_type!=PathfindCell::CELL_CLEAR && m_type != PathfindCell::CELL_IMPASSABLE) {
-		return;
+		return FALSE;
 	}
 
 	Bool isRubble = false;
@@ -1538,7 +1538,7 @@ void PathfindCell::setTypeAsObstacle( Object *obstacle, Bool isFence, const ICoo
 			m_info->m_obstacleID = INVALID_ID;
 			releaseInfo();
 		}
-		return;
+		return TRUE;
 	}
 
 	m_type = PathfindCell::CELL_OBSTACLE;
@@ -1548,20 +1548,20 @@ void PathfindCell::setTypeAsObstacle( Object *obstacle, Bool isFence, const ICoo
 	// TheSuperHackers #2140: In retail mode we need to track orphaned cells set as obstacles so we can cleanup and failover properly
 	// So we always make sure to set and clear the local obstacle data on the PathfindCell regardless of retail compat or not
 	if (s_useFixedPathfinding) {
-		return;
+		return TRUE;
 	}
 
 	if (!m_info) {
 		m_info = PathfindCellInfo::getACellInfo(this, pos);
 		if (!m_info) {
 			DEBUG_CRASH(("Not enough PathFindCellInfos in pool."));
-			return;
+			return FALSE;
 		}
 	}
 	m_info->m_obstacleID = obstacle->getID();
 	m_info->m_obstacleIsFence = isFence;
 	m_info->m_obstacleIsTransparent = obstacle->isKindOf(KINDOF_CAN_SEE_THROUGH_STRUCTURE);
-	return;
+	return TRUE;
 }
 
 /**
@@ -1587,13 +1587,13 @@ void PathfindCell::setType( CellType type )
 /**
  * Unflag this cell as an obstacle, from the given one.
  */
-void PathfindCell::removeObstacle( Object *obstacle )
+Bool PathfindCell::removeObstacle( Object *obstacle )
 {
 	if (m_type == PathfindCell::CELL_RUBBLE) {
 		m_type = PathfindCell::CELL_CLEAR;
 	}
 	if (s_useFixedPathfinding) {
-		if (m_obstacleID != obstacle->getID()) return;
+		if (m_obstacleID != obstacle->getID()) return FALSE;
 		m_type = PathfindCell::CELL_CLEAR;
 		m_obstacleID = INVALID_ID;
 		m_obstacleIsFence = false;
@@ -1603,11 +1603,11 @@ void PathfindCell::removeObstacle( Object *obstacle )
 			m_info->m_obstacleID = INVALID_ID;
 			releaseInfo();
 		}
-		return;
+		return TRUE;
 	}
 
-	if (!m_info) return;
-	if (m_info->m_obstacleID != obstacle->getID()) return;
+	if (!m_info) return FALSE;
+	if (m_info->m_obstacleID != obstacle->getID()) return FALSE;
 	m_type = PathfindCell::CELL_CLEAR;
 	m_info->m_obstacleID = INVALID_ID;
 	releaseInfo();
@@ -1615,7 +1615,7 @@ void PathfindCell::removeObstacle( Object *obstacle )
 	m_obstacleID = INVALID_ID;
 	m_obstacleIsFence = false;
 	m_obstacleIsTransparent = false;
-	return;
+	return TRUE;
 }
 
 /// put self on "open" list in ascending cost order, return new list
@@ -2342,7 +2342,7 @@ void ZoneBlock::allocateZones(void)
 
 //------------------------  PathfindZoneManager  -------------------------------
 PathfindZoneManager::PathfindZoneManager() : m_maxZone(0), 
-m_needToCalculateZones(false), 
+m_nextFrameToCalculateZones(0xffffffff), 
 m_groundCliffZones(NULL), 
 m_groundWaterZones(NULL), 
 m_groundRubbleZones(NULL), 
@@ -2447,9 +2447,9 @@ void PathfindZoneManager::allocateBlocks(const IRegion2D &globalBounds)
 	}
 }
 
-void PathfindZoneManager::markZonesDirty(void)  ///< Called when the zones need to be recalculated.
+void PathfindZoneManager::markZonesDirty( Bool insert )  ///< Called when the zones need to be recalculated.
 {
-	m_needToCalculateZones = true;
+	m_nextFrameToCalculateZones = 0;	// immediately
 } 
 
 void PathfindZoneManager::reset(void)  ///< Called when the map is reset.
@@ -2762,7 +2762,7 @@ void PathfindZoneManager::calculateZones( PathfindCell **map, PathfindLayer laye
 		}
 	}
 #endif
-	m_needToCalculateZones = false;
+	m_nextFrameToCalculateZones = 0xffffffff;
 }
 
 //
@@ -3782,7 +3782,7 @@ void Pathfinder::updateLayer(Object *obj, PathfindLayerEnum layer)
  */
 void Pathfinder::classifyFence( Object *obj, Bool insert )
 {
-	m_zoneManager.markZonesDirty();
+	m_zoneManager.markZonesDirty( TRUE );
 	
 	const Coord3D *pos = obj->getPosition();
   Real angle = obj->getOrientation();
@@ -3956,7 +3956,7 @@ void Pathfinder::internal_classifyObjectFootprint( Object *obj, Bool insert )
 	{
 		case GEOMETRY_BOX:
 		{
-			m_zoneManager.markZonesDirty();
+			m_zoneManager.markZonesDirty( TRUE );
 			const Coord3D *pos = obj->getPosition();
 			Real angle = obj->getOrientation();
 
@@ -4006,7 +4006,7 @@ void Pathfinder::internal_classifyObjectFootprint( Object *obj, Bool insert )
 		case GEOMETRY_SPHERE:	// not quite right, but close enough
 		case GEOMETRY_CYLINDER:
 		{
-			m_zoneManager.markZonesDirty();
+			m_zoneManager.markZonesDirty( TRUE );
 			// fill in all cells that overlap as obstacle cells
 			/// @todo This is a very inefficient circle-rasterizer
 			ICoord2D topLeft, bottomRight;
@@ -7875,6 +7875,63 @@ Bool Pathfinder::clientSafeQuickDoesPathExist( const LocomotorSet& locomotorSet,
 
 /**
  * Does any path exist from 'from' to 'to' given the locomotor set
+ * This is the quick check, only looks at whether the terrain is possible or
+ * impossible to path over.  Doesn't take other units into account.
+ * False means it is impossible to path.
+ * True means it is possible given the terrain, but there may be units in the way.
+ */
+Bool Pathfinder::clientSafeQuickDoesPathExistForUI( const LocomotorSet& locomotorSet, 
+																const Coord3D *from, 
+																const Coord3D *to ) 
+{
+	// See if terrain or building is blocking the destination.
+	PathfindLayerEnum destinationLayer = TheTerrainLogic->getLayerForDestination(to);
+	PathfindLayerEnum fromLayer = TheTerrainLogic->getLayerForDestination(from);
+	Int zone1, zone2;
+
+	PathfindCell *parentCell = getClippedCell(fromLayer, from);
+	PathfindCell *goalCell = getClippedCell(destinationLayer, to);
+	if (goalCell->getType()==PathfindCell::CELL_CLIFF) {
+		return false; // No goals on cliffs.
+	}
+
+	zone1 = m_zoneManager.getEffectiveZone(locomotorSet.getValidSurfaces(), false, parentCell->getZone()); 
+	zone2 =  m_zoneManager.getEffectiveZone(locomotorSet.getValidSurfaces(), false, goalCell->getZone());
+
+	if (zone1 == PathfindZoneManager::UNINITIALIZED_ZONE ||
+			zone2 == PathfindZoneManager::UNINITIALIZED_ZONE) {
+		// We are in a building that just got placed, and zones haven't been updated yet. [8/8/2003]
+		// It is better to return a false positive than a false negative. jba.
+		return true;
+	}
+	/* Do the effective terrain zone.  This feedback is for the ui, so we won't take structures into account, 
+		beacuse if they are visible it will be obvious, and if they are stealthed they should be invisible to the 
+		pathing as well. jba. */
+	zone1 = parentCell->getZone();
+	zone1 = m_zoneManager.getEffectiveTerrainZone(zone1);
+	zone1 = m_zoneManager.getEffectiveZone(locomotorSet.getValidSurfaces(), false, zone1); 
+	zone1 = m_zoneManager.getEffectiveTerrainZone(zone1);
+	zone2 = goalCell->getZone();
+	zone2 = m_zoneManager.getEffectiveTerrainZone(zone2);
+	zone2 = m_zoneManager.getEffectiveZone(locomotorSet.getValidSurfaces(), false, zone2); 
+	zone2 = m_zoneManager.getEffectiveTerrainZone(zone2);
+
+	if (zone1 == PathfindZoneManager::UNINITIALIZED_ZONE) {
+		// We are in a building that just got placed, and zones haven't been updated yet. [8/8/2003]
+		// It is better to return a false positive than a false negative. jba.
+		return true;
+	}
+	// If the terrain is connected using this locomotor set, we can path somehow.
+	if (zone1 == zone2) {
+		// There is not terrain blocking the from & to.
+		return true;
+	}
+	return FALSE;  // no path exists
+
+}
+
+/**
+ * Does any path exist from 'from' to 'to' given the locomotor set
  * This is the careful check, looks at whether the terrain, buindings and units are possible or
  * impossible to path over.  Takes other units into account.
  * False means it is impossible to path.
@@ -9540,7 +9597,7 @@ void Pathfinder::changeBridgeState( PathfindLayerEnum layer, Bool repaired)
 {
 	if (m_layers[layer].isUnused()) return;	
 	if (m_layers[layer].setDestroyed(!repaired)) {
-		m_zoneManager.markZonesDirty();
+		m_zoneManager.markZonesDirty( TRUE );
 	}
 }
 

@@ -5217,23 +5217,26 @@ AsciiString AIAttackState::getName(  ) const
 #endif
 
 //----------------------------------------------------------------------------------------------------------
-void AIAttackState::chooseWeapon()
+Bool AIAttackState::chooseWeapon()
 {
 	Object* victim = getMachineGoalObject();
 	if (m_isAttackingObject && !victim)
-		return;
+		return FALSE;
 
 	Object* source = getMachineOwner();
 	AIUpdateInterface *ai = source->getAI();
 
+	Bool found = FALSE;
 	if (victim)
 	{
-		/*bool found =*/ source->chooseBestWeaponForTarget(victim, PREFER_MOST_DAMAGE, ai->getLastCommandSource());
+		found = source->chooseBestWeaponForTarget(victim, PREFER_MOST_DAMAGE, ai->getLastCommandSource());
 		//DEBUG_ASSERTLOG(found, ("unable to autochoose any weapon for %s\n",source->getTemplate()->getName().str()));
 	}
 
 	// Check if we need to update because of the weapon choice switch.
 	source->adjustModelConditionForWeaponStatus();
+
+	return found;
 }
 
 //----------------------------------------------------------------------------------------------------------
@@ -7098,6 +7101,38 @@ Bool AIGuardRetaliateState::isAttack() const
 	if( m_guardRetaliateMachine )
 	{
 		return m_guardRetaliateMachine->isInAttackState();
+	}
+	return FALSE;
+}
+
+//----------------------------------------------------------------------------------------------------------
+//Is our guard state in an attack sub-state?
+Bool AIGuardState::isAttack() const
+{
+	return FALSE;	// see STATE_IS_ATTACK
+}
+
+//----------------------------------------------------------------------------------------------------------
+//Is our guard tunnel network state in an attack sub-state?
+Bool AITunnelNetworkGuardState::isAttack() const
+{
+	return FALSE;	// see STATE_IS_ATTACK
+}
+
+//----------------------------------------------------------------------------------------------------------
+//Is our hunt state in an attack sub-state?
+Bool AIHuntState::isAttack() const
+{
+	return FALSE;	// see STATE_IS_ATTACK
+}
+
+//----------------------------------------------------------------------------------------------------------
+//Is our guard state in guard-idle?
+Bool AIGuardState::isGuardIdle() const
+{
+	if( m_guardMachine )
+	{
+		return m_guardMachine->isInGuardIdleState();
 	}
 	return FALSE;
 }

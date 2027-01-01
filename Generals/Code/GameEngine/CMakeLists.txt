@@ -29,7 +29,6 @@ target_sources(g_gameengine PRIVATE
     Source/GameLogic/Object/Update/DockUpdate/SupplyCenterDockUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate/ChinookAIUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate/DeployStyleAIUpdate.cpp
-    Source/GameLogic/Object/Update/EMPUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate/JetAIUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate/MissileAIUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate.cpp
@@ -39,9 +38,6 @@ target_sources(g_gameengine PRIVATE
     Source/GameLogic/Object/Update/OCLUpdate.cpp
     Source/GameLogic/Object/Update/ParticleUplinkCannonUpdate.cpp
     Source/GameLogic/Object/Update/SpecialAbilityUpdate.cpp
-    Source/GameLogic/Object/Update/SpyVisionUpdate.cpp
-    Source/GameLogic/Object/Update/StealthDetectorUpdate.cpp
-    Source/GameLogic/Object/Update/StealthUpdate.cpp
     Source/GameLogic/Object/Upgrade/DelayedUpgrade.cpp
     Source/GameLogic/Object/Object.cpp
     Source/GameLogic/Object/PartitionManager.cpp
@@ -66,23 +62,10 @@ target_sources(g_gameengine PRIVATE
     Source/GameClient/GUI/ControlBar/ControlBarCommandProcessing.cpp
     Source/GameClient/GUI/LoadScreen.cpp
     Source/GameClient/Drawable.cpp
-    Source/GameClient/Eva.cpp
     Source/GameClient/GameClient.cpp
     Source/GameClient/InGameUI.cpp
     Include/GameLogic/Module/DelayedUpgrade.h
     Include/GameLogic/Module/DelayedWeaponSetUpgradeUpdate.h
-    Include/GameLogic/Module/EMPUpdate.h
-    Include/GameLogic/Module/SpyVisionUpdate.h
-    Include/GameLogic/Module/StealthUpdate.h
-    Include/GameLogic/AIPathfind.h
-    Include/GameLogic/AIStateMachine.h
-    Include/GameLogic/ScriptActions.h
-    Include/GameClient/ControlBar.h
-    Include/GameClient/Drawable.h
-    Include/GameClient/Eva.h
-    Include/GameClient/InGameUI.h
-    Include/GameClient/LoadScreen.h
-    Include/GameClient/View.h
 )
 
 # The sources and headers both games share (Common/GameEngine).

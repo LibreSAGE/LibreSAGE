@@ -5,7 +5,6 @@ target_sources(z_gameengine PRIVATE
     Source/Common/Thing/ThingTemplate.cpp
     Source/Common/System/BuildAssistant.cpp
     Source/Common/System/MemoryInit.cpp
-    Source/Common/Audio/DynamicAudioEventInfo.cpp
     Source/Common/RTS/ActionManager.cpp
     Source/Common/RTS/Player.cpp
     Source/Common/CommandLine.cpp
@@ -50,7 +49,6 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/Object/Update/DockUpdate/SupplyCenterDockUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate/ChinookAIUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate/DeployStyleAIUpdate.cpp
-    Source/GameLogic/Object/Update/EMPUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate/JetAIUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate/MissileAIUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate.cpp
@@ -63,12 +61,8 @@ target_sources(z_gameengine PRIVATE
     Source/GameLogic/Object/Update/SpecialAbilityUpdate.cpp
     Source/GameLogic/Object/Update/SpectreGunshipDeploymentUpdate.cpp
     Source/GameLogic/Object/Update/SpectreGunshipUpdate.cpp
-    Source/GameLogic/Object/Update/SpyVisionUpdate.cpp
-    Source/GameLogic/Object/Update/StealthDetectorUpdate.cpp
-    Source/GameLogic/Object/Update/StealthUpdate.cpp
     Source/GameLogic/Object/Update/WeaponBonusUpdate.cpp
     Source/GameLogic/Object/Upgrade/GrantScienceUpgrade.cpp
-    Source/GameLogic/Object/Upgrade/ModelConditionUpgrade.cpp
     Source/GameLogic/Object/Upgrade/PassengersFireUpgrade.cpp
     Source/GameLogic/Object/Upgrade/ReplaceObjectUpgrade.cpp
     Source/GameLogic/Object/Helper/StatusDamageHelper.cpp
@@ -98,23 +92,18 @@ target_sources(z_gameengine PRIVATE
     Source/GameClient/GUI/ControlBar/ControlBarCommandProcessing.cpp
     Source/GameClient/GUI/LoadScreen.cpp
     Source/GameClient/Drawable.cpp
-    Source/GameClient/Eva.cpp
     Source/GameClient/GameClient.cpp
     Source/GameClient/InGameUI.cpp
-    Source/GameClient/ParabolicEase.cpp
-    Include/Common/DynamicAudioEventInfo.h
     Include/GameLogic/Module/AnimationSteeringUpdate.h
     Include/GameLogic/Module/BattleBusSlowDeathBehavior.h
     Include/GameLogic/Module/BunkerBusterBehavior.h
     Include/GameLogic/Module/CountermeasuresBehavior.h
-    Include/GameLogic/Module/EMPUpdate.h
     Include/GameLogic/Module/FlightDeckBehavior.h
     Include/GameLogic/Module/GrantScienceUpgrade.h
     Include/GameLogic/Module/GrantStealthBehavior.h
     Include/GameLogic/Module/HelixContain.h
     Include/GameLogic/Module/InternetHackContain.h
     Include/GameLogic/Module/LockWeaponCreate.h
-    Include/GameLogic/Module/ModelConditionUpgrade.h
     Include/GameLogic/Module/NeutronBlastBehavior.h
     Include/GameLogic/Module/PassengersFireUpgrade.h
     Include/GameLogic/Module/ReplaceObjectUpgrade.h
@@ -130,23 +119,11 @@ target_sources(z_gameengine PRIVATE
     Include/GameLogic/Module/SmartBombTargetHomingUpdate.h
     Include/GameLogic/Module/SpectreGunshipDeploymentUpdate.h
     Include/GameLogic/Module/SpectreGunshipUpdate.h
-    Include/GameLogic/Module/SpyVisionUpdate.h
     Include/GameLogic/Module/StatusDamageHelper.h
-    Include/GameLogic/Module/StealthUpdate.h
     Include/GameLogic/Module/SubdualDamageHelper.h
     Include/GameLogic/Module/TempWeaponBonusHelper.h
     Include/GameLogic/Module/UndeadBody.h
     Include/GameLogic/Module/WeaponBonusUpdate.h
-    Include/GameLogic/AIPathfind.h
-    Include/GameLogic/AIStateMachine.h
-    Include/GameLogic/ScriptActions.h
-    Include/GameClient/ControlBar.h
-    Include/GameClient/Drawable.h
-    Include/GameClient/Eva.h
-    Include/GameClient/InGameUI.h
-    Include/GameClient/LoadScreen.h
-    Include/GameClient/ParabolicEase.h
-    Include/GameClient/View.h
 )
 
 # The sources and headers both games share (Common/GameEngine).

@@ -6,16 +6,12 @@ target_sources(z_gameenginedevice PRIVATE
     Source/W3DDevice/GameClient/Drawable/Draw/W3DOverlordAircraftDraw.cpp
     Source/W3DDevice/GameClient/Drawable/Draw/W3DOverlordTruckDraw.cpp
     Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadow.cpp
-    Source/W3DDevice/GameClient/camerashakesystem.cpp
     Source/W3DDevice/GameClient/W3DAssetManager.cpp
     Source/W3DDevice/GameClient/W3DDisplay.cpp
     Source/W3DDevice/GameClient/W3DScene.cpp
-    Source/W3DDevice/GameClient/W3DView.cpp
     Source/W3DDevice/GameClient/W3dWaypointBuffer.cpp
     Include/W3DDevice/GameClient/Module/W3DOverlordAircraftDraw.h
     Include/W3DDevice/GameClient/Module/W3DOverlordTruckDraw.h
-    Include/W3DDevice/GameClient/camerashakesystem.h
-    Include/W3DDevice/GameClient/W3DView.h
 )
 
 # The sources and headers both games share (Common/GameEngineDevice).

@@ -917,6 +917,7 @@ static Int getRappellerCount(Object* obj)
 CommandAvailability ControlBar::getCommandAvailability( const CommandButton *command, 
 																												Object *obj, 
 																												GameWindow *win,
+																												GameWindow *applyToWin,
 																												Bool forceDisabledEvaluation ) const
 {
 	if (command->getCommandType() == GUI_COMMAND_SPECIAL_POWER_FROM_COMMAND_CENTER)
@@ -925,6 +926,13 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 			obj = ThePlayerList->getLocalPlayer()->findNaturalCommandCenter();
 		else
 			obj = NULL;
+	}
+
+	//If we modify the button (like a gadget clock overlay), then sometimes we may wish to apply it to a specific different button.
+	//But if we don't specify anything (default), then make them the same.
+	if( !applyToWin )
+	{
+		applyToWin = win;
 	}
 
 	if (obj == NULL)
@@ -973,7 +981,7 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 				commandType != GUI_COMMAND_SET_RALLY_POINT && 
 				commandType != GUI_COMMAND_SWITCH_WEAPON )
 		{
-			if( getCommandAvailability( command, obj, win, TRUE ) == COMMAND_HIDDEN )
+			if( getCommandAvailability( command, obj, win, applyToWin, TRUE ) == COMMAND_HIDDEN )
 			{
 				return COMMAND_HIDDEN;
 			}
@@ -1184,7 +1192,7 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 					if ( w->getStatus() == RELOADING_CLIP)
 					{
 						Int percent = w->getPercentReadyToFire() * 100;
-						GadgetButtonDrawInverseClock(win, percent, m_buildUpClockColor);
+						GadgetButtonDrawInverseClock( applyToWin, percent, m_buildUpClockColor);
 					}
 					return COMMAND_NOT_READY;
 				}
@@ -1272,7 +1280,7 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 			{
 				Int percent =  mod->getPercentReady() * 100;
 
-				GadgetButtonDrawInverseClock(win, percent, m_buildUpClockColor);
+				GadgetButtonDrawInverseClock( applyToWin, percent, m_buildUpClockColor);
 				return COMMAND_NOT_READY;
 			}
 			else if( SpecialAbilityUpdate *spUpdate = obj->findSpecialAbilityUpdate( command->getSpecialPowerTemplate()->getSpecialPowerType() ) )

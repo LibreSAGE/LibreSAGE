@@ -111,6 +111,62 @@ struct TypeSelectionData
 };
 
 // ------------------------------------------------------------------------------------------------
+struct KindOfSelectionData
+{
+	KindOfMaskType m_mustbeSet;
+	KindOfMaskType m_mustbeClear;
+
+	DrawableList newlySelectedDrawables;
+};
+// ------------------------------------------------------------------------------------------------
+static Bool kindOfUnitSelection( Drawable *test, void *userData )
+{
+	KindOfSelectionData *data = (KindOfSelectionData *) userData;
+
+	if( test )
+	{
+		const Object *object = test->getObject();
+		// Only things with objects can be selected, and the code below isn't 
+		// safe unless you've verified that there is a valid object.
+		if (!object)
+			return FALSE;
+
+		Bool isKindOfMatch = object->isKindOfMulti(data->m_mustbeSet, data->m_mustbeClear);
+
+		// only select objects if not already selected
+		if( object && isKindOfMatch 
+					&& object->isLocallyControlled() 
+					&& !object->isContained() 
+					&& !object->getDrawable()->isSelected() 
+					&& !object->isEffectivelyDead()
+					&& object->isMassSelectable()
+					&& !object->isOffMap()
+				)
+		{
+			// enforce optional unit cap
+			if (TheInGameUI->getMaxSelectCount() > 0 && TheInGameUI->getSelectCount() >= TheInGameUI->getMaxSelectCount())
+			{
+				if ( !TheInGameUI->getDisplayedMaxWarning() )
+				{
+					TheInGameUI->setDisplayedMaxWarning( TRUE );
+					UnicodeString msg;
+					msg.format(TheGameText->fetch("GUI:MaxSelectionSize").str(), TheInGameUI->getMaxSelectCount());
+					TheInGameUI->message(msg);
+				}
+			}
+			else
+			{
+				TheInGameUI->selectDrawable( test );
+				TheInGameUI->setDisplayedMaxWarning( FALSE );
+				data->newlySelectedDrawables.push_back(test);
+				return TRUE;
+			}	
+		}
+	}
+	return FALSE;
+}
+
+//-------------------------------------------------------------------------------------------------
 struct SelectionData
 {
 	const ThingTemplate *templateToSelect;
@@ -216,6 +272,7 @@ SuperweaponInfo::SuperweaponInfo(
 	Bool hiddenByScript,
 	Bool hiddenByScience,
 	Bool ready,
+	Bool evaReadyPlayed,
 	const AsciiString& superweaponNormalFont, 
 	Int superweaponNormalPointSize, 
 	Bool superweaponNormalBold,
@@ -227,6 +284,7 @@ SuperweaponInfo::SuperweaponInfo(
 	m_hiddenByScript(hiddenByScript),
 	m_hiddenByScience(hiddenByScience),
 	m_ready(ready),
+	m_evaReadyPlayed(evaReadyPlayed),
 	m_forceUpdateText(false),
 	m_nameDisplayString(NULL),
 	m_timeDisplayString(NULL),
@@ -442,6 +500,7 @@ void InGameUI::xfer( Xfer *xfer )
 					hiddenByScript,
 					hiddenByScience,
 					ready,
+					FALSE,	// evaReadyPlayed
 					m_superweaponNormalFont, 
 					m_superweaponNormalPointSize, 
 					m_superweaponNormalBold, 
@@ -528,6 +587,7 @@ void InGameUI::addSuperweapon(Int playerIndex, const AsciiString& powerName, Obj
 													// THe trouble is: There is no mechanism to clear this bit when the science is granted, thus,
 													// the timer never, ever, ever get drawn.... unless the owning object is post-science constructed.
 					FALSE,	// ready
+					FALSE,	// evaReadyPlayed
 					m_superweaponNormalFont, 
 					m_superweaponNormalPointSize, 
 					m_superweaponNormalBold, 
@@ -706,6 +766,14 @@ void InGameUI::showNamedTimerDisplay( Bool show )
 }
 
 //-------------------------------------------------------------------------------------------------
+/** InGameUI.ini of Generals has the delay that Zero Hour reads from Language.ini */
+//-------------------------------------------------------------------------------------------------
+static void parseMilitaryCaptionDelay( INI *ini, void *instance, void *store, const void *userData )
+{
+	INI::parseInt( ini, NULL, &TheGlobalLanguageData->m_militaryCaptionDelayMS, NULL );
+}
+
+//-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 const FieldParse InGameUI::s_fieldParseTable[] = 
 {
@@ -732,7 +800,7 @@ const FieldParse InGameUI::s_fieldParseTable[] =
 
 	{ "MilitaryCaptionRandomizeTyping",	INI::parseBool,					NULL,		offsetof( InGameUI, m_militaryCaptionRandomizeTyping ) },
 	{ "MilitaryCaptionSpeed",						INI::parseInt,					NULL,		offsetof( InGameUI, m_militaryCaptionSpeed ) },
-	{ "MilitaryCaptionDelayMS",					INI::parseInt,					NULL,		offsetof( InGameUI, m_militaryCaptionDelayMS ) },
+	{ "MilitaryCaptionDelayMS",					parseMilitaryCaptionDelay,	NULL,		0 },
 
 	{ "MilitaryCaptionPosition",				INI::parseICoord2D,			NULL,		offsetof( InGameUI, m_militaryCaptionPosition ) },
 
@@ -873,7 +941,10 @@ InGameUI::InGameUI()
 
 	m_militaryCaptionRandomizeTyping = FALSE;
 	m_militaryCaptionSpeed = 1;
-	m_militaryCaptionDelayMS = 750;
+	m_duringDoubleClickAttackMoveGuardHintTimer = 0;
+	m_duringDoubleClickAttackMoveGuardHintStashedPosition.zero();
+	m_cameraTrackingDrawable = FALSE;
+	m_preventLeftClickDeselectionInAlternateMouseModeForOneClick = FALSE;
 	m_popupMessageColor = GameMakeColor(255,255,255,255);
 
 	m_tooltipsDisabledUntil = 0;
@@ -1243,6 +1314,13 @@ void InGameUI::handleRadiusCursor()
 		m_curRadiusCursor.setPosition(pos);	//world space position of center of decal
 		m_curRadiusCursor.update();
 	}
+}
+
+void InGameUI::triggerDoubleClickAttackMoveGuardHint( void ) 
+{
+  m_duringDoubleClickAttackMoveGuardHintTimer = 11; 
+	const MouseIO* mouseIO = TheMouse->getMouseStatus();
+	TheTacticalView->screenToTerrain( &mouseIO->pos, &m_duringDoubleClickAttackMoveGuardHintStashedPosition );
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1646,7 +1724,7 @@ void InGameUI::update( void )
 						m_militarySubtitle->displayStrings[m_militarySubtitle->currentDisplayString]->setFont(	TheFontLibrary->getFont( m_militaryCaptionFont, TheGlobalLanguageData->adjustFontSize(m_militaryCaptionPointSize), m_militaryCaptionBold ) )	;
 
 						m_militarySubtitle->blockDrawn = TRUE;
-						m_militarySubtitle->incrementOnFrame = currLogicFrame + (Int)(((Real)LOGICFRAMES_PER_SECOND * m_militaryCaptionDelayMS)/1000.0f);
+						m_militarySubtitle->incrementOnFrame = currLogicFrame + (Int)(((Real)LOGICFRAMES_PER_SECOND * TheGlobalLanguageData->m_militaryCaptionDelayMS)/1000.0f);
 					}
 					else
 					{
@@ -3897,7 +3975,7 @@ void InGameUI::militarySubtitle( const AsciiString& label, Int duration )
 	m_militarySubtitle->lifetime = messageTimeout;
 	m_militarySubtitle->blockPos.x =  m_militarySubtitle->position.x = m_militaryCaptionPosition.x * multiplyer.x;
 	m_militarySubtitle->blockPos.y =  m_militarySubtitle->position.y = m_militaryCaptionPosition.y * multiplyer.y;
-	m_militarySubtitle->incrementOnFrame = currLogicFrame + (Int)(((Real)LOGICFRAMES_PER_SECOND * m_militaryCaptionDelayMS)/1000.0f);
+	m_militarySubtitle->incrementOnFrame = currLogicFrame + (Int)(((Real)LOGICFRAMES_PER_SECOND * TheGlobalLanguageData->m_militaryCaptionDelayMS)/1000.0f);
 	m_militarySubtitle->index = 0;
 	for (int i = 1; i < MAX_SUBTITLE_LINES; i ++)
 		m_militarySubtitle->displayStrings[i] = NULL;
@@ -3963,7 +4041,7 @@ void InGameUI::resetCamera()
 {
 	ViewLocation currentView;
 	TheTacticalView->getLocation( &currentView ); 
-	TheTacticalView->resetCamera( &currentView.getPosition(), 1 );
+	TheTacticalView->resetCamera( &currentView.getPosition(), 1, 0.0f, 0.0f );
 }
 
 //------------------------------------------------------------------------------
@@ -4419,7 +4497,7 @@ Bool InGameUI::canSelectedObjectsEffectivelyUseWeapon( const CommandButton *comm
 // ------------------------------------------------------------------------------------------------
 /** Selects maching units on the screen */
 // ------------------------------------------------------------------------------------------------
-Int InGameUI::selectAcrossRegion( IRegion2D *region )
+Int InGameUI::selectMatchingAcrossRegion( IRegion2D *region )
 {
 	const DrawableList *selected = getAllSelectedDrawables();
 
@@ -4505,7 +4583,7 @@ Int InGameUI::selectAcrossRegion( IRegion2D *region )
 // ------------------------------------------------------------------------------------------------
 /** Selects maching units on the screen */
 // ------------------------------------------------------------------------------------------------
-Int InGameUI::selectAcrossScreen( void )
+Int InGameUI::selectMatchingAcrossScreen( void )
 {
 	/// When implementing this, obey TheInGameUI->getMaxSelectCount() if it is > 0
 			
@@ -4519,7 +4597,7 @@ Int InGameUI::selectAcrossScreen( void )
  
 	buildRegion( &origin, &size, &region );
 
-	Int numSelected = selectAcrossRegion(&region);
+	Int numSelected = selectMatchingAcrossRegion(&region);
 	if (numSelected == -1)
 	{
 		UnicodeString message = TheGameText->fetch( "GUI:NothingSelected" );
@@ -4539,10 +4617,10 @@ Int InGameUI::selectAcrossScreen( void )
 //-------------------------------------------------------------------------------------------------
 /** Selects matching units across map */
 //-------------------------------------------------------------------------------------------------
-Int InGameUI::selectAcrossMap()
+Int InGameUI::selectMatchingAcrossMap()
 {
 	/// When implementing this, obey TheInGameUI->getMaxSelectCount() if it is > 0
-	Int numSelected = selectAcrossRegion(NULL);
+	Int numSelected = selectMatchingAcrossRegion(NULL);
 	if (numSelected == -1)
 	{
 		UnicodeString message = TheGameText->fetch( "GUI:NothingSelected" );
@@ -4569,17 +4647,17 @@ Int InGameUI::selectAcrossMap()
 /** Selects matching units, either on screen or across map.  When called by pressing 'T',
     their is not a way to tell if the game is supposed to select across the screen, or
     across the map.  For mouse clicks, i.e. Alt + click or double click, we can directly call
-    selectAcrossScreen or selectAcrossMap */
+    selectMatchingAcrossScreen or selectMatchingAcrossMap */
 //-------------------------------------------------------------------------------------------------
-Int InGameUI::selectMatchingUnits()
+Int InGameUI::selectUnitsMatchingCurrentSelection()
 {
 	/// When implementing this, obey TheInGameUI->getMaxSelectCount() if it is > 0
-	Int numSelected = selectAcrossScreen();
+	Int numSelected = selectMatchingAcrossScreen();
 	if (numSelected == -1)
 		return numSelected;
 	if (numSelected == 0)
 	{
-		Int numSelectedAcrossMap = selectAcrossMap();
+		Int numSelectedAcrossMap = selectMatchingAcrossMap();
 		//if (numSelectedAcrossMap < 1)
 		//{
 			//UnicodeString message = TheGameText->fetch( "GUI:NothingSelected" );
@@ -4723,6 +4801,137 @@ Int InGameUI::selectMatchingUnits()
 
 	}
 	*/
+}
+
+// ------------------------------------------------------------------------------------------------
+Int InGameUI::selectAllUnitsByTypeAcrossRegion( IRegion2D *region, KindOfMaskType mustBeSet, KindOfMaskType mustBeClear )
+{
+	KindOfSelectionData data;
+	Int newSelectionCount = 0;
+	Int oldSelectionCount = getAllSelectedDrawables()->size();
+
+	data.m_mustbeSet = mustBeSet;
+	data.m_mustbeClear = mustBeClear;
+
+	if (region)
+	{
+		TheTacticalView->iterateDrawablesInRegion(region, kindOfUnitSelection, (void *)&data);
+		newSelectionCount += data.newlySelectedDrawables.size();
+	}
+	else
+	{
+		// loop over the map
+		Drawable *temp = TheGameClient->firstDrawable();
+		while( temp )
+		{
+			if( kindOfUnitSelection( temp, (void *)&data) )
+			{
+				newSelectionCount ++;
+			}
+
+			temp = temp->getNextDrawable();
+		}
+	}
+	setDisplayedMaxWarning( FALSE );
+
+	if (newSelectionCount > 0)
+	{
+		// create selected message
+		GameMessage *teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP );
+
+		teamMsg->appendBooleanArgument( (oldSelectionCount == 0) ? TRUE : FALSE );
+
+		const Drawable *draw;
+
+		//Loop through each drawable add append it's objectID to the event.
+		for( DrawableListCIt it = data.newlySelectedDrawables.begin(); it != data.newlySelectedDrawables.end(); ++it )
+		{
+			draw = *it;
+			if( draw && draw->getObject() )
+			{
+				teamMsg->appendObjectIDArgument( draw->getObject()->getID() );
+			}
+		}
+	}
+
+	return newSelectionCount;
+}
+
+// ------------------------------------------------------------------------------------------------
+Int InGameUI::selectAllUnitsByTypeAcrossScreen(KindOfMaskType mustBeSet, KindOfMaskType mustBeClear)
+{
+	/// When implementing this, obey TheInGameUI->getMaxSelectCount() if it is > 0
+			
+	IRegion2D region;
+	ICoord2D origin;
+	ICoord2D size;
+ 
+	TheTacticalView->getOrigin( &origin.x, &origin.y );
+	size.x = TheTacticalView->getWidth();
+	size.y = TheTacticalView->getHeight();
+ 
+	buildRegion( &origin, &size, &region );
+
+	Int numSelected = selectAllUnitsByTypeAcrossRegion(&region, mustBeSet, mustBeClear);
+	if (numSelected == -1)
+	{
+		UnicodeString message = TheGameText->fetch( "GUI:NothingSelected" );
+		TheInGameUI->message( message );
+	}
+	else if (numSelected == 0)
+	{
+	}
+	else
+	{
+		UnicodeString message = TheGameText->fetch( "GUI:SelectedAcrossScreen" );
+		TheInGameUI->message( message );
+	}
+	return numSelected;
+}
+
+//-------------------------------------------------------------------------------------------------
+Int InGameUI::selectAllUnitsByTypeAcrossMap(KindOfMaskType mustBeSet, KindOfMaskType mustBeClear)
+{
+	/// When implementing this, obey TheInGameUI->getMaxSelectCount() if it is > 0
+	Int numSelected = selectAllUnitsByTypeAcrossRegion(NULL, mustBeSet, mustBeClear);
+	if (numSelected == -1)
+	{
+		UnicodeString message = TheGameText->fetch( "GUI:NothingSelected" );
+		TheInGameUI->message( message );
+	}
+	else if (numSelected == 0)
+	{
+		Drawable *draw = TheInGameUI->getFirstSelectedDrawable();
+		if( !draw || !draw->getObject() || !draw->getObject()->isKindOf( KINDOF_STRUCTURE ) )
+		{
+			UnicodeString message = TheGameText->fetch( "GUI:SelectedAcrossMap" );
+			TheInGameUI->message( message );
+		}
+	}
+	else
+	{
+		UnicodeString message = TheGameText->fetch( "GUI:SelectedAcrossMap" );
+		TheInGameUI->message( message );
+	}
+	return numSelected;
+}
+
+//-------------------------------------------------------------------------------------------------
+Int InGameUI::selectAllUnitsByType(KindOfMaskType mustBeSet, KindOfMaskType mustBeClear)
+{
+	/// When implementing this, obey TheInGameUI->getMaxSelectCount() if it is > 0
+	Int numSelected = selectAllUnitsByTypeAcrossScreen(mustBeSet, mustBeClear);
+	if (numSelected == -1)
+	{
+		return numSelected;
+	}
+
+	if (numSelected == 0)
+	{
+		Int numSelectedAcrossMap = selectAllUnitsByTypeAcrossMap(mustBeSet, mustBeClear);
+		return numSelectedAcrossMap;
+	}
+	return numSelected;
 }
 
 //-----------------------------------------------------------------------------

@@ -185,10 +185,11 @@ void EMPUpdate::doDisableAttack( void )
 	//Kris -- October 28, 2003 -- Patch 1.01
 	//If the EMP hits an airborne target, then don't allow the EMP
 	//blast to effect anything on the ground.
-	Object *producer = TheGameLogic->findObjectByID( object->getProducerID() );
 	Object *intendedVictim = NULL;
 	Bool onlyEffectAirborne = FALSE;
 	Bool intendedVictimProcessed = FALSE;
+#ifndef RTS_GAME_GENERALS	// without an intended victim everything in range is hit, as in Generals
+	Object *producer = TheGameLogic->findObjectByID( object->getProducerID() );
 	if( producer && producer->getAI() )
 	{
 		intendedVictim = producer->getAI()->getCurrentVictim();
@@ -197,6 +198,7 @@ void EMPUpdate::doDisableAttack( void )
 			onlyEffectAirborne = TRUE;
 		}
 	}
+#endif
 
 	SimpleObjectIterator *iter;
 	Object *curVictim;
@@ -254,6 +256,10 @@ void EMPUpdate::doDisableAttack( void )
 			}
 			else if ( curVictim->isKindOf( KINDOF_AIRCRAFT ) && curVictim->isAirborneTarget() )// is in the sky
       {
+#ifdef RTS_GAME_GENERALS
+				if ( curVictim->isKindOf( KINDOF_TRANSPORT ) && curVictim->getRelationship( object ) == ALLIES)
+					continue;//DONT DISABLE YOUR OWN TRANSPORT PLANES
+#else
         // WITHIN THE SET OF ALL FLYING THINGS, WE WANT TO EXEMPT SUPERWEAPON TRANSPORTS
 //        if ( curVictim->isKindOf( KINDOF_TRANSPORT ) )                  // is transport kindof
 //          if ( curVictim->getContain() )                                // does carry stuff
@@ -263,6 +269,7 @@ void EMPUpdate::doDisableAttack( void )
 
         if ( curVictim->isKindOf( KINDOF_EMP_HARDENED ) ) // self-explanitory
           continue;
+#endif
 
 				curVictim->kill();// @todo this should use some sort of DEADSTICK DIE or something...
 				Drawable *drw = curVictim->getDrawable();

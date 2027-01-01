@@ -679,9 +679,9 @@ void RTS3DScene::renderOneObject(RenderInfoClass &rinfo, RenderObjClass *robj, I
 		}
 
 		//Apply custom render pass for any drawables with heatvision enabled
-		if (draw->getHeatVisionOpacity() != 0 ) 
+		if (draw->getSecondMaterialPassOpacity() != 0 ) 
 		{
-			rinfo.materialPassEmissiveOverride = draw->getHeatVisionOpacity();
+			rinfo.materialPassEmissiveOverride = draw->getSecondMaterialPassOpacity();
 			if (draw->getStealthLook() == STEALTHLOOK_VISIBLE_DETECTED )
 			{
 				// THIS WILL EXPLICITLY SKIP THE FIRST PASS SO THAT HEATVISION ONLY WILL RENDER

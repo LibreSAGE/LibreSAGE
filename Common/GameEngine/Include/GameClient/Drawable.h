@@ -461,6 +461,12 @@ public:
 	
 	const DrawableLocoInfo *getLocoInfo() const { return m_locoInfo; }
 
+#ifdef RTS_GAME_GENERALS	// Zero Hour has no particles that are drawables
+	void attachToParticleSystem( Particle *p );								///< attach this Drawable to a particle system
+	void detachFromParticleSystem( void );										///< detach this from any particle system 
+	void friend_setParticle( Particle *particle ) { m_particle = particle; }
+#endif
+
 	// this method must ONLY be called from the client, NEVER From the logic, not even indirectly.
 	Bool clientOnly_getFirstRenderObjInfo(Coord3D* pos, Real* boundingSphereRadius, Matrix3D* transform);
 
@@ -666,6 +672,9 @@ private:
 	Drawable *m_nextDrawable; 
 	Drawable *m_prevDrawable;		///< list links
 
+#ifdef RTS_GAME_GENERALS
+	Particle *m_particle;				///< particle (if any) that this Drawable is associated with
+#endif
   DynamicAudioEventInfo *m_customSoundAmbientInfo; ///< If not NULL, info about the ambient sound to attach to this object
 
 	UnsignedInt m_status;				///< status bits (see DrawableStatus enum)

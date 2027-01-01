@@ -739,6 +739,9 @@ void ShellGameLoadScreen::update( Int percent )
 //-----------------------------------------------------------------------------
 MultiPlayerLoadScreen::MultiPlayerLoadScreen( void )
 {
+	m_portraitLocalGeneral = NULL;
+	m_featuresLocalGeneral = NULL;
+	m_nameLocalGeneral = NULL;
 	//Added By Sadullah Nader
 	//Initializations missing and needed
 	m_mapPreview = NULL;
@@ -955,6 +958,9 @@ void MultiPlayerLoadScreen::processProgress(Int playerId, Int percentage)
 //-----------------------------------------------------------------------------
 GameSpyLoadScreen::GameSpyLoadScreen( void )
 {
+	m_portraitLocalGeneral = NULL;
+	m_featuresLocalGeneral = NULL;
+	m_nameLocalGeneral = NULL;
 
 	// Added By Sadullah Nader
 	// Initializations missing and needed

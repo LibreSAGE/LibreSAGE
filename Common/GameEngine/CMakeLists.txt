@@ -674,6 +674,10 @@ set(sources
     Source/GameLogic/Object/Update/WaveGuideUpdate.cpp
     Source/GameLogic/Object/Update/ProjectileStreamUpdate.cpp
     Source/GameLogic/Object/Update/StickyBombUpdate.cpp
+    Source/GameLogic/Object/Update/EMPUpdate.cpp
+    Source/GameLogic/Object/Update/SpyVisionUpdate.cpp
+    Source/GameLogic/Object/Update/StealthDetectorUpdate.cpp
+    Source/GameLogic/Object/Update/StealthUpdate.cpp
     Source/GameLogic/Object/Helper/ObjectDefectionHelper.cpp
     Source/GameLogic/Object/Helper/ObjectHelper.cpp
     Source/GameLogic/Object/Helper/ObjectRepulsorHelper.cpp
@@ -835,8 +839,16 @@ set(sources
     Include/GameClient/Snow.h
     Include/GameClient/TerrainVisual.h
     Include/GameClient/ChallengeGenerals.h
+    Include/GameClient/ControlBar.h
+    Include/GameClient/Drawable.h
+    Include/GameClient/Eva.h
+    Include/GameClient/InGameUI.h
+    Include/GameClient/LoadScreen.h
+    Include/GameClient/ParabolicEase.h
+    Include/GameClient/View.h
     Source/Common/Audio/AudioEventRTS.cpp
     Source/Common/Audio/GameAudio.cpp
+    Source/Common/Audio/DynamicAudioEventInfo.cpp
     Source/Common/NameKeyGenerator.cpp
     Source/Common/PerfTimer.cpp
     Source/Common/GlobalData.cpp
@@ -899,6 +911,8 @@ set(sources
     Source/Common/Thing/ModuleFactory.cpp
     Source/GameClient/GUI/ControlBar/ControlBarMultiSelect.cpp
     Source/GameClient/GUI/ControlBar/ControlBarOCLTimer.cpp
+    Source/GameClient/Eva.cpp
+    Source/GameClient/ParabolicEase.cpp
     Source/GameLogic/Object/Collide/FireWeaponCollide.cpp
     Source/GameLogic/Object/Create/GrantUpgradeCreate.cpp
     Source/GameLogic/Object/Die/DieModule.cpp
@@ -909,6 +923,7 @@ set(sources
     Source/GameLogic/Object/Upgrade/StealthUpgrade.cpp
     Source/GameLogic/Object/Upgrade/SubObjectsUpgrade.cpp
     Source/GameLogic/Object/Upgrade/UpgradeModule.cpp
+    Source/GameLogic/Object/Upgrade/ModelConditionUpgrade.cpp
     Source/GameLogic/System/Damage.cpp
     Source/GameLogic/System/GameLogicDispatch.cpp
     Source/GameLogic/Map/PolygonTrigger.cpp
@@ -968,6 +983,10 @@ set(sources
     Include/GameLogic/Module/UpdateModule.h
     Include/GameLogic/Module/UpgradeModule.h
     Include/GameLogic/Module/FXListDie.h
+    Include/GameLogic/Module/EMPUpdate.h
+    Include/GameLogic/Module/SpyVisionUpdate.h
+    Include/GameLogic/Module/StealthUpdate.h
+    Include/GameLogic/Module/ModelConditionUpgrade.h
     Include/Common/Player.h
     Include/Common/PlayerTemplate.h
     Include/Common/SkirmishBattleHonors.h
@@ -978,6 +997,7 @@ set(sources
     Include/Common/GameMath.h
     Include/Common/MessageStream.h
     Include/Common/TerrainTypes.h
+    Include/Common/DynamicAudioEventInfo.h
     Include/GameLogic/Object.h
     Include/GameLogic/PartitionManager.h
     Include/GameLogic/PolygonTrigger.h
@@ -985,6 +1005,9 @@ set(sources
     Include/GameLogic/WeaponSetType.h
     Include/GameLogic/AI.h
     Include/GameLogic/ObjectCreationList.h
+    Include/GameLogic/AIPathfind.h
+    Include/GameLogic/AIStateMachine.h
+    Include/GameLogic/ScriptActions.h
 )
 
 # Unix has neither DbgHelp nor the input method editors of Windows.
