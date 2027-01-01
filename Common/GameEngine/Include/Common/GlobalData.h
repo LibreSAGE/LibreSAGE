@@ -39,6 +39,7 @@
 #include "Common/GameMemory.h"
 #include "Common/SubsystemInterface.h"
 #include "GameClient/Color.h"
+#include "GameClient/ClientRandomValue.h"
 #include "Common/STLTypedefs.h"
 #include "Common/GameCommon.h"
 #include "Common/Money.h"
@@ -55,6 +56,9 @@ enum AIDebugOptions ENUM_INT;
 // PUBLIC /////////////////////////////////////////////////////////////////////////////////////////
 
 const Int MAX_GLOBAL_LIGHTS	= 3;
+
+/// Values for games with 1 to 8 players, as MP1:1.0 to MP8:1.0 in GameData.ini of The Battle for Middle-earth
+const Int MULTIPLAYER_COUNTS	= 8;
 
 //-------------------------------------------------------------------------------------------------
 /** Global data container class
@@ -492,6 +496,9 @@ public:
 	Real m_debugProjectileTileWidth;			///< How wide should these tiles be?
 	Int m_debugProjectileTileDuration;		///< How long should these tiles stay around, in frames?
 	RGBColor m_debugProjectileTileColor;	///< What color should these tiles be?
+	Real m_debugAerialTileWidth;					///< How wide should the tiles of the aerial pathfinder be?
+	Int m_debugAerialTileDuration;				///< How long should these tiles stay around, in frames?
+	RGBColor m_debugAerialTileColor;			///< What color should these tiles be?
 	Bool m_debugIgnoreAsserts;						///< Ignore all asserts.
 	Bool m_debugIgnoreStackTrace;					///< No stacktraces for asserts.
 	Bool m_showCollisionExtents;	///< Used to display collision extents
@@ -508,6 +515,114 @@ public:
 	Int m_packetLoss;							///< Percent of packets to drop
 	Bool m_extraLogging;					///< More expensive debug logging to catch crashes.
 #endif
+
+	// The Battle for Middle-earth: from its GameData.ini, most of them not used yet
+	AsciiString m_genericDamageFieldName;
+	AsciiString m_genericDamageWarningName;
+	Bool m_showProps;
+	Bool m_useHighQualityVideo;
+	Bool m_disablePixelShader;
+	Bool m_anisotropicTerrainTex;
+	Bool m_showSelectedUnitMarker;
+	Bool m_useSimpleHordeDecals;
+	Bool m_useSimpleMergeDecals;
+	Real m_opacityOfSimpleMergeDecals;
+	AsciiString m_defaultUnitHealingBuffFxList;
+	AsciiString m_defaultStructureRepairBuffFxList;
+	UnsignedInt m_timeAfterDamageUntilRepairAllowed;
+	Real m_defaultCameraMinHeight;
+	Real m_defaultCameraMaxHeight;
+	Real m_defaultCameraPitchAngle;
+	Real m_defaultCameraYawAngle;
+	Real m_defaultCameraScrollSpeedScalar;
+	Real m_cameraLockHeightDelta;
+	Int m_supplyBoxesPerTree;
+	Real m_screenEdgeScrollSpeedFactor;
+	Int m_screenEdgeScrollRampTime;	///< in milliseconds
+	Real m_attributeModifierArmorMaxBonus;
+	Real m_damageRadiusMinimumForSplash;
+	Bool m_taintOn;
+	RGBColor m_taintColor;
+	RGBColor m_elvenWoodColor;
+	UnsignedByte m_taintAlpha;
+	UnsignedInt m_defaultVoiceAttackChargeTimeout;
+	Real m_defaultMaxDistanceForEngaged;
+	UnsignedInt m_defaultEngagedStateTimeout;
+	Int m_animationSharingCap;
+	Real m_animationSharingFrameTolerance;
+	Real m_animationSharingSpeedTolerance;
+	Real m_animationSharingWorryThreshold;
+	Real m_animationSharingDrasticThreshold;
+	AsciiString m_particleCursorAnim2DTemplateName;
+	UnsignedInt m_particleCursorBurstCount;
+	GameClientRandomVariable m_particleCursorBurstFactor;
+	Real m_particleCursorStopBurstFactor;
+	UnsignedInt m_particleCursorBurstFrequency;
+	GameClientRandomVariable m_particleCursorParticleLife;
+	GameClientRandomVariable m_particleCursorSystemLife;
+	GameClientRandomVariable m_particleCursorDriftVelX;
+	GameClientRandomVariable m_particleCursorDriftVelY;
+	GameClientRandomVariable m_particleCursorVelocityDrag;
+	GameClientRandomVariable m_particleCursorParticleSize;
+	Bool m_particleCursorPerFrameSize;
+	Int m_particleCursorAlpha;
+	ICoord2D m_particleCursorOffset;
+	ICoord2D m_progressMovieOffset;
+	ICoord2D m_progressMovieSize;
+	Bool m_useHelpTextSystem;
+	Real m_cameraTerrainSampleRadiusForHeight;
+	Bool m_enableHouseColor;
+	Int m_goodCommandPoints;
+	Int m_evilCommandPoints;
+	Int m_goodCommandPointsBonus;
+	Int m_evilCommandPointsBonus;
+	Int m_goodCommandPointsAI;
+	Int m_evilCommandPointsAI;
+	Int m_goodCommandPointsMP2;
+	Int m_evilCommandPointsMP2;
+	Int m_goodCommandPointsMP3;
+	Int m_evilCommandPointsMP3;
+	Int m_goodCommandPointsMP4;
+	Int m_evilCommandPointsMP4;
+	Int m_goodCommandPointsMP56;
+	Int m_evilCommandPointsMP56;
+	Int m_goodCommandPointsMP78;
+	Int m_evilCommandPointsMP78;
+	Int m_initialMaxRingLevel;
+	Real m_resourceBonusMultiplier;
+	Int m_goodCommandPointLimit;
+	Int m_evilCommandPointLimit;
+	Int m_powerLimit;
+	Real m_resourceMultiplierLimit;
+	std::vector<AsciiString> m_treeFadeObjectFilter;	///< @todo the types of object it names, see ObjectFilter.cpp
+	Real m_multiPlayMoneyMult[MULTIPLAYER_COUNTS];
+	Real m_multiPlayUnitXPMult[MULTIPLAYER_COUNTS];
+	Real m_multiPlayBuildingXPMult[MULTIPLAYER_COUNTS];
+	Real m_multiPlayUnitSpeedMult[MULTIPLAYER_COUNTS];
+	Real m_multiPlayBuildingSpeedMult[MULTIPLAYER_COUNTS];
+	AsciiString m_tutorialMap;
+	AsciiString m_tutorialLoadMovie;
+	std::vector<AsciiString> m_tutorialObjective;
+	std::vector<AsciiString> m_objectsThatScore;	///< @todo the types of object it names, see ObjectFilter.cpp
+	Int m_scoreKeeperUnitsBuiltMultiplier;
+	Int m_scoreKeeperUnitsDestroyedMultiplier;
+	Int m_scoreKeeperStructuresBuiltMultiplier;
+	Int m_scoreKeeperStructuresDestroyedMultiplier;
+	Int m_scoreKeeperHeroesVettedMultiplier;
+	Int m_scoreKeeperUnitsVettedMultiplier;
+	Int m_scoreKeeperObjectivesCompletedMultiplier;
+	Int m_scoreKeeperSuppliesCollectedMultiplier;
+	Int m_scoreKeeperPowerPointsMultiplier;
+	Int m_scoreKeeperRegionCommandPointsMultiplier;
+	Int m_scoreKeeperRegionResourcesMultiplier;
+	Int m_scoreKeeperRegionPowerPointsMultiplier;
+	Int m_scoreKeeperTimeTakenMultiplier;
+	Int m_scoreKeeperTimeTakenMaximumScore;
+	Int m_scoreKeeperTimeTakenMinimumScore;
+	Int m_scoreKeeperTotalVictoryRequiredScore;
+	Int m_scoreKeeperNormalVictoryRequiredScore;
+	Int m_scoreKeeperNormalVictoryRequiredObjectivesPercentage;
+	Int m_tintUnitIfPathingForMoreThan;
 
 	Bool				m_isBreakableMovie;							///< if we enter a breakable movie, set this flag
 	Bool				m_breakTheMovie;								///< The user has hit escape!

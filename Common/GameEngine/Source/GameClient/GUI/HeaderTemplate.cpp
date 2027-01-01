@@ -144,7 +144,7 @@ void HeaderTemplateManager::init( void )
 {
 	INI ini;
 	AsciiString fname;
-	fname.format("Data\\%s\\HeaderTemplate.ini", GetRegistryLanguage().str());
+	fname.format(LANGUAGE_FOLDER "HeaderTemplate.ini", GetRegistryLanguage().str());
 	OSVERSIONINFO	osvi;
 	osvi.dwOSVersionInfoSize=sizeof(OSVERSIONINFO);
 	if (GetVersionEx(&osvi))
@@ -152,7 +152,7 @@ void HeaderTemplateManager::init( void )
 		if (osvi.dwPlatformId == VER_PLATFORM_WIN32_WINDOWS)
 		{	AsciiString tempName;
 
-			tempName.format("Data\\%s\\HeaderTemplate9x.ini", GetRegistryLanguage().str());
+			tempName.format(LANGUAGE_FOLDER "HeaderTemplate9x.ini", GetRegistryLanguage().str());
 			if (TheFileSystem->doesFileExist(tempName.str()))
 				fname = tempName;
 		}

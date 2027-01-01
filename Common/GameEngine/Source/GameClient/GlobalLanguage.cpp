@@ -91,6 +91,17 @@ static const FieldParse TheGlobalLanguageDataFieldParseTable[] =
 	{ "CreditsMinorTitleFont",				GlobalLanguage::parseFontDesc,	NULL,	offsetof( GlobalLanguage, m_creditsPositionFont) },
 	{ "CreditsNormalFont",				GlobalLanguage::parseFontDesc,	NULL,	offsetof( GlobalLanguage, m_creditsNormalFont) },
 
+	// The Battle for Middle-earth
+	{ "DecimalSeparator",			INI::parseAsciiString,	NULL,	offsetof( GlobalLanguage, m_decimalSeparator ) },
+	{ "ThousandSeparator",			INI::parseAsciiString,	NULL,	offsetof( GlobalLanguage, m_thousandSeparator ) },
+	{ "TimeMinuteToSecondSeparator",	INI::parseAsciiString,	NULL,	offsetof( GlobalLanguage, m_timeMinuteToSecondSeparator ) },
+	{ "AudioLanguage",				INI::parseAsciiString,	NULL,	offsetof( GlobalLanguage, m_audioLanguage ) },
+	{ "AudioSubtitleFont",			GlobalLanguage::parseFontDesc,	NULL,	offsetof( GlobalLanguage, m_audioSubtitleFont ) },
+	{ "HelpBoxNameFont",				GlobalLanguage::parseFontDesc,	NULL,	offsetof( GlobalLanguage, m_helpBoxNameFont ) },
+	{ "HelpBoxCostFont",				GlobalLanguage::parseFontDesc,	NULL,	offsetof( GlobalLanguage, m_helpBoxCostFont ) },
+	{ "HelpBoxShortcutFont",			GlobalLanguage::parseFontDesc,	NULL,	offsetof( GlobalLanguage, m_helpBoxShortcutFont ) },
+	{ "HelpBoxDescriptionFont",		GlobalLanguage::parseFontDesc,	NULL,	offsetof( GlobalLanguage, m_helpBoxDescriptionFont ) },
+
 	{ NULL,					NULL,						NULL,						0 }  // keep this last
 };
 
@@ -139,14 +150,14 @@ void GlobalLanguage::init( void )
 
 	INI ini;
 	AsciiString fname;
-	fname.format("Data\\%s\\Language.ini", GetRegistryLanguage().str());
+	fname.format(LANGUAGE_FOLDER "Language.ini", GetRegistryLanguage().str());
 
 	OSVERSIONINFO	osvi;
 	osvi.dwOSVersionInfoSize=sizeof(OSVERSIONINFO);
 
 	//GS NOTE: Must call doesFileExist in either case so that NameKeyGenerator will stay in sync
 	AsciiString tempName;
-	tempName.format("Data\\%s\\Language9x.ini", GetRegistryLanguage().str());
+	tempName.format(LANGUAGE_FOLDER "Language9x.ini", GetRegistryLanguage().str());
 	bool isExist = TheFileSystem->doesFileExist(tempName.str());
 	if (GetVersionEx(&osvi)  &&  osvi.dwPlatformId == VER_PLATFORM_WIN32_WINDOWS  && isExist)
 	{	//check if we're running Win9x variant since they may need different fonts

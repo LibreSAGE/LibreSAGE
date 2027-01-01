@@ -74,6 +74,7 @@ const FieldParse WaterTransparencySetting::m_waterTransparencySettingFieldParseT
 	{ "SkyboxTextureS",							INI::parseAsciiString,NULL,			offsetof( WaterTransparencySetting, m_skyboxTextureS ) },
 	{ "SkyboxTextureW",							INI::parseAsciiString,NULL,			offsetof( WaterTransparencySetting, m_skyboxTextureW ) },
 	{ "SkyboxTextureT",							INI::parseAsciiString,NULL,			offsetof( WaterTransparencySetting, m_skyboxTextureT ) },
+	{ "RiverTransparencyMultiplier",	INI::parseReal,				NULL,			offsetof( WaterTransparencySetting, m_riverTransparencyMultiplier ) },	// The Battle for Middle-earth
 
 
 	{ 0, 0, 0, 0 },

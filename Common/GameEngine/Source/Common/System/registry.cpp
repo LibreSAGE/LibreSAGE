@@ -34,6 +34,9 @@
 #ifdef RTS_GAME_GENERALS
 #define GAME_REGISTRY_PATH "SOFTWARE\\Electronic Arts\\EA Games\\Generals"
 #define GAME_SKU "generals"
+#elif defined(RTS_GAME_BFME)
+#define GAME_REGISTRY_PATH "SOFTWARE\\Electronic Arts\\EA Games\\The Battle for Middle-earth"
+#define GAME_SKU "lotrbfme"	// only for the URLs of the patches; the real one is not known
 #else
 #define GAME_REGISTRY_PATH "SOFTWARE\\Electronic Arts\\EA Games\\Command and Conquer Generals Zero Hour"
 #define GAME_SKU "GeneralsZH"

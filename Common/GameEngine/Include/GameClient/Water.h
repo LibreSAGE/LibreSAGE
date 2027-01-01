@@ -92,6 +92,7 @@ class WaterTransparencySetting : public Overridable
 		AsciiString m_skyboxTextureS;
 		AsciiString m_skyboxTextureW;
 		AsciiString m_skyboxTextureT;
+		Real m_riverTransparencyMultiplier;		///< The Battle for Middle-earth, not used yet
 
 	public:
 		WaterTransparencySetting()
@@ -106,6 +107,7 @@ class WaterTransparencySetting : public Overridable
 			m_radarColor.blue = 1.0f;
 			m_standingWaterTexture = "TWWater01.tga";
 			m_additiveBlend = FALSE;
+			m_riverTransparencyMultiplier = 1.0f;
 
 			m_skyboxTextureN = "TSMorningN.tga";
 			m_skyboxTextureE = "TSMorningE.tga";

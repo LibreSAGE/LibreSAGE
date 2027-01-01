@@ -30,6 +30,8 @@
 #include "GameLogic/ScriptEngine.h"
 
 extern void parseReallyLowMHz( INI* ini);		// GameLOD.cpp
+extern void parseAudioLowMHz( INI* ini);		// GameLOD.cpp
+extern void parseAudioLODDefinition( INI* ini);		// GameLOD.cpp
 
 //-------------------------------------------------------------------------------------------------
 /** This is the table of data types we can have in INI files.  To add a new data type
@@ -94,6 +96,8 @@ static BlockParse theTypeTable[] =
 	{ NULL, "LODPreset",						INI::parseLODPreset },
 	{ NULL, "BenchProfile",					INI::parseBenchProfile },
 	{ NULL, "ReallyLowMHz",					parseReallyLowMHz },
+	{ NULL, "AudioLOD",							parseAudioLODDefinition },	// The Battle for Middle-earth
+	{ NULL, "AudioLowMHz",					parseAudioLowMHz },					// The Battle for Middle-earth
 	{ NULL, "MultiplayerStartingMoneyChoice",	INI::parseMultiplayerStartingMoneyChoiceDefinition },
 	{ NULL, "Weather",						INI::parseWeatherDefinition },
 #ifdef RTS_GAME_ZEROHOUR

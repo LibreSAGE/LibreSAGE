@@ -76,13 +76,31 @@ static const FieldParse TheStaticGameLODFieldParseTable[] =
 	{ "UseEmissiveNightMaterials",		INI::parseBool,					NULL,	offsetof( StaticGameLODInfo, m_useEmissiveNightMaterials ) },
 	{ "UseHeatEffects",					INI::parseBool,					NULL,	offsetof( StaticGameLODInfo, m_useHeatEffects ) },
 	{ "TextureReductionFactor",		INI::parseInt,					NULL,	offsetof( StaticGameLODInfo, m_textureReduction ) },
+
+	// The Battle for Middle-earth
+	{ "UseAnisotropic",					INI::parseBool,					NULL,	offsetof( StaticGameLODInfo, m_useAnisotropic ) },
+	{ "UsePixelShaders",				INI::parseBool,					NULL,	offsetof( StaticGameLODInfo, m_usePixelShaders ) },
+	{ "GrassDrawSkip",					INI::parseInt,					NULL,	offsetof( StaticGameLODInfo, m_grassDrawSkip ) },
+	{ "ShowProps",						INI::parseBool,					NULL,	offsetof( StaticGameLODInfo, m_showProps ) },
+	{ "UseHighQualityVideo",			INI::parseBool,					NULL,	offsetof( StaticGameLODInfo, m_useHighQualityVideo ) },
+	{ "AnimationDetail",				INI::parseStaticGameLODLevel,	NULL,	offsetof( StaticGameLODInfo, m_animationDetail ) },
+	{ "MinParticlePriority",			INI::parseIndexList, ParticlePriorityNames,	offsetof( StaticGameLODInfo, m_minParticlePriority ) },
+	{ "MinParticleSkipPriority",		INI::parseIndexList, ParticlePriorityNames,	offsetof( StaticGameLODInfo, m_minParticleSkipPriority ) },
+
+	{ NULL,								NULL,							NULL,	0 }
 };
 
 static const char *StaticGameLODNames[]=
 {
+#ifdef RTS_GAME_BFME
+	"VeryLow",
+#endif
 	"Low",
 	"Medium",
 	"High",
+#ifdef RTS_GAME_BFME
+	"UltraHigh",
+#endif
 	"Custom"
 };
 
@@ -111,6 +129,14 @@ StaticGameLODInfo::StaticGameLODInfo(void)
 	m_useFpsLimit = TRUE;
 	m_enableDynamicLOD = TRUE;
 	m_useTrees = TRUE;
+	m_useAnisotropic = FALSE;
+	m_usePixelShaders = TRUE;
+	m_grassDrawSkip = 1;
+	m_showProps = TRUE;
+	m_useHighQualityVideo = TRUE;
+	m_animationDetail = STATIC_GAME_LOD_HIGH;
+	m_minParticlePriority = PARTICLE_PRIORITY_LOWEST;
+	m_minParticleSkipPriority = PARTICLE_PRIORITY_LOWEST;
 }
 
 static const FieldParse TheDynamicGameLODFieldParseTable[] = 
@@ -121,10 +147,28 @@ static const FieldParse TheDynamicGameLODFieldParseTable[] =
 	{ "SlowDeathScale",					INI::parseReal,					NULL,	offsetof( DynamicGameLODInfo, m_slowDeathScale)},
 	{ "MinParticlePriority",			INI::parseIndexList, ParticlePriorityNames,	offsetof( DynamicGameLODInfo, m_minDynamicParticlePriority)},
 	{ "MinParticleSkipPriority",		INI::parseIndexList, ParticlePriorityNames,	offsetof( DynamicGameLODInfo, m_minDynamicParticleSkipPriority)},
+	{ NULL,								NULL,							NULL,	0 }
+};
+
+static const FieldParse TheAudioLODFieldParseTable[] =
+{
+	{ "MaximumAmbientStreams",			INI::parseInt,					NULL,	offsetof( AudioLODInfo, m_maximumAmbientStreams)},
+	{ "AllowDolby",						INI::parseBool,					NULL,	offsetof( AudioLODInfo, m_allowDolby)},
+	{ "AllowReverb",					INI::parseBool,					NULL,	offsetof( AudioLODInfo, m_allowReverb)},
+	{ NULL,								NULL,							NULL,	0 }
+};
+
+static const char *AudioLODNames[]=
+{
+	"Low",
+	"High"
 };
 
 static const char *DynamicGameLODNames[]=
 {
+#ifdef RTS_GAME_BFME
+	"VeryLow",
+#endif
 	"Low",
 	"Medium",
 	"High",
@@ -160,6 +204,28 @@ void parseReallyLowMHz(INI* ini)
 	if (TheGameLODManager)
 	{
 		TheGameLODManager->setReallyLowMHz(mhz);
+	}
+}
+
+void parseAudioLowMHz(INI* ini)
+{
+	Int mhz;
+	INI::parseInt(ini,NULL,&mhz,NULL);
+	if (TheGameLODManager)
+	{
+		TheGameLODManager->setAudioLowMHz(mhz);
+	}
+}
+
+/**Parse a description of the sound settings for a given detail level*/
+void parseAudioLODDefinition(INI* ini)
+{
+	AsciiString name = ini->getNextToken();
+	if( TheGameLODManager )
+	{
+		Int index = TheGameLODManager->getAudioLODIndex(name);
+		if (index != AUDIO_LOD_UNKNOWN)
+			ini->initFromINI( &TheGameLODManager->m_audioLODInfo[index], TheAudioLODFieldParseTable );
 	}
 }
 
@@ -203,6 +269,11 @@ void INI::parseLODPreset( INI* ini )
 				INI::parseInt(ini,NULL,&preset->m_mhz,NULL);
 				INI::parseIndexList(ini,NULL,&preset->m_videoType,VideoNames);
 				INI::parseInt(ini,NULL,&preset->m_memory,NULL);
+#ifdef RTS_GAME_BFME
+				INI::parseInt(ini,NULL,&preset->m_unknownAmount,NULL);
+				INI::parseInt(ini,NULL,&preset->m_xResolution,NULL);
+				INI::parseInt(ini,NULL,&preset->m_yResolution,NULL);
+#endif
 			}
 		}
 	}
@@ -232,6 +303,7 @@ GameLODManager::GameLODManager(void)
 	m_numBenchProfiles=0;
 	m_currentTextureReduction=0;
 	m_reallyLowMHz = 400;
+	m_audioLowMHz = 0;
 	
 	for (Int i=0; i<STATIC_GAME_LOD_CUSTOM; i++)
 		m_numLevelPresets[i]=0;
@@ -311,7 +383,7 @@ void GameLODManager::init(void)
 
 	 		m_compositeBenchIndex = m_intBenchIndex + m_floatBenchIndex;	///@todo: Need to scale these based on our apps usage of int/float/mem ops.
 
-			StaticGameLODLevel currentLevel=STATIC_GAME_LOD_LOW;
+			StaticGameLODLevel currentLevel=STATIC_GAME_LOD_LOWEST;
 			BenchProfile *prof=m_benchProfiles;
 			m_cpuType = P3;	//assume lowest spec.
 			m_cpuFreq = 1000;	//assume lowest spec.
@@ -320,7 +392,7 @@ void GameLODManager::init(void)
 				//Check if we're within 5% of the performance of this cpu profile.
 				if (m_intBenchIndex/prof->m_intBenchIndex >= PROFILE_ERROR_LIMIT && m_floatBenchIndex/prof->m_floatBenchIndex >= PROFILE_ERROR_LIMIT && m_memBenchIndex/prof->m_memBenchIndex >= PROFILE_ERROR_LIMIT)
 				{	
-					for (Int i=STATIC_GAME_LOD_HIGH; i >= STATIC_GAME_LOD_LOW; i--)
+					for (Int i=STATIC_GAME_LOD_HIGHEST; i >= STATIC_GAME_LOD_LOWEST; i--)
 					{
 						LODPresetInfo *preset=&m_lodPresets[i][0];	//pointer to first preset at this LOD level.
 						for (Int j=0; j<m_numLevelPresets[i]; j++)
@@ -399,6 +471,19 @@ Int GameLODManager::getStaticGameLODIndex(AsciiString name)
 	return STATIC_GAME_LOD_UNKNOWN;
 }
 
+/**Convert LOD name to an index*/
+Int GameLODManager::getAudioLODIndex(AsciiString name)
+{
+	for (Int i=0; i<AUDIO_LOD_COUNT; ++i)
+	{
+		if (name.compareNoCase(AudioLODNames[i]) == 0)
+			return i;
+	}
+
+	DEBUG_CRASH(( "GameLODManager::getAudioLODIndex - Invalid LOD name '%s'\n", name.str() ));
+	return AUDIO_LOD_UNKNOWN;
+}
+
 /**Parse a description of all the LOD settings for a given detail level*/
 void INI::parseStaticGameLODDefinition( INI* ini )
 {
@@ -449,7 +534,7 @@ StaticGameLODLevel GameLODManager::findStaticLODLevel(void)
 	if (m_idealDetailLevel == STATIC_GAME_LOD_UNKNOWN)
 	{
 		//search all our presets for matching hardware
-		m_idealDetailLevel = STATIC_GAME_LOD_LOW;
+		m_idealDetailLevel = STATIC_GAME_LOD_LOWEST;
 
 		//get system configuration - only need vide chip type, got rest in ::init().
 		testMinimumRequirements(&m_videoChipType,NULL,NULL,NULL,NULL,NULL,NULL);
@@ -458,7 +543,7 @@ StaticGameLODLevel GameLODManager::findStaticLODLevel(void)
 
 		Int numMBRam=(Int)(m_numRAM/(1024*1024));
 
-		for (Int i=STATIC_GAME_LOD_HIGH; i >= STATIC_GAME_LOD_LOW; i--)
+		for (Int i=STATIC_GAME_LOD_HIGHEST; i >= STATIC_GAME_LOD_LOWEST; i--)
 		{
 				LODPresetInfo *preset=&m_lodPresets[i][0];	//pointer to first preset at this LOD level.
 				for (Int j=0; j<m_numLevelPresets[i]; j++)
@@ -533,7 +618,7 @@ void GameLODManager::applyStaticLODLevel(StaticGameLODLevel level)
 		requestedTrees = lodInfo->m_useTrees;
 	}
 	else
-	if (level >= STATIC_GAME_LOD_LOW)
+	if (level >= STATIC_GAME_LOD_LOWEST)
 	{	//normal non-custom level gets texture reduction based on recommendation
 		requestedTextureReduction = getRecommendedTextureReduction();
 	}
@@ -652,12 +737,12 @@ DynamicGameLODLevel GameLODManager::findDynamicLODLevel(Real averageFPS)
 {
 	Int ifps=(Int)(averageFPS);	//convert to integer.
 
-	for (Int i=DYNAMIC_GAME_LOD_VERY_HIGH; i>=DYNAMIC_GAME_LOD_LOW; i--)
+	for (Int i=DYNAMIC_GAME_LOD_VERY_HIGH; i>=DYNAMIC_GAME_LOD_LOWEST; i--)
 	{	//check which of the LOD levels matches our fps
 		if (m_dynamicGameLODInfo[i].m_minFPS < ifps)
 			return (DynamicGameLODLevel)i;
 	}
-	return DYNAMIC_GAME_LOD_LOW;	//none of the low levels were slow enough so pick the lowest.
+	return DYNAMIC_GAME_LOD_LOWEST;	//none of the low levels were slow enough so pick the lowest.
 }
 
 /**Set all game systems to match the desired LOD level.*/
@@ -692,7 +777,7 @@ Int GameLODManager::getRecommendedTextureReduction(void)
 		findStaticLODLevel();	//it was never tested, so test now.
 
 	if (!m_memPassed)	//if they have < 256 MB, force them to low res textures.
-		return m_staticGameLODInfo[STATIC_GAME_LOD_LOW].m_textureReduction;
+		return m_staticGameLODInfo[STATIC_GAME_LOD_LOWEST].m_textureReduction;
 
 	return m_staticGameLODInfo[m_idealDetailLevel].m_textureReduction;
 }

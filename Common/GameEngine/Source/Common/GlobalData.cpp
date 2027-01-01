@@ -65,6 +65,27 @@ GlobalData* GlobalData::m_theOriginal = NULL;
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 // PRIVATE DATA ///////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+/** A time in seconds, stored in milliseconds */
+static void parseSecondsToMsecs( INI *ini, void * /*instance*/, void *store, const void * /*userData*/ )
+{
+	*(Int *)store = (Int)(INI::scanReal( ini->getNextToken() ) * 1000.0f);
+}
+
+/** MP1:value to MP8:value, for the number of players. Missing ones keep their value */
+static void parsePlayerCountMultipliers( INI *ini, void * /*instance*/, void *store, const void * /*userData*/ )
+{
+	Real *values = (Real *)store;
+	for( const char *token = ini->getNextToken(); token != NULL; token = ini->getNextTokenOrNull() )
+	{
+		Int count;
+		Real value;
+		if( sscanf( token, "MP%d:%f", &count, &value ) != 2 || count < 1 || count > MULTIPLAYER_COUNTS )
+			throw INI_INVALID_DATA;
+		values[ count - 1 ] = value;
+	}
+}
+
 /*static*/ const FieldParse GlobalData::s_GlobalDataFieldParseTable[] = 
 {
 	{ "Windowed",									INI::parseBool,				NULL,			offsetof( GlobalData, m_windowed ) },
@@ -87,7 +108,7 @@ GlobalData* GlobalData::m_theOriginal = NULL;
 	{ "Use3WayTerrainBlends",			INI::parseInt,				NULL,			offsetof( GlobalData, m_use3WayTerrainBlends ) },
 	{ "StretchTerrain",						INI::parseBool,				NULL,			offsetof( GlobalData, m_stretchTerrain ) },
 	{ "UseHalfHeightMap",					INI::parseBool,				NULL,			offsetof( GlobalData, m_useHalfHeightMap ) },
-#ifdef RTS_GAME_GENERALS
+#ifndef RTS_GAME_ZEROHOUR
 	{ "UserDataLeafName",					INI::parseQuotedAsciiString,	NULL,			offsetof( GlobalData, m_userDataLeafName ) },
 #endif
 	
@@ -491,6 +512,115 @@ GlobalData* GlobalData::m_theOriginal = NULL;
 	{ "KeyboardCameraRotateSpeed", INI::parseReal, NULL, offsetof( GlobalData, m_keyboardCameraRotateSpeed ) },
 	{ "PlayStats",									INI::parseInt,				NULL,			offsetof( GlobalData, m_playStats ) },
 
+	// The Battle for Middle-earth
+	{ "GenericDamageFieldName",                           INI::parseAsciiString,                  NULL, offsetof( GlobalData, m_genericDamageFieldName ) },
+	{ "GenericDamageWarningName",                         INI::parseAsciiString,                  NULL, offsetof( GlobalData, m_genericDamageWarningName ) },
+	{ "ShowProps",                                        INI::parseBool,                         NULL, offsetof( GlobalData, m_showProps ) },
+	{ "UseHighQualityVideo",                              INI::parseBool,                         NULL, offsetof( GlobalData, m_useHighQualityVideo ) },
+	{ "DisablePixelShader",                               INI::parseBool,                         NULL, offsetof( GlobalData, m_disablePixelShader ) },
+	{ "AnisotropicTerrainTex",                            INI::parseBool,                         NULL, offsetof( GlobalData, m_anisotropicTerrainTex ) },
+	{ "ShowSelectedUnitMarker",                           INI::parseBool,                         NULL, offsetof( GlobalData, m_showSelectedUnitMarker ) },
+	{ "UseSimpleHordeDecals",                             INI::parseBool,                         NULL, offsetof( GlobalData, m_useSimpleHordeDecals ) },
+	{ "UseSimpleMergeDecals",                             INI::parseBool,                         NULL, offsetof( GlobalData, m_useSimpleMergeDecals ) },
+	{ "OpacityOfSimpleMergeDecals",                       INI::parsePercentToReal,                NULL, offsetof( GlobalData, m_opacityOfSimpleMergeDecals ) },
+	{ "DefaultUnitHealingBuffFxList",                     INI::parseAsciiString,                  NULL, offsetof( GlobalData, m_defaultUnitHealingBuffFxList ) },
+	{ "DefaultStructureRepairBuffFxList",                 INI::parseAsciiString,                  NULL, offsetof( GlobalData, m_defaultStructureRepairBuffFxList ) },
+	{ "TimeAfterDamageUntilRepairAllowed",                INI::parseUnsignedInt,                  NULL, offsetof( GlobalData, m_timeAfterDamageUntilRepairAllowed ) },
+	{ "DefaultCameraMinHeight",                           INI::parseReal,                         NULL, offsetof( GlobalData, m_defaultCameraMinHeight ) },
+	{ "DefaultCameraMaxHeight",                           INI::parseReal,                         NULL, offsetof( GlobalData, m_defaultCameraMaxHeight ) },
+	{ "DefaultCameraPitchAngle",                          INI::parseReal,                         NULL, offsetof( GlobalData, m_defaultCameraPitchAngle ) },
+	{ "DefaultCameraYawAngle",                            INI::parseReal,                         NULL, offsetof( GlobalData, m_defaultCameraYawAngle ) },
+	{ "DefaultCameraScrollSpeedScalar",                   INI::parseReal,                         NULL, offsetof( GlobalData, m_defaultCameraScrollSpeedScalar ) },
+	{ "CameraLockHeightDelta",                            INI::parseReal,                         NULL, offsetof( GlobalData, m_cameraLockHeightDelta ) },
+	{ "SupplyBoxesPerTree",                               INI::parseInt,                          NULL, offsetof( GlobalData, m_supplyBoxesPerTree ) },
+	{ "UseCameraInReplay",                                INI::parseBool,                         NULL, offsetof( GlobalData, m_useCameraInReplay ) },
+	{ "ScreenEdgeScrollSpeedFactor",                      INI::parseReal,                         NULL, offsetof( GlobalData, m_screenEdgeScrollSpeedFactor ) },
+	{ "ScreenEdgeScrollRampTime",                         parseSecondsToMsecs,                    NULL, offsetof( GlobalData, m_screenEdgeScrollRampTime ) },
+	{ "AttributeModifierArmorMaxBonus",                   INI::parsePercentToReal,                NULL, offsetof( GlobalData, m_attributeModifierArmorMaxBonus ) },
+	{ "DamageRadiusMinimumForSplash",                     INI::parseReal,                         NULL, offsetof( GlobalData, m_damageRadiusMinimumForSplash ) },
+	{ "TaintOn",                                          INI::parseBool,                         NULL, offsetof( GlobalData, m_taintOn ) },
+	{ "TaintColor",                                       INI::parseRGBColor,                     NULL, offsetof( GlobalData, m_taintColor ) },
+	{ "ElvenWoodColor",                                   INI::parseRGBColor,                     NULL, offsetof( GlobalData, m_elvenWoodColor ) },
+	{ "TaintAlpha",                                       INI::parseUnsignedByte,                 NULL, offsetof( GlobalData, m_taintAlpha ) },
+	{ "DefaultVoiceAttackChargeTimeout",                  INI::parseDurationUnsignedInt,          NULL, offsetof( GlobalData, m_defaultVoiceAttackChargeTimeout ) },
+	{ "DefaultMaxDistanceForEngaged",                     INI::parseReal,                         NULL, offsetof( GlobalData, m_defaultMaxDistanceForEngaged ) },
+	{ "DefaultEngagedStateTimeout",                       INI::parseDurationUnsignedInt,          NULL, offsetof( GlobalData, m_defaultEngagedStateTimeout ) },
+	{ "AnimationSharingCap",                              INI::parseInt,                          NULL, offsetof( GlobalData, m_animationSharingCap ) },
+	{ "AnimationSharingFrameTolerance",                   INI::parseReal,                         NULL, offsetof( GlobalData, m_animationSharingFrameTolerance ) },
+	{ "AnimationSharingSpeedTolerance",                   INI::parseReal,                         NULL, offsetof( GlobalData, m_animationSharingSpeedTolerance ) },
+	{ "AnimationSharingWorryThreshold",                   INI::parseReal,                         NULL, offsetof( GlobalData, m_animationSharingWorryThreshold ) },
+	{ "AnimationSharingDrasticThreshold",                 INI::parseReal,                         NULL, offsetof( GlobalData, m_animationSharingDrasticThreshold ) },
+	{ "ParticleCursorAnim2DTemplateName",                 INI::parseAsciiString,                  NULL, offsetof( GlobalData, m_particleCursorAnim2DTemplateName ) },
+	{ "ParticleCursorBurstCount",                         INI::parseUnsignedInt,                  NULL, offsetof( GlobalData, m_particleCursorBurstCount ) },
+	{ "ParticleCursorBurstFactor",                        INI::parseGameClientRandomVariable,     NULL, offsetof( GlobalData, m_particleCursorBurstFactor ) },
+	{ "ParticleCursorStopBurstFactor",                    INI::parseReal,                         NULL, offsetof( GlobalData, m_particleCursorStopBurstFactor ) },
+	{ "ParticleCursorBurstFrequency",                     INI::parseUnsignedInt,                  NULL, offsetof( GlobalData, m_particleCursorBurstFrequency ) },
+	{ "ParticleCursorParticleLife",                       INI::parseGameClientRandomVariable,     NULL, offsetof( GlobalData, m_particleCursorParticleLife ) },
+	{ "ParticleCursorSystemLife",                         INI::parseGameClientRandomVariable,     NULL, offsetof( GlobalData, m_particleCursorSystemLife ) },
+	{ "ParticleCursorDriftVelX",                          INI::parseGameClientRandomVariable,     NULL, offsetof( GlobalData, m_particleCursorDriftVelX ) },
+	{ "ParticleCursorDriftVelY",                          INI::parseGameClientRandomVariable,     NULL, offsetof( GlobalData, m_particleCursorDriftVelY ) },
+	{ "ParticleCursorVelocityDrag",                       INI::parseGameClientRandomVariable,     NULL, offsetof( GlobalData, m_particleCursorVelocityDrag ) },
+	{ "ParticleCursorParticleSize",                       INI::parseGameClientRandomVariable,     NULL, offsetof( GlobalData, m_particleCursorParticleSize ) },
+	{ "ParticleCursorPerFrameSize",                       INI::parseBool,                         NULL, offsetof( GlobalData, m_particleCursorPerFrameSize ) },
+	{ "ParticleCursorAlpha",                              INI::parseInt,                          NULL, offsetof( GlobalData, m_particleCursorAlpha ) },
+	{ "ParticleCursorOffset",                             INI::parseICoord2D,                     NULL, offsetof( GlobalData, m_particleCursorOffset ) },
+	{ "ProgressMovieOffset",                              INI::parseICoord2D,                     NULL, offsetof( GlobalData, m_progressMovieOffset ) },
+	{ "ProgressMovieSize",                                INI::parseICoord2D,                     NULL, offsetof( GlobalData, m_progressMovieSize ) },
+	{ "UseHelpTextSystem",                                INI::parseBool,                         NULL, offsetof( GlobalData, m_useHelpTextSystem ) },
+	{ "CameraTerrainSampleRadiusForHeight",               INI::parseReal,                         NULL, offsetof( GlobalData, m_cameraTerrainSampleRadiusForHeight ) },
+	{ "EnableHouseColor",                                 INI::parseBool,                         NULL, offsetof( GlobalData, m_enableHouseColor ) },
+	{ "GoodCommandPoints",                                INI::parseInt,                          NULL, offsetof( GlobalData, m_goodCommandPoints ) },
+	{ "EvilCommandPoints",                                INI::parseInt,                          NULL, offsetof( GlobalData, m_evilCommandPoints ) },
+	{ "GoodCommandPointsBonus",                           INI::parseInt,                          NULL, offsetof( GlobalData, m_goodCommandPointsBonus ) },
+	{ "EvilCommandPointsBonus",                           INI::parseInt,                          NULL, offsetof( GlobalData, m_evilCommandPointsBonus ) },
+	{ "GoodCommandPointsAI",                              INI::parseInt,                          NULL, offsetof( GlobalData, m_goodCommandPointsAI ) },
+	{ "EvilCommandPointsAI",                              INI::parseInt,                          NULL, offsetof( GlobalData, m_evilCommandPointsAI ) },
+	{ "GoodCommandPointsMP2",                             INI::parseInt,                          NULL, offsetof( GlobalData, m_goodCommandPointsMP2 ) },
+	{ "EvilCommandPointsMP2",                             INI::parseInt,                          NULL, offsetof( GlobalData, m_evilCommandPointsMP2 ) },
+	{ "GoodCommandPointsMP3",                             INI::parseInt,                          NULL, offsetof( GlobalData, m_goodCommandPointsMP3 ) },
+	{ "EvilCommandPointsMP3",                             INI::parseInt,                          NULL, offsetof( GlobalData, m_evilCommandPointsMP3 ) },
+	{ "GoodCommandPointsMP4",                             INI::parseInt,                          NULL, offsetof( GlobalData, m_goodCommandPointsMP4 ) },
+	{ "EvilCommandPointsMP4",                             INI::parseInt,                          NULL, offsetof( GlobalData, m_evilCommandPointsMP4 ) },
+	{ "GoodCommandPointsMP56",                            INI::parseInt,                          NULL, offsetof( GlobalData, m_goodCommandPointsMP56 ) },
+	{ "EvilCommandPointsMP56",                            INI::parseInt,                          NULL, offsetof( GlobalData, m_evilCommandPointsMP56 ) },
+	{ "GoodCommandPointsMP78",                            INI::parseInt,                          NULL, offsetof( GlobalData, m_goodCommandPointsMP78 ) },
+	{ "EvilCommandPointsMP78",                            INI::parseInt,                          NULL, offsetof( GlobalData, m_evilCommandPointsMP78 ) },
+	{ "InitialMaxRingLevel",                              INI::parseInt,                          NULL, offsetof( GlobalData, m_initialMaxRingLevel ) },
+	{ "ResourceBonusMultiplier",                          INI::parseReal,                         NULL, offsetof( GlobalData, m_resourceBonusMultiplier ) },
+	{ "GoodCommandPointLimit",                            INI::parseInt,                          NULL, offsetof( GlobalData, m_goodCommandPointLimit ) },
+	{ "EvilCommandPointLimit",                            INI::parseInt,                          NULL, offsetof( GlobalData, m_evilCommandPointLimit ) },
+	{ "PowerLimit",                                       INI::parseInt,                          NULL, offsetof( GlobalData, m_powerLimit ) },
+	{ "ResourceMultiplierLimit",                          INI::parseReal,                         NULL, offsetof( GlobalData, m_resourceMultiplierLimit ) },
+	{ "TreeFadeObjectFilter",                             INI::parseAsciiStringVector,            NULL, offsetof( GlobalData, m_treeFadeObjectFilter ) },
+	{ "MultiPlayMoneyMult",                               parsePlayerCountMultipliers,            NULL, offsetof( GlobalData, m_multiPlayMoneyMult ) },
+	{ "MultiPlayUnitXPMult",                              parsePlayerCountMultipliers,            NULL, offsetof( GlobalData, m_multiPlayUnitXPMult ) },
+	{ "MultiPlayBuildingXPMult",                          parsePlayerCountMultipliers,            NULL, offsetof( GlobalData, m_multiPlayBuildingXPMult ) },
+	{ "MultiPlayUnitSpeedMult",                           parsePlayerCountMultipliers,            NULL, offsetof( GlobalData, m_multiPlayUnitSpeedMult ) },
+	{ "MultiPlayBuildingSpeedMult",                       parsePlayerCountMultipliers,            NULL, offsetof( GlobalData, m_multiPlayBuildingSpeedMult ) },
+	{ "TutorialMap",                                      INI::parseAsciiString,                  NULL, offsetof( GlobalData, m_tutorialMap ) },
+	{ "TutorialLoadMovie",                                INI::parseAsciiString,                  NULL, offsetof( GlobalData, m_tutorialLoadMovie ) },
+	{ "TutorialObjective",                                INI::parseAsciiStringVectorAppend,      NULL, offsetof( GlobalData, m_tutorialObjective ) },
+	{ "ObjectsThatScore",                                 INI::parseAsciiStringVector,            NULL, offsetof( GlobalData, m_objectsThatScore ) },
+	{ "ScoreKeeper_UnitsBuiltMultiplier",                 INI::parseInt,                          NULL, offsetof( GlobalData, m_scoreKeeperUnitsBuiltMultiplier ) },
+	{ "ScoreKeeper_UnitsDestroyedMultiplier",             INI::parseInt,                          NULL, offsetof( GlobalData, m_scoreKeeperUnitsDestroyedMultiplier ) },
+	{ "ScoreKeeper_StructuresBuiltMultiplier",            INI::parseInt,                          NULL, offsetof( GlobalData, m_scoreKeeperStructuresBuiltMultiplier ) },
+	{ "ScoreKeeper_StructuresDestroyedMultiplier",        INI::parseInt,                          NULL, offsetof( GlobalData, m_scoreKeeperStructuresDestroyedMultiplier ) },
+	{ "ScoreKeeper_HeroesVettedMultiplier",               INI::parseInt,                          NULL, offsetof( GlobalData, m_scoreKeeperHeroesVettedMultiplier ) },
+	{ "ScoreKeeper_UnitsVettedMultiplier",                INI::parseInt,                          NULL, offsetof( GlobalData, m_scoreKeeperUnitsVettedMultiplier ) },
+	{ "ScoreKeeper_ObjectivesCompletedMultiplier",        INI::parseInt,                          NULL, offsetof( GlobalData, m_scoreKeeperObjectivesCompletedMultiplier ) },
+	{ "ScoreKeeper_SuppliesCollectedMultiplier",          INI::parseInt,                          NULL, offsetof( GlobalData, m_scoreKeeperSuppliesCollectedMultiplier ) },
+	{ "ScoreKeeper_PowerPointsMultiplier",                INI::parseInt,                          NULL, offsetof( GlobalData, m_scoreKeeperPowerPointsMultiplier ) },
+	{ "ScoreKeeper_RegionCommandPointsMultiplier",        INI::parseInt,                          NULL, offsetof( GlobalData, m_scoreKeeperRegionCommandPointsMultiplier ) },
+	{ "ScoreKeeper_RegionResourcesMultiplier",            INI::parseInt,                          NULL, offsetof( GlobalData, m_scoreKeeperRegionResourcesMultiplier ) },
+	{ "ScoreKeeper_RegionPowerPointsMultiplier",          INI::parseInt,                          NULL, offsetof( GlobalData, m_scoreKeeperRegionPowerPointsMultiplier ) },
+	{ "ScoreKeeper_TimeTakenMultiplier",                  INI::parseInt,                          NULL, offsetof( GlobalData, m_scoreKeeperTimeTakenMultiplier ) },
+	{ "ScoreKeeper_TimeTakenMaximumScore",                INI::parseInt,                          NULL, offsetof( GlobalData, m_scoreKeeperTimeTakenMaximumScore ) },
+	{ "ScoreKeeper_TimeTakenMinimumScore",                INI::parseInt,                          NULL, offsetof( GlobalData, m_scoreKeeperTimeTakenMinimumScore ) },
+	{ "ScoreKeeper_TotalVictoryRequiredScore",            INI::parseInt,                          NULL, offsetof( GlobalData, m_scoreKeeperTotalVictoryRequiredScore ) },
+	{ "ScoreKeeper_NormalVictoryRequiredScore",           INI::parseInt,                          NULL, offsetof( GlobalData, m_scoreKeeperNormalVictoryRequiredScore ) },
+	{ "ScoreKeeper_NormalVictoryRequiredObjectivesPercentage",INI::parseInt,                          NULL, offsetof( GlobalData, m_scoreKeeperNormalVictoryRequiredObjectivesPercentage ) },
+	{ "TintUnitIfPathingForMoreThan",                     INI::parseInt,                          NULL, offsetof( GlobalData, m_tintUnitIfPathingForMoreThan ) },
+
 #if defined(_DEBUG) || defined(_INTERNAL)
 	{ "DisableCameraFade",			INI::parseBool,				NULL,			offsetof( GlobalData, m_disableCameraFade ) },
 	{ "DisableScriptedInputDisabling",			INI::parseBool,		NULL,			offsetof( GlobalData, m_disableScriptedInputDisabling ) },
@@ -507,6 +637,9 @@ GlobalData* GlobalData::m_theOriginal = NULL;
 	{ "DebugProjectileTileWidth",		INI::parseReal,				NULL,			offsetof( GlobalData, m_debugProjectileTileWidth) },
 	{ "DebugProjectileTileDuration",INI::parseInt,				NULL,			offsetof( GlobalData, m_debugProjectileTileDuration) },
 	{ "DebugProjectileTileColor",		INI::parseRGBColor,		NULL,			offsetof( GlobalData, m_debugProjectileTileColor) },
+	{ "DebugAerialTileWidth",				INI::parseReal,				NULL,			offsetof( GlobalData, m_debugAerialTileWidth) },
+	{ "DebugAerialTileDuration",		INI::parseInt,				NULL,			offsetof( GlobalData, m_debugAerialTileDuration) },
+	{ "DebugAerialTileColor",				INI::parseRGBColor,		NULL,			offsetof( GlobalData, m_debugAerialTileColor) },
 	{ "DebugVisibilityTileCount",		INI::parseInt,				NULL,			offsetof( GlobalData, m_debugVisibilityTileCount) },
 	{ "DebugVisibilityTileWidth",		INI::parseReal,				NULL,			offsetof( GlobalData, m_debugVisibilityTileWidth) },
 	{ "DebugVisibilityTileDuration",INI::parseInt,				NULL,			offsetof( GlobalData, m_debugVisibilityTileDuration) },
@@ -1056,7 +1189,7 @@ GlobalData::GlobalData()
 
 	m_keyboardCameraRotateSpeed = 0.1f;
 
-#ifndef RTS_GAME_GENERALS	// Generals has the name in its INI file, see parseGameDataDefinition
+#ifdef RTS_GAME_ZEROHOUR	// the other games have the name in their INI file, see parseGameDataDefinition
   // Set user data directory based on registry settings instead of INI parameters. This allows us to 
   // localize the leaf name.
   char temp[_MAX_PATH + 1];
@@ -1087,6 +1220,100 @@ GlobalData::GlobalData()
 	
 	//-allAdvice feature
 	//m_allAdvice = FALSE;
+
+	// The Battle for Middle-earth. Its GameData.ini sets all of these.
+	m_showProps = FALSE;
+	m_useHighQualityVideo = FALSE;
+	m_disablePixelShader = FALSE;
+	m_anisotropicTerrainTex = FALSE;
+	m_showSelectedUnitMarker = FALSE;
+	m_useSimpleHordeDecals = FALSE;
+	m_useSimpleMergeDecals = FALSE;
+	m_opacityOfSimpleMergeDecals = 0.0f;
+	m_timeAfterDamageUntilRepairAllowed = 0;
+	m_defaultCameraMinHeight = 0.0f;
+	m_defaultCameraMaxHeight = 0.0f;
+	m_defaultCameraPitchAngle = 0.0f;
+	m_defaultCameraYawAngle = 0.0f;
+	m_defaultCameraScrollSpeedScalar = 0.0f;
+	m_cameraLockHeightDelta = 0.0f;
+	m_supplyBoxesPerTree = 0;
+	m_screenEdgeScrollSpeedFactor = 0.0f;
+	m_screenEdgeScrollRampTime = 0;
+	m_attributeModifierArmorMaxBonus = 0.0f;
+	m_damageRadiusMinimumForSplash = 0.0f;
+	m_taintOn = FALSE;
+	m_taintColor.setFromInt(0);
+	m_elvenWoodColor.setFromInt(0);
+	m_taintAlpha = 0;
+	m_defaultVoiceAttackChargeTimeout = 0;
+	m_defaultMaxDistanceForEngaged = 0.0f;
+	m_defaultEngagedStateTimeout = 0;
+	m_animationSharingCap = 0;
+	m_animationSharingFrameTolerance = 0.0f;
+	m_animationSharingSpeedTolerance = 0.0f;
+	m_animationSharingWorryThreshold = 0.0f;
+	m_animationSharingDrasticThreshold = 0.0f;
+	m_particleCursorBurstCount = 0;
+	m_particleCursorStopBurstFactor = 0.0f;
+	m_particleCursorBurstFrequency = 0;
+	m_particleCursorPerFrameSize = FALSE;
+	m_particleCursorAlpha = 0;
+	m_particleCursorOffset.x = m_particleCursorOffset.y = 0;
+	m_progressMovieOffset.x = m_progressMovieOffset.y = 0;
+	m_progressMovieSize.x = m_progressMovieSize.y = 0;
+	m_useHelpTextSystem = FALSE;
+	m_cameraTerrainSampleRadiusForHeight = 0.0f;
+	m_enableHouseColor = FALSE;
+	m_goodCommandPoints = 0;
+	m_evilCommandPoints = 0;
+	m_goodCommandPointsBonus = 0;
+	m_evilCommandPointsBonus = 0;
+	m_goodCommandPointsAI = 0;
+	m_evilCommandPointsAI = 0;
+	m_goodCommandPointsMP2 = 0;
+	m_evilCommandPointsMP2 = 0;
+	m_goodCommandPointsMP3 = 0;
+	m_evilCommandPointsMP3 = 0;
+	m_goodCommandPointsMP4 = 0;
+	m_evilCommandPointsMP4 = 0;
+	m_goodCommandPointsMP56 = 0;
+	m_evilCommandPointsMP56 = 0;
+	m_goodCommandPointsMP78 = 0;
+	m_evilCommandPointsMP78 = 0;
+	m_initialMaxRingLevel = 0;
+	m_resourceBonusMultiplier = 0.0f;
+	m_goodCommandPointLimit = 0;
+	m_evilCommandPointLimit = 0;
+	m_powerLimit = 0;
+	m_resourceMultiplierLimit = 0.0f;
+	m_scoreKeeperUnitsBuiltMultiplier = 0;
+	m_scoreKeeperUnitsDestroyedMultiplier = 0;
+	m_scoreKeeperStructuresBuiltMultiplier = 0;
+	m_scoreKeeperStructuresDestroyedMultiplier = 0;
+	m_scoreKeeperHeroesVettedMultiplier = 0;
+	m_scoreKeeperUnitsVettedMultiplier = 0;
+	m_scoreKeeperObjectivesCompletedMultiplier = 0;
+	m_scoreKeeperSuppliesCollectedMultiplier = 0;
+	m_scoreKeeperPowerPointsMultiplier = 0;
+	m_scoreKeeperRegionCommandPointsMultiplier = 0;
+	m_scoreKeeperRegionResourcesMultiplier = 0;
+	m_scoreKeeperRegionPowerPointsMultiplier = 0;
+	m_scoreKeeperTimeTakenMultiplier = 0;
+	m_scoreKeeperTimeTakenMaximumScore = 0;
+	m_scoreKeeperTimeTakenMinimumScore = 0;
+	m_scoreKeeperTotalVictoryRequiredScore = 0;
+	m_scoreKeeperNormalVictoryRequiredScore = 0;
+	m_scoreKeeperNormalVictoryRequiredObjectivesPercentage = 0;
+	m_tintUnitIfPathingForMoreThan = 0;
+	for (i = 0; i < MULTIPLAYER_COUNTS; ++i)
+	{
+		m_multiPlayMoneyMult[i] = 1.0f;
+		m_multiPlayUnitXPMult[i] = 1.0f;
+		m_multiPlayBuildingXPMult[i] = 1.0f;
+		m_multiPlayUnitSpeedMult[i] = 1.0f;
+		m_multiPlayBuildingSpeedMult[i] = 1.0f;
+	}
 
 	m_clientRetaliationModeEnabled = TRUE; //On by default.
 
@@ -1225,11 +1452,16 @@ void GlobalData::parseGameDataDefinition( INI* ini )
 	// parse the ini weapon definition
 	ini->initFromINI( TheWritableGlobalData, s_GlobalDataFieldParseTable );
 
-#ifdef RTS_GAME_GENERALS
+#ifndef RTS_GAME_ZEROHOUR
+#ifdef RTS_GAME_BFME
+	const Int userDataParent = CSIDL_APPDATA;
+#else
+	const Int userDataParent = CSIDL_PERSONAL;
+#endif
 	TheWritableGlobalData->m_userDataDir.clear();
 
 	char temp[_MAX_PATH];
-	if (::SHGetSpecialFolderPath(NULL, temp, CSIDL_PERSONAL, true))
+	if (::SHGetSpecialFolderPath(NULL, temp, userDataParent, true))
 	{
 		if (temp[strlen(temp)-1] != '\\')
 			strcat(temp, "\\");

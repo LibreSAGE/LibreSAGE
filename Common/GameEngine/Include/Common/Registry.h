@@ -48,6 +48,13 @@ Bool GetStringFromRegistry(AsciiString path, AsciiString key, AsciiString& val);
 	*/
 Bool GetUnsignedIntFromRegistry(AsciiString path, AsciiString key, UnsignedInt& val);
 
+/// the folder with the files of a language, for AsciiString::format
+#ifdef RTS_GAME_BFME
+#define LANGUAGE_FOLDER "Lang\\%s\\"
+#else
+#define LANGUAGE_FOLDER "Data\\%s\\"
+#endif
+
 AsciiString GetRegistryLanguage(void); // convenience function
 AsciiString GetRegistryGameName(void); // convenience function
 UnsignedInt GetRegistryVersion(void); // convenience function

@@ -1430,7 +1430,7 @@ WindowMsgHandledType WOLLoginMenuSystem( GameWindow *window, UnsignedInt msg,
 						// Okay, no web browser.  This means we're looking at a UTF-8 text file.
 						GadgetListBoxReset(listboxTOS);
 						AsciiString fileName;
-						fileName.format("Data\\%s\\TOS.txt", GetRegistryLanguage().str());
+						fileName.format(LANGUAGE_FOLDER "TOS.txt", GetRegistryLanguage().str());
 						File *theFile = TheFileSystem->openFile(fileName.str(), File::READ);
 						if (theFile)
 						{

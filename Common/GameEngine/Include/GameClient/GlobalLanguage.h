@@ -101,6 +101,17 @@ public:
 	FontDesc  m_creditsPositionFont;
 	FontDesc  m_creditsNormalFont;
 
+	// The Battle for Middle-earth: from its Language.ini, not used yet
+	AsciiString m_decimalSeparator;
+	AsciiString m_thousandSeparator;
+	AsciiString m_timeMinuteToSecondSeparator;
+	AsciiString m_audioLanguage;
+	FontDesc	m_audioSubtitleFont;
+	FontDesc	m_helpBoxNameFont;
+	FontDesc	m_helpBoxCostFont;
+	FontDesc	m_helpBoxShortcutFont;
+	FontDesc	m_helpBoxDescriptionFont;
+
 	Real			m_resolutionFontSizeAdjustment;
 
 	//UnicodeString	m_unicodeFontNameUStr;

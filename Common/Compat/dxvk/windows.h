@@ -226,6 +226,7 @@ DWORD GetModuleFileNameA(HMODULE hModule, LPSTR lpFilename, DWORD nSize);
 
 // The folders of the user (shlobj.h): the documents are in the home folder.
 #define CSIDL_PERSONAL 0x0005
+#define CSIDL_APPDATA 0x001a
 #define CSIDL_DESKTOPDIRECTORY 0x0010
 BOOL SHGetSpecialFolderPathA(HWND hwnd, LPSTR pszPath, int csidl, BOOL fCreate);
 #define SHGetSpecialFolderPath SHGetSpecialFolderPathA

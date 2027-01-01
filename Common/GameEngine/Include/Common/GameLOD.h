@@ -46,21 +46,44 @@ enum ParticlePriorityType ENUM_INT;
 enum StaticGameLODLevel ENUM_INT
 {
 	STATIC_GAME_LOD_UNKNOWN=-1,
+#ifdef RTS_GAME_BFME
+	STATIC_GAME_LOD_VERY_LOW,
+#endif
 	STATIC_GAME_LOD_LOW,
 	STATIC_GAME_LOD_MEDIUM,
 	STATIC_GAME_LOD_HIGH,
+#ifdef RTS_GAME_BFME
+	STATIC_GAME_LOD_ULTRA_HIGH,
+#endif
 	STATIC_GAME_LOD_CUSTOM,	//make sure this remains last!
-	STATIC_GAME_LOD_COUNT
+	STATIC_GAME_LOD_COUNT,
+
+	STATIC_GAME_LOD_LOWEST=0,
+	STATIC_GAME_LOD_HIGHEST=STATIC_GAME_LOD_CUSTOM-1
 };
 
 enum DynamicGameLODLevel
 {
 	DYNAMIC_GAME_LOD_UNKNOWN=-1,
+#ifdef RTS_GAME_BFME
+	DYNAMIC_GAME_LOD_VERY_LOW,
+#endif
 	DYNAMIC_GAME_LOD_LOW,
 	DYNAMIC_GAME_LOD_MEDIUM,
 	DYNAMIC_GAME_LOD_HIGH,
 	DYNAMIC_GAME_LOD_VERY_HIGH,
-	DYNAMIC_GAME_LOD_COUNT
+	DYNAMIC_GAME_LOD_COUNT,
+
+	DYNAMIC_GAME_LOD_LOWEST=0
+};
+
+/// The Battle for Middle-earth: detail levels of the sound
+enum AudioLODLevel
+{
+	AUDIO_LOD_UNKNOWN=-1,
+	AUDIO_LOD_LOW,
+	AUDIO_LOD_HIGH,
+	AUDIO_LOD_COUNT
 };
 
 //Make sure this stays in sync with CPUNames[] in gamelod.cpp
@@ -120,6 +143,24 @@ struct StaticGameLODInfo
 	Bool m_enableDynamicLOD;	///<don't do dynamic lod based on current fps.
 	Bool m_useTrees;			///<don't include trees on map.
 
+	// The Battle for Middle-earth: read from its GameLOD.ini, not used yet
+	Bool m_useAnisotropic;	///<use anisotropic mip filtering.
+	Bool m_usePixelShaders;	///<use pixel shaders if hardware supports it.
+	Int m_grassDrawSkip;	///<draw only 1/n of the grass.
+	Bool m_showProps;	///<draw props and shrubs.
+	Bool m_useHighQualityVideo;	///<if not set, use lower resolutions/fallbacks for video.
+	StaticGameLODLevel m_animationDetail;
+	ParticlePriorityType m_minParticlePriority;	///<priority below which we don't draw particles.
+	ParticlePriorityType m_minParticleSkipPriority;	///<particle priority at which we never skip particles.
+};
+
+/// The Battle for Middle-earth: read from its GameLOD.ini, not used yet
+struct AudioLODInfo
+{
+	AudioLODInfo() : m_maximumAmbientStreams(2),m_allowDolby(TRUE),m_allowReverb(TRUE) {};
+	Int m_maximumAmbientStreams;	///<number of ambient streams which can play at once.
+	Bool m_allowDolby;	///<use the Dolby Surround 3D provider or not.
+	Bool m_allowReverb;	///<if no, ignore reverb commands.
 };
 
 struct DynamicGameLODInfo
@@ -136,12 +177,16 @@ struct DynamicGameLODInfo
 
 struct LODPresetInfo
 {
-	LODPresetInfo() : m_cpuType(XX),m_mhz(1),m_cpuPerfIndex(1.0f),m_videoType(DC_UNKNOWN),m_memory(1) {};
+	LODPresetInfo() : m_cpuType(XX),m_mhz(1),m_cpuPerfIndex(1.0f),m_videoType(DC_UNKNOWN),m_memory(1),m_unknownAmount(0),m_xResolution(0),m_yResolution(0) {};
 	CpuType  m_cpuType;
 	Int	 m_mhz;
 	Real m_cpuPerfIndex;	//used to select preset for unidentified cpu's
 	ChipsetType  m_videoType;
 	Int  m_memory;
+	// The Battle for Middle-earth: read from its GameLODPresets.ini, not used yet
+	Int  m_unknownAmount;	///<250 or 500, the meaning is not known
+	Int  m_xResolution;
+	Int  m_yResolution;
 };
 
 struct BenchProfile
@@ -185,12 +230,15 @@ public:
 	BenchProfile *newBenchProfile(void);
 	Bool didMemPass( void );
 	void setReallyLowMHz(Int mhz) { m_reallyLowMHz = mhz; }
+	void setAudioLowMHz(Int mhz) { m_audioLowMHz = mhz; }
+	Int getAudioLODIndex(AsciiString name);
 	Bool isReallyLowMHz() const { return m_cpuFreq < m_reallyLowMHz; }
 
 	StaticGameLODInfo m_staticGameLODInfo[STATIC_GAME_LOD_COUNT];
 	DynamicGameLODInfo m_dynamicGameLODInfo[DYNAMIC_GAME_LOD_COUNT];
 	LODPresetInfo m_lodPresets[STATIC_GAME_LOD_CUSTOM][MAX_LOD_PRESETS_PER_LEVEL];
 	BenchProfile m_benchProfiles[MAX_BENCH_PROFILES];
+	AudioLODInfo m_audioLODInfo[AUDIO_LOD_COUNT];
 
 protected:
 	void applyStaticLODLevel(StaticGameLODLevel level);
@@ -223,6 +271,7 @@ protected:
 	Real m_compositeBenchIndex;
 	Int m_currentTextureReduction;
 	Int m_reallyLowMHz;
+	Int m_audioLowMHz;	///< The Battle for Middle-earth: low sound detail below this, not used yet
 };
 
 Bool GameLODManager::isParticleSkipped(void)
