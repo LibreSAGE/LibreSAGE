@@ -73,6 +73,27 @@ static const char *TheLocomotorPriorityNames[] =
 	NULL
 };
 
+// The Battle for Middle-earth
+static const char *TheLocomotorFormationPriorityNames[] =
+{
+	"NO_FORMATION",
+	"CAVALRY1",
+	"CAVALRY2",
+	"CAVALRY3",
+	"MELEE1",
+	"MELEE2",
+	"MELEE3",
+	"RANGED1",
+	"RANGED2",
+	"RANGED3",
+	"ARTILLERY1",
+	"ARTILLERY2",
+	"ARTILLERY3",
+	"UNUSED",
+
+	NULL
+};
+
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 // PRIVATE DATA ///////////////////////////////////////////////////////////////////////////////////
@@ -295,7 +316,11 @@ LocomotorTemplate::LocomotorTemplate()
 	m_minSpeed = 0.0f;
 	m_minTurnSpeed = BIGNUM;
 	m_behaviorZ = Z_NO_Z_MOTIVE_FORCE;
+#ifdef RTS_GAME_BFME
+	m_appearance = LOCO_WHEELS_FOUR;
+#else
 	m_appearance = LOCO_OTHER;
+#endif
 	m_movePriority = LOCO_MOVES_MIDDLE;
 	m_preferredHeight = 0;
 	m_preferredHeightDamping = 1.0f;
@@ -355,6 +380,46 @@ LocomotorTemplate::LocomotorTemplate()
 	m_elevatorCorrectionDegree  = 0.0f;
 	m_elevatorCorrectionRate    = 0.0f;
 
+	// The Battle for Middle-earth
+	m_turnTime = LOGICFRAMES_PER_SECOND;
+	m_turnTimeDamaged = 0;
+	m_slowTurnRadius = 0.0f;
+	m_fastTurnRadius = 20.0f;
+	m_turnThreshold = PI / 12.0f;
+	m_turnThresholdHighSpeed = PI;
+	m_accelerationTime = LOGICFRAMES_PER_SECOND;
+	m_brakingTime = LOGICFRAMES_PER_SECOND;
+	m_maxSpeedDamagedFactor = 1.0f;
+	m_minSpeedFactor = 0.0f;
+	m_minTurnSpeedFactor = BIGNUM;
+	m_liftFactor = 0.0f;
+	m_liftDamagedFactor = -1.0f;
+	m_moveBackwardsMode = 0;
+	m_backingUpSpeedFactor = 0.75f;
+	m_backingUpStopWhenTurning = FALSE;
+	m_backingUpDistanceMin = 0.0f;
+	m_backingUpDistanceMax = 0.0f;
+	m_backingUpAngle = 0.5f;
+	m_lookAheadMult = 1.0f;
+	m_nonDirtyTransform = FALSE;
+	m_preferredAttackHeight = 0.0f;
+	m_maxOverlappedHeight = FLT_MAX;
+	m_formationPriority = LOCO_FORMATION_RANGED1;
+	m_maxTurnWithoutReform = 2.0f * PI;
+	m_waitForFormation = FALSE;
+	m_accDecTrigger = 0.5f;
+	m_walkDistance = 0.0f;
+	m_chargeSpeedFactor = 0.0f;
+	m_chargeAvailable = FALSE;
+	m_enableHighSpeedTurnModelConditions = TRUE;
+	m_crewPowered = FALSE;
+	m_useTerrainSmoothing = FALSE;
+	m_aeleronCorrectionDegree = 0.0f;
+	m_swoopStandoffRadius = 200.0f;
+	m_swoopStandoffHeight = 200.0f;
+	m_swoopTerminalVelocity = 0.07f;
+	m_swoopAccelerationRate = 0.003f;
+	m_swoopSpeedTuningFactor = 1.0f;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -385,6 +450,24 @@ void LocomotorTemplate::validate()
 	if (m_liftDamaged < 0.0f)
 		m_liftDamaged = m_lift;
 
+	// The Battle for Middle-earth
+	if (m_turnTimeDamaged == 0)
+		m_turnTimeDamaged = m_turnTime;
+
+	if (m_liftDamagedFactor < 0.0f)
+		m_liftDamagedFactor = m_liftFactor;
+
+#ifdef RTS_GAME_BFME
+	m_canMoveBackward = (m_moveBackwardsMode != 0);
+
+	if (m_appearance == LOCO_WINGS)
+	{
+		if (m_minSpeedFactor <= 0.0f)
+			m_minSpeedFactor = 0.01f;
+		if (m_minTurnSpeedFactor <= 0.0f)
+			m_minTurnSpeedFactor = 0.01f;
+	}
+#else
 	if (m_appearance == LOCO_WINGS)
 	{
 		if (m_minSpeed <= 0.0f)
@@ -398,6 +481,7 @@ void LocomotorTemplate::validate()
 			m_minTurnSpeed = 0.01f;
 		}
 	}
+#endif
 
 	if (m_appearance == LOCO_THRUST)
 	{
@@ -437,6 +521,19 @@ static void parseFrictionPerSec( INI* ini, void * /*instance*/, void *store, con
 	*(Real *)store = fricPerFrame;
 } 
 
+#ifdef RTS_GAME_BFME
+//-------------------------------------------------------------------------------------------------
+/** a number from 1 to 4, or Yes (1) or No (0) */
+static void parseMoveBackwardsMode( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
+{
+	const char *token = ini->getNextToken();
+	Int mode = atoi(token);
+	if (mode < 1 || mode > 4)
+		mode = INI::scanBool(token) ? 1 : 0;
+	*(Int *)store = mode;
+}
+#endif
+
 //-------------------------------------------------------------------------------------------------
 const FieldParse* LocomotorTemplate::getFieldParse() const  
 {
@@ -444,9 +541,12 @@ const FieldParse* LocomotorTemplate::getFieldParse() const
 	{
 		{ "Surfaces", INI::parseBitString32, TheLocomotorSurfaceTypeNames, offsetof(LocomotorTemplate, m_surfaces) },		
 		{ "Speed", INI::parseVelocityReal, NULL, offsetof(LocomotorTemplate, m_maxSpeed) },		
+#ifndef RTS_GAME_BFME	// its units differ, see below
 		{ "SpeedDamaged", INI::parseVelocityReal, NULL, offsetof( LocomotorTemplate, m_maxSpeedDamaged ) },
+#endif
 		{ "TurnRate", INI::parseAngularVelocityReal, NULL, offsetof(LocomotorTemplate, m_maxTurnRate) },		
 		{ "TurnRateDamaged", INI::parseAngularVelocityReal, NULL, offsetof( LocomotorTemplate, m_maxTurnRateDamaged ) },
+#ifndef RTS_GAME_BFME
 		{ "Acceleration", INI::parseAccelerationReal, NULL, offsetof(LocomotorTemplate, m_acceleration) },		
 		{ "AccelerationDamaged", INI::parseAccelerationReal, NULL, offsetof( LocomotorTemplate, m_accelerationDamaged ) },
 		{ "Lift", INI::parseAccelerationReal, NULL, offsetof(LocomotorTemplate, m_lift) },		
@@ -454,6 +554,7 @@ const FieldParse* LocomotorTemplate::getFieldParse() const
 		{ "Braking", INI::parseAccelerationReal, NULL, offsetof(LocomotorTemplate, m_braking) },		
 		{ "MinSpeed", INI::parseVelocityReal, NULL, offsetof(LocomotorTemplate, m_minSpeed) },		
 		{ "MinTurnSpeed", INI::parseVelocityReal, NULL, offsetof(LocomotorTemplate, m_minTurnSpeed) },		
+#endif
 		{ "PreferredHeight", INI::parseReal, NULL, offsetof(LocomotorTemplate, m_preferredHeight) },
 		{ "PreferredHeightDamping", INI::parseReal, NULL, offsetof(LocomotorTemplate, m_preferredHeightDamping) },
 		{ "CirclingRadius", INI::parseReal, NULL, offsetof(LocomotorTemplate, m_circlingRadius) },
@@ -488,7 +589,9 @@ const FieldParse* LocomotorTemplate::getFieldParse() const
 		{ "LocomotorWorksWhenDead", INI::parseBool, NULL, offsetof(LocomotorTemplate, m_locomotorWorksWhenDead) },
 		{ "AirborneTargetingHeight", INI::parseInt, NULL, offsetof( LocomotorTemplate, m_airborneTargetingHeight ) },
 		{ "StickToGround",				INI::parseBool,			NULL,	offsetof(LocomotorTemplate, m_stickToGround) },		
+#ifndef RTS_GAME_BFME
 		{ "CanMoveBackwards",				INI::parseBool,			NULL,	offsetof(LocomotorTemplate, m_canMoveBackward) },		
+#endif
 		{ "HasSuspension",				INI::parseBool,			NULL,	offsetof(LocomotorTemplate, m_hasSuspension) },		
 		{ "FrontWheelTurnAngle", INI::parseAngleReal, NULL, offsetof(LocomotorTemplate, m_wheelTurnAngle) },		
 		{ "MaximumWheelExtension", INI::parseReal, NULL, offsetof(LocomotorTemplate, m_maximumWheelExtension) },		
@@ -505,6 +608,50 @@ const FieldParse* LocomotorTemplate::getFieldParse() const
 		{ "RudderCorrectionRate",			 INI::parseReal, NULL, offsetof(LocomotorTemplate, m_rudderCorrectionRate) },
 		{ "ElevatorCorrectionDegree",	 INI::parseReal, NULL, offsetof(LocomotorTemplate, m_elevatorCorrectionDegree) },
 		{ "ElevatorCorrectionRate",		 INI::parseReal, NULL, offsetof(LocomotorTemplate, m_elevatorCorrectionRate) },
+
+		// The Battle for Middle-earth
+#ifdef RTS_GAME_BFME
+		{ "SpeedDamaged", INI::parsePercentToReal, NULL, offsetof( LocomotorTemplate, m_maxSpeedDamagedFactor ) },
+		{ "Acceleration", INI::parseDurationUnsignedInt, NULL, offsetof( LocomotorTemplate, m_accelerationTime ) },
+		{ "Lift", INI::parsePercentToReal, NULL, offsetof( LocomotorTemplate, m_liftFactor ) },
+		{ "LiftDamaged", INI::parsePercentToReal, NULL, offsetof( LocomotorTemplate, m_liftDamagedFactor ) },
+		{ "Braking", INI::parseDurationUnsignedInt, NULL, offsetof( LocomotorTemplate, m_brakingTime ) },
+		{ "MinSpeed", INI::parsePercentToReal, NULL, offsetof( LocomotorTemplate, m_minSpeedFactor ) },
+		{ "MinTurnSpeed", INI::parsePercentToReal, NULL, offsetof( LocomotorTemplate, m_minTurnSpeedFactor ) },
+		{ "CanMoveBackwards", parseMoveBackwardsMode, NULL, offsetof( LocomotorTemplate, m_moveBackwardsMode ) },
+#endif
+		{ "LookAheadMult", INI::parseReal, NULL, offsetof( LocomotorTemplate, m_lookAheadMult ) },
+		{ "NonDirtyTransform", INI::parseBool, NULL, offsetof( LocomotorTemplate, m_nonDirtyTransform ) },
+		{ "TurnTime", INI::parseDurationUnsignedInt, NULL, offsetof( LocomotorTemplate, m_turnTime ) },
+		{ "TurnTimeDamaged", INI::parseDurationUnsignedInt, NULL, offsetof( LocomotorTemplate, m_turnTimeDamaged ) },
+		{ "SlowTurnRadius", INI::parseReal, NULL, offsetof( LocomotorTemplate, m_slowTurnRadius ) },
+		{ "FastTurnRadius", INI::parseReal, NULL, offsetof( LocomotorTemplate, m_fastTurnRadius ) },
+		{ "TurnThreshold", INI::parseAngleReal, NULL, offsetof( LocomotorTemplate, m_turnThreshold ) },
+		{ "TurnThresholdHS", INI::parseAngleReal, NULL, offsetof( LocomotorTemplate, m_turnThresholdHighSpeed ) },
+		{ "PreferredAttackHeight", INI::parseReal, NULL, offsetof( LocomotorTemplate, m_preferredAttackHeight ) },
+		{ "FormationPriority", INI::parseIndexList, TheLocomotorFormationPriorityNames, offsetof( LocomotorTemplate, m_formationPriority ) },
+		{ "AccDecTrigger", INI::parseReal, NULL, offsetof( LocomotorTemplate, m_accDecTrigger ) },
+		{ "WalkDistance", INI::parseReal, NULL, offsetof( LocomotorTemplate, m_walkDistance ) },
+		{ "MaxOverlappedHeight", INI::parseReal, NULL, offsetof( LocomotorTemplate, m_maxOverlappedHeight ) },
+		{ "MaxTurnWithoutReform", INI::parseAngleReal, NULL, offsetof( LocomotorTemplate, m_maxTurnWithoutReform ) },
+		{ "CrewPowered", INI::parseBool, NULL, offsetof( LocomotorTemplate, m_crewPowered ) },
+		{ "UseTerrainSmoothing", INI::parseBool, NULL, offsetof( LocomotorTemplate, m_useTerrainSmoothing ) },
+		{ "ChargeSpeed", INI::parsePercentToReal, NULL, offsetof( LocomotorTemplate, m_chargeSpeedFactor ) },
+		{ "ChargeAvailable", INI::parseBool, NULL, offsetof( LocomotorTemplate, m_chargeAvailable ) },
+		{ "EnableHighSpeedTurnModelconditions", INI::parseBool, NULL, offsetof( LocomotorTemplate, m_enableHighSpeedTurnModelConditions ) },
+		{ "WaitForFormation", INI::parseBool, NULL, offsetof( LocomotorTemplate, m_waitForFormation ) },
+		{ "AeleronCorrectionDegree", INI::parseReal, NULL, offsetof( LocomotorTemplate, m_aeleronCorrectionDegree ) },
+		{ "AeleronCorrectionRate", INI::parseReal, NULL, offsetof( LocomotorTemplate, m_elevatorCorrectionRate ) },	// not a typo: the original overwrites ElevatorCorrectionRate too
+		{ "SwoopStandoffRadius", INI::parseReal, NULL, offsetof( LocomotorTemplate, m_swoopStandoffRadius ) },
+		{ "SwoopStandoffHeight", INI::parseReal, NULL, offsetof( LocomotorTemplate, m_swoopStandoffHeight ) },
+		{ "SwoopTerminalVelocity", INI::parseReal, NULL, offsetof( LocomotorTemplate, m_swoopTerminalVelocity ) },
+		{ "SwoopAccelerationRate", INI::parseReal, NULL, offsetof( LocomotorTemplate, m_swoopAccelerationRate ) },
+		{ "SwoopSpeedTuningFactor", INI::parseReal, NULL, offsetof( LocomotorTemplate, m_swoopSpeedTuningFactor ) },
+		{ "BackingUpSpeed", INI::parsePercentToReal, NULL, offsetof( LocomotorTemplate, m_backingUpSpeedFactor ) },
+		{ "BackingUpStopWhenTurning", INI::parseBool, NULL, offsetof( LocomotorTemplate, m_backingUpStopWhenTurning ) },
+		{ "BackingUpDistanceMin", INI::parseReal, NULL, offsetof( LocomotorTemplate, m_backingUpDistanceMin ) },
+		{ "BackingUpDistanceMax", INI::parseReal, NULL, offsetof( LocomotorTemplate, m_backingUpDistanceMax ) },
+		{ "BackingUpAngle", INI::parseReal, NULL, offsetof( LocomotorTemplate, m_backingUpAngle ) },
 		{ NULL, NULL, NULL, 0 }  // keep this last	
 	
 	};

@@ -53,7 +53,12 @@ enum LocomotorSurfaceType
 	LOCOMOTORSURFACE_WATER			= (1 << 1),									///< water area
 	LOCOMOTORSURFACE_CLIFF			= (1 << 2),									///< steep altitude change
 	LOCOMOTORSURFACE_AIR				= (1 << 3),									///< airborne
-	LOCOMOTORSURFACE_RUBBLE			= (1 << 4)									///< building rubble
+	LOCOMOTORSURFACE_RUBBLE			= (1 << 4),									///< building rubble
+
+	// The Battle for Middle-earth
+	/// @todo only read so far
+	LOCOMOTORSURFACE_OBSTACLE		= (1 << 5),
+	LOCOMOTORSURFACE_IMPASSABLE	= (1 << 6)
 };
 
 typedef Int LocomotorSurfaceTypeMask;
@@ -69,6 +74,8 @@ static const char *TheLocomotorSurfaceTypeNames[] =
 	"CLIFF",
 	"AIR",
 	"RUBBLE",
+	"OBSTACLE",
+	"IMPASSABLE",
 
 	NULL
 };

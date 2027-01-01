@@ -62,7 +62,14 @@ enum LocomotorAppearance
 	LOCO_WINGS,
 	LOCO_CLIMBER,			// human climber - backs down cliffs.
 	LOCO_OTHER,
-	LOCO_MOTORCYCLE
+	LOCO_MOTORCYCLE,
+
+	// The Battle for Middle-earth
+	/// @todo only read so far
+	LOCO_LEGS_FOUR_HUGE,
+	LOCO_GIANT_BIRD,
+	LOCO_HORDE,
+	LOCO_LEGS_TWO_HUGE
 };
 
 enum LocomotorPriority
@@ -70,6 +77,25 @@ enum LocomotorPriority
 	LOCO_MOVES_BACK=0,				// In a group, this one moves toward the back
 	LOCO_MOVES_MIDDLE=1,			// In a group, this one stays in the middle
 	LOCO_MOVES_FRONT=2				// In a group, this one moves toward the front of the group
+};
+
+// The Battle for Middle-earth
+enum LocomotorFormationPriority
+{
+	LOCO_FORMATION_NONE,
+	LOCO_FORMATION_CAVALRY1,
+	LOCO_FORMATION_CAVALRY2,
+	LOCO_FORMATION_CAVALRY3,
+	LOCO_FORMATION_MELEE1,
+	LOCO_FORMATION_MELEE2,
+	LOCO_FORMATION_MELEE3,
+	LOCO_FORMATION_RANGED1,
+	LOCO_FORMATION_RANGED2,
+	LOCO_FORMATION_RANGED3,
+	LOCO_FORMATION_ARTILLERY1,
+	LOCO_FORMATION_ARTILLERY2,
+	LOCO_FORMATION_ARTILLERY3,
+	LOCO_FORMATION_UNUSED
 };
 
 #ifdef DEFINE_LOCO_APPEARANCE_NAMES
@@ -84,6 +110,10 @@ static const char *TheLocomotorAppearanceNames[] =
 	"CLIMBER",
 	"OTHER",
 	"MOTORCYCLE",
+	"FOUR_LEGS_HUGE",
+	"GIANT_BIRD",
+	"HORDE",
+	"HUGE_TWO_LEGS",
 
 	NULL
 };
@@ -99,7 +129,10 @@ enum LocomotorBehaviorZ
 	Z_FIXED_SURFACE_RELATIVE_HEIGHT,		// stays fixed at surface-rel height, regardless of physics
 	Z_FIXED_ABSOLUTE_HEIGHT,						// stays fixed at absolute height, regardless of physics
 	Z_RELATIVE_TO_GROUND_AND_BUILDINGS,	// stays fixed at surface-rel height including buildings, regardless of physics
-	Z_SMOOTH_RELATIVE_TO_HIGHEST_LAYER	// try to follow a height relative to the highest layer.
+	Z_SMOOTH_RELATIVE_TO_HIGHEST_LAYER,	// try to follow a height relative to the highest layer.
+
+	// The Battle for Middle-earth
+	Z_FLOATING_Z											///< @todo only read so far
 };
 
 #ifdef DEFINE_LOCO_Z_NAMES
@@ -113,6 +146,7 @@ static const char *TheLocomotorBehaviorZNames[] =
 	"FIXED_ABSOLUTE_HEIGHT",
 	"FIXED_RELATIVE_TO_GROUND_AND_BUILDINGS",
 	"RELATIVE_TO_HIGHEST_LAYER",
+	"FLOATING_Z",
 
 	NULL
 };
@@ -214,6 +248,48 @@ private:
 	Real											m_rudderCorrectionRate;	
 	Real											m_elevatorCorrectionDegree;
 	Real											m_elevatorCorrectionRate;
+
+	// The Battle for Middle-earth
+	/// @todo only read so far
+	UnsignedInt									m_turnTime;	///< frames that a full turn takes (instead of m_maxTurnRate)
+	UnsignedInt									m_turnTimeDamaged;	///< the same when "damaged"
+	Real												m_slowTurnRadius;
+	Real												m_fastTurnRadius;
+	Real												m_turnThreshold;
+	Real												m_turnThresholdHighSpeed;
+	UnsignedInt									m_accelerationTime;	///< frames the speed is divided by (instead of m_acceleration)
+	UnsignedInt									m_brakingTime;	///< frames the speed is divided by (instead of m_braking)
+	Real												m_maxSpeedDamagedFactor;	///< part (1 = all) of the speed, which the AI module of the object gives
+	Real												m_minSpeedFactor;
+	Real												m_minTurnSpeedFactor;
+	Real												m_liftFactor;
+	Real												m_liftDamagedFactor;
+	Int													m_moveBackwardsMode;	///< 0 = cannot move backwards, otherwise 1 to 4
+	Real												m_backingUpSpeedFactor;
+	Bool												m_backingUpStopWhenTurning;
+	Real												m_backingUpDistanceMin;	///< beyond both distances, it turns around instead
+	Real												m_backingUpDistanceMax;
+	Real												m_backingUpAngle;				///< how far the goal must be behind, as a part of PI
+	Real												m_lookAheadMult;
+	Bool												m_nonDirtyTransform;
+	Real												m_preferredAttackHeight;
+	Real												m_maxOverlappedHeight;
+	LocomotorFormationPriority	m_formationPriority;
+	Real												m_maxTurnWithoutReform;
+	Bool												m_waitForFormation;
+	Real												m_accDecTrigger;
+	Real												m_walkDistance;
+	Real												m_chargeSpeedFactor;
+	Bool												m_chargeAvailable;
+	Bool												m_enableHighSpeedTurnModelConditions;
+	Bool												m_crewPowered;
+	Bool												m_useTerrainSmoothing;
+	Real												m_aeleronCorrectionDegree;
+	Real												m_swoopStandoffRadius;
+	Real												m_swoopStandoffHeight;
+	Real												m_swoopTerminalVelocity;
+	Real												m_swoopAccelerationRate;
+	Real												m_swoopSpeedTuningFactor;
 };	
 
 typedef OVERRIDE<LocomotorTemplate> LocomotorTemplateOverride;
