@@ -140,6 +140,27 @@ PhysicsBehaviorModuleData::PhysicsBehaviorModuleData()
 	m_pitchRollYawFactor = 2.0f;
 	m_vehicleCrashesIntoBuildingWeaponTemplate = TheWeaponStore->findWeaponTemplate("VehicleCrashesIntoBuildingWeapon");
 	m_vehicleCrashesIntoNonBuildingWeaponTemplate = TheWeaponStore->findWeaponTemplate("VehicleCrashesIntoNonBuildingWeapon");
+	m_tumbleRandomly = FALSE;
+	m_gravityMult = 1.0f;
+	m_orientToFlightPath = FALSE;
+	m_shockStunnedTimeLow = LOGICFRAMES_PER_SECOND;
+	m_shockStunnedTimeHigh = 2 * LOGICFRAMES_PER_SECOND;
+	m_shockStandingTime = LOGICFRAMES_PER_SECOND;
+	m_firstHeight = 1.3f;
+	m_secondHeight = 1.3f;
+	m_firstPercentIndent = 0.33f;
+	m_secondPercentIndent = 0.66f;
+	m_firstPercentHeight = 0.33f;
+	m_secondPercentHeight = 0.66f;
+	m_bounceCount = 2;
+	m_bounceFirstHeight = 1.3f;
+	m_bounceSecondHeight = 1.3f;
+	m_bounceFirstPercentIndent = 0.33f;
+	m_bounceSecondPercentIndent = 0.66f;
+	m_groundHitFX = NULL;
+	m_groundBounceFX = NULL;
+	m_ignoreTerrainHeight = FALSE;
+	m_curveFlattenMinDist = 0.0f;
 
 }
 
@@ -190,6 +211,28 @@ static void parseFrictionPerSec( INI* ini, void * /*instance*/, void *store, con
 
 		{ "VehicleCrashesIntoBuildingWeaponTemplate", INI::parseWeaponTemplate, NULL, offsetof(PhysicsBehaviorModuleData, m_vehicleCrashesIntoBuildingWeaponTemplate) },
 		{ "VehicleCrashesIntoNonBuildingWeaponTemplate", INI::parseWeaponTemplate, NULL, offsetof(PhysicsBehaviorModuleData, m_vehicleCrashesIntoNonBuildingWeaponTemplate) },
+		// The Battle for Middle-earth
+		{ "TumbleRandomly", INI::parseBool, NULL, offsetof( PhysicsBehaviorModuleData, m_tumbleRandomly ) },
+		{ "GravityMult", INI::parseReal, NULL, offsetof( PhysicsBehaviorModuleData, m_gravityMult ) },
+		{ "OrientToFlightPath", INI::parseBool, NULL, offsetof( PhysicsBehaviorModuleData, m_orientToFlightPath ) },
+		{ "ShockStunnedTimeLow", INI::parseDurationUnsignedInt, NULL, offsetof( PhysicsBehaviorModuleData, m_shockStunnedTimeLow ) },
+		{ "ShockStunnedTimeHigh", INI::parseDurationUnsignedInt, NULL, offsetof( PhysicsBehaviorModuleData, m_shockStunnedTimeHigh ) },
+		{ "ShockStandingTime", INI::parseDurationUnsignedInt, NULL, offsetof( PhysicsBehaviorModuleData, m_shockStandingTime ) },
+		{ "FirstHeight", INI::parseReal, NULL, offsetof( PhysicsBehaviorModuleData, m_firstHeight ) },
+		{ "SecondHeight", INI::parseReal, NULL, offsetof( PhysicsBehaviorModuleData, m_secondHeight ) },
+		{ "FirstPercentIndent", INI::parsePercentToReal, NULL, offsetof( PhysicsBehaviorModuleData, m_firstPercentIndent ) },
+		{ "SecondPercentIndent", INI::parsePercentToReal, NULL, offsetof( PhysicsBehaviorModuleData, m_secondPercentIndent ) },
+		{ "FirstPercentHeight", INI::parsePercentToReal, NULL, offsetof( PhysicsBehaviorModuleData, m_firstPercentHeight ) },
+		{ "SecondPercentHeight", INI::parsePercentToReal, NULL, offsetof( PhysicsBehaviorModuleData, m_secondPercentHeight ) },
+		{ "BounceCount", INI::parseInt, NULL, offsetof( PhysicsBehaviorModuleData, m_bounceCount ) },
+		{ "BounceFirstHeight", INI::parseReal, NULL, offsetof( PhysicsBehaviorModuleData, m_bounceFirstHeight ) },
+		{ "BounceSecondHeight", INI::parseReal, NULL, offsetof( PhysicsBehaviorModuleData, m_bounceSecondHeight ) },
+		{ "BounceFirstPercentIndent", INI::parsePercentToReal, NULL, offsetof( PhysicsBehaviorModuleData, m_bounceFirstPercentIndent ) },
+		{ "BounceSecondPercentIndent", INI::parsePercentToReal, NULL, offsetof( PhysicsBehaviorModuleData, m_bounceSecondPercentIndent ) },
+		{ "GroundHitFX", INI::parseFXList, NULL, offsetof( PhysicsBehaviorModuleData, m_groundHitFX ) },
+		{ "GroundBounceFX", INI::parseFXList, NULL, offsetof( PhysicsBehaviorModuleData, m_groundBounceFX ) },
+		{ "IgnoreTerrainHeight", INI::parseBool, NULL, offsetof( PhysicsBehaviorModuleData, m_ignoreTerrainHeight ) },
+		{ "CurveFlattenMinDist", INI::parseReal, NULL, offsetof( PhysicsBehaviorModuleData, m_curveFlattenMinDist ) },
 
 		{ 0, 0, 0, 0 }
 	};

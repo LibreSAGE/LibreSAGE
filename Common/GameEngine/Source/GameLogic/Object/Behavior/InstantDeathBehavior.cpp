@@ -94,6 +94,16 @@ static void parseWeapon( INI* ini, void *instance, void * /*store*/, const void*
 }
 
 //-------------------------------------------------------------------------------------------------
+/** The name of this function is guessed. */
+//-------------------------------------------------------------------------------------------------
+static void parseSound( INI* ini, void *instance, void * /*store*/, const void* /*userData*/ )
+{
+	InstantDeathBehaviorModuleData* self = (InstantDeathBehaviorModuleData*)instance;
+	for (const char* token = ini->getNextToken(); token != NULL; token = ini->getNextTokenOrNull())
+		self->m_sounds.push_back(token);
+}
+
+//-------------------------------------------------------------------------------------------------
 /*static*/ void InstantDeathBehaviorModuleData::buildFieldParse(MultiIniFieldParse& p) 
 {
   DieModuleData::buildFieldParse(p);
@@ -103,6 +113,7 @@ static void parseWeapon( INI* ini, void *instance, void * /*store*/, const void*
 		{ "FX",										parseFX,													NULL, 0 },
 		{ "OCL",									parseOCL,													NULL, 0 },
 		{ "Weapon",								parseWeapon,											NULL, 0 },
+		{ "Sound",								parseSound,												NULL, 0 },	// The Battle for Middle-earth
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);

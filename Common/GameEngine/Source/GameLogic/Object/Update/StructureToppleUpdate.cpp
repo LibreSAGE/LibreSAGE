@@ -131,6 +131,9 @@ static void parseAngleFX(INI* ini, void *instance, void * /* store */, const voi
 		{ "ToppleDoneFX",							INI::parseFXList,									NULL, offsetof( StructureToppleUpdateModuleData, m_toppleDoneFXList ) },
 		{ "CrushingFX",								INI::parseFXList,									NULL, offsetof( StructureToppleUpdateModuleData, m_crushingFXList ) },
 		{ "CrushingWeaponName",				INI::parseAsciiString,						NULL, offsetof( StructureToppleUpdateModuleData, m_crushingWeaponName ) },
+		// The Battle for Middle-earth
+		{ "ToppleAccelerationFactor", INI::parseReal, NULL, offsetof( StructureToppleUpdateModuleData, m_toppleAccelerationFactor ) },
+		{ "ForceToppleAngle", INI::parseReal, NULL, offsetof( StructureToppleUpdateModuleData, m_forceToppleAngle ) },
 		{ "OCL",											parseOCL,													NULL, 0 },
 		{ "AngleFX",									parseAngleFX,											NULL, 0 },
 		{ 0, 0, 0, 0 }

@@ -46,6 +46,7 @@ LaserUpdateModuleData::LaserUpdateModuleData()
 {
 	m_parentFireBoneOnTurret = FALSE;
 	m_punchThroughScalar = 0.0f;
+	m_laserLifetime = 0.0f;
 }
 
 //-------------------------------------------------------------------------------------------------

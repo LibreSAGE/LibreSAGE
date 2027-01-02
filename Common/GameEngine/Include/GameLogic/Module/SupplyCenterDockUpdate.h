@@ -47,6 +47,11 @@ public:
 	static void buildFieldParse(MultiIniFieldParse& p);
 
 	UnsignedInt m_grantTemporaryStealthFrames;
+
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	Real m_valueMultiplier;
+	ScienceType m_bonusScience;
+	Real m_bonusScienceMultiplier;
 };
 
 // ------------------------------------------------------------------------------------------------

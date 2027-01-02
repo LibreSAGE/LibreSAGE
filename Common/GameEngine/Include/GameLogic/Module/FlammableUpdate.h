@@ -37,6 +37,7 @@
 #include "Common/AudioEventRTS.h"
 #include "GameLogic/Module/DamageModule.h"
 #include "GameLogic/Module/UpdateModule.h"
+#include "GameLogic/Module/UpgradeModule.h"
 
 
 //-------------------------------------------------------------------------------------------------
@@ -63,6 +64,25 @@ public:
 	AsciiString		m_burningSoundName;			///< Sound to loop-play while burning (Not an AudioEventRTS here, since that belongs to the module)
 	Real					m_flameDamageLimitData;
 	UnsignedInt		m_flameDamageExpirationDelay;
+
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	struct FireFX
+	{
+		const FXList *fxList;
+		AsciiString bone;								///< may be empty
+	};
+	std::vector<FireFX> m_fireFXLists;
+	Bool m_swapModelWhenAflame;
+	Bool m_swapModelWhenQuenched;
+	Bool m_swapTextureWhenAflame;
+	Bool m_swapTextureWhenQuenched;
+	Bool m_burnContained;
+	Bool m_runToWater;
+	Real m_runToWaterDepth;
+	Real m_runToWaterSearchRadius;
+	Real m_runToWaterSearchIncrement;
+	Bool m_panicLocomotorWhileAflame;
+	AnimAndDuration m_customAnimAndDuration;
 
 	FlammableUpdateModuleData();
 

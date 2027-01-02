@@ -89,6 +89,18 @@ StealthUpdateModuleData::StealthUpdateModuleData()
     m_ownDetectionEvaEvent = EVA_Invalid;
     m_useRiderStealth = FALSE;
     m_grantedBySpecialPower = FALSE;
+    m_startsActive = TRUE;
+    m_detectedByFriendliesOnly = FALSE;
+    m_detectedByAnyoneRange = 0.0f;
+    m_becomeStealthedFX = NULL;
+    m_exitStealthFX = NULL;
+    m_becomeStealthedOneRingFX = NULL;
+    m_exitStealthOneRingFX = NULL;
+    m_oneRingDelayOn = 2 * LOGICFRAMES_PER_SECOND;
+    m_oneRingDelayOff = 2 * LOGICFRAMES_PER_SECOND;
+    m_ringAnimTimeOn = 0;
+    m_ringAnimTimeOff = 0;
+    m_ringDelayAfterRemoving = 0;
 }
 
 
@@ -121,6 +133,27 @@ void StealthUpdateModuleData::buildFieldParse(MultiIniFieldParse& p)
     { "OwnDetectionEvaEvent",		  		Eva::parseEvaMessageFromIni,  	NULL, offsetof( StealthUpdateModuleData, m_ownDetectionEvaEvent ) },
 		{ "BlackMarketCheckDelay",				INI::parseDurationUnsignedInt,  NULL, offsetof( StealthUpdateModuleData, m_blackMarketCheckFrames ) },
     { "GrantedBySpecialPower",        INI::parseBool,                 NULL, offsetof( StealthUpdateModuleData, m_grantedBySpecialPower ) },
+    // The Battle for Middle-earth
+    { "RemoveTerrainRestrictionOnUpgrade", INI::parseAsciiStringVector, NULL, offsetof( StealthUpdateModuleData, m_removeTerrainRestrictionOnUpgrade ) },
+    { "StartsActive", INI::parseBool, NULL, offsetof( StealthUpdateModuleData, m_startsActive ) },
+    { "DetectedByFriendliesOnly", INI::parseBool, NULL, offsetof( StealthUpdateModuleData, m_detectedByFriendliesOnly ) },
+    { "DetectedByAnyoneRange", INI::parseReal, NULL, offsetof( StealthUpdateModuleData, m_detectedByAnyoneRange ) },
+    { "BecomeStealthedFX", INI::parseFXList, NULL, offsetof( StealthUpdateModuleData, m_becomeStealthedFX ) },
+    { "ExitStealthFX", INI::parseFXList, NULL, offsetof( StealthUpdateModuleData, m_exitStealthFX ) },
+    { "BecomeStealthedOneRingFX", INI::parseFXList, NULL, offsetof( StealthUpdateModuleData, m_becomeStealthedOneRingFX ) },
+    { "ExitStealthOneRingFX", INI::parseFXList, NULL, offsetof( StealthUpdateModuleData, m_exitStealthOneRingFX ) },
+    { "RevealWeaponSets", WeaponSetFlags::parseFromINI, NULL, offsetof( StealthUpdateModuleData, m_revealWeaponSets ) },
+    { "VoiceMoveToStealthyArea", INI::parseAudioEventRTS, NULL, offsetof( StealthUpdateModuleData, m_voiceMoveToStealthyArea ) },
+    { "VoiceMoveToStealthyAreaGroup", INI::parseAudioEventRTS, NULL, offsetof( StealthUpdateModuleData, m_voiceMoveToStealthyAreaGroup ) },
+    { "VoiceMoveToStealthyArea2", INI::parseAudioEventRTS, NULL, offsetof( StealthUpdateModuleData, m_voiceMoveToStealthyArea2 ) },
+    { "VoiceMoveToStealthyAreaGroup2", INI::parseAudioEventRTS, NULL, offsetof( StealthUpdateModuleData, m_voiceMoveToStealthyAreaGroup2 ) },
+    { "VoiceEnterStateMoveToStealthyArea", INI::parseAudioEventRTS, NULL, offsetof( StealthUpdateModuleData, m_voiceEnterStateMoveToStealthyArea ) },
+    { "VoiceEnterStateMoveToStealthyArea2", INI::parseAudioEventRTS, NULL, offsetof( StealthUpdateModuleData, m_voiceEnterStateMoveToStealthyArea2 ) },
+    { "OneRingDelayOn", INI::parseDurationUnsignedInt, NULL, offsetof( StealthUpdateModuleData, m_oneRingDelayOn ) },
+    { "OneRingDelayOff", INI::parseDurationUnsignedInt, NULL, offsetof( StealthUpdateModuleData, m_oneRingDelayOff ) },
+    { "RingAnimTimeOn", INI::parseDurationUnsignedInt, NULL, offsetof( StealthUpdateModuleData, m_ringAnimTimeOn ) },
+    { "RingAnimTimeOff", INI::parseDurationUnsignedInt, NULL, offsetof( StealthUpdateModuleData, m_ringAnimTimeOff ) },
+    { "RingDelayAfterRemoving", INI::parseDurationUnsignedInt, NULL, offsetof( StealthUpdateModuleData, m_ringDelayAfterRemoving ) },
 
 		{ 0, 0, 0, 0 }
 	};

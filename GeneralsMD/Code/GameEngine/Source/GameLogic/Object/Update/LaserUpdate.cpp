@@ -54,6 +54,10 @@
 LaserUpdateModuleData::LaserUpdateModuleData()
 {
 	m_punchThroughScalar = 0.0f;
+	m_laserLifetime = 0.0f;
+#ifdef RTS_GAME_BFME
+	m_parentFireBoneOnTurret = FALSE;
+#endif
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -66,6 +70,12 @@ LaserUpdateModuleData::LaserUpdateModuleData()
 		{ "MuzzleParticleSystem",		INI::parseAsciiString,	NULL, offsetof( LaserUpdateModuleData, m_particleSystemName ) },
 		{ "TargetParticleSystem",		INI::parseAsciiString,  NULL, offsetof( LaserUpdateModuleData, m_targetParticleSystemName ) },
 		{ "PunchThroughScalar",			INI::parseReal,					NULL, offsetof( LaserUpdateModuleData, m_punchThroughScalar ) },
+#ifdef RTS_GAME_BFME
+		/// @todo only read so far. Generals uses the bone, Zero Hour does not
+		{ "ParentFireBoneName",			INI::parseAsciiString,  NULL, offsetof( LaserUpdateModuleData, m_parentFireBoneName ) },
+		{ "ParentFireBoneOnTurret",	INI::parseBool,					NULL, offsetof( LaserUpdateModuleData, m_parentFireBoneOnTurret ) },
+#endif
+		{ "LaserLifetime",					INI::parseReal,					NULL, offsetof( LaserUpdateModuleData, m_laserLifetime ) },	// The Battle for Middle-earth
 		{ 0, 0, 0, 0 }
 	};
 	p.add(dataFieldParse);

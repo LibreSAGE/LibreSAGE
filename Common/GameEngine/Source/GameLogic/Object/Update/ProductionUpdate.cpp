@@ -107,8 +107,18 @@ ProductionUpdateModuleData::ProductionUpdateModuleData( void )
 	m_doorClosingTime = 0;
 	m_constructionCompleteDuration = 0;
 	m_quantityModifiers.clear();
+#ifdef RTS_GAME_BFME
+	m_maxQueueEntries = 20;
+#else
 	m_maxQueueEntries = 9;
+#endif
 	m_disabledTypesToProcess = MAKE_DISABLED_MASK(DISABLED_HELD);
+	m_giveNoXP = FALSE;
+	m_unitInvulnerableTime = 0;
+	m_specialPrepModelConditionTime = 0;
+	m_veteranUnitsFromVeteranFactory = FALSE;
+	m_setBonusModelConditionOnSpeedBonus = FALSE;
+	m_speedBonusAudioLoop = NULL;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -141,6 +151,14 @@ ProductionUpdateModuleData::ProductionUpdateModuleData( void )
 		{ "ConstructionCompleteDuration", INI::parseDurationUnsignedInt, NULL, offsetof( ProductionUpdateModuleData, m_constructionCompleteDuration ) },
 		{ "QuantityModifier",	parseAppendQuantityModifier, NULL, offsetof( ProductionUpdateModuleData, m_quantityModifiers ) },
 		{ "DisabledTypesToProcess",	DisabledMaskType::parseFromINI, NULL, offsetof( ProductionUpdateModuleData, m_disabledTypesToProcess ) },
+		// The Battle for Middle-earth
+		{ "GiveNoXP", INI::parseBool, NULL, offsetof( ProductionUpdateModuleData, m_giveNoXP ) },
+		{ "UnitInvulnerableTime", INI::parseDurationUnsignedInt, NULL, offsetof( ProductionUpdateModuleData, m_unitInvulnerableTime ) },
+		{ "SpecialPrepModelconditionTime", INI::parseDurationUnsignedInt, NULL, offsetof( ProductionUpdateModuleData, m_specialPrepModelConditionTime ) },
+		{ "VeteranUnitsFromVeteranFactory", INI::parseBool, NULL, offsetof( ProductionUpdateModuleData, m_veteranUnitsFromVeteranFactory ) },
+		{ "SetBonusModelConditionOnSpeedBonus", INI::parseBool, NULL, offsetof( ProductionUpdateModuleData, m_setBonusModelConditionOnSpeedBonus ) },
+		{ "BonusForType", INI::parseAsciiString, NULL, offsetof( ProductionUpdateModuleData, m_bonusForType ) },
+		{ "SpeedBonusAudioLoop", INI::parseDynamicAudioEventRTS, NULL, offsetof( ProductionUpdateModuleData, m_speedBonusAudioLoop ) },
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);

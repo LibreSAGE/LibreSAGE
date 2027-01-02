@@ -68,6 +68,7 @@ public:
 	Bool m_killStumpWhenToppled;
 	Bool m_toppleLeftOrRightOnly;	// constrained to topple to my left or right only
 	Bool m_reorientToppledRubble;
+	Real m_minimumToppleSpeed;	///< The Battle for Middle-earth. @todo only read. The name is guessed
 
 	ToppleUpdateModuleData();
 	static void buildFieldParse(MultiIniFieldParse& p);

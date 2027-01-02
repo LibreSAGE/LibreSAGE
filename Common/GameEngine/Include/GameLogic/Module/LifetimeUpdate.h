@@ -34,6 +34,7 @@
 #define __LIFETIMEUPDATE_H_
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+#include "GameLogic/Damage.h"
 #include "GameLogic/Module/UpdateModule.h"
 
 //-------------------------------------------------------------------------------------------------
@@ -43,10 +44,20 @@ public:
 	UnsignedInt m_minFrames;
 	UnsignedInt m_maxFrames;
 
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	Bool m_waitForWakeUp;
+	Bool m_scoreKill;
+	DeathType m_deathType;
+
+	static void parseDeathType( INI *ini, void *instance, void *store, const void *userData );
+
 	LifetimeUpdateModuleData()
 	{
 		m_minFrames = 0.0f;
 		m_maxFrames = 0.0f;
+		m_waitForWakeUp = FALSE;
+		m_scoreKill = FALSE;
+		m_deathType = DEATH_NORMAL;
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p) 
@@ -56,6 +67,10 @@ public:
 		{
 			{ "MinLifetime",					INI::parseDurationUnsignedInt,		NULL, offsetof( LifetimeUpdateModuleData, m_minFrames ) },
 			{ "MaxLifetime",					INI::parseDurationUnsignedInt,		NULL, offsetof( LifetimeUpdateModuleData, m_maxFrames ) },
+			// The Battle for Middle-earth
+			{ "WaitForWakeUp", INI::parseBool, NULL, offsetof( LifetimeUpdateModuleData, m_waitForWakeUp ) },
+			{ "ScoreKill", INI::parseBool, NULL, offsetof( LifetimeUpdateModuleData, m_scoreKill ) },
+			{ "DeathType", parseDeathType, NULL, offsetof( LifetimeUpdateModuleData, m_deathType ) },
 			{ 0, 0, 0, 0 }
 		};
     p.add(dataFieldParse);

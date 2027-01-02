@@ -266,6 +266,11 @@ enum DeathType
 	DEATH_EXTRA_7		= 18,	
 	DEATH_EXTRA_8		= 19,	
 	DEATH_POISONED_GAMMA = 20,
+
+	// The Battle for Middle-earth
+	DEATH_KNOCKBACK		= 21,
+	DEATH_SUPERNATURAL	= 22,
+	DEATH_FADED			= 23,
 	
 	DEATH_NUM_TYPES			// keep this last
 };
@@ -294,6 +299,10 @@ static const char *TheDeathNames[] =
 	"EXTRA_7",	
 	"EXTRA_8",	
 	"POISONED_GAMMA",	
+
+	"KNOCKBACK",
+	"SUPERNATURAL",
+	"FADED",
 
 	NULL
 };

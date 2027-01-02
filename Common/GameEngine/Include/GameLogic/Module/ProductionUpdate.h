@@ -136,6 +136,15 @@ public:
   Int														m_maxQueueEntries;							///< max things that can be queued at once.
 	DisabledMaskType							m_disabledTypesToProcess;
 
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	Bool m_giveNoXP;
+	UnsignedInt m_unitInvulnerableTime;
+	UnsignedInt m_specialPrepModelConditionTime;
+	Bool m_veteranUnitsFromVeteranFactory;
+	Bool m_setBonusModelConditionOnSpeedBonus;
+	AsciiString m_bonusForType;
+	DynamicAudioEventRTS* m_speedBonusAudioLoop;
+
 	ProductionUpdateModuleData( void );
 	static void buildFieldParse(MultiIniFieldParse& p);
 	static void parseAppendQuantityModifier( INI* ini, void *instance, void *store, const void *userData );

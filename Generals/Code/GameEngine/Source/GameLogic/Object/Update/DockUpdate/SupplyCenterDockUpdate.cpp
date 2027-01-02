@@ -42,6 +42,9 @@
 SupplyCenterDockUpdateModuleData::SupplyCenterDockUpdateModuleData( void )
 {
 	m_grantTemporaryStealthFrames = 0;	// only Zero Hour can do that
+	m_valueMultiplier = 1.0f;
+	m_bonusScience = SCIENCE_INVALID;
+	m_bonusScienceMultiplier = 1.0f;
 }
 
 // ------------------------------------------------------------------------------------------------

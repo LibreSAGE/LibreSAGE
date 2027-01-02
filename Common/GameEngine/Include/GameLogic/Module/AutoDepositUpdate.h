@@ -82,6 +82,11 @@ public:
 	Bool m_isActualMoney;
 	std::list<upgradePair> m_upgradeBoost;
 
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	const UpgradeTemplate* m_upgrade;
+	Real m_upgradeBonusPercent;
+	std::vector<AsciiString> m_upgradeMustBePresent;	///< the types of object it names, see ObjectFilter.cpp
+
 	AutoDepositUpdateModuleData()
 	{
 		m_depositFrame = 0;
@@ -89,6 +94,8 @@ public:
 		m_initialCaptureBonus = 0;
 		m_isActualMoney = TRUE;
 		m_upgradeBoost.clear();
+		m_upgrade = NULL;
+		m_upgradeBonusPercent = 1.0f;
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p) 
@@ -101,6 +108,10 @@ public:
 			{ "InitialCaptureBonus",		INI::parseInt,		NULL, offsetof( AutoDepositUpdateModuleData, m_initialCaptureBonus ) },
 			{ "ActualMoney",						INI::parseBool,		NULL, offsetof( AutoDepositUpdateModuleData, m_isActualMoney ) },
 			{ "UpgradedBoost",					parseUpgradePair,		NULL, offsetof( AutoDepositUpdateModuleData, m_upgradeBoost ) },
+			// The Battle for Middle-earth
+			{ "Upgrade", INI::parseUpgradeTemplate, NULL, offsetof( AutoDepositUpdateModuleData, m_upgrade ) },
+			{ "UpgradeBonusPercent", INI::parsePercentToReal, NULL, offsetof( AutoDepositUpdateModuleData, m_upgradeBonusPercent ) },
+			{ "UpgradeMustBePresent", INI::parseAsciiStringVector, NULL, offsetof( AutoDepositUpdateModuleData, m_upgradeMustBePresent ) },
 			{ 0, 0, 0, 0 }
 		};
     p.add(dataFieldParse);

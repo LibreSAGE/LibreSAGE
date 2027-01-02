@@ -135,6 +135,27 @@ PhysicsBehaviorModuleData::PhysicsBehaviorModuleData()
 	m_pitchRollYawFactor = 2.0f;
 	m_vehicleCrashesIntoBuildingWeaponTemplate = TheWeaponStore->findWeaponTemplate("VehicleCrashesIntoBuildingWeapon");
 	m_vehicleCrashesIntoNonBuildingWeaponTemplate = TheWeaponStore->findWeaponTemplate("VehicleCrashesIntoNonBuildingWeapon");
+	m_tumbleRandomly = FALSE;
+	m_gravityMult = 1.0f;
+	m_orientToFlightPath = FALSE;
+	m_shockStunnedTimeLow = LOGICFRAMES_PER_SECOND;
+	m_shockStunnedTimeHigh = 2 * LOGICFRAMES_PER_SECOND;
+	m_shockStandingTime = LOGICFRAMES_PER_SECOND;
+	m_firstHeight = 1.3f;
+	m_secondHeight = 1.3f;
+	m_firstPercentIndent = 0.33f;
+	m_secondPercentIndent = 0.66f;
+	m_firstPercentHeight = 0.33f;
+	m_secondPercentHeight = 0.66f;
+	m_bounceCount = 2;
+	m_bounceFirstHeight = 1.3f;
+	m_bounceSecondHeight = 1.3f;
+	m_bounceFirstPercentIndent = 0.33f;
+	m_bounceSecondPercentIndent = 0.66f;
+	m_groundHitFX = NULL;
+	m_groundBounceFX = NULL;
+	m_ignoreTerrainHeight = FALSE;
+	m_curveFlattenMinDist = 0.0f;
 
 }
 

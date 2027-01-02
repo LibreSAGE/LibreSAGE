@@ -48,6 +48,9 @@
 SupplyCenterDockUpdateModuleData::SupplyCenterDockUpdateModuleData( void )
 {
 	m_grantTemporaryStealthFrames = 0;
+	m_valueMultiplier = 1.0f;
+	m_bonusScience = SCIENCE_INVALID;
+	m_bonusScienceMultiplier = 1.0f;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -60,6 +63,10 @@ SupplyCenterDockUpdateModuleData::SupplyCenterDockUpdateModuleData( void )
 	static const FieldParse dataFieldParse[] = 
 	{
 		{ "GrantTemporaryStealth",		INI::parseDurationUnsignedInt,  NULL, offsetof( SupplyCenterDockUpdateModuleData, m_grantTemporaryStealthFrames ) },
+		// The Battle for Middle-earth
+		{ "ValueMultiplier", INI::parseReal, NULL, offsetof( SupplyCenterDockUpdateModuleData, m_valueMultiplier ) },
+		{ "BonusScience", INI::parseScience, NULL, offsetof( SupplyCenterDockUpdateModuleData, m_bonusScience ) },
+		{ "BonusScienceMultiplier", INI::parsePercentToReal, NULL, offsetof( SupplyCenterDockUpdateModuleData, m_bonusScienceMultiplier ) },
 		{ 0, 0, 0, 0 }
 	};
 

@@ -34,6 +34,8 @@
 #define __SlowDeathBehavior_H_
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+#include "Common/ModelState.h"
+#include "GameClient/RadiusDecal.h"
 #include "GameLogic/Module/BehaviorModule.h"
 #include "GameLogic/Module/DieModule.h"
 #include "GameLogic/Module/UpdateModule.h"
@@ -54,6 +56,7 @@ enum SlowDeathPhaseType
 	SDPHASE_INITIAL = 0,
 	SDPHASE_MIDPOINT,
 	SDPHASE_FINAL,
+	SDPHASE_HIT_GROUND,		///< The Battle for Middle-earth. @todo only read. The name is guessed
 
 	SD_PHASE_COUNT	// keep last
 };
@@ -64,6 +67,7 @@ static const char *TheSlowDeathPhaseNames[] =
 	"INITIAL",
 	"MIDPOINT",
 	"FINAL",
+	"HIT_GROUND",
 
 	NULL
 };
@@ -91,12 +95,25 @@ public:
 	Real							m_flingPitch;
 	Real							m_flingPitchVariance;
 
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	UnsignedInt m_decayBeginTime;
+	ModelConditionFlags m_deathFlags;
+	Bool m_shadowWhenDead;
+	Bool m_ejectRiderIfApplicable;
+	std::vector<AsciiString> m_riderSubObjects;	///< names of the subobjects
+	Bool m_decalWhenDead;
+	RadiusDecalTemplate m_deathDecal;
+	UnsignedInt m_fadeDelay;	///< UINT_MAX for not set
+	UnsignedInt m_fadeTime;
+	std::vector<AsciiString> m_sounds[SD_PHASE_COUNT];
+
 	enum 
 	{
 		//flags used by m_maskOfLoadedEffects
 		HAS_FX							= 1,
 		HAS_OCL							= 2,
 		HAS_WEAPON					= 4,
+		HAS_SOUND						= 8,		///< The Battle for Middle-earth. The name is guessed
 		HAS_NON_LOD_EFFECTS = (HAS_OCL | HAS_WEAPON)
 	};
 	Byte							m_maskOfLoadedEffects;	///<used to keep track of whether m_fx,m_ocls,m_weapons actually contain anything.

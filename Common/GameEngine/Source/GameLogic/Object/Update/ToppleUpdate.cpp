@@ -59,7 +59,11 @@ ToppleUpdateModuleData::ToppleUpdateModuleData()
 {
 	const Real START_VELOCITY_PERCENT = 0.2f;
 	const Real START_ACCEL_PERCENT = 0.01f;
+#ifdef RTS_GAME_BFME
+	const Real VELOCITY_BOUNCE_PERCENT = 0.2f;			// multiply the velocity by this when you bounce
+#else
 	const Real VELOCITY_BOUNCE_PERCENT = 0.3f;			// multiply the velocity by this when you bounce
+#endif
 	m_toppleFX = NULL;
 	m_bounceFX = NULL;
 	m_stumpName.clear();
@@ -68,6 +72,7 @@ ToppleUpdateModuleData::ToppleUpdateModuleData()
 	m_killStumpWhenToppled = false;
 	m_toppleLeftOrRightOnly = false;
 	m_reorientToppledRubble = false;
+	m_minimumToppleSpeed = 0.5f;
 	m_initialVelocityPercent = START_VELOCITY_PERCENT;
 	m_initialAccelPercent = START_ACCEL_PERCENT;
 	m_bounceVelocityPercent = VELOCITY_BOUNCE_PERCENT;
@@ -92,6 +97,7 @@ void ToppleUpdateModuleData::buildFieldParse(MultiIniFieldParse& p)
 		{ "InitialVelocityPercent",	INI::parsePercentToReal, NULL, offsetof( ToppleUpdateModuleData, m_initialVelocityPercent ) },
 		{ "InitialAccelPercent",	INI::parsePercentToReal, NULL, offsetof( ToppleUpdateModuleData, m_initialAccelPercent ) },
 		{ "BounceVelocityPercent",	INI::parsePercentToReal, NULL, offsetof( ToppleUpdateModuleData, m_bounceVelocityPercent ) },
+		{ "MinimumToppleSpeed", INI::parsePositiveNonZeroReal, NULL, offsetof( ToppleUpdateModuleData, m_minimumToppleSpeed ) },	// The Battle for Middle-earth
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);

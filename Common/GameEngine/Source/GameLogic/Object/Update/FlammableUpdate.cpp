@@ -53,7 +53,41 @@ FlammableUpdateModuleData::FlammableUpdateModuleData()
 	m_burningSoundName.clear();
 	//
 	m_flameDamageLimitData = 20.0f;
+#ifdef RTS_GAME_BFME
+	m_flameDamageExpirationDelay = LOGICFRAMES_PER_SECOND * 5;
+#else
 	m_flameDamageExpirationDelay = LOGICFRAMES_PER_SECOND * 2;
+#endif
+	m_swapModelWhenAflame = FALSE;
+	m_swapModelWhenQuenched = FALSE;
+	m_swapTextureWhenAflame = FALSE;
+	m_swapTextureWhenQuenched = FALSE;
+	m_burnContained = FALSE;
+	m_runToWater = FALSE;
+	m_runToWaterDepth = 0.0f;
+	m_runToWaterSearchRadius = 200.0f;
+	m_runToWaterSearchIncrement = 60.0f;
+	m_panicLocomotorWhileAflame = FALSE;
+}
+
+//-------------------------------------------------------------------------------------------------
+/** FX:FX_ForgeSteam BONE:FireMedium01. The bone is optional, and the field may occur several times.
+		The name of this function is guessed. */
+//-------------------------------------------------------------------------------------------------
+static void parseFireFXList( INI *ini, void *instance, void *store, const void * /*userData*/ )
+{
+	FlammableUpdateModuleData::FireFX fire;
+	if( stricmp( ini->getNextToken( ini->getSepsColon() ), "FX" ) != 0 )
+	{
+		DEBUG_CRASH(( "[LINE: %d - FILE: '%s'] FX expected\n", ini->getLineNum(), ini->getFilename().str() ));
+		throw INI_INVALID_DATA;
+	}
+	INI::parseFXList( ini, instance, &fire.fxList, NULL );
+
+	const char *token = ini->getNextTokenOrNull( ini->getSepsColon() );
+	if( token != NULL && stricmp( token, "BONE" ) == 0 )
+		fire.bone = ini->getNextToken( ini->getSepsColon() );
+	((std::vector<FlammableUpdateModuleData::FireFX> *)store)->push_back( fire );
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -70,6 +104,19 @@ FlammableUpdateModuleData::FlammableUpdateModuleData()
 		{ "BurningSoundName",				INI::parseAsciiString,					NULL,	offsetof( FlammableUpdateModuleData, m_burningSoundName) },
 		{ "FlameDamageLimit",				INI::parseReal,									NULL,	offsetof( FlammableUpdateModuleData, m_flameDamageLimitData ) },
 		{ "FlameDamageExpiration",	INI::parseDurationUnsignedInt,	NULL,	offsetof( FlammableUpdateModuleData, m_flameDamageExpirationDelay ) },
+		// The Battle for Middle-earth
+		{ "FireFXList", parseFireFXList, NULL, offsetof( FlammableUpdateModuleData, m_fireFXLists ) },
+		{ "SwapModelWhenAflame", INI::parseBool, NULL, offsetof( FlammableUpdateModuleData, m_swapModelWhenAflame ) },
+		{ "SwapModelWhenQuenched", INI::parseBool, NULL, offsetof( FlammableUpdateModuleData, m_swapModelWhenQuenched ) },
+		{ "SwapTextureWhenAflame", INI::parseBool, NULL, offsetof( FlammableUpdateModuleData, m_swapTextureWhenAflame ) },
+		{ "SwapTextureWhenQuenhed", INI::parseBool, NULL, offsetof( FlammableUpdateModuleData, m_swapTextureWhenQuenched ) },
+		{ "BurnContained", INI::parseBool, NULL, offsetof( FlammableUpdateModuleData, m_burnContained ) },
+		{ "RunToWater", INI::parseBool, NULL, offsetof( FlammableUpdateModuleData, m_runToWater ) },
+		{ "RunToWaterDepth", INI::parseReal, NULL, offsetof( FlammableUpdateModuleData, m_runToWaterDepth ) },
+		{ "RunToWaterSearchRadius", INI::parseReal, NULL, offsetof( FlammableUpdateModuleData, m_runToWaterSearchRadius ) },
+		{ "RunToWaterSearchIncrement", INI::parseReal, NULL, offsetof( FlammableUpdateModuleData, m_runToWaterSearchIncrement ) },
+		{ "PanicLocomotorWhileAflame", INI::parseBool, NULL, offsetof( FlammableUpdateModuleData, m_panicLocomotorWhileAflame ) },
+		{ "CustomAnimAndDuration", AnimAndDuration::parse, NULL, offsetof( FlammableUpdateModuleData, m_customAnimAndDuration ) },
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);

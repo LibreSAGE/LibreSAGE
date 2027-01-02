@@ -43,6 +43,7 @@ const Int SPAWN_UPDATE_RATE = LOGICFRAMES_PER_SECOND/2; ///< This is a low prior
 #include "GameLogic/Module/UpdateModule.h"
 #include "GameLogic/Module/DieModule.h"
 #include "GameLogic/Module/DamageModule.h"
+#include "GameLogic/Module/UpgradeModule.h"
 
 //-------------------------------------------------------------------------------------------------
 class ThingTemplate;
@@ -65,6 +66,10 @@ public:
 	DamageTypeFlags m_damageTypesToPropagateToSlaves;
 	std::vector<AsciiString> m_spawnTemplateNameData;
 	DieMuxData m_dieMuxData;
+
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	Bool m_respectCommandLimit;
+	UpgradeMuxData m_upgradeMuxData;
 	
 	SpawnBehaviorModuleData()
 	{
@@ -82,6 +87,7 @@ public:
 		m_spawnTemplateNameData.clear();
 		m_spawnedRequireSpawner = FALSE;
 		m_slavesHaveFreeWill = FALSE;
+		m_respectCommandLimit = FALSE;
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p) 
@@ -100,11 +106,15 @@ public:
 			{ "PropagateDamageTypesToSlavesWhenExisting",   INI::parseDamageTypeFlags, NULL, offsetof( SpawnBehaviorModuleData, m_damageTypesToPropagateToSlaves ) },
 			{ "InitialBurst",				      INI::parseInt,						        NULL, offsetof( SpawnBehaviorModuleData, m_initialBurst ) },			
 			{ "SlavesHaveFreeWill",				INI::parseBool,										NULL, offsetof( SpawnBehaviorModuleData, m_slavesHaveFreeWill ) },
+			{ "RespectCommandLimit", INI::parseBool, NULL, offsetof( SpawnBehaviorModuleData, m_respectCommandLimit ) },	// The Battle for Middle-earth
 			{ 0, 0, 0, 0 }
 			
 		};
     p.add(dataFieldParse);
 		p.add(DieMuxData::getFieldParse(), offsetof( SpawnBehaviorModuleData, m_dieMuxData ));
+#ifdef RTS_GAME_BFME
+		p.add(UpgradeMuxData::getFieldParse(), offsetof( SpawnBehaviorModuleData, m_upgradeMuxData ));
+#endif
 	}
 };
 

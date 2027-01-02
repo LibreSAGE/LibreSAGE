@@ -57,6 +57,7 @@ public:
 	KindOfMaskType									m_extraDetectKindofNot;		///< units must NOT match any kindof bits set here, in order to be detected
 	Bool														m_canDetectWhileGarrisoned;
 	Bool														m_canDetectWhileTransported;
+	Bool m_cancelOneRingEffect;	///< The Battle for Middle-earth. @todo only read. The name is guessed
 
 	StealthDetectorUpdateModuleData()
 	{
@@ -71,6 +72,7 @@ public:
 		m_extraDetectKindofNot.clear();
 		m_canDetectWhileGarrisoned = false;
 		m_canDetectWhileTransported = false;
+		m_cancelOneRingEffect = FALSE;
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p);

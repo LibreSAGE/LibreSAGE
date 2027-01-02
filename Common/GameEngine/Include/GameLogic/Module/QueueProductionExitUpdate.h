@@ -50,6 +50,11 @@ public:
 	Bool m_allowAirborneCreationData;
 	UnsignedInt m_initialBurst; 
 
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	Real m_placementViewAngle;
+	Bool m_noExitPath;
+	Bool m_canRallyToSlaughter;
+
 	QueueProductionExitUpdateModuleData()
 	{
 		m_unitCreatePoint.zero();
@@ -57,6 +62,9 @@ public:
 		m_exitDelayData = 0;
 		m_allowAirborneCreationData = FALSE;
 		m_initialBurst = 0;
+		m_placementViewAngle = 0.0f;
+		m_noExitPath = FALSE;
+		m_canRallyToSlaughter = FALSE;
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p) 
@@ -69,6 +77,10 @@ public:
 			{ "ExitDelay",							INI::parseDurationUnsignedInt,	NULL, offsetof( QueueProductionExitUpdateModuleData, m_exitDelayData ) },
 			{ "AllowAirborneCreation",	INI::parseBool,									NULL, offsetof( QueueProductionExitUpdateModuleData, m_allowAirborneCreationData ) },
 			{ "InitialBurst",						INI::parseUnsignedInt,					NULL, offsetof( QueueProductionExitUpdateModuleData, m_initialBurst ) },
+			// The Battle for Middle-earth
+			{ "PlacementViewAngle", INI::parseAngleReal, NULL, offsetof( QueueProductionExitUpdateModuleData, m_placementViewAngle ) },
+			{ "NoExitPath", INI::parseBool, NULL, offsetof( QueueProductionExitUpdateModuleData, m_noExitPath ) },
+			{ "CanRallyToSlaughter", INI::parseBool, NULL, offsetof( QueueProductionExitUpdateModuleData, m_canRallyToSlaughter ) },
 			{ 0, 0, 0, 0 }
 		};
     p.add(dataFieldParse);

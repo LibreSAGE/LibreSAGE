@@ -106,6 +106,10 @@ public:
 	FXBoneInfoVector fxbones;			///< Bone names and attached particle systems.
 	AngleFXInfoVector angleFX;
 
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	Real m_toppleAccelerationFactor;
+	Real m_forceToppleAngle;	///< -9.87654 for none
+
 
 	StructureToppleUpdateModuleData()
 	{
@@ -121,6 +125,8 @@ public:
 		m_toppleDoneFXList = NULL;
 		m_toppleFXList = NULL;
 		m_crushingFXList = NULL;
+		m_toppleAccelerationFactor = 0.06f;
+		m_forceToppleAngle = -9.87654f;
 		m_crushingWeaponName.set("");
 
 		for (int i = 0; i < ST_PHASE_COUNT; ++i)

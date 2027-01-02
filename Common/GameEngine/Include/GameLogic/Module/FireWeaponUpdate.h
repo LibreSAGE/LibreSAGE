@@ -44,6 +44,11 @@ public:
 	const WeaponTemplate* m_weaponTemplate;
   UnsignedInt m_initialDelayFrames;
 	UnsignedInt m_exclusiveWeaponDelay;	///< If non-zero, any other weapon having fired this recently will keep us from doing anything
+
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	Bool m_heroModeTrigger;
+	Bool m_chargingModeTrigger;
+	Bool m_aliveOnly;
 	
 	FireWeaponUpdateModuleData();
 

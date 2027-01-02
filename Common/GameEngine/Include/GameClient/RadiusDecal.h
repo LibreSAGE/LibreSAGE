@@ -79,6 +79,13 @@ private:
 	Color					m_color;
 	Bool					m_onlyVisibleToOwningPlayer;
 
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	AsciiString		m_name2;									///< the second texture
+	Real					m_rotationsPerMinute;
+	Real					m_minRadius;
+	Real					m_maxRadius;
+	Int						m_maxSelectedUnits;
+
 public:
 	RadiusDecalTemplate();
 

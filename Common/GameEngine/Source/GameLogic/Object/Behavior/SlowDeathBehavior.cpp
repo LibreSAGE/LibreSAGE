@@ -77,6 +77,12 @@ SlowDeathBehaviorModuleData::SlowDeathBehaviorModuleData()
 	m_flingForceVariance = 0;
 	m_flingPitch = 0;
 	m_flingPitchVariance = 0;
+	m_decayBeginTime = 0;
+	m_shadowWhenDead = FALSE;
+	m_ejectRiderIfApplicable = FALSE;
+	m_decalWhenDead = FALSE;
+	m_fadeDelay = UINT_MAX;
+	m_fadeTime = 6;
 	// redundant.
 	//m_fx.clear();
 	//m_ocls.clear();
@@ -126,6 +132,18 @@ static void parseWeapon( INI* ini, void *instance, void * /*store*/, const void*
 }
 
 //-------------------------------------------------------------------------------------------------
+/** The name of this function is guessed. */
+//-------------------------------------------------------------------------------------------------
+static void parseSound( INI* ini, void *instance, void * /*store*/, const void* /*userData*/ )
+{
+	SlowDeathBehaviorModuleData* self = (SlowDeathBehaviorModuleData*)instance;
+	SlowDeathPhaseType sdphase = (SlowDeathPhaseType)INI::scanIndexList(ini->getNextToken(), TheSlowDeathPhaseNames);
+	for (const char* token = ini->getNextToken(); token != NULL; token = ini->getNextTokenOrNull())
+		self->m_sounds[sdphase].push_back(token);
+	self->m_maskOfLoadedEffects |= SlowDeathBehaviorModuleData::HAS_SOUND;
+}
+
+//-------------------------------------------------------------------------------------------------
 /*static*/ void SlowDeathBehaviorModuleData::buildFieldParse(MultiIniFieldParse& p) 
 {
   UpdateModuleData::buildFieldParse(p);
@@ -143,10 +161,21 @@ static void parseWeapon( INI* ini, void *instance, void * /*store*/, const void*
 		{ "FX",																parseFX,													NULL, 0 },
 		{ "OCL",															parseOCL,													NULL, 0 },
 		{ "Weapon",														parseWeapon,											NULL, 0 },
+		{ "Sound",														parseSound,												NULL, 0 },	// The Battle for Middle-earth
 		{ "FlingForce",												INI::parseReal,										NULL, offsetof( SlowDeathBehaviorModuleData, m_flingForce) },
 		{ "FlingForceVariance",								INI::parseReal,										NULL, offsetof( SlowDeathBehaviorModuleData, m_flingForceVariance) },
 		{ "FlingPitch",												INI::parseAngleReal,							NULL, offsetof( SlowDeathBehaviorModuleData, m_flingPitch) },
 		{ "FlingPitchVariance",								INI::parseAngleReal,							NULL, offsetof( SlowDeathBehaviorModuleData, m_flingPitchVariance) },
+		// The Battle for Middle-earth
+		{ "DecayBeginTime", INI::parseDurationUnsignedInt, NULL, offsetof( SlowDeathBehaviorModuleData, m_decayBeginTime ) },
+		{ "DeathFlags", ModelConditionFlags::parseFromINI, NULL, offsetof( SlowDeathBehaviorModuleData, m_deathFlags ) },
+		{ "ShadowWhenDead", INI::parseBool, NULL, offsetof( SlowDeathBehaviorModuleData, m_shadowWhenDead ) },
+		{ "EjectRiderIfApplicable", INI::parseBool, NULL, offsetof( SlowDeathBehaviorModuleData, m_ejectRiderIfApplicable ) },
+		{ "RiderSubObjects", INI::parseAsciiStringVector, NULL, offsetof( SlowDeathBehaviorModuleData, m_riderSubObjects ) },
+		{ "DecalWhenDead", INI::parseBool, NULL, offsetof( SlowDeathBehaviorModuleData, m_decalWhenDead ) },
+		{ "DeathDecal", RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( SlowDeathBehaviorModuleData, m_deathDecal ) },
+		{ "FadeDelay", INI::parseDurationUnsignedInt, NULL, offsetof( SlowDeathBehaviorModuleData, m_fadeDelay ) },
+		{ "FadeTime", INI::parseDurationUnsignedInt, NULL, offsetof( SlowDeathBehaviorModuleData, m_fadeTime ) },
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);

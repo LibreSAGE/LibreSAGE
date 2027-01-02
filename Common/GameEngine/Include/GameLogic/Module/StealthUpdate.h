@@ -34,6 +34,7 @@
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "GameLogic/Module/UpdateModule.h"
+#include "GameLogic/WeaponSetFlags.h"
 
 // FORWARD REFERENCES /////////////////////////////////////////////////////////////////////////////
 class Thing;
@@ -53,6 +54,11 @@ enum
 	STEALTH_NOT_WHILE_TAKING_DAMAGE			= 0x00000080,
 	STEALTH_NOT_WHILE_FIRING_WEAPON			= (STEALTH_NOT_WHILE_FIRING_PRIMARY | STEALTH_NOT_WHILE_FIRING_SECONDARY | STEALTH_NOT_WHILE_FIRING_TERTIARY),
   STEALTH_NOT_WHILE_RIDERS_ATTACKING  = 0x00000100,
+
+	// The Battle for Middle-earth. @todo only read. The names are guessed from the strings
+	STEALTH_NOT_WHILE_MOUNTED						= 0x00000200,
+	STEALTH_NOT_AWAY_FROM_TREES					= 0x00000400,
+	STEALTH_ONLY_WITH_HORDEBRAIN_STEALTHED	= 0x00000800,
 };
 
 #ifdef DEFINE_STEALTHLEVEL_NAMES
@@ -67,6 +73,9 @@ static const char *TheStealthLevelNames[] =
 	"NO_BLACK_MARKET",
 	"TAKING_DAMAGE",
   "RIDERS_ATTACKING",
+	"MOUNTED",
+	"AWAY_FROM_TREES",
+	"HORDEBRAIN_NOT_STEALTHED",
 	NULL
 };
 #endif
@@ -99,6 +108,28 @@ public:
 	Bool					m_teamDisguised;
 	Bool					m_useRiderStealth;
   Bool          m_grantedBySpecialPower;
+
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	std::vector<AsciiString> m_removeTerrainRestrictionOnUpgrade;	///< names of the upgrades
+	Bool m_startsActive;
+	Bool m_detectedByFriendliesOnly;
+	Real m_detectedByAnyoneRange;
+	const FXList* m_becomeStealthedFX;
+	const FXList* m_exitStealthFX;
+	const FXList* m_becomeStealthedOneRingFX;
+	const FXList* m_exitStealthOneRingFX;
+	WeaponSetFlags m_revealWeaponSets;
+	AudioEventRTS m_voiceMoveToStealthyArea;
+	AudioEventRTS m_voiceMoveToStealthyAreaGroup;
+	AudioEventRTS m_voiceMoveToStealthyArea2;
+	AudioEventRTS m_voiceMoveToStealthyAreaGroup2;
+	AudioEventRTS m_voiceEnterStateMoveToStealthyArea;
+	AudioEventRTS m_voiceEnterStateMoveToStealthyArea2;
+	UnsignedInt m_oneRingDelayOn;
+	UnsignedInt m_oneRingDelayOff;
+	UnsignedInt m_ringAnimTimeOn;
+	UnsignedInt m_ringAnimTimeOff;
+	UnsignedInt m_ringDelayAfterRemoving;
 
   StealthUpdateModuleData();
 	static void buildFieldParse(MultiIniFieldParse& p);

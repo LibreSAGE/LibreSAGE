@@ -50,10 +50,18 @@ public:
 	DieMuxData						m_dieMuxData;
 	const WeaponTemplate* m_deathWeapon;						///< fire this weapon when we are damaged
 
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	Bool m_activeDuringConstruction;
+	UnsignedInt m_delayTime;
+	Coord3D m_weaponOffset;
+
 	FireWeaponWhenDeadBehaviorModuleData()
 	{
 		m_initiallyActive = false;
 		m_deathWeapon = NULL;
+		m_activeDuringConstruction = FALSE;
+		m_delayTime = 0;
+		m_weaponOffset.zero();
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p) 
@@ -62,6 +70,10 @@ public:
 		{
 			{ "StartsActive",	INI::parseBool, NULL, offsetof( FireWeaponWhenDeadBehaviorModuleData, m_initiallyActive ) },
 			{ "DeathWeapon", INI::parseWeaponTemplate,	NULL, offsetof( FireWeaponWhenDeadBehaviorModuleData, m_deathWeapon ) },
+			// The Battle for Middle-earth
+			{ "ActiveDuringConstruction", INI::parseBool, NULL, offsetof( FireWeaponWhenDeadBehaviorModuleData, m_activeDuringConstruction ) },
+			{ "DelayTime", INI::parseDurationUnsignedInt, NULL, offsetof( FireWeaponWhenDeadBehaviorModuleData, m_delayTime ) },
+			{ "WeaponOffset", INI::parseCoord3D, NULL, offsetof( FireWeaponWhenDeadBehaviorModuleData, m_weaponOffset ) },
 			{ 0, 0, 0, 0 }
 		};
 

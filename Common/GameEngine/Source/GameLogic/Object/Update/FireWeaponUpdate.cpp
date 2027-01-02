@@ -50,6 +50,9 @@ FireWeaponUpdateModuleData::FireWeaponUpdateModuleData()
 	m_weaponTemplate = NULL;
   m_initialDelayFrames = 0;
 	m_exclusiveWeaponDelay = 0;
+	m_heroModeTrigger = FALSE;
+	m_chargingModeTrigger = FALSE;
+	m_aliveOnly = FALSE;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -62,6 +65,10 @@ FireWeaponUpdateModuleData::FireWeaponUpdateModuleData()
 		{ "Weapon",								INI::parseWeaponTemplate,	      NULL, offsetof( FireWeaponUpdateModuleData, m_weaponTemplate ) },
 		{ "InitialDelay",					INI::parseDurationUnsignedInt,	NULL, offsetof( FireWeaponUpdateModuleData, m_initialDelayFrames ) },
 		{ "ExclusiveWeaponDelay",	INI::parseDurationUnsignedInt,	NULL, offsetof( FireWeaponUpdateModuleData, m_exclusiveWeaponDelay ) },
+		// The Battle for Middle-earth
+		{ "HeroModeTrigger", INI::parseBool, NULL, offsetof( FireWeaponUpdateModuleData, m_heroModeTrigger ) },
+		{ "ChargingModeTrigger", INI::parseBool, NULL, offsetof( FireWeaponUpdateModuleData, m_chargingModeTrigger ) },
+		{ "AliveOnly", INI::parseBool, NULL, offsetof( FireWeaponUpdateModuleData, m_aliveOnly ) },
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);

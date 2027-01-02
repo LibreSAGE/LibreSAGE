@@ -57,6 +57,7 @@ static const char *TheStructureCollapsePhaseNames[] =
 	"DELAY",
 	"BURST",
 	"FINAL",
+	"ALMOST_FINAL",
 
 	NULL
 };
@@ -120,6 +121,9 @@ static void parseOCL( INI* ini, void *instance, void * /*store*/, const void* /*
 		{ "CollapseDamping",						INI::parseReal,										NULL, offsetof( StructureCollapseUpdateModuleData, m_collapseDamping ) },
 		{ "MaxShudder",									INI::parseReal,										NULL, offsetof( StructureCollapseUpdateModuleData, m_maxShudder ) },
 		{ "BigBurstFrequency",					INI::parseInt,										NULL, offsetof( StructureCollapseUpdateModuleData, m_bigBurstFrequency ) },
+		// The Battle for Middle-earth
+		{ "DestroyObjectWhenDone", INI::parseBool, NULL, offsetof( StructureCollapseUpdateModuleData, m_destroyObjectWhenDone ) },
+		{ "CollapseHeight", INI::parseReal, NULL, offsetof( StructureCollapseUpdateModuleData, m_collapseHeight ) },
 		{ "OCL",												parseOCL,													NULL, 0 },
 		{ "FXList",											parseFX,													NULL, 0 },
 		{ 0, 0, 0, 0 }

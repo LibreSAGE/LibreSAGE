@@ -48,13 +48,14 @@ class LaserUpdateModuleData : public ClientUpdateModuleData
 {
 public:
 	AsciiString m_particleSystemName;  ///< Used for the muzzle flare while laser active.
-#ifdef RTS_GAME_GENERALS
+#ifndef RTS_GAME_ZEROHOUR
 	AsciiString m_parentFireBoneName;  ///< Used to fire laser at specified parent bone position.
 	Bool m_parentFireBoneOnTurret;			///< And used to specifiy where to look for the bone.
 #endif
 
 	AsciiString m_targetParticleSystemName;  ///< Used for the target effect while laser active.
 	
+	Real m_laserLifetime;	///< The Battle for Middle-earth. @todo only read. The name is guessed
 	Real m_punchThroughScalar;	///< If non-zero, length modifier when we used to have a target object and now don't
 
 	LaserUpdateModuleData();

@@ -67,6 +67,13 @@ public:
 	const ParticleSystemTemplate*				m_radiusParticleSystemTmpl;					//Optional particle system meant to apply to entire effect for entire duration.
 	const ParticleSystemTemplate*				m_unitHealPulseParticleSystemTmpl;	//Optional particle system applying to each object getting healed each heal pulse.
 
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	Bool m_buttonTriggered;
+	const FXList* m_unitHealPulseFX;
+	Bool m_healOnlyIfNotUnderAttack;
+	Bool m_healOnlyIfNotInCombat;
+	Bool m_healOnlyOthers;
+
 	AutoHealBehaviorModuleData()
 	{
 		m_initiallyActive = false;
@@ -81,6 +88,11 @@ public:
 		m_skipSelfForHealing = FALSE;
 		SET_ALL_KINDOFMASK_BITS( m_kindOf );
 		m_forbiddenKindOf.clear();
+		m_buttonTriggered = FALSE;
+		m_unitHealPulseFX = NULL;
+		m_healOnlyIfNotUnderAttack = FALSE;
+		m_healOnlyIfNotInCombat = FALSE;
+		m_healOnlyOthers = FALSE;
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p) 
@@ -99,6 +111,12 @@ public:
 			{ "StartHealingDelay",			INI::parseDurationUnsignedInt,				NULL, offsetof( AutoHealBehaviorModuleData, m_startHealingDelay ) },
 			{ "AffectsWholePlayer",			INI::parseBool,												NULL, offsetof( AutoHealBehaviorModuleData, m_affectsWholePlayer ) },
 			{ "SkipSelfForHealing",			INI::parseBool,												NULL, offsetof( AutoHealBehaviorModuleData, m_skipSelfForHealing ) },
+			// The Battle for Middle-earth
+			{ "ButtonTriggered", INI::parseBool, NULL, offsetof( AutoHealBehaviorModuleData, m_buttonTriggered ) },
+			{ "UnitHealPulseFX", INI::parseFXList, NULL, offsetof( AutoHealBehaviorModuleData, m_unitHealPulseFX ) },
+			{ "HealOnlyIfNotUnderAttack", INI::parseBool, NULL, offsetof( AutoHealBehaviorModuleData, m_healOnlyIfNotUnderAttack ) },
+			{ "HealOnlyIfNotInCombat", INI::parseBool, NULL, offsetof( AutoHealBehaviorModuleData, m_healOnlyIfNotInCombat ) },
+			{ "HealOnlyOthers", INI::parseBool, NULL, offsetof( AutoHealBehaviorModuleData, m_healOnlyOthers ) },
 			{ 0, 0, 0, 0 }
 		};
 

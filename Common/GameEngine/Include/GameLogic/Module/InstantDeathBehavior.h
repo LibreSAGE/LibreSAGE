@@ -52,6 +52,7 @@ public:
 	FXListVec					m_fx;
 	OCLVec						m_ocls;
 	WeaponTemplateVec	m_weapons;
+	std::vector<AsciiString>	m_sounds;	///< The Battle for Middle-earth. @todo only read. The name is guessed
 
 	InstantDeathBehaviorModuleData();
 	static void buildFieldParse(MultiIniFieldParse& p);

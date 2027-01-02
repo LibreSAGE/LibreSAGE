@@ -71,6 +71,29 @@ public:
 	const WeaponTemplate* m_vehicleCrashesIntoBuildingWeaponTemplate;
 	const WeaponTemplate* m_vehicleCrashesIntoNonBuildingWeaponTemplate;
 
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	Bool m_tumbleRandomly;
+	Real m_gravityMult;
+	Bool m_orientToFlightPath;
+	UnsignedInt m_shockStunnedTimeLow;
+	UnsignedInt m_shockStunnedTimeHigh;
+	UnsignedInt m_shockStandingTime;
+	Real m_firstHeight;
+	Real m_secondHeight;
+	Real m_firstPercentIndent;
+	Real m_secondPercentIndent;
+	Real m_firstPercentHeight;
+	Real m_secondPercentHeight;
+	Int m_bounceCount;
+	Real m_bounceFirstHeight;
+	Real m_bounceSecondHeight;
+	Real m_bounceFirstPercentIndent;
+	Real m_bounceSecondPercentIndent;
+	const FXList* m_groundHitFX;
+	const FXList* m_groundBounceFX;
+	Bool m_ignoreTerrainHeight;
+	Real m_curveFlattenMinDist;
+
 	PhysicsBehaviorModuleData();
 	static void buildFieldParse(MultiIniFieldParse& p);
 };

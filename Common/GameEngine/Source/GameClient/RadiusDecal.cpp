@@ -51,6 +51,10 @@ RadiusDecalTemplate::RadiusDecalTemplate() :
 	m_opacityThrobTime(LOGICFRAMES_PER_SECOND),
 	m_color(0),
 	m_onlyVisibleToOwningPlayer(true),
+	m_rotationsPerMinute(0.0f),
+	m_minRadius(0.0f),
+	m_maxRadius(0.0f),
+	m_maxSelectedUnits(0),
 	m_name(AsciiString::TheEmptyString)  // Added By Sadullah Nader for Init purposes
 {
 }
@@ -127,6 +131,12 @@ void RadiusDecalTemplate::xferRadiusDecalTemplate( Xfer *xfer )
 		{ "OpacityThrobTime",						INI::parseDurationUnsignedInt,NULL,							offsetof( RadiusDecalTemplate, m_opacityThrobTime ) },
 		{ "Color",											INI::parseColorInt,						NULL,							offsetof( RadiusDecalTemplate, m_color ) },
 		{ "OnlyVisibleToOwningPlayer",	INI::parseBool,								NULL,							offsetof( RadiusDecalTemplate, m_onlyVisibleToOwningPlayer ) },
+		// The Battle for Middle-earth
+		{ "Texture2",	INI::parseAsciiString,	NULL,	offsetof( RadiusDecalTemplate, m_name2 ) },
+		{ "RotationsPerMinute",	INI::parseReal,	NULL,	offsetof( RadiusDecalTemplate, m_rotationsPerMinute ) },
+		{ "MinRadius",	INI::parseReal,	NULL,	offsetof( RadiusDecalTemplate, m_minRadius ) },
+		{ "MaxRadius",	INI::parseReal,	NULL,	offsetof( RadiusDecalTemplate, m_maxRadius ) },
+		{ "MaxSelectedUnits",	INI::parseInt,	NULL,	offsetof( RadiusDecalTemplate, m_maxSelectedUnits ) },
 		{ 0, 0, 0, 0 }
 	};
 
