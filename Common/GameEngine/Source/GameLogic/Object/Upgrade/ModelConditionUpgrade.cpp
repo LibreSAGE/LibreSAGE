@@ -49,6 +49,9 @@ void ModelConditionUpgradeModuleData::buildFieldParse(MultiIniFieldParse& p)
 	static const FieldParse dataFieldParse[] = 
 	{
 		{ "ConditionFlag",	ModelConditionFlags::parseSingleBitFromINI,	NULL, offsetof( ModelConditionUpgradeModuleData, m_conditionFlag ) },
+		// The Battle for Middle-earth
+		{ "AddConditionFlags",	ModelConditionFlags::parseFromINI,	NULL, offsetof( ModelConditionUpgradeModuleData, m_addConditionFlags ) },
+		{ "RemoveConditionFlags",	ModelConditionFlags::parseFromINI,	NULL, offsetof( ModelConditionUpgradeModuleData, m_removeConditionFlags ) },
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);

@@ -78,8 +78,23 @@ CostModifierUpgradeModuleData::CostModifierUpgradeModuleData( void )
 
 	m_kindOf = KINDOFMASK_NONE;
 	m_percentage = 0;
+	m_upgradeDiscount = FALSE;
+	m_startsActive = FALSE;
+	m_labelForPalantirString = ">UNSPECIFIED<";
 
 }  // end CostModifierUpgradeModuleData
+
+//-------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------
+#ifdef RTS_GAME_BFME
+/** The field occurs several times. The name of this function is guessed. */
+static void parsePercentAppend( INI *ini, void *instance, void *store, const void *userData )
+{
+	Real percent;
+	INI::parsePercentToReal( ini, instance, &percent, userData );
+	((std::vector<Real> *)store)->push_back( percent );
+}
+#endif
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -90,7 +105,16 @@ CostModifierUpgradeModuleData::CostModifierUpgradeModuleData( void )
 	static const FieldParse dataFieldParse[] = 
 	{
 		{ "EffectKindOf",		KindOfMaskType::parseFromINI, NULL, offsetof( CostModifierUpgradeModuleData, m_kindOf ) },
+#ifdef RTS_GAME_BFME
+		{ "Percentage",			parsePercentAppend, NULL, offsetof( CostModifierUpgradeModuleData, m_percentages ) },
+#else
 		{ "Percentage",			INI::parsePercentToReal, NULL, offsetof( CostModifierUpgradeModuleData, m_percentage ) },
+#endif
+		// The Battle for Middle-earth
+		{ "ObjectFilter",		INI::parseAsciiStringVector, NULL, offsetof( CostModifierUpgradeModuleData, m_objectFilter ) },
+		{ "UpgradeDiscount",	INI::parseBool, NULL, offsetof( CostModifierUpgradeModuleData, m_upgradeDiscount ) },
+		{ "StartsActive",		INI::parseBool, NULL, offsetof( CostModifierUpgradeModuleData, m_startsActive ) },
+		{ "LabelForPalantirString",	INI::parseAsciiString, NULL, offsetof( CostModifierUpgradeModuleData, m_labelForPalantirString ) },
 		{ 0, 0, 0, 0 } 
 	};
 	p.add(dataFieldParse);

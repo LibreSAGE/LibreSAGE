@@ -294,6 +294,24 @@
 
 // The modules that only The Battle for Middle-earth has.
 #ifdef RTS_GAME_BFME
+#include "GameLogic/Module/DelayedUpgrade.h"
+#include "GameLogic/Module/LockWeaponCreate.h"
+#include "GameLogic/Object/Upgrade/GeometryUpgrade.h"
+#include "GameLogic/Object/Upgrade/AttributeModifierUpgrade.h"
+#include "GameLogic/Object/Upgrade/LevelUpUpgrade.h"
+#include "GameLogic/Object/Upgrade/TooltipUpgrade.h"
+#include "GameLogic/Object/Upgrade/AudioLoopUpgrade.h"
+#include "GameLogic/Object/Upgrade/CastleUpgrade.h"
+#include "GameLogic/Object/Upgrade/BaseUpgrade.h"
+#include "GameLogic/Object/Upgrade/GarrisonUpgrade.h"
+#include "GameLogic/Object/Create/ExperienceLevelCreate.h"
+#include "GameLogic/Object/Die/RefundDie.h"
+#include "GameLogic/Object/Die/HeroDie.h"
+#include "GameLogic/Object/Damage/EvacuateDamage.h"
+#include "GameLogic/Object/Damage/ReflectDamage.h"
+#include "GameLogic/Object/Collide/HordeMemberCollide.h"
+#include "GameLogic/Object/Collide/AODCrushCollide.h"
+#include "GameLogic/Object/Collide/CivilianSpawnCollide.h"
 #include "GameLogic/Object/Body/RespawnBody.h"
 #include "GameLogic/Object/Body/DelayedDeathBody.h"
 #include "GameLogic/Object/Body/FreeLifeBody.h"
@@ -435,6 +453,8 @@ void ModuleFactory::init( void )
 	addModule( RebuildHoleExposeDie );
 	addModule( UpgradeDie );
 	addModule( KeepObjectDie );
+	addModuleFor( BFME, RefundDie );
+	addModuleFor( BFME, HeroDie );
 
 	// update modules
 	addModule( AssistedTargetingUpdate );
@@ -530,6 +550,7 @@ void ModuleFactory::init( void )
 	addModule( ArmorUpgrade );
 	addModule( CommandSetUpgrade );
 	addModuleFor( GENERALS, DelayedUpgrade );
+	addModuleFor( BFME, DelayedUpgrade );
 	addModuleFor( ZEROHOUR, GrantScienceUpgrade );
 	addModuleFor( ZEROHOUR, PassengersFireUpgrade );
 	addModule( StatusBitsUpgrade );
@@ -548,19 +569,31 @@ void ModuleFactory::init( void )
 	addModule( WeaponBonusUpgrade );
 	addModule( ExperienceScalarUpgrade );
 	addModule( MaxHealthUpgrade );
+	addModuleFor( BFME, GeometryUpgrade );
+	addModuleFor( BFME, AttributeModifierUpgrade );
+	addModuleFor( BFME, LevelUpUpgrade );
+	addModuleFor( BFME, TooltipUpgrade );
+	addModuleFor( BFME, AudioLoopUpgrade );
+	addModuleFor( BFME, CastleUpgrade );
+	addModuleFor( BFME, BaseUpgrade );
+	addModuleFor( BFME, GarrisonUpgrade );
 
 	// create modules
 	addModuleFor( ZEROHOUR, LockWeaponCreate );
+	addModuleFor( BFME, LockWeaponCreate );
 	addModule( PreorderCreate );
 	addModule( SupplyCenterCreate );
 	addModule( SupplyWarehouseCreate );
 	addModule( SpecialPowerCreate );
 	addModule( GrantUpgradeCreate );
 	addModule( VeterancyGainCreate );
+	addModuleFor( BFME, ExperienceLevelCreate );
 
 	// damage modules
 	addModule( BoneFXDamage );
 	addModule( TransitionDamageFX );
+	addModuleFor( BFME, EvacuateDamage );
+	addModuleFor( BFME, ReflectDamage );
 
 	// collide modules
 	addModule( FireWeaponCollide );
@@ -582,6 +615,9 @@ void ModuleFactory::init( void )
 	addModuleFor( ZEROHOUR, SabotageSupplyCenterCrateCollide );
 	addModuleFor( ZEROHOUR, SabotageSupplyDropzoneCrateCollide );
 	addModule( SalvageCrateCollide );
+	addModuleFor( BFME, HordeMemberCollide );
+	addModuleFor( BFME, AODCrushCollide );
+	addModuleFor( BFME, CivilianSpawnCollide );
 
 	// body modules
 	addModule( InactiveBody );

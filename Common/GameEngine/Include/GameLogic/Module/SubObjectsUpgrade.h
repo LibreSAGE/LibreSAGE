@@ -67,7 +67,27 @@ public:
 	std::vector<AsciiString>					m_showSubObjectNames;
 	std::vector<AsciiString>					m_hideSubObjectNames;
 
-	SubObjectsUpgradeModuleData(){}
+	// The Battle for Middle-earth. Only read. The names are guessed
+	struct UpgradeTexture
+	{
+		AsciiString oldTexture;
+		AsciiString newTexture;
+		Int number;																///< not known what for, always 0 in the data of the original
+	};
+	std::vector<UpgradeTexture>				m_upgradeTextures;
+	std::vector<AsciiString>					m_excludeSubObjectNames;
+	Real															m_fadeTimeInSeconds;
+	Real															m_waitBeforeFadeInSeconds;
+	Bool															m_recolorHouse;
+	Bool															m_skipFadeOnCreate;
+
+	SubObjectsUpgradeModuleData() :
+		m_fadeTimeInSeconds( 0.0f ),
+		m_waitBeforeFadeInSeconds( 0.0f ),
+		m_recolorHouse( FALSE ),
+		m_skipFadeOnCreate( FALSE )
+	{
+	}
 
 	static void buildFieldParse(MultiIniFieldParse& p);
 };

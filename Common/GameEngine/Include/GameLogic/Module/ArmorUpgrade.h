@@ -67,11 +67,25 @@ class Thing;
 // TYPE DEFINES ///////////////////////////////////////////////////////////////
 //-----------------------------------------------------------------------------
 
+class ArmorUpgradeModuleData : public UpgradeModuleData
+{
+public:
+	// The Battle for Middle-earth. The names are guessed
+	ArmorSetType	m_armorSetFlag;					///< the flag to set
+	Bool					m_killArmorUpgrade;			///< only read. Cancels earlier armor upgrades
+	Bool					m_ignoreArmorUpgrade;		///< only read
+
+	ArmorUpgradeModuleData();
+
+	static void buildFieldParse(MultiIniFieldParse& p);
+};
+
+//-----------------------------------------------------------------------------
 class ArmorUpgrade : public UpgradeModule
 {
 
 	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE( ArmorUpgrade, "ArmorUpgrade" )
-	MAKE_STANDARD_MODULE_MACRO( ArmorUpgrade );
+	MAKE_STANDARD_MODULE_MACRO_WITH_MODULE_DATA( ArmorUpgrade, ArmorUpgradeModuleData );
 
 public:
 

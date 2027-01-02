@@ -37,7 +37,6 @@ target_sources(g_gameengine PRIVATE
     Source/GameLogic/Object/Update/OCLUpdate.cpp
     Source/GameLogic/Object/Update/ParticleUplinkCannonUpdate.cpp
     Source/GameLogic/Object/Update/SpecialAbilityUpdate.cpp
-    Source/GameLogic/Object/Upgrade/DelayedUpgrade.cpp
     Source/GameLogic/Object/Object.cpp
     Source/GameLogic/Object/PartitionManager.cpp
     Source/GameLogic/Object/Weapon.cpp
@@ -63,7 +62,6 @@ target_sources(g_gameengine PRIVATE
     Source/GameClient/Drawable.cpp
     Source/GameClient/GameClient.cpp
     Source/GameClient/InGameUI.cpp
-    Include/GameLogic/Module/DelayedUpgrade.h
     Include/GameLogic/Module/DelayedWeaponSetUpgradeUpdate.h
 )
 

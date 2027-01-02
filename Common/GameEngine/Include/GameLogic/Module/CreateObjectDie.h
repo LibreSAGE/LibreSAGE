@@ -49,6 +49,7 @@ public:
 
 	const ObjectCreationList* m_ocl;			///< object creaton list to make
 	Bool m_transferPreviousHealth; ///< Transfers previous health before death to the new object created.
+	AsciiString m_debrisPortionOfSelf;	///< The Battle for Middle-earth. Only read. The name is guessed
 
 	CreateObjectDieModuleData();
 

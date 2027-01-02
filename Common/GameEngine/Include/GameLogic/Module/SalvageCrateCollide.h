@@ -52,6 +52,16 @@ public:
 	Int m_minimumMoney;		///< How much, if we get money
 	Int m_maximumMoney;		///< How much, if we get money
 
+	// The Battle for Middle-earth. Only read. The names are guessed
+	Real m_porterChance;
+	Real m_bannerChance;
+	Real m_levelUpChance;
+	Real m_levelUpRadius;			///< the original reads it as a percentage, too
+	Real m_resourceChance;
+	Int m_minResource;
+	Int m_maxResource;
+	Bool m_allowAIPickup;
+
 	SalvageCrateCollideModuleData()
 	{
 		m_weaponChance = 1.0f;
@@ -59,6 +69,14 @@ public:
 		m_moneyChance = .75f;
 		m_minimumMoney = 25;
 		m_maximumMoney = 75;
+		m_porterChance = 0.0f;
+		m_bannerChance = 0.0f;
+		m_levelUpChance = 0.5f;
+		m_levelUpRadius = 100.0f;
+		m_resourceChance = 0.5f;
+		m_minResource = 100;
+		m_maxResource = 5000;
+		m_allowAIPickup = FALSE;
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p) 
@@ -72,6 +90,15 @@ public:
 			{ "MoneyChance",	INI::parsePercentToReal,	NULL, offsetof( SalvageCrateCollideModuleData, m_moneyChance ) },
 			{ "MinMoney",			INI::parseInt,						NULL, offsetof( SalvageCrateCollideModuleData, m_minimumMoney ) },
 			{ "MaxMoney",			INI::parseInt,						NULL, offsetof( SalvageCrateCollideModuleData, m_maximumMoney ) },
+			// The Battle for Middle-earth
+			{ "PorterChance",	INI::parsePercentToReal,	NULL, offsetof( SalvageCrateCollideModuleData, m_porterChance ) },
+			{ "BannerChance",	INI::parsePercentToReal,	NULL, offsetof( SalvageCrateCollideModuleData, m_bannerChance ) },
+			{ "LevelUpChance",	INI::parsePercentToReal,	NULL, offsetof( SalvageCrateCollideModuleData, m_levelUpChance ) },
+			{ "LevelUpRadius",	INI::parsePercentToReal,	NULL, offsetof( SalvageCrateCollideModuleData, m_levelUpRadius ) },
+			{ "ResourceChance",	INI::parsePercentToReal,	NULL, offsetof( SalvageCrateCollideModuleData, m_resourceChance ) },
+			{ "MinResource",	INI::parseInt,	NULL, offsetof( SalvageCrateCollideModuleData, m_minResource ) },
+			{ "MaxResource",	INI::parseInt,	NULL, offsetof( SalvageCrateCollideModuleData, m_maxResource ) },
+			{ "AllowAIPickup",	INI::parseBool,	NULL, offsetof( SalvageCrateCollideModuleData, m_allowAIPickup ) },
 			{ 0, 0, 0, 0 }
 		};
     p.add(dataFieldParse);

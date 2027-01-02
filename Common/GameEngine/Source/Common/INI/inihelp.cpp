@@ -41,6 +41,9 @@
 #include "GameClient/GameText.h"
 #include "GameClient/Image.h"
 #include "GameClient/ParticleSys.h"
+#ifdef RTS_GAME_BFME
+#include "GameClient/System/FXParticleSystem.h"
+#endif
 #include "GameLogic/Armor.h"
 #include "GameLogic/ExperienceTracker.h"
 #include "GameLogic/ObjectCreationList.h"
@@ -282,7 +285,13 @@ void INI::parseParticleSystemTemplate( INI *ini, void * /*instance*/, void *stor
 	const char *token = ini->getNextToken();
 
 	const ParticleSystemTemplate *pSystemT = TheParticleSystemManager->findTemplate( AsciiString( token ) );
+#ifdef RTS_GAME_BFME
+	// The Battle for Middle-earth has FXParticleSystem instead. Nothing can play those yet, so only check
+	// the name.
+	DEBUG_ASSERTCRASH( TheFXParticleSystemManager->findTemplate( AsciiString( token ) ) || stricmp( token, "None" ) == 0, ("FXParticleSystem %s not found!\n",token) );
+#else
 	DEBUG_ASSERTCRASH( pSystemT || stricmp( token, "None" ) == 0, ("ParticleSystem %s not found!\n",token) );
+#endif
 
 	typedef const ParticleSystemTemplate* ConstParticleSystemTemplatePtr;
 	ConstParticleSystemTemplatePtr* theParticleSystemTemplate = (ConstParticleSystemTemplatePtr*)store;		

@@ -49,6 +49,38 @@ target_sources(b_gameengine PRIVATE
     Source/GameLogic/Object/Body/RespawnBody.h
     Source/GameLogic/Object/Body/SymbioticStructureBody.cpp
     Source/GameLogic/Object/Body/SymbioticStructureBody.h
+    Source/GameLogic/Object/Collide/AODCrushCollide.cpp
+    Source/GameLogic/Object/Collide/AODCrushCollide.h
+    Source/GameLogic/Object/Collide/CivilianSpawnCollide.cpp
+    Source/GameLogic/Object/Collide/CivilianSpawnCollide.h
+    Source/GameLogic/Object/Collide/HordeMemberCollide.cpp
+    Source/GameLogic/Object/Collide/HordeMemberCollide.h
+    Source/GameLogic/Object/Create/ExperienceLevelCreate.cpp
+    Source/GameLogic/Object/Create/ExperienceLevelCreate.h
+    Source/GameLogic/Object/Damage/EvacuateDamage.cpp
+    Source/GameLogic/Object/Damage/EvacuateDamage.h
+    Source/GameLogic/Object/Damage/ReflectDamage.cpp
+    Source/GameLogic/Object/Damage/ReflectDamage.h
+    Source/GameLogic/Object/Die/HeroDie.cpp
+    Source/GameLogic/Object/Die/HeroDie.h
+    Source/GameLogic/Object/Die/RefundDie.cpp
+    Source/GameLogic/Object/Die/RefundDie.h
+    Source/GameLogic/Object/Upgrade/AttributeModifierUpgrade.cpp
+    Source/GameLogic/Object/Upgrade/AttributeModifierUpgrade.h
+    Source/GameLogic/Object/Upgrade/AudioLoopUpgrade.cpp
+    Source/GameLogic/Object/Upgrade/AudioLoopUpgrade.h
+    Source/GameLogic/Object/Upgrade/BaseUpgrade.cpp
+    Source/GameLogic/Object/Upgrade/BaseUpgrade.h
+    Source/GameLogic/Object/Upgrade/CastleUpgrade.cpp
+    Source/GameLogic/Object/Upgrade/CastleUpgrade.h
+    Source/GameLogic/Object/Upgrade/GarrisonUpgrade.cpp
+    Source/GameLogic/Object/Upgrade/GarrisonUpgrade.h
+    Source/GameLogic/Object/Upgrade/GeometryUpgrade.cpp
+    Source/GameLogic/Object/Upgrade/GeometryUpgrade.h
+    Source/GameLogic/Object/Upgrade/LevelUpUpgrade.cpp
+    Source/GameLogic/Object/Upgrade/LevelUpUpgrade.h
+    Source/GameLogic/Object/Upgrade/TooltipUpgrade.cpp
+    Source/GameLogic/Object/Upgrade/TooltipUpgrade.h
     Source/GameLogic/Object/Weapon.cpp
     Source/GameLogic/Object/WeaponEffects/DamageNugget.cpp
     Source/GameLogic/Object/WeaponEffects/MetaImpactNugget.cpp
@@ -98,6 +130,7 @@ target_sources(b_gameengine PRIVATE
     "${zerohour}/GameEngine/Source/GameLogic/Object/Contain/OverlordContain.cpp"
     "${zerohour}/GameEngine/Source/GameLogic/Object/Contain/TransportContain.cpp"
     "${zerohour}/GameEngine/Source/GameLogic/Object/Contain/TunnelContain.cpp"
+    "${zerohour}/GameEngine/Source/GameLogic/Object/Create/LockWeaponCreate.cpp"
     "${zerohour}/GameEngine/Source/GameLogic/Object/Helper/StatusDamageHelper.cpp"
     "${zerohour}/GameEngine/Source/GameLogic/Object/Helper/SubdualDamageHelper.cpp"
     "${zerohour}/GameEngine/Source/GameLogic/Object/Helper/TempWeaponBonusHelper.cpp"

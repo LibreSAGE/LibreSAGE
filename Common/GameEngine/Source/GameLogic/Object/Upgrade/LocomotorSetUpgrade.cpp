@@ -38,6 +38,28 @@
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
+LocomotorSetUpgradeModuleData::LocomotorSetUpgradeModuleData()
+{
+	m_killLocomotorUpgrade = FALSE;
+}
+
+//-------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------
+void LocomotorSetUpgradeModuleData::buildFieldParse(MultiIniFieldParse& p)
+{
+	UpgradeModuleData::buildFieldParse(p);
+
+	static const FieldParse dataFieldParse[] = 
+	{
+		// The Battle for Middle-earth
+		{ "KillLocomotorUpgrade", INI::parseBool, NULL, offsetof( LocomotorSetUpgradeModuleData, m_killLocomotorUpgrade ) },
+		{ 0, 0, 0, 0 }
+	};
+	p.add(dataFieldParse);
+}
+
+//-------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------
 LocomotorSetUpgrade::LocomotorSetUpgrade( Thing *thing, const ModuleData* moduleData ) : UpgradeModule( thing, moduleData )
 {
 }

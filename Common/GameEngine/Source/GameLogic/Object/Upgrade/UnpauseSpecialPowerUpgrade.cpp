@@ -43,6 +43,7 @@
 UnpauseSpecialPowerUpgradeModuleData::UnpauseSpecialPowerUpgradeModuleData( void )
 {
 	m_specialPower = NULL;
+	m_obeyRechargeOnTrigger = FALSE;
 } 
 
 //-------------------------------------------------------------------------------------------------
@@ -54,6 +55,7 @@ UnpauseSpecialPowerUpgradeModuleData::UnpauseSpecialPowerUpgradeModuleData( void
 	static const FieldParse dataFieldParse[] = 
 	{
 		{ "SpecialPowerTemplate", INI::parseSpecialPowerTemplate, NULL, offsetof( UnpauseSpecialPowerUpgradeModuleData, m_specialPower ) },
+		{ "ObeyRechageOnTrigger", INI::parseBool, NULL, offsetof( UnpauseSpecialPowerUpgradeModuleData, m_obeyRechargeOnTrigger ) },	// The Battle for Middle-earth, written like this
 		{ 0, 0, 0, 0 } 
 	};
 	p.add(dataFieldParse);

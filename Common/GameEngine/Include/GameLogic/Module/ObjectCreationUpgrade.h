@@ -54,6 +54,16 @@ public:
 
 	const ObjectCreationList *m_ocl;			///< the object creation list to make
 
+	// The Battle for Middle-earth. Only read. The names are guessed
+	Real m_delay;
+	AsciiString m_removeUpgrade;
+	AsciiString m_grantUpgrade;
+	AsciiString m_thingToSpawn;
+	Coord3D m_offset;
+	Bool m_destroyWhenSold;
+	AnimAndDuration m_deathAnimAndDuration;
+	UnsignedInt m_fadeInTime;
+
 };
 
 //-------------------------------------------------------------------------------------------------

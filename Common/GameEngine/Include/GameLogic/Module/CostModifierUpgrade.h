@@ -91,6 +91,13 @@ public:
 
 	Real m_percentage;
 	KindOfMaskType m_kindOf;
+
+	// The Battle for Middle-earth. Only read. The names are guessed
+	std::vector<Real> m_percentages;						///< one for each object with the upgrade, such as -10% -20% -30%
+	std::vector<AsciiString> m_objectFilter;		///< the types of object it names, see ObjectFilter.cpp
+	Bool m_upgradeDiscount;											///< for upgrades instead of objects
+	Bool m_startsActive;												///< works without an upgrade
+	AsciiString m_labelForPalantirString;
 };
 
 //-------------------------------------------------------------------------------------------------

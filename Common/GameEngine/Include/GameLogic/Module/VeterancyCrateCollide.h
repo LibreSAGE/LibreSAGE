@@ -47,12 +47,14 @@ public:
 	UnsignedInt m_rangeOfEffect;
 	Bool m_addsOwnerVeterancy;
 	Bool m_isPilot;
+	Int m_affectsUpToLevel;		///< The Battle for Middle-earth. Only read. The name is guessed
 
 	VeterancyCrateCollideModuleData()
 	{
 		m_rangeOfEffect = 0;
 		m_addsOwnerVeterancy = false;
 		m_isPilot = false;
+		m_affectsUpToLevel = 10;
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p) 
@@ -64,6 +66,7 @@ public:
 			{ "EffectRange",	INI::parseUnsignedInt,	NULL, offsetof( VeterancyCrateCollideModuleData, m_rangeOfEffect ) },
 			{ "AddsOwnerVeterancy",	INI::parseBool,	NULL, offsetof( VeterancyCrateCollideModuleData, m_addsOwnerVeterancy ) },
 			{ "IsPilot", INI::parseBool, NULL, offsetof( VeterancyCrateCollideModuleData, m_isPilot ) },
+			{ "AffectsUpToLevel", INI::parseInt, NULL, offsetof( VeterancyCrateCollideModuleData, m_affectsUpToLevel ) },	// The Battle for Middle-earth
 			{ 0, 0, 0, 0 }
 		};
     p.add(dataFieldParse);

@@ -73,6 +73,32 @@
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
+ArmorUpgradeModuleData::ArmorUpgradeModuleData()
+{
+	m_armorSetFlag = ARMORSET_PLAYER_UPGRADE;
+	m_killArmorUpgrade = FALSE;
+	m_ignoreArmorUpgrade = FALSE;
+}
+
+//-------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------
+void ArmorUpgradeModuleData::buildFieldParse(MultiIniFieldParse& p)
+{
+	UpgradeModuleData::buildFieldParse(p);
+
+	static const FieldParse dataFieldParse[] = 
+	{
+		// The Battle for Middle-earth
+		{ "KillArmorUpgrade", INI::parseBool, NULL, offsetof( ArmorUpgradeModuleData, m_killArmorUpgrade ) },
+		{ "IgnoreArmorUpgrade", INI::parseBool, NULL, offsetof( ArmorUpgradeModuleData, m_ignoreArmorUpgrade ) },
+		{ "ArmorSetFlag", ArmorSetFlags::parseSingleBitFromINI, NULL, offsetof( ArmorUpgradeModuleData, m_armorSetFlag ) },
+		{ 0, 0, 0, 0 }
+	};
+	p.add(dataFieldParse);
+}
+
+//-------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------
 ArmorUpgrade::ArmorUpgrade( Thing *thing, const ModuleData* moduleData ) : UpgradeModule( thing, moduleData )
 {
 }
@@ -96,7 +122,7 @@ void ArmorUpgrade::upgradeImplementation( )
 
 	BodyModuleInterface* body = obj->getBodyModule();
 	if ( body )
-		body->setArmorSetFlag( ARMORSET_PLAYER_UPGRADE );
+		body->setArmorSetFlag( getArmorUpgradeModuleData()->m_armorSetFlag );
 
 	// Unique case for AMERICA to test for upgrade to set flag
 #ifdef RTS_GAME_ZEROHOUR

@@ -463,6 +463,7 @@ set(sources
     Source/GameLogic/Object/Upgrade/ArmorUpgrade.cpp
     Source/GameLogic/Object/Upgrade/CommandSetUpgrade.cpp
     Source/GameLogic/Object/Upgrade/CostModifierUpgrade.cpp
+    Source/GameLogic/Object/Upgrade/DelayedUpgrade.cpp
     Source/GameLogic/Object/Upgrade/ExperienceScalarUpgrade.cpp
     Source/GameLogic/Object/Upgrade/LocomotorSetUpgrade.cpp
     Source/GameLogic/Object/Upgrade/MaxHealthUpgrade.cpp
@@ -956,6 +957,7 @@ set(sources
     Include/GameLogic/Module/ContainModule.h
     Include/GameLogic/Module/CrateCollide.h
     Include/GameLogic/Module/DefaultProductionExitUpdate.h
+    Include/GameLogic/Module/DelayedUpgrade.h
     Include/GameLogic/Module/DeployStyleAIUpdate.h
     Include/GameLogic/Module/FireOCLAfterWeaponCooldownUpdate.h
     Include/GameLogic/Module/FireWeaponWhenDamagedBehavior.h

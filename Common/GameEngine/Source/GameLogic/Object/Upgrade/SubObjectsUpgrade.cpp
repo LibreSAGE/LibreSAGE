@@ -54,6 +54,18 @@
 #include "GameLogic/Module/SubObjectsUpgrade.h"
 
 //-------------------------------------------------------------------------------------------------
+/** UpgradeTexture = <old texture> <number> <new texture>. The name of this function is guessed. */
+//-------------------------------------------------------------------------------------------------
+static void parseUpgradeTexture( INI *ini, void * /*instance*/, void *store, const void * /*userData*/ )
+{
+	SubObjectsUpgradeModuleData::UpgradeTexture texture;
+	texture.oldTexture = ini->getNextToken();
+	texture.number = INI::scanInt( ini->getNextToken() );
+	texture.newTexture = ini->getNextToken();
+	((std::vector<SubObjectsUpgradeModuleData::UpgradeTexture> *)store)->push_back( texture );
+}
+
+//-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 void SubObjectsUpgradeModuleData::buildFieldParse(MultiIniFieldParse& p) 
 {
@@ -63,6 +75,13 @@ void SubObjectsUpgradeModuleData::buildFieldParse(MultiIniFieldParse& p)
 	{
 		{ "ShowSubObjects", INI::parseAsciiStringVectorAppend, NULL, offsetof( SubObjectsUpgradeModuleData, m_showSubObjectNames ) },
 		{ "HideSubObjects", INI::parseAsciiStringVectorAppend, NULL, offsetof( SubObjectsUpgradeModuleData, m_hideSubObjectNames ) },
+		// The Battle for Middle-earth
+		{ "UpgradeTexture", parseUpgradeTexture, NULL, offsetof( SubObjectsUpgradeModuleData, m_upgradeTextures ) },
+		{ "FadeTimeInSeconds", INI::parseReal, NULL, offsetof( SubObjectsUpgradeModuleData, m_fadeTimeInSeconds ) },
+		{ "WaitBeforeFadeInSeconds", INI::parseReal, NULL, offsetof( SubObjectsUpgradeModuleData, m_waitBeforeFadeInSeconds ) },
+		{ "RecolorHouse", INI::parseBool, NULL, offsetof( SubObjectsUpgradeModuleData, m_recolorHouse ) },
+		{ "ExcludeSubobjects", INI::parseAsciiStringVectorAppend, NULL, offsetof( SubObjectsUpgradeModuleData, m_excludeSubObjectNames ) },
+		{ "SkipFadeOnCreate", INI::parseBool, NULL, offsetof( SubObjectsUpgradeModuleData, m_skipFadeOnCreate ) },
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);

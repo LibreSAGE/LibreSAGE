@@ -49,7 +49,10 @@
 //-------------------------------------------------------------------------------------------------
 DieMuxData::DieMuxData() :
 	m_deathTypes(DEATH_TYPE_FLAGS_ALL),
-	m_veterancyLevels(VETERANCY_LEVEL_FLAGS_ALL)
+	m_veterancyLevels(VETERANCY_LEVEL_FLAGS_ALL),
+	m_damageAmountRequired(-1.0f),
+	m_minKillerAngle(1.0f),
+	m_maxKillerAngle(-1.0f)
 {
 }
 
@@ -62,6 +65,10 @@ const FieldParse* DieMuxData::getFieldParse()
 		{ "VeterancyLevels",	INI::parseVeterancyLevelFlags,			NULL, offsetof( DieMuxData, m_veterancyLevels ) },
 		{ "ExemptStatus",			ObjectStatusMaskType::parseFromINI,	NULL,	offsetof( DieMuxData, m_exemptStatus ) },
 		{ "RequiredStatus",		ObjectStatusMaskType::parseFromINI, NULL,	offsetof( DieMuxData, m_requiredStatus ) },
+		// The Battle for Middle-earth
+		{ "DamageAmountRequired",	INI::parseReal,			NULL,	offsetof( DieMuxData, m_damageAmountRequired ) },
+		{ "MinKillerAngle",		INI::parseAngleReal,	NULL,	offsetof( DieMuxData, m_minKillerAngle ) },
+		{ "MaxKillerAngle",		INI::parseAngleReal,	NULL,	offsetof( DieMuxData, m_maxKillerAngle ) },
 		{ 0, 0, 0, 0 }
 	};
   return dataFieldParse;

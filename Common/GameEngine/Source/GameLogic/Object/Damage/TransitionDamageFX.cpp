@@ -220,6 +220,40 @@ void TransitionDamageFXModuleData::parseParticleSystem( INI *ini, void *instance
 }  // end parseParticleSystem
 
 //-------------------------------------------------------------------------------------------------
+/** In the form of:
+	* RubbleNeighbor [NeighborOffset: X:x Y:y Z:z] [OCLOffset: X:x Y:y Z:z] [OCL:OCLName] [SubObject:Name] ... */
+//-------------------------------------------------------------------------------------------------
+void TransitionDamageFXModuleData::parseRubbleNeighbor( INI *ini, void *instance, void *store, const void * /*userData*/ )
+{
+	RubbleNeighbor neighbor;
+	neighbor.neighborOffset.zero();
+	neighbor.oclOffset.zero();
+	neighbor.ocl = NULL;
+
+	for( const char *token = ini->getNextTokenOrNull( ini->getSepsColon() ); token != NULL; token = ini->getNextTokenOrNull( ini->getSepsColon() ) )
+	{
+		if( stricmp( token, "NeighborOffset" ) == 0 || stricmp( token, "OCLOffset" ) == 0 )
+		{
+			Coord3D *offset = stricmp( token, "OCLOffset" ) == 0 ? &neighbor.oclOffset : &neighbor.neighborOffset;
+			offset->x = INI::scanReal( ini->getNextSubToken( "X" ) );
+			offset->y = INI::scanReal( ini->getNextSubToken( "Y" ) );
+			offset->z = INI::scanReal( ini->getNextSubToken( "Z" ) );
+		}
+		else if( stricmp( token, "OCL" ) == 0 )
+			INI::parseObjectCreationList( ini, instance, &neighbor.ocl, NULL );
+		else if( stricmp( token, "SubObject" ) == 0 )
+			neighbor.subObjects.push_back( AsciiString( ini->getNextToken() ) );
+		else
+		{
+			DEBUG_CRASH(( "[LINE: %d - FILE: '%s'] RubbleNeighbor: unexpected '%s'\n", ini->getLineNum(), ini->getFilename().str(), token ));
+			throw INI_INVALID_DATA;
+		}
+	}
+	((std::vector<RubbleNeighbor> *)store)->push_back( neighbor );
+
+}  // end parseRubbleNeighbor
+
+//-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 TransitionDamageFX::TransitionDamageFX( Thing *thing, const ModuleData* moduleData ) 
 																		  : DamageModule( thing, moduleData )

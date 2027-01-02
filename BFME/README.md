@@ -45,6 +45,7 @@ Differences to Zero Hour that are done:
 - Seven new modules that draw: `W3DScriptedModelDraw`, which most objects use, `W3DHordeModelDraw`, `W3DQuadrupedDraw`, `W3DFloorDraw`, `W3DLightDraw`, `W3DBuffDraw` and `W3DStreakDraw`. The ones for trucks, tanks and supplies build on the first, and there are 197 new model conditions. They are only read: animations, scripts (`BeginScript`) and effects of an animation do nothing.
 - Seven new bodies, such as `RespawnBody` for heroes and `DelayedDeathBody` for the Mumakil, and 16 new fields of `ActiveBody`. They are only read, so all of them take damage and die like an `ActiveBody`. Without `InitialHealth` an object starts with full health.
 - `ClientBehavior`, a new type of module, with four modules for sounds: footsteps and the like in animations, and other voices depending on conditions, upgrades or chance. They are only read, and nothing creates them yet.
+- 16 new modules for upgrades, creation, death, damage and collisions, such as `GeometryUpgrade` for gates and `AODCrushCollide` for the army of the dead, and the new fields of the known ones, such as `UpgradeTexture` and, for walls, `RubbleNeighbor`. They are only read, except for `ArmorSetFlag` of `ArmorUpgrade`, which chooses the armor.
 - `ChildObject`, an object that starts as a copy of another one. Unlike with `ObjectReskin`, it can change every field. It keeps the modules of its parent, and a module with the same tag replaces the parent's.
 
 Subsystems that are missing are listed in a comment in `GameEngine.cpp`.

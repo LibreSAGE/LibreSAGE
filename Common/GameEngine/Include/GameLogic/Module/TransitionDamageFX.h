@@ -92,6 +92,17 @@ struct FXDamageParticleSystemInfo
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
+/// A part of a wall that changes when the wall next to it collapses. The Battle for Middle-earth, names guessed
+struct RubbleNeighbor
+{
+	Coord3D neighborOffset;									///< where the other part of the wall is
+	Coord3D oclOffset;
+	const ObjectCreationList *ocl;
+	std::vector<AsciiString> subObjects;
+};
+
+//-------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------
 class TransitionDamageFXModuleData : public DamageModuleData
 {
 
@@ -221,6 +232,17 @@ public:
 			{ "RubbleParticleSystem11",				TransitionDamageFXModuleData::parseParticleSystem,			NULL, offsetof( TransitionDamageFXModuleData, m_particleSystem[ BODY_RUBBLE ][ 10 ] ) },
 			{ "RubbleParticleSystem12",				TransitionDamageFXModuleData::parseParticleSystem,			NULL, offsetof( TransitionDamageFXModuleData, m_particleSystem[ BODY_RUBBLE ][ 11 ] ) },
 
+			// The Battle for Middle-earth
+			{ "RubbleNeighbor",				parseRubbleNeighbor, NULL, offsetof( TransitionDamageFXModuleData, m_rubbleNeighbors ) },
+			{ "PristineShowSubObject",	INI::parseAsciiStringVectorAppend, NULL, offsetof( TransitionDamageFXModuleData, m_showSubObjects[ BODY_PRISTINE ] ) },
+			{ "PristineHideSubObject",	INI::parseAsciiStringVectorAppend, NULL, offsetof( TransitionDamageFXModuleData, m_hideSubObjects[ BODY_PRISTINE ] ) },
+			{ "DamagedShowSubObject",	INI::parseAsciiStringVectorAppend, NULL, offsetof( TransitionDamageFXModuleData, m_showSubObjects[ BODY_DAMAGED ] ) },
+			{ "DamagedHideSubObject",	INI::parseAsciiStringVectorAppend, NULL, offsetof( TransitionDamageFXModuleData, m_hideSubObjects[ BODY_DAMAGED ] ) },
+			{ "ReallyDamagedShowSubObject",	INI::parseAsciiStringVectorAppend, NULL, offsetof( TransitionDamageFXModuleData, m_showSubObjects[ BODY_REALLYDAMAGED ] ) },
+			{ "ReallyDamagedHideSubObject",	INI::parseAsciiStringVectorAppend, NULL, offsetof( TransitionDamageFXModuleData, m_hideSubObjects[ BODY_REALLYDAMAGED ] ) },
+			{ "RubbleShowSubObject",	INI::parseAsciiStringVectorAppend, NULL, offsetof( TransitionDamageFXModuleData, m_showSubObjects[ BODY_RUBBLE ] ) },
+			{ "RubbleHideSubObject",	INI::parseAsciiStringVectorAppend, NULL, offsetof( TransitionDamageFXModuleData, m_hideSubObjects[ BODY_RUBBLE ] ) },
+
 			{ 0, 0, 0, 0 }
 		};
     p.add(dataFieldParse);
@@ -230,6 +252,7 @@ public:
 	static void parseFXList( INI *ini, void *instance, void *store, const void *userData );
 	static void parseObjectCreationList( INI *ini, void *instance, void *store, const void *userData );
 	static void parseParticleSystem( INI *ini, void *instance, void *store, const void *userData );
+	static void parseRubbleNeighbor( INI *ini, void *instance, void *store, const void *userData );	///< the name is guessed
 
 	DamageTypeFlags m_damageFXTypes;		///< flags used to play or not play the effects
 	FXDamageFXListInfo m_fxList[ BODYDAMAGETYPE_COUNT ][ DAMAGE_MODULE_MAX_FX ];
@@ -237,6 +260,11 @@ public:
 	FXDamageOCLInfo m_OCL[ BODYDAMAGETYPE_COUNT ][ DAMAGE_MODULE_MAX_FX ];
 	DamageTypeFlags m_damageParticleTypes;		///< flags used to play or not play the effects
 	FXDamageParticleSystemInfo m_particleSystem[ BODYDAMAGETYPE_COUNT ][ DAMAGE_MODULE_MAX_FX ];
+
+	// The Battle for Middle-earth. Only read. The names are guessed
+	std::vector<RubbleNeighbor> m_rubbleNeighbors;
+	std::vector<AsciiString> m_showSubObjects[ BODYDAMAGETYPE_COUNT ];
+	std::vector<AsciiString> m_hideSubObjects[ BODYDAMAGETYPE_COUNT ];
 
 };
 

@@ -64,6 +64,7 @@ CreateObjectDieModuleData::CreateObjectDieModuleData()
 	{
 		{ "CreationList",	INI::parseObjectCreationList,		NULL,											offsetof( CreateObjectDieModuleData, m_ocl ) },
 		{ "TransferPreviousHealth", INI::parseBool, NULL	,offsetof( CreateObjectDieModuleData, m_transferPreviousHealth ) },
+		{ "DebrisPortionOfSelf", INI::parseAsciiString, NULL, offsetof( CreateObjectDieModuleData, m_debrisPortionOfSelf ) },	// The Battle for Middle-earth
 		{ 0, 0, 0, 0 }
 	};
 	p.add(dataFieldParse);

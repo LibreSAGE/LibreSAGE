@@ -45,6 +45,10 @@ ObjectCreationUpgradeModuleData::ObjectCreationUpgradeModuleData( void )
 {
 
 	m_ocl = NULL;
+	m_delay = 0.0f;
+	m_offset.zero();
+	m_destroyWhenSold = FALSE;
+	m_fadeInTime = 0;
 
 }  // end SpecialPowerModuleData
 
@@ -57,6 +61,15 @@ ObjectCreationUpgradeModuleData::ObjectCreationUpgradeModuleData( void )
 	static const FieldParse dataFieldParse[] = 
 	{
 		{ "UpgradeObject", INI::parseObjectCreationList, NULL, offsetof( ObjectCreationUpgradeModuleData, m_ocl ) },
+		// The Battle for Middle-earth
+		{ "Delay", INI::parseReal, NULL, offsetof( ObjectCreationUpgradeModuleData, m_delay ) },
+		{ "RemoveUpgrade", INI::parseAsciiString, NULL, offsetof( ObjectCreationUpgradeModuleData, m_removeUpgrade ) },
+		{ "GrantUpgrade", INI::parseAsciiString, NULL, offsetof( ObjectCreationUpgradeModuleData, m_grantUpgrade ) },
+		{ "ThingToSpawn", INI::parseAsciiString, NULL, offsetof( ObjectCreationUpgradeModuleData, m_thingToSpawn ) },
+		{ "Offset", INI::parseCoord3D, NULL, offsetof( ObjectCreationUpgradeModuleData, m_offset ) },
+		{ "DestroyWhenSold", INI::parseBool, NULL, offsetof( ObjectCreationUpgradeModuleData, m_destroyWhenSold ) },
+		{ "DeathAnimAndDuration", AnimAndDuration::parse, NULL, offsetof( ObjectCreationUpgradeModuleData, m_deathAnimAndDuration ) },
+		{ "FadeInTime", INI::parseUnsignedInt, NULL, offsetof( ObjectCreationUpgradeModuleData, m_fadeInTime ) },
 		{ 0, 0, 0, 0 } 
 	};
 	p.add(dataFieldParse);
