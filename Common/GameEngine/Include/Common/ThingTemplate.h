@@ -757,6 +757,10 @@ public:
 
 	/// get us the table to parse the fields for thing templates
 	const FieldParse* getFieldParse() const { return s_objectFieldParseTable; }
+
+	/// The fields of an AudioArray, which modules of The Battle for Middle-earth have too. The name is guessed
+	static const FieldParse* getAudioFieldParse();
+	static void parsePerUnitSounds(INI* ini, void *instance, void* store, const void* userData);
 	const FieldParse* getReskinFieldParse() const { return s_objectReskinFieldParseTable; }
 
 	Bool isBuildFacility() const { return m_isBuildFacility; }
@@ -810,7 +814,6 @@ protected:
 	static void parseModuleName(INI* ini, void *instance, void* /*store*/, const void* userData);
 	static void parseIntList(INI* ini, void *instance, void* store, const void* userData);
 
-	static void parsePerUnitSounds(INI* ini, void *instance, void* store, const void* userData);
 	static void parsePerUnitFX(INI* ini, void *instance, void* store, const void* userData);
 
 	static void parseAddModule(INI *ini, void *instance, void *store, const void *userData);

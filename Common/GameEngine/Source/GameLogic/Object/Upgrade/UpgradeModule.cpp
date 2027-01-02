@@ -31,6 +31,7 @@
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"
 #include "Common/Xfer.h"
+#include "Common/ModelState.h"
 #include "GameLogic/Module/UpgradeModule.h"
 
 #ifdef _INTERNAL
@@ -38,6 +39,32 @@
 //#pragma optimize("", off)
 //#pragma MESSAGE("************************************** WARNING, optimization disabled for debugging purposes")
 #endif
+
+//-------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------
+void AnimAndDuration::parse( INI *ini, void *instance, void *store, const void * /*userData*/ )
+{
+	AnimAndDuration *self = (AnimAndDuration *)store;
+	const char *seps = ini->getSepsColon();
+
+	if( strcmp( ini->getNextToken( seps ), "AnimState" ) != 0 )
+	{
+		DEBUG_CRASH(( "[LINE: %d - FILE: '%s'] AnimState expected\n", ini->getLineNum(), ini->getFilename().str() ));
+		throw INI_INVALID_DATA;
+	}
+	self->m_modelCondition = INI::scanIndexList( ini->getNextToken( seps ), ModelConditionFlags::getBitNames() );
+
+	if( strcmp( ini->getNextToken( seps ), "AnimTime" ) != 0 )
+	{
+		DEBUG_CRASH(( "[LINE: %d - FILE: '%s'] AnimTime expected\n", ini->getLineNum(), ini->getFilename().str() ));
+		throw INI_INVALID_DATA;
+	}
+	INI::parseDurationUnsignedInt( ini, instance, &self->m_frames, NULL );
+
+	const char *token = ini->getNextTokenOrNull( seps );
+	if( token != NULL && strcmp( token, "TriggerTime" ) == 0 )
+		INI::parseDurationUnsignedInt( ini, instance, &self->m_triggerFrames, NULL );
+}
 
 // ------------------------------------------------------------------------------------------------
 /** CRC */

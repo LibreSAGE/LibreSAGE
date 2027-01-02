@@ -10,6 +10,14 @@ target_sources(b_gameengine PRIVATE
     Source/Common/INI/INIEnvironment.cpp
     Source/Common/RTS/playeraitype.cpp
     Source/Common/RTS/playeraitype.h
+    Source/GameClient/Drawable/Behavior/AnimationSoundClientBehavior.cpp
+    Source/GameClient/Drawable/Behavior/AnimationSoundClientBehavior.h
+    Source/GameClient/Drawable/Behavior/ModelConditionSoundSelectorClientBehavior.cpp
+    Source/GameClient/Drawable/Behavior/ModelConditionSoundSelectorClientBehavior.h
+    Source/GameClient/Drawable/Behavior/RandomSoundSelectorClientBehavior.cpp
+    Source/GameClient/Drawable/Behavior/RandomSoundSelectorClientBehavior.h
+    Source/GameClient/Drawable/Behavior/UpgradeSoundSelectorClientBehavior.cpp
+    Source/GameClient/Drawable/Behavior/UpgradeSoundSelectorClientBehavior.h
     Source/GameClient/System/FXParticleSystem.cpp
     Source/GameClient/System/FXParticleSystem.h
     Source/GameClient/System/FXParticleSystem/fxpsbutterflydrawmodule.cpp
@@ -27,6 +35,20 @@ target_sources(b_gameengine PRIVATE
     Source/GameClient/System/FXParticleSystem/fxpsstreakdrawmodule.cpp
     Source/GameClient/System/FXParticleSystem/fxpswindmodule.cpp
     Source/GameLogic/LargeGroupAudio/LargeGroupAudio.cpp
+    Source/GameLogic/Object/Body/DelayedDeathBody.cpp
+    Source/GameLogic/Object/Body/DelayedDeathBody.h
+    Source/GameLogic/Object/Body/DetachableRiderBody.cpp
+    Source/GameLogic/Object/Body/DetachableRiderBody.h
+    Source/GameLogic/Object/Body/FreeLifeBody.cpp
+    Source/GameLogic/Object/Body/FreeLifeBody.h
+    Source/GameLogic/Object/Body/OathbreakerBody.cpp
+    Source/GameLogic/Object/Body/OathbreakerBody.h
+    Source/GameLogic/Object/Body/PorcupineFormationBodyModule.cpp
+    Source/GameLogic/Object/Body/PorcupineFormationBodyModule.h
+    Source/GameLogic/Object/Body/RespawnBody.cpp
+    Source/GameLogic/Object/Body/RespawnBody.h
+    Source/GameLogic/Object/Body/SymbioticStructureBody.cpp
+    Source/GameLogic/Object/Body/SymbioticStructureBody.h
     Source/GameLogic/Object/Weapon.cpp
     Source/GameLogic/Object/WeaponEffects/DamageNugget.cpp
     Source/GameLogic/Object/WeaponEffects/MetaImpactNugget.cpp
@@ -100,6 +122,8 @@ target_sources(b_gameengine PRIVATE
     "${zerohour}/GameEngine/Source/GameLogic/ScriptEngine/ScriptConditions.cpp"
     "${zerohour}/GameEngine/Source/GameLogic/System/GameLogic.cpp"
 )
+# The headers of BFME are next to their sources.
+target_include_directories(b_gameengine PUBLIC Source)
 # For the headers of these files that only Zero Hour has.
 target_include_directories(b_gameengine PUBLIC
     "${zerohour}/GameEngine/Include"

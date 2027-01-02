@@ -44,6 +44,8 @@
 // FORWARD REFERENCES /////////////////////////////////////////////////////////////////////////////
 class BodyParticleSystem;
 class ParticleSystemTemplate;
+class FXList;
+class ObjectCreationList;
 
 //-------------------------------------------------------------------------------------------------
 /** Active body module */
@@ -60,9 +62,37 @@ public:
 	UnsignedInt m_subdualDamageHealRate;		///< Every this often, we drop subdual damage...
 	Real m_subdualDamageHealAmount;					///< by this much.
 
+	// The Battle for Middle-earth. Only read, except that InitialHealth is MaxHealth by default. The
+	// names of the members and the type are guessed.
+	struct DamageCreation						///< something that is created when it gets damaged
+	{
+		const ObjectCreationList* ocl;
+		Int fxTriggerIndex;								///< index in TheFXTriggerNames
+		Int sideIndex;								///< index in TheDamageCreationSideNames
+	};
+	std::vector<DamageCreation> m_damageCreationList;
+	Real m_maxHealthDamaged;				///< with less health it is damaged
+	Real m_maxHealthReallyDamaged;	///< with less health it is really damaged
+	Bool m_useDefaultDamageSettings;	///< take the limits from GameData.ini if they are not set
+	UnsignedInt m_recoveryFrames;
+	UnsignedInt m_enteringDamagedFrames;
+	UnsignedInt m_enteringReallyDamagedFrames;
+	Real m_dodgePercent;
+	AsciiString m_grabObjectName;		///< what a giant gets when he tears something off this
+	const FXList* m_grabFX;
+	Real m_grabDamage;
+	Coord2D m_grabOffset;
+	const FXList* m_healingBuffFX;
+	AsciiString m_damagedAttributeModifier;
+	AsciiString m_reallyDamagedAttributeModifier;
+	Real m_cheerRadius;
+
 	ActiveBodyModuleData();
 
 	static void buildFieldParse(MultiIniFieldParse& p);
+
+private:
+	static void parseDamageCreationList( INI *ini, void *instance, void *store, const void *userData );
 };
 
 //-------------------------------------------------------------------------------------------------

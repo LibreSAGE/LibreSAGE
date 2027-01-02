@@ -295,6 +295,21 @@
 #define addExpansionModule(classname)
 #endif
 
+// The modules that only The Battle for Middle-earth has.
+#ifdef RTS_GAME_BFME
+#include "GameLogic/Object/Body/RespawnBody.h"
+#include "GameLogic/Object/Body/DelayedDeathBody.h"
+#include "GameLogic/Object/Body/FreeLifeBody.h"
+#include "GameLogic/Object/Body/DetachableRiderBody.h"
+#include "GameLogic/Object/Body/SymbioticStructureBody.h"
+#include "GameLogic/Object/Body/PorcupineFormationBodyModule.h"
+#include "GameLogic/Object/Body/OathbreakerBody.h"
+#include "GameClient/Drawable/Behavior/AnimationSoundClientBehavior.h"
+#include "GameClient/Drawable/Behavior/ModelConditionSoundSelectorClientBehavior.h"
+#include "GameClient/Drawable/Behavior/UpgradeSoundSelectorClientBehavior.h"
+#include "GameClient/Drawable/Behavior/RandomSoundSelectorClientBehavior.h"
+#endif
+
 // PUBLIC DATA ////////////////////////////////////////////////////////////////////////////////////
 ModuleFactory *TheModuleFactory = NULL;  ///< the module factory singleton
 
@@ -561,6 +576,15 @@ void ModuleFactory::init( void )
 	addModule( StructureBody );
 	addModule( HiveStructureBody );
 	addExpansionModule( UndeadBody );
+#ifdef RTS_GAME_BFME
+	addModule( RespawnBody );
+	addModule( DelayedDeathBody );
+	addModule( FreeLifeBody );
+	addModule( DetachableRiderBody );
+	addModule( SymbioticStructuresBody );
+	addModule( PorcupineFormationBodyModule );
+	addModule( OathbreakerBody );
+#endif
 
 	// contain modules
 	// (none)
@@ -585,6 +609,14 @@ void ModuleFactory::init( void )
 	addModule( AnimatedParticleSysBoneClientUpdate );
 	addModule( SwayClientUpdate );
 	addModule( BeaconClientUpdate );
+
+	// client behavior modules
+#ifdef RTS_GAME_BFME
+	addModule( AnimationSoundClientBehavior );
+	addModule( ModelConditionSoundSelectorClientBehavior );
+	addModule( UpgradeSoundSelectorClientBehavior );
+	addModule( RandomSoundSelectorClientBehavior );
+#endif
 
 }  // end init
 

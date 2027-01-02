@@ -65,6 +65,22 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
+/** AnimState:<model condition> AnimTime:<duration> [TriggerTime:<duration>], for The Battle for
+	* Middle-earth. The names are guessed. The original has the function in SpecialAbilityUpdateModule
+	* (iniParseAnimAndDuration), but upgrades use it too. */
+//-------------------------------------------------------------------------------------------------
+struct AnimAndDuration
+{
+	Int						m_modelCondition;		///< ModelConditionFlagType, or -1 for none
+	UnsignedInt		m_frames;
+	UnsignedInt		m_triggerFrames;
+
+	AnimAndDuration() : m_modelCondition( -1 ), m_frames( 0 ), m_triggerFrames( 0 ) { }
+
+	static void parse( INI *ini, void *instance, void *store, const void *userData );
+};
+
+//-------------------------------------------------------------------------------------------------
 class UpgradeMuxData	// does NOT inherit from ModuleData.
 {
 public:
@@ -77,6 +93,7 @@ public:
 	mutable UpgradeMaskType						m_activationMask;				///< Activation only supports a single name currently
 	mutable UpgradeMaskType						m_conflictingMask;			///< Conflicts support multiple listings, and they are an OR
 	mutable Bool											m_requiresAllTriggers;
+	AnimAndDuration										m_customAnimAndDuration;	///< The Battle for Middle-earth. Only read. The name is guessed
 
 	UpgradeMuxData()
 	{
@@ -100,6 +117,7 @@ public:
 			{ "RemovesUpgrades",INI::parseAsciiStringVector, NULL, offsetof( UpgradeMuxData, m_removalUpgradeNames ) },
 			{ "FXListUpgrade",	INI::parseFXList, NULL, offsetof( UpgradeMuxData, m_fxListUpgrade ) },
 			{ "RequiresAllTriggers", INI::parseBool, NULL, offsetof( UpgradeMuxData, m_requiresAllTriggers ) },
+			{ "CustomAnimAndDuration", AnimAndDuration::parse, NULL, offsetof( UpgradeMuxData, m_customAnimAndDuration ) },	// The Battle for Middle-earth
 			{ 0, 0, 0, 0 }
 		};
 		return dataFieldParse;

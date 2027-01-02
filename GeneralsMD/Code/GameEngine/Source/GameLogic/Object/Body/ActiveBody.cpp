@@ -42,6 +42,7 @@
 #include "Common/Xfer.h"
 #include "GameClient/ControlBar.h"
 #include "GameClient/Drawable.h"
+#include "GameClient/FXList.h"
 #include "GameClient/InGameUI.h"
 #include "GameClient/ParticleSys.h"
 #include "GameLogic/AI.h"
@@ -136,6 +137,45 @@ ActiveBodyModuleData::ActiveBodyModuleData()
 	m_subdualDamageCap = 0;
 	m_subdualDamageHealRate = 0;
 	m_subdualDamageHealAmount = 0;
+	m_maxHealthDamaged = 0;
+	m_maxHealthReallyDamaged = 0;
+	m_useDefaultDamageSettings = TRUE;
+	m_recoveryFrames = 0;
+	m_enteringDamagedFrames = 0;
+	m_enteringReallyDamagedFrames = 0;
+	m_dodgePercent = 0;
+	m_grabFX = NULL;
+	m_grabDamage = 200.0f;
+	m_grabOffset.x = 0;
+	m_grabOffset.y = 0;
+	m_healingBuffFX = NULL;
+	m_cheerRadius = 200.0f;
+#ifdef RTS_GAME_BFME
+	m_initialHealth = -1;		// the same as MaxHealth
+	m_grabObjectName = "EntThrownBuildingRock";
+	if( TheGlobalData->m_defaultUnitHealingBuffFxList.isNotEmpty() )
+		m_healingBuffFX = TheFXListStore->findFXList( TheGlobalData->m_defaultUnitHealingBuffFxList.str() );
+#endif
+}
+
+//-------------------------------------------------------------------------------------------------
+/** DamageCreationList = <ObjectCreationList> [FXTrigger] [side], can occur several times */
+//-------------------------------------------------------------------------------------------------
+// The names of the tables are guessed.
+static const char *TheFXTriggerNames[] = { "NONE", "CATAPULT_ROCK", "TREBUCHET_ROCK", NULL };
+static const char *TheDamageCreationSideNames[] = { "NONE", "FRONT_DESTROYED", "RIGHT_DESTROYED", "BACK_DESTROYED", "LEFT_DESTROYED", NULL };
+
+void ActiveBodyModuleData::parseDamageCreationList( INI *ini, void *instance, void * /*store*/, const void * /*userData*/ )
+{
+	DamageCreation creation;
+	INI::parseObjectCreationList( ini, instance, &creation.ocl, NULL );
+
+	const char *token = ini->getNextTokenOrNull();
+	creation.fxTriggerIndex = token ? INI::scanIndexList( token, TheFXTriggerNames ) : 0;
+	token = ini->getNextTokenOrNull();
+	creation.sideIndex = token ? INI::scanIndexList( token, TheDamageCreationSideNames ) : 0;
+
+	((ActiveBodyModuleData *)instance)->m_damageCreationList.push_back( creation );
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -152,6 +192,24 @@ void ActiveBodyModuleData::buildFieldParse(MultiIniFieldParse& p)
 		{ "SubdualDamageCap",					INI::parseReal,									NULL,		offsetof( ActiveBodyModuleData, m_subdualDamageCap ) },
 		{ "SubdualDamageHealRate",		INI::parseDurationUnsignedInt,	NULL,		offsetof( ActiveBodyModuleData, m_subdualDamageHealRate ) },
 		{ "SubdualDamageHealAmount",	INI::parseReal,									NULL,		offsetof( ActiveBodyModuleData, m_subdualDamageHealAmount ) },
+
+		// The Battle for Middle-earth
+		{ "MaxHealthDamaged", INI::parseReal, NULL, offsetof( ActiveBodyModuleData, m_maxHealthDamaged ) },
+		{ "MaxHealthReallyDamaged", INI::parseReal, NULL, offsetof( ActiveBodyModuleData, m_maxHealthReallyDamaged ) },
+		{ "UseDefaultDamageSettings", INI::parseBool, NULL, offsetof( ActiveBodyModuleData, m_useDefaultDamageSettings ) },
+		{ "RecoveryTime", INI::parseDurationUnsignedInt, NULL, offsetof( ActiveBodyModuleData, m_recoveryFrames ) },
+		{ "EnteringDamagedTransitionTime", INI::parseDurationUnsignedInt, NULL, offsetof( ActiveBodyModuleData, m_enteringDamagedFrames ) },
+		{ "EnteringReallyDamagedTransitionTime", INI::parseDurationUnsignedInt, NULL, offsetof( ActiveBodyModuleData, m_enteringReallyDamagedFrames ) },
+		{ "DodgePercent", INI::parsePercentToReal, NULL, offsetof( ActiveBodyModuleData, m_dodgePercent ) },
+		{ "GrabObject", INI::parseAsciiString, NULL, offsetof( ActiveBodyModuleData, m_grabObjectName ) },
+		{ "GrabFX", INI::parseFXList, NULL, offsetof( ActiveBodyModuleData, m_grabFX ) },
+		{ "GrabDamage", INI::parseReal, NULL, offsetof( ActiveBodyModuleData, m_grabDamage ) },
+		{ "GrabOffset", INI::parseCoord2D, NULL, offsetof( ActiveBodyModuleData, m_grabOffset ) },
+		{ "DamageCreationList", parseDamageCreationList, NULL, 0 },
+		{ "HealingBuffFx", INI::parseFXList, NULL, offsetof( ActiveBodyModuleData, m_healingBuffFX ) },
+		{ "DamagedAttributeModifier", INI::parseAsciiString, NULL, offsetof( ActiveBodyModuleData, m_damagedAttributeModifier ) },
+		{ "ReallyDamagedAttributeModifier", INI::parseAsciiString, NULL, offsetof( ActiveBodyModuleData, m_reallyDamagedAttributeModifier ) },
+		{ "CheerRadius", INI::parseReal, NULL, offsetof( ActiveBodyModuleData, m_cheerRadius ) },
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);
@@ -179,6 +237,14 @@ ActiveBody::ActiveBody( Thing *thing, const ModuleData* moduleData ) :
 	m_prevHealth = getActiveBodyModuleData()->m_initialHealth;
 	m_maxHealth = getActiveBodyModuleData()->m_maxHealth;
 	m_initialHealth = getActiveBodyModuleData()->m_initialHealth;
+#ifdef RTS_GAME_BFME
+	if( m_initialHealth < 0 )		// not set
+	{
+		m_currentHealth = m_maxHealth;
+		m_prevHealth = m_maxHealth;
+		m_initialHealth = m_maxHealth;
+	}
+#endif
 
 	// force an initially-valid armor setup
 	validateArmorAndDamageFX();

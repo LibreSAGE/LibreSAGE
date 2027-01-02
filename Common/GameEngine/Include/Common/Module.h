@@ -95,7 +95,8 @@ enum ModuleInterfaceType
 	MODULEINTERFACE_SPECIAL_POWER		= 0x00000100,
 	MODULEINTERFACE_DESTROY					= 0x00000200,
 	MODULEINTERFACE_DRAW						= 0x00000400,
-	MODULEINTERFACE_CLIENT_UPDATE		= 0x00000800
+	MODULEINTERFACE_CLIENT_UPDATE		= 0x00000800,
+	MODULEINTERFACE_CLIENT_BEHAVIOR	= 0x00001000		///< The Battle for Middle-earth. The name is guessed.
 };
 
 //-------------------------------------------------------------------------------------------------

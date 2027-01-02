@@ -86,8 +86,8 @@ Code/GameEngine/Source/GameClient/Credits.cpp,wb,same path,G+ZH,,Common/GameEngi
 Code/GameEngine/Source/GameClient/Display.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/Display.cpp,Common
 Code/GameEngine/Source/GameClient/DisplayStringManager.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/DisplayStringManager.cpp,Common
 Code/GameEngine/Source/GameClient/Drawable.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameClient/Drawable.cpp | GeneralsMD/Code/GameEngine/Source/GameClient/Drawable.cpp,BFME
-Code/GameEngine/Source/GameClient/Drawable/Behavior/AnimationSoundClientBehavior.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameClient/Drawable/Behavior/RandomSoundSelectorClientBehavior.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameClient/Drawable/Behavior/AnimationSoundClientBehavior.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameClient/Drawable/Behavior/AnimationSoundClientBehavior.cpp,BFME
+Code/GameEngine/Source/GameClient/Drawable/Behavior/RandomSoundSelectorClientBehavior.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameClient/Drawable/Behavior/RandomSoundSelectorClientBehavior.cpp,BFME
 Code/GameEngine/Source/GameClient/Drawable/Update/AnimatedParticleSysBoneClientUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/Drawable/Update/AnimatedParticleSysBoneClientUpdate.cpp,Common
 Code/GameEngine/Source/GameClient/Drawable/Update/BeaconClientUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/Drawable/Update/BeaconClientUpdate.cpp,Common
 Code/GameEngine/Source/GameClient/Drawable/Update/SwayClientUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameClient/Drawable/Update/SwayClientUpdate.cpp,Common
@@ -314,12 +314,12 @@ Code/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehavior.cpp,game+wb,s
 Code/GameEngine/Source/GameLogic/Object/Behavior/SpawnBehavior.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Behavior/SpawnBehavior.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Behavior/SpawnBehavior.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Body/ActiveBody.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Body/ActiveBody.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Body/ActiveBody.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Body/BodyModule.h,wb,moved,G+ZH,GameEngine/Include/GameLogic/Module/BodyModule.h,Common/GameEngine/Include/GameLogic/Module/BodyModule.h,Common
-Code/GameEngine/Source/GameLogic/Object/Body/DelayedDeathBody.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Body/DetachableRiderBody.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Body/DelayedDeathBody.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Body/DelayedDeathBody.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Body/DetachableRiderBody.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Body/DetachableRiderBody.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Body/ImmortalBody.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Body/ImmortalBody.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Body/InactiveBody.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Body/InactiveBody.cpp,Common
-Code/GameEngine/Source/GameLogic/Object/Body/RespawnBody.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Body/SymbioticStructureBody.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Body/RespawnBody.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Body/RespawnBody.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Body/SymbioticStructureBody.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Body/SymbioticStructureBody.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/BuffLogic.cpp,wb,new,,,,BFME
 Code/GameEngine/Source/GameLogic/Object/CellGrid.cpp,wb,new,,,,BFME
 Code/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/SalvageCrateCollide.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/SalvageCrateCollide.cpp,Common

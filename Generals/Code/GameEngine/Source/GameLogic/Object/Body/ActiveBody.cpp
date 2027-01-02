@@ -134,6 +134,19 @@ ActiveBodyModuleData::ActiveBodyModuleData()
 	m_subdualDamageCap = 0;
 	m_subdualDamageHealRate = 0;
 	m_subdualDamageHealAmount = 0;
+	m_maxHealthDamaged = 0;
+	m_maxHealthReallyDamaged = 0;
+	m_useDefaultDamageSettings = TRUE;
+	m_recoveryFrames = 0;
+	m_enteringDamagedFrames = 0;
+	m_enteringReallyDamagedFrames = 0;
+	m_dodgePercent = 0;
+	m_grabFX = NULL;
+	m_grabDamage = 200.0f;
+	m_grabOffset.x = 0;
+	m_grabOffset.y = 0;
+	m_healingBuffFX = NULL;
+	m_cheerRadius = 200.0f;
 }
 
 //-------------------------------------------------------------------------------------------------

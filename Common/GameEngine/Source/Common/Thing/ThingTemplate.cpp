@@ -1008,6 +1008,29 @@ void ThingTemplate::parsePerUnitSounds( INI* ini, void *instance, void *store, c
 }
 
 //-------------------------------------------------------------------------------------------------
+/** The rows of the sounds of s_objectFieldParseTable, with offsets in an AudioArray */
+//-------------------------------------------------------------------------------------------------
+const FieldParse* ThingTemplate::getAudioFieldParse()
+{
+	static std::vector<FieldParse> fields;
+	if (fields.empty())
+	{
+		const Int base = offsetof( ThingTemplate, m_audioarray );
+		for (const FieldParse* field = s_objectFieldParseTable; field->token != NULL; ++field)
+		{
+			if (field->parse == INI::parseDynamicAudioEventRTS && field->offset >= base && field->offset < base + (Int)sizeof( AudioArray ))
+			{
+				fields.push_back( *field );
+				fields.back().offset -= base;
+			}
+		}
+		FieldParse end = { 0, 0, 0, 0 };
+		fields.push_back( end );
+	}
+	return &fields[0];
+}
+
+//-------------------------------------------------------------------------------------------------
 /** Parse modules to add to the existing set of modules. */
 //-------------------------------------------------------------------------------------------------
 void ThingTemplate::parseAddModule(INI *ini, void *instance, void *store, const void *userData)
