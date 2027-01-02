@@ -122,6 +122,8 @@ protected:
 	Bool				m_isGroupActive;
 	Bool				m_isGroupSubroutine;
 	ScriptGroup	*m_nextGroup;
+	ScriptGroup	*m_firstGroup;	///< The groups in this one (The Battle for Middle-earth). The name is guessed.
+	ScriptGroup	*m_parentGroup;	///< The group that this one is in, or NULL. The name is guessed.
 	Bool				m_hasWarnings; ///< Runtime flag used by the editor only.
 
 public:
@@ -147,9 +149,16 @@ public:
 	ScriptGroup *getNext(void) const {return m_nextGroup;};
 	Script *getScript(void) {return m_firstScript;};
 
+	/** For loops over all groups, including those in other groups: a group comes before the groups in it.
+		* Without groups in groups this is getNext(). The names of these three are guessed. */
+	ScriptGroup *getNextNested(Bool skipGroupsInThis = false) const;
+	ScriptGroup *getScriptGroup(void) const {return m_firstGroup;}
+	void addGroup(ScriptGroup *pGrp);	///< Adds a group at the end of those in this one.
+
 	void addScript(Script *pScr, Int ndx);
 	void deleteScript(Script *pScr);
 
+	static Bool ParseGroupFromGroupDataChunk(DataChunkInput &file, DataChunkInfo *info, void *userData);	///< The name is guessed.
 	static void WriteGroupDataChunk(DataChunkOutput &chunkWriter, ScriptGroup *pGroup);
 	static Bool ParseGroupDataChunk(DataChunkInput &file, DataChunkInfo *info, void *userData);
 };

@@ -149,6 +149,10 @@ public:
 
 	/// Reads sides (including build list info && player dicts.)
 	static Bool ParseSidesDataChunk(DataChunkInput &file, DataChunkInfo *info, void *userData);
+	/// Reads the teams, which are a chunk of their own since K_SIDES_DATA_VERSION_5. The name is guessed.
+	static Bool ParseTeamsDataChunk(DataChunkInput &file, DataChunkInfo *info, void *userData);
+	/// Reads the scripts of the sides, also a chunk of their own since then. The name is guessed.
+	static Bool ParsePlayerScriptsDataChunk(DataChunkInput &file, DataChunkInfo *info, void *userData);
 	/// Writes sides (including build list info.)
 	static void WriteSidesDataChunk(DataChunkOutput &chunkWriter);
 
@@ -203,6 +207,8 @@ protected:
 
 	TeamsInfoRec	m_teamrec;
 	TeamsInfoRec	m_skirmishTeamrec;
+
+	void takeReadScripts(void);	///< Gives the scripts that were read to the sides. The name is guessed.
 
 	Bool validateAllyEnemyList(const AsciiString& tname, AsciiString& allies);
 };

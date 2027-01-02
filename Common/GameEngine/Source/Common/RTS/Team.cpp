@@ -238,24 +238,39 @@ void TeamFactory::initFromSides(SidesList *sides)
 }
 
 // ------------------------------------------------------------------------
+/** In The Battle for Middle-earth players can have teams of the same name. Maps name them "player/team", and
+	* that is also their key in the list of the prototypes. The name of this function is guessed. */
+static AsciiString getTeamKeyName(const AsciiString& name, const Player *owner)
+{
+#ifdef RTS_GAME_BFME
+	AsciiString key = KEYNAME(owner->getPlayerNameKey());
+	key.concat("/");
+	key.concat(name);
+	return key;
+#else
+	return name;
+#endif
+}
+
+// ------------------------------------------------------------------------
 void TeamFactory::initTeam(const AsciiString& name, const AsciiString& owner, Bool isSingleton, Dict *d)
 {
-	DEBUG_ASSERTCRASH(findTeamPrototype(name)==NULL,("team already exists"));
 	Player *pOwner = ThePlayerList->findPlayerWithNameKey(NAMEKEY(owner));
 	DEBUG_ASSERTCRASH(pOwner, ("no owner found for team %s (%s)\n",name.str(),owner.str()));
 	if (!pOwner)
 		pOwner = ThePlayerList->getNeutralPlayer(); 
+	DEBUG_ASSERTCRASH(findTeamPrototype(getTeamKeyName(name, pOwner))==NULL,("team already exists"));
 	/*TeamPrototype *tp =*/ newInstance(TeamPrototype)(this, name, pOwner, isSingleton, d, ++m_uniqueTeamPrototypeID);
 	if (isSingleton) {
 		// Create the singleton team.
-		createInactiveTeam(name);
+		createInactiveTeam(getTeamKeyName(name, pOwner));
 	}
 }
 
 //=============================================================================
 void TeamFactory::addTeamPrototypeToList(TeamPrototype* team)
 {
-	NameKeyType nk = NAMEKEY(team->getName());
+	NameKeyType nk = NAMEKEY(getTeamKeyName(team->getName(), team->getControllingPlayer()));
 	TeamPrototypeMap::iterator it = m_prototypes.find(nk);
 	if (it != m_prototypes.end())
 	{
@@ -269,10 +284,22 @@ void TeamFactory::addTeamPrototypeToList(TeamPrototype* team)
 //=============================================================================
 void TeamFactory::removeTeamPrototypeFromList(TeamPrototype* team)
 {
+#ifdef RTS_GAME_BFME
+	// The player can have changed since the team was added.
+	for (TeamPrototypeMap::iterator it = m_prototypes.begin(); it != m_prototypes.end(); ++it)
+	{
+		if (it->second == team)
+		{
+			m_prototypes.erase(it);
+			return;
+		}
+	}
+#else
 	NameKeyType nk = NAMEKEY(team->getName());
 	TeamPrototypeMap::iterator it = m_prototypes.find(nk);
 	if (it != m_prototypes.end())
 		m_prototypes.erase(it);
+#endif
 }
 
 // ------------------------------------------------------------------------
@@ -282,6 +309,16 @@ TeamPrototype *TeamFactory::findTeamPrototype(const AsciiString& name)
 	TeamPrototypeMap::iterator it = m_prototypes.find(nk);
 	if (it != m_prototypes.end())
 		return it->second;
+
+#ifdef RTS_GAME_BFME
+	// A name without the player: the first team with that name.
+	/// @todo Pass the player along where several players can have such a team.
+	for (it = m_prototypes.begin(); it != m_prototypes.end(); ++it)
+	{
+		if (it->second->getName() == name)
+			return it->second;
+	}
+#endif
 
 	return NULL;
 }

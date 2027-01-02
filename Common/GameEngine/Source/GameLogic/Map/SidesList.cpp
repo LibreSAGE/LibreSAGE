@@ -58,6 +58,8 @@
 static const Int K_SIDES_DATA_VERSION_1 = 1;
 static const Int K_SIDES_DATA_VERSION_2 = 2;	// includes Team list.
 static const Int K_SIDES_DATA_VERSION_3 = 3;	// includes Team list.
+static const Int K_SIDES_DATA_VERSION_5 = 5;	// The Battle for Middle-earth: teams and scripts are chunks of their own.
+static const Int K_SIDES_DATA_VERSION_6 = 6;	// The Battle for Middle-earth: starts with a flag.
 
 /* ********* SidesInfo class ****************************/
 /**
@@ -249,6 +251,10 @@ Bool SidesList::ParseSidesDataChunk(DataChunkInput &file, DataChunkInfo *info, v
 		return false;
 
 	TheSidesList->clear();
+	if (info->version >= K_SIDES_DATA_VERSION_6)
+	{
+		file.readByte();	///< @todo Unknown. It is set in nearly all maps of The Battle for Middle-earth.
+	}
 	Int count = file.readInt();
 	Int i, j;
 	TheSidesList->emptySides();
@@ -284,6 +290,13 @@ Bool SidesList::ParseSidesDataChunk(DataChunkInput &file, DataChunkInfo *info, v
 			TheSidesList->getSideInfo(i)->addToBuildList(pBuildList, j);
 		}
 	}	
+	if (info->version >= K_SIDES_DATA_VERSION_5)
+	{
+		// The teams and the scripts follow as chunks of their own. Whoever reads the file validates the sides
+		// after the last chunk.
+		DEBUG_ASSERTCRASH(file.atEndOfChunk(), ("Incorrect data file length."));
+		return true;
+	}
 	if (info->version >= K_SIDES_DATA_VERSION_2)
 	{
 		count = file.readInt();
@@ -299,13 +312,27 @@ Bool SidesList::ParseSidesDataChunk(DataChunkInput &file, DataChunkInfo *info, v
 	if (!file.parse(NULL)) {
 		throw(ERROR_CORRUPT_FILE_FORMAT);
 	}
+	TheSidesList->takeReadScripts();
+	TheSidesList->validateSides();
+
+	DEBUG_ASSERTCRASH(file.atEndOfChunk(), ("Incorrect data file length."));
+	return true;
+}
+
+
+/**
+* SidesList::takeReadScripts - Gives the scripts that ScriptList::ParseScriptsDataChunk has read to the sides.
+*/
+void SidesList::takeReadScripts(void)
+{
 	ScriptList *scripts[MAX_PLAYER_COUNT];
-	count = ScriptList::getReadScripts(scripts);
+	Int i;
+	Int count = ScriptList::getReadScripts(scripts);
 	for (i=0; i<count; i++) {
-		if (i<TheSidesList->getNumSides()) {
-			ScriptList *pSL = TheSidesList->getSideInfo(i)->getScriptList();
+		if (i<getNumSides()) {
+			ScriptList *pSL = getSideInfo(i)->getScriptList();
 			pSL->deleteInstance();
-			TheSidesList->getSideInfo(i)->setScriptList(scripts[i]);
+			getSideInfo(i)->setScriptList(scripts[i]);
 			scripts[i] = NULL;
 		} else {
 			// Read in more players worth than we have.
@@ -313,12 +340,42 @@ Bool SidesList::ParseSidesDataChunk(DataChunkInput &file, DataChunkInfo *info, v
 			scripts[i] = NULL;
 		}
 	}
-	TheSidesList->validateSides();
+}
 
+/**
+* SidesList::ParseTeamsDataChunk - read a Teams chunk.
+*/
+Bool SidesList::ParseTeamsDataChunk(DataChunkInput &file, DataChunkInfo *info, void *userData)
+{
+	DEBUG_ASSERTCRASH(TheSidesList, ("TheSidesList is null"));
+	if (TheSidesList==NULL) 
+		return false;
+
+	TheSidesList->emptyTeams();
+	Int count = file.readInt();
+	for (Int i=0; i<count; i++) 
+	{
+		Dict d = file.readDict();
+		TheSidesList->addTeam(&d);
+	}
 	DEBUG_ASSERTCRASH(file.atEndOfChunk(), ("Incorrect data file length."));
 	return true;
 }
 
+/**
+* SidesList::ParsePlayerScriptsDataChunk - read a PlayerScriptsList chunk that is not in a Sides chunk.
+*/
+Bool SidesList::ParsePlayerScriptsDataChunk(DataChunkInput &file, DataChunkInfo *info, void *userData)
+{
+	DEBUG_ASSERTCRASH(TheSidesList, ("TheSidesList is null"));
+	if (TheSidesList==NULL) 
+		return false;
+
+	if (!ScriptList::ParseScriptsDataChunk(file, info, userData))
+		return false;
+	TheSidesList->takeReadScripts();
+	return true;
+}
 
 /**
 * SidesList::WriteSidesDataChunk - Writes a Sides chunk.
@@ -753,6 +810,18 @@ Bool SidesList::validateSides()
 		AsciiString tname("team");
 		tname.concat(pname);
 		TeamsInfo *ti = findTeamInfo(tname);
+#ifdef RTS_GAME_BFME
+		// Another player can have a team of this name.
+		for (Int j = 0; j < getNumTeams(); j++)
+		{
+			Dict *tdict = getTeamInfo(j)->getDict();
+			if (tdict->getAsciiString(TheKey_teamName) == tname && tdict->getAsciiString(TheKey_teamOwner) == pname)
+			{
+				ti = getTeamInfo(j);
+				break;
+			}
+		}
+#endif
 		if (ti)
 		{
 			// make sure the team owner points back to the player.

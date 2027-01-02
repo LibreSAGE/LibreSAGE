@@ -5361,7 +5361,7 @@ void ScriptEngine::reset( void )
 					}
 				}
 				ScriptGroup *pGroup;
-				for (pGroup = pSL->getScriptGroup(); pGroup; pGroup=pGroup->getNext()) {
+				for (pGroup = pSL->getScriptGroup(); pGroup; pGroup=pGroup->getNextNested()) {
 					for (pScr = pGroup->getScript(); pScr; pScr=pScr->getNext()) {
 						if (pScr->getConditionTime()>maxTime) {
 							maxTime = pScr->getConditionTime();
@@ -5492,7 +5492,7 @@ void ScriptEngine::newMap( void )
 			checkConditionsForTeamNames(pScr);
 		}
 		ScriptGroup *pGroup;
-		for (pGroup = pSL->getScriptGroup(); pGroup; pGroup=pGroup->getNext()) {
+		for (pGroup = pSL->getScriptGroup(); pGroup; pGroup=pGroup->getNextNested()) {
 			for (pScr = pGroup->getScript(); pScr; pScr=pScr->getNext()) {
 				checkConditionsForTeamNames(pScr);
 			}
@@ -5597,7 +5597,11 @@ void ScriptEngine::update( void )
 		if (!pSL) continue;
 		executeScripts(pSL->getScript());
 		ScriptGroup *pGroup;
-		for (pGroup = pSL->getScriptGroup(); pGroup; pGroup=pGroup->getNext()) {
+		ScriptGroup *pNextGroup;
+		for (pGroup = pSL->getScriptGroup(); pGroup; pGroup=pNextGroup) {
+			// The groups in a group that isn't executed aren't executed either.
+			/// @todo Check in the original whether this is so, and whether calling a group runs the groups in it.
+			pNextGroup = pGroup->getNextNested(true);
 			if (!pGroup->isActive()) {
 				continue; // Don't execute inactive groups.
 			}
@@ -5605,6 +5609,7 @@ void ScriptEngine::update( void )
 				continue; // Don't execute subroutine groups.
 			}
 			executeScripts(pGroup->getScript());
+			pNextGroup = pGroup->getNextNested();
 		}
 		m_currentPlayer = NULL;
 	}
@@ -5687,7 +5692,7 @@ AsciiString ScriptEngine::getStats(Real *curTimePtr, Real *script1Time, Real *sc
 					}
 				}
 				ScriptGroup *pGroup;
-				for (pGroup = pSL->getScriptGroup(); pGroup; pGroup=pGroup->getNext()) {
+				for (pGroup = pSL->getScriptGroup(); pGroup; pGroup=pGroup->getNextNested()) {
 					for (pScr = pGroup->getScript(); pScr; pScr=pScr->getNext()) {
 						if (pScr->getCurTime()>maxTime) {
 							maxTime = pScr->getCurTime();
@@ -6312,7 +6317,7 @@ ScriptGroup  *ScriptEngine::findGroup(const AsciiString& name)
 		ScriptList *pSL = TheSidesList->getSideInfo(i)->getScriptList();
 		if (pSL==NULL) continue;
 		ScriptGroup *pGroup;
-		for (pGroup = pSL->getScriptGroup(); pGroup; pGroup=pGroup->getNext()) {
+		for (pGroup = pSL->getScriptGroup(); pGroup; pGroup=pGroup->getNextNested()) {
 			if (pGroup->getName() == name) {
 				return pGroup;
 			}
@@ -6337,7 +6342,7 @@ Script  *ScriptEngine::findScript(const AsciiString& name)
 			}
 		}
 		ScriptGroup *pGroup;
-		for (pGroup = pSL->getScriptGroup(); pGroup; pGroup=pGroup->getNext()) {
+		for (pGroup = pSL->getScriptGroup(); pGroup; pGroup=pGroup->getNextNested()) {
 			for (pScr = pGroup->getScript(); pScr; pScr=pScr->getNext()) {
 				if ((name==pScr->getName())) {
 					return pScr;

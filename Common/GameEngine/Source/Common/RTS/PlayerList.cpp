@@ -303,6 +303,36 @@ Team *PlayerList::validateTeam( AsciiString owner )
 	}	
 	else
 	{
+#ifdef RTS_GAME_BFME
+		// "PlyrGondor/teamPlyrGondor", as in the maps of bases: the first team of the player who has FactionGondor.
+		const char *slash = strchr(owner.str(), '/');
+		if (slash && strncmp(owner.str(), "Plyr", 4) == 0)
+		{
+			AsciiString faction("Faction");
+			for (const char *c = owner.str() + 4; c != slash; ++c)
+				faction.concat(*c);
+			for (Int i = 0; i < TheSidesList->getNumSides(); ++i)
+			{
+				Bool exists;
+				Dict *side = TheSidesList->getSideInfo(i)->getDict();
+				if (side->getAsciiString(TheKey_playerFaction, &exists) != faction)
+					continue;
+				AsciiString player = side->getAsciiString(TheKey_playerName);
+				for (Int j = 0; j < TheSidesList->getNumTeams(); ++j)
+				{
+					Dict *team = TheSidesList->getTeamInfo(j)->getDict();
+					if (team->getAsciiString(TheKey_teamOwner, &exists) != player)
+						continue;
+					AsciiString name(player);
+					name.concat("/");
+					name.concat(team->getAsciiString(TheKey_teamName, &exists));
+					t = TheTeamFactory->findTeam(name);
+					if (t)
+						return t;
+				}
+			}
+		}
+#endif
 		DEBUG_CRASH(("no team or player named %s could be found!\n", owner.str()));
 		t = getNeutralPlayer()->getDefaultTeam();
 	}

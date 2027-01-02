@@ -530,6 +530,9 @@ WorldHeightMap::WorldHeightMap(ChunkInputStream *pStrm, Bool logicalDataOnly):
 		PolygonTrigger::deleteTriggers(); // just in case.
 		TheSidesList->emptySides();
 		file.registerParser(AsciiString("SidesList"), AsciiString::TheEmptyString,	SidesList::ParseSidesDataChunk );
+		file.registerParser(AsciiString("Teams"), AsciiString::TheEmptyString,	SidesList::ParseTeamsDataChunk );
+		file.registerParser(AsciiString("PlayerScriptsList"), AsciiString::TheEmptyString,	SidesList::ParsePlayerScriptsDataChunk );
+		/// @todo Read BuildLists, MPPositionList, LibraryMapLists and CastleTemplates of The Battle for Middle-earth.
 	}	else {
 		file.registerParser( AsciiString("HeightMapData"), AsciiString::TheEmptyString, ParseHeightMapDataChunk );
 		file.registerParser( AsciiString("BlendTileData"), AsciiString::TheEmptyString, ParseBlendTileDataChunk );

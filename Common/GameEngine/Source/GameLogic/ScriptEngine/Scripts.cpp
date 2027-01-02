@@ -297,7 +297,7 @@ void ScriptList::xfer( Xfer *xfer )
 	// count of script groups
 	ScriptGroup *scriptGroup;
 	UnsignedShort scriptGroupCount = 0;
-	for( scriptGroup = getScriptGroup(); scriptGroup; scriptGroup = scriptGroup->getNext() )
+	for( scriptGroup = getScriptGroup(); scriptGroup; scriptGroup = scriptGroup->getNextNested() )
 		scriptGroupCount++;
 	countVerify = scriptGroupCount;
 	xfer->xferUnsignedShort( &scriptGroupCount );
@@ -309,7 +309,7 @@ void ScriptList::xfer( Xfer *xfer )
 	}  // end if
 
 	// all script group data
-	for( scriptGroup = getScriptGroup(); scriptGroup; scriptGroup = scriptGroup->getNext() ) {
+	for( scriptGroup = getScriptGroup(); scriptGroup; scriptGroup = scriptGroup->getNextNested() ) {
 		xfer->xferSnapshot( scriptGroup );
 		scriptGroupCount--;
 		if (scriptGroupCount==0) break;
@@ -654,8 +654,10 @@ m_isGroupActive(true),
 m_isGroupSubroutine(false),
 //Added By Sadullah Nader
 //Initializations inserted
-m_nextGroup(NULL)
+m_nextGroup(NULL),
 //
+m_firstGroup(NULL),
+m_parentGroup(NULL)
 {
 	m_groupName.format("Script Group %d", ScriptList::getNextID());
 }
@@ -670,6 +672,11 @@ ScriptGroup::~ScriptGroup(void)
 		// Delete the first script.  m_firstScript deletes the entire list.
 		m_firstScript->deleteInstance();
 		m_firstScript = NULL;
+	}
+	if (m_firstGroup) {
+		// Delete the first group in this one, which deletes the entire list.
+		m_firstGroup->deleteInstance();
+		m_firstGroup = NULL;
 	}
 	if (m_nextGroup) {
 		// Delete all the subsequent groups in our list.
@@ -779,6 +786,8 @@ ScriptGroup *ScriptGroup::duplicate(void) const
 	pNew->m_isGroupActive = this->m_isGroupActive;
 	pNew->m_isGroupSubroutine = this->m_isGroupSubroutine;
 	pNew->m_nextGroup = NULL;
+	for (ScriptGroup *pGroup = m_firstGroup; pGroup; pGroup = pGroup->getNext())
+		pNew->addGroup(pGroup->duplicate());
 
 	return pNew;
 }
@@ -815,6 +824,8 @@ ScriptGroup *ScriptGroup::duplicateAndQualify(const AsciiString& qualifier,
 	pNew->m_isGroupActive = this->m_isGroupActive;
 	pNew->m_isGroupSubroutine = this->m_isGroupSubroutine;
 	pNew->m_nextGroup = NULL;
+	for (ScriptGroup *pGroup = m_firstGroup; pGroup; pGroup = pGroup->getNext())
+		pNew->addGroup(pGroup->duplicateAndQualify(qualifier, playerTemplateName, newPlayerName));
 
 	return pNew;
 }
@@ -882,6 +893,7 @@ void ScriptGroup::WriteGroupDataChunk(DataChunkOutput &chunkWriter, ScriptGroup 
 			chunkWriter.writeByte(pGroup->m_isGroupActive);
 			chunkWriter.writeByte(pGroup->m_isGroupSubroutine);
 			if (pGroup->m_firstScript) Script::WriteScriptDataChunk(chunkWriter, pGroup->m_firstScript);
+			/// @todo Groups in this one need version 3.
 		chunkWriter.closeDataChunk();
 		pGroup = pGroup->getNext();
 	}
@@ -902,13 +914,62 @@ Bool ScriptGroup::ParseGroupDataChunk(DataChunkInput &file, DataChunkInfo *info,
 
 	pGroup->m_groupName = file.readAsciiString();
 	pGroup->m_isGroupActive = file.readByte();
-	if (info->version == K_SCRIPT_GROUP_DATA_VERSION_2) {
+	if (info->version >= K_SCRIPT_GROUP_DATA_VERSION_2) {
 		pGroup->m_isGroupSubroutine= file.readByte();
 	}
 	pList->addGroup(pGroup, AT_END);
 	file.registerParser( AsciiString("Script"), info->label, Script::ParseScriptFromGroupDataChunk );
+	file.registerParser( AsciiString("ScriptGroup"), info->label, ScriptGroup::ParseGroupFromGroupDataChunk );
 	return file.parse(pGroup);
 	
+}
+
+/**
+* ScriptGroup::ParseGroupFromGroupDataChunk - read a Group chunk in another one (version 3).
+* Its parsers are those that ParseGroupDataChunk has registered, as the chunk around it has the same label.
+*/
+Bool ScriptGroup::ParseGroupFromGroupDataChunk(DataChunkInput &file, DataChunkInfo *info, void *userData)
+{
+	ScriptGroup *pParent = (ScriptGroup *)userData;
+	ScriptGroup *pGroup = newInstance(ScriptGroup);
+
+	pGroup->m_groupName = file.readAsciiString();
+	pGroup->m_isGroupActive = file.readByte();
+	if (info->version >= K_SCRIPT_GROUP_DATA_VERSION_2) {
+		pGroup->m_isGroupSubroutine = file.readByte();
+	}
+	pParent->addGroup(pGroup);
+	return file.parse(pGroup);
+}
+
+/**
+  ScriptGroup::getNextNested - the next group of all, including those in other groups.
+*/
+ScriptGroup *ScriptGroup::getNextNested(Bool skipGroupsInThis) const
+{
+	if (m_firstGroup && !skipGroupsInThis)
+		return m_firstGroup;
+	const ScriptGroup *pGroup = this;
+	while (pGroup->m_nextGroup == NULL && pGroup->m_parentGroup)
+		pGroup = pGroup->m_parentGroup;
+	return pGroup->m_nextGroup;
+}
+
+/**
+  ScriptGroup::addGroup - adds a group at the end of those in this one.
+*/
+void ScriptGroup::addGroup(ScriptGroup *pGrp)
+{
+	DEBUG_ASSERTCRASH(pGrp->getNext()==NULL, ("Adding already linked group."));
+	pGrp->m_parentGroup = this;
+	if (m_firstGroup == NULL) {
+		m_firstGroup = pGrp;
+		return;
+	}
+	ScriptGroup *pLast = m_firstGroup;
+	while (pLast->getNext())
+		pLast = pLast->getNext();
+	pLast->setNextGroup(pGrp);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1701,7 +1762,15 @@ Bool Condition::ParseConditionDataChunk(DataChunkInput &file, DataChunkInfo *inf
 	Condition	*pCondition = newInstance(Condition);
 	OrCondition *pOr = (OrCondition *)userData;
 	pCondition->m_conditionType = (enum ConditionType)file.readInt();
-	const ConditionTemplate* ct = TheScriptEngine->getConditionTemplate(pCondition->m_conditionType);
+	Int templateIndex = pCondition->m_conditionType;
+#ifdef RTS_GAME_BFME
+	/// @todo Add the conditions of The Battle for Middle-earth. Until then those without a template do nothing.
+	if (templateIndex < 0 || templateIndex >= Condition::NUM_ITEMS) templateIndex = CONDITION_FALSE;
+#endif
+	const ConditionTemplate* ct = TheScriptEngine->getConditionTemplate(templateIndex);
+#ifndef RTS_GAME_GENERALS
+	Bool known = true;	// has a template
+#endif
 	if (info->version >= K_SCRIPT_CONDITION_VERSION_4) {
 		NameKeyType key = file.readNameKey();
 		Bool match = false;
@@ -1723,7 +1792,12 @@ Bool Condition::ParseConditionDataChunk(DataChunkInput &file, DataChunkInfo *inf
 		}
 		if (!match) {
 			// Invalid script [3/20/2003]
+#ifdef RTS_GAME_BFME
+			DEBUG_LOG(("Unknown script condition %s is false\n", KEYNAME(key).str()));
+			known = false;
+#else
 			DEBUG_CRASH(("Invalid script condition.  Making it false. jba."));
+#endif
 			pCondition->m_conditionType = CONDITION_FALSE;
 			pCondition->m_numParms = 0;
 		}
@@ -1765,7 +1839,9 @@ Bool Condition::ParseConditionDataChunk(DataChunkInput &file, DataChunkInfo *inf
 	// Generals runs them as they are, and its replays depend on it.
 	if (ct->getNumParameters() != pCondition->getNumParameters()) {
 		// Invalid script [3/20/2003]
-		DEBUG_CRASH(("Invalid script condition.  Making it false. jba."));
+		if (known) {
+			DEBUG_CRASH(("Invalid script condition.  Making it false. jba."));
+		}
 		pCondition->m_conditionType = ConditionType::CONDITION_FALSE;
 		pCondition->m_numParms = 0;
 	}
@@ -2484,7 +2560,15 @@ ScriptAction *ScriptAction::ParseAction(DataChunkInput &file, DataChunkInfo *inf
 
 	pScriptAction->m_actionType = (enum ScriptActionType)file.readInt();
 
-	const ActionTemplate* at = TheScriptEngine->getActionTemplate(pScriptAction->m_actionType);
+	Int templateIndex = pScriptAction->m_actionType;
+#ifdef RTS_GAME_BFME
+	/// @todo Add the actions of The Battle for Middle-earth. Until then those without a template do nothing.
+	if (templateIndex < 0 || templateIndex >= ScriptAction::NUM_ITEMS) templateIndex = ScriptAction::NO_OP;
+#endif
+	const ActionTemplate* at = TheScriptEngine->getActionTemplate(templateIndex);
+#ifndef RTS_GAME_GENERALS
+	Bool known = true;	// has a template
+#endif
 	if (info->version >= K_SCRIPT_ACTION_VERSION_2) {
 		NameKeyType key = file.readNameKey();
 		Bool match = false;
@@ -2505,7 +2589,12 @@ ScriptAction *ScriptAction::ParseAction(DataChunkInput &file, DataChunkInfo *inf
 			}
 			if (!match) {
 				// Invalid script [3/20/2003]
+#ifdef RTS_GAME_BFME
+				DEBUG_LOG(("Unknown script action %s does nothing\n", KEYNAME(key).str()));
+				known = false;
+#else
 				DEBUG_CRASH(("Invalid script action.  Making it noop. jba."));
+#endif
 				pScriptAction->m_actionType = ScriptAction::NO_OP;
 				pScriptAction->m_numParms = 0;
 			}
@@ -2641,7 +2730,9 @@ ScriptAction *ScriptAction::ParseAction(DataChunkInput &file, DataChunkInfo *inf
 	// Generals runs them as they are, and its replays depend on it.
 	if (at->getNumParameters() != pScriptAction->getNumParameters()) {
 		// Invalid script [3/20/2003]
-		DEBUG_CRASH(("Invalid script action.  Making it noop. jba."));
+		if (known) {
+			DEBUG_CRASH(("Invalid script action.  Making it noop. jba."));
+		}
 		pScriptAction->m_actionType = ScriptAction::NO_OP;
 		pScriptAction->m_numParms = 0;
 	}

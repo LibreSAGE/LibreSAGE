@@ -111,19 +111,25 @@ inline Real ConvertAngularVelocityInDegreesPerSecToRadsPerFrame(Real degPerSec)
 // ----------------------------------------------------------------------------------------------
 enum 
 { 
+#ifdef RTS_GAME_BFME
+	MAX_PLAYER_COUNT = 32											///< max number of Players.
+#else
 	MAX_PLAYER_COUNT = 16											///< max number of Players.
+#endif
 };
 
 // ----------------------------------------------------------------------------------------------
 /**
 	a bitmask that can uniquely represent each player.
 */
-#if MAX_PLAYER_COUNT <= 16
+#ifdef RTS_GAME_BFME
+	typedef UnsignedInt PlayerMaskType;
+	const PlayerMaskType PLAYERMASK_ALL = 0xffffffff;
+	const PlayerMaskType PLAYERMASK_NONE = 0x0;
+#else
 	typedef UnsignedShort PlayerMaskType;
 	const PlayerMaskType PLAYERMASK_ALL = 0xffff;
 	const PlayerMaskType PLAYERMASK_NONE = 0x0;
-#else
-	#error "this is the wrong size"
 #endif
 
 // ----------------------------------------------------------------------------------------------

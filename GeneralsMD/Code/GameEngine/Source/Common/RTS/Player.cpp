@@ -795,6 +795,13 @@ void Player::setDefaultTeam(void) {
 	AsciiString tname;
 	tname.set("team");
 	tname.concat(m_playerName);
+#ifdef RTS_GAME_BFME
+	// Another player can have a team of this name.
+	AsciiString playerAndTeam(m_playerName);
+	playerAndTeam.concat("/");
+	playerAndTeam.concat(tname);
+	tname = playerAndTeam;
+#endif
 	Team *dt = TheTeamFactory->findTeam(tname);
 	DEBUG_ASSERTCRASH(dt, ("no team"));
 	if (dt) {
