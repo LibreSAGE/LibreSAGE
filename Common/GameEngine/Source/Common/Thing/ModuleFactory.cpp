@@ -290,9 +290,6 @@
 #include "GameLogic/Module/SabotageSupplyDropzoneCrateCollide.h"
 #include "GameLogic/Module/UndeadBody.h"
 #include "GameLogic/Module/FireWeaponPower.h"
-#define addExpansionModule(classname) addModule(classname)
-#else
-#define addExpansionModule(classname)
 #endif
 
 // The modules that only The Battle for Middle-earth has.
@@ -308,6 +305,29 @@
 #include "GameClient/Drawable/Behavior/ModelConditionSoundSelectorClientBehavior.h"
 #include "GameClient/Drawable/Behavior/UpgradeSoundSelectorClientBehavior.h"
 #include "GameClient/Drawable/Behavior/RandomSoundSelectorClientBehavior.h"
+#endif
+
+// Registers a module in one game only: addModuleFor( BFME, RespawnBody ). The name of the game is that
+// of its define, RTS_GAME_BFME. For more than one game there is one line for each. Don't add modules to
+// a game that did not have them: each name takes a name key, which changes the keys that follow.
+#define addModuleFor(game, classname) addModuleFor_##game(classname)
+
+#ifdef RTS_GAME_GENERALS
+#define addModuleFor_GENERALS(classname) addModule(classname)
+#else
+#define addModuleFor_GENERALS(classname)
+#endif
+
+#ifdef RTS_GAME_ZEROHOUR
+#define addModuleFor_ZEROHOUR(classname) addModule(classname)
+#else
+#define addModuleFor_ZEROHOUR(classname)
+#endif
+
+#ifdef RTS_GAME_BFME
+#define addModuleFor_BFME(classname) addModule(classname)
+#else
+#define addModuleFor_BFME(classname)
 #endif
 
 // PUBLIC DATA ////////////////////////////////////////////////////////////////////////////////////
@@ -355,12 +375,12 @@ void ModuleFactory::init( void )
 
 	// behavior modules
 	addModule( AutoHealBehavior );
-	addExpansionModule( GrantStealthBehavior );
-	addExpansionModule( NeutronBlastBehavior );
+	addModuleFor( ZEROHOUR, GrantStealthBehavior );
+	addModuleFor( ZEROHOUR, NeutronBlastBehavior );
 	addModule( BridgeBehavior );
 	addModule( BridgeScaffoldBehavior );
 	addModule( BridgeTowerBehavior );
-	addExpansionModule( CountermeasuresBehavior );
+	addModuleFor( ZEROHOUR, CountermeasuresBehavior );
 	addModule( DumbProjectileBehavior );
 	addModule( PhysicsBehavior );
 	addModule( InstantDeathBehavior );
@@ -372,14 +392,14 @@ void ModuleFactory::init( void )
 	addModule( OverchargeBehavior );
 	addModule( HealContain );
 	addModule( GarrisonContain );
-	addExpansionModule( InternetHackContain );
+	addModuleFor( ZEROHOUR, InternetHackContain );
 	addModule( TransportContain );
-	addExpansionModule( RiderChangeContain );
+	addModuleFor( ZEROHOUR, RiderChangeContain );
 	addModule( RailedTransportContain );
 	addModule( MobNexusContain );
 	addModule( TunnelContain );
 	addModule( OverlordContain );
-	addExpansionModule( HelixContain );
+	addModuleFor( ZEROHOUR, HelixContain );
 	addModule( ParachuteContain );
 #ifdef ALLOW_SURRENDER
 	addModule( POWTruckBehavior );
@@ -387,18 +407,18 @@ void ModuleFactory::init( void )
 	addModule( PropagandaCenterBehavior );
 #endif
 	addModule( PropagandaTowerBehavior );
-	addExpansionModule( BunkerBusterBehavior );
+	addModuleFor( ZEROHOUR, BunkerBusterBehavior );
 	addModule( FireWeaponWhenDamagedBehavior );
 	addModule( FireWeaponWhenDeadBehavior );
 	addModule( GenerateMinefieldBehavior );
 	addModule( ParkingPlaceBehavior );
-	addExpansionModule( FlightDeckBehavior );
+	addModuleFor( ZEROHOUR, FlightDeckBehavior );
 	addModule( PoisonedBehavior );
 	addModule( RebuildHoleBehavior );
 	addModule( SupplyWarehouseCripplingBehavior );
 	addModule( TechBuildingBehavior );
 	addModule( MinefieldBehavior );
-	addExpansionModule( BattleBusSlowDeathBehavior );
+	addModuleFor( ZEROHOUR, BattleBusSlowDeathBehavior );
 	addModule( JetSlowDeathBehavior );
 	addModule( RailroadBehavior );
 	addModule( SpawnBehavior );
@@ -422,11 +442,9 @@ void ModuleFactory::init( void )
 	addModule( BaseRegenerateUpdate );
 	addModule( StealthDetectorUpdate );
 	addModule( StealthUpdate );
-#ifdef RTS_GAME_GENERALS
-	addModule( DelayedWeaponSetUpgradeUpdate );
-#endif
+	addModuleFor( GENERALS, DelayedWeaponSetUpgradeUpdate );
 	addModule( DeletionUpdate );
-	addExpansionModule( SmartBombTargetHomingUpdate );
+	addModuleFor( ZEROHOUR, SmartBombTargetHomingUpdate );
 	addModule( DynamicShroudClearingRangeUpdate );
 	addModule( DeployStyleAIUpdate );
 	addModule( AssaultTransportAIUpdate );
@@ -436,9 +454,9 @@ void ModuleFactory::init( void )
 	addModule( LifetimeUpdate );
 	addModule( RadiusDecalUpdate );
 	addModule( EMPUpdate );
-	addExpansionModule( LeafletDropBehavior );
+	addModuleFor( ZEROHOUR, LeafletDropBehavior );
 	addModule( AutoDepositUpdate );
-	addExpansionModule( WeaponBonusUpdate );
+	addModuleFor( ZEROHOUR, WeaponBonusUpdate );
 	addModule( MissileAIUpdate );
 	addModule( NeutronMissileUpdate );
 	addModule( FireSpreadUpdate );
@@ -462,8 +480,8 @@ void ModuleFactory::init( void )
 	addModule( PilotFindVehicleUpdate );
 	addModule( DemoTrapUpdate );
 	addModule( ParticleUplinkCannonUpdate );
-	addExpansionModule( SpectreGunshipUpdate );
-	addExpansionModule( SpectreGunshipDeploymentUpdate );
+	addModuleFor( ZEROHOUR, SpectreGunshipUpdate );
+	addModuleFor( ZEROHOUR, SpectreGunshipDeploymentUpdate );
 	addModule( BaikonurLaunchPower );
 	addModule( BattlePlanUpdate );
 	addModule( ProjectileStreamUpdate );
@@ -498,7 +516,7 @@ void ModuleFactory::init( void )
 	addModule( StructureCollapseUpdate );
 	addModule( BoneFXUpdate );
 	addModule( RadarUpdate );
-	addExpansionModule( AnimationSteeringUpdate );
+	addModuleFor( ZEROHOUR, AnimationSteeringUpdate );
 	addModule( TransportAIUpdate );
 	addModule( WanderAIUpdate );
 	addModule( WaveGuideUpdate );
@@ -511,11 +529,9 @@ void ModuleFactory::init( void )
 	addModule( ActiveShroudUpgrade );
 	addModule( ArmorUpgrade );
 	addModule( CommandSetUpgrade );
-#ifdef RTS_GAME_GENERALS
-	addModule( DelayedUpgrade );
-#endif
-	addExpansionModule( GrantScienceUpgrade );
-	addExpansionModule( PassengersFireUpgrade );
+	addModuleFor( GENERALS, DelayedUpgrade );
+	addModuleFor( ZEROHOUR, GrantScienceUpgrade );
+	addModuleFor( ZEROHOUR, PassengersFireUpgrade );
 	addModule( StatusBitsUpgrade );
 	addModule( SubObjectsUpgrade );
 	addModule( StealthUpgrade );
@@ -523,10 +539,9 @@ void ModuleFactory::init( void )
 	addModule( PowerPlantUpgrade );
 	addModule( LocomotorSetUpgrade );
 	addModule( ObjectCreationUpgrade );
-	addExpansionModule( ReplaceObjectUpgrade );
-#ifndef RTS_GAME_GENERALS
-	addModule( ModelConditionUpgrade );
-#endif
+	addModuleFor( ZEROHOUR, ReplaceObjectUpgrade );
+	addModuleFor( ZEROHOUR, ModelConditionUpgrade );
+	addModuleFor( BFME, ModelConditionUpgrade );
 	addModule( UnpauseSpecialPowerUpgrade );
 	addModule( WeaponBonusUpgrade );
 	addModule( WeaponSetUpgrade );
@@ -535,7 +550,7 @@ void ModuleFactory::init( void )
 	addModule( MaxHealthUpgrade );
 
 	// create modules
-	addExpansionModule( LockWeaponCreate );
+	addModuleFor( ZEROHOUR, LockWeaponCreate );
 	addModule( PreorderCreate );
 	addModule( SupplyCenterCreate );
 	addModule( SupplyWarehouseCreate );
@@ -558,14 +573,14 @@ void ModuleFactory::init( void )
 	addModule( VeterancyCrateCollide );
 	addModule( ConvertToCarBombCrateCollide );
 	addModule( ConvertToHijackedVehicleCrateCollide );
-	addExpansionModule( SabotageCommandCenterCrateCollide );
-	addExpansionModule( SabotageFakeBuildingCrateCollide );
-	addExpansionModule( SabotageInternetCenterCrateCollide );
-	addExpansionModule( SabotageMilitaryFactoryCrateCollide );
-	addExpansionModule( SabotagePowerPlantCrateCollide );
-	addExpansionModule( SabotageSuperweaponCrateCollide );
-	addExpansionModule( SabotageSupplyCenterCrateCollide );
-	addExpansionModule( SabotageSupplyDropzoneCrateCollide );
+	addModuleFor( ZEROHOUR, SabotageCommandCenterCrateCollide );
+	addModuleFor( ZEROHOUR, SabotageFakeBuildingCrateCollide );
+	addModuleFor( ZEROHOUR, SabotageInternetCenterCrateCollide );
+	addModuleFor( ZEROHOUR, SabotageMilitaryFactoryCrateCollide );
+	addModuleFor( ZEROHOUR, SabotagePowerPlantCrateCollide );
+	addModuleFor( ZEROHOUR, SabotageSuperweaponCrateCollide );
+	addModuleFor( ZEROHOUR, SabotageSupplyCenterCrateCollide );
+	addModuleFor( ZEROHOUR, SabotageSupplyDropzoneCrateCollide );
 	addModule( SalvageCrateCollide );
 
 	// body modules
@@ -575,16 +590,14 @@ void ModuleFactory::init( void )
 	addModule( ImmortalBody );
 	addModule( StructureBody );
 	addModule( HiveStructureBody );
-	addExpansionModule( UndeadBody );
-#ifdef RTS_GAME_BFME
-	addModule( RespawnBody );
-	addModule( DelayedDeathBody );
-	addModule( FreeLifeBody );
-	addModule( DetachableRiderBody );
-	addModule( SymbioticStructuresBody );
-	addModule( PorcupineFormationBodyModule );
-	addModule( OathbreakerBody );
-#endif
+	addModuleFor( ZEROHOUR, UndeadBody );
+	addModuleFor( BFME, RespawnBody );
+	addModuleFor( BFME, DelayedDeathBody );
+	addModuleFor( BFME, FreeLifeBody );
+	addModuleFor( BFME, DetachableRiderBody );
+	addModuleFor( BFME, SymbioticStructuresBody );
+	addModuleFor( BFME, PorcupineFormationBodyModule );
+	addModuleFor( BFME, OathbreakerBody );
 
 	// contain modules
 	// (none)
@@ -596,7 +609,7 @@ void ModuleFactory::init( void )
 	addModule( DemoralizeSpecialPower );
 #endif
 	addModule( OCLSpecialPower );
-	addExpansionModule( FireWeaponPower );
+	addModuleFor( ZEROHOUR, FireWeaponPower );
 	addModule( SpecialAbility );
 	addModule( SpyVisionSpecialPower );
 	addModule( CashBountyPower );
@@ -611,12 +624,10 @@ void ModuleFactory::init( void )
 	addModule( BeaconClientUpdate );
 
 	// client behavior modules
-#ifdef RTS_GAME_BFME
-	addModule( AnimationSoundClientBehavior );
-	addModule( ModelConditionSoundSelectorClientBehavior );
-	addModule( UpgradeSoundSelectorClientBehavior );
-	addModule( RandomSoundSelectorClientBehavior );
-#endif
+	addModuleFor( BFME, AnimationSoundClientBehavior );
+	addModuleFor( BFME, ModelConditionSoundSelectorClientBehavior );
+	addModuleFor( BFME, UpgradeSoundSelectorClientBehavior );
+	addModuleFor( BFME, RandomSoundSelectorClientBehavior );
 
 }  // end init
 
