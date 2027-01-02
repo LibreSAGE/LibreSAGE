@@ -150,15 +150,27 @@ public:
         mDistances.push_back(distance);
     }
 
-    bool SetDistances()
+    // pSource is the file, which the old places are offsets in.
+    bool SetDistances(const unsigned char *pSource)
     {
         for (size_t i = 0; i < mDistances.size(); i++)
         {
             const Distance &distance = mDistances[i];
             size_t nFrom, nTo;
-            if (!FindPlace(distance.nOldFrom, &nFrom) || !FindPlace(distance.nOldTo, &nTo))
+            if (!FindPlace(distance.nOldFrom, &nFrom))
             {
                 return false;
+            }
+            if (!FindPlace(distance.nOldTo, &nTo))
+            {
+                // The main menu of the Edain mod has a branch to a zero byte behind its actions.
+                // The original reads that as AptActionEnd, so it leads to the end of the actions.
+                if (pSource[distance.nOldTo] != AptActionEnd)
+                {
+                    return false;
+                }
+                // The last place is behind the end, the one before it is the end.
+                nTo = mPlaces[mPlaces.size() - 2].nNew;
             }
 
             // The size is that of an int or of a pointer.
@@ -484,7 +496,7 @@ size_t Converter::ConvertActions(uint32_t nOffset)
 
     writer.AddPlace(reader.GetOffset());
 
-    if (!mbFailed && !writer.SetDistances())
+    if (!mbFailed && !writer.SetDistances(mpSource))
     {
         Fail("a branch does not lead to an action");
     }
