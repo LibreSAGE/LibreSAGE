@@ -140,6 +140,49 @@ void AISideBuildList::addInfo(BuildListInfo *info)
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 // PRIVATE DATA ///////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+/** Parse "Target <object> = <priority>" of an AttackPriority. The names of this and the next function are guessed. */
+static void parseAttackPriorityTarget( INI *ini, void *instance, void* /*store*/, const void* /*userData*/ )
+{
+	const ThingTemplate *thing = NULL;
+	Int priority = 0;
+	INI::parseThingTemplate( ini, instance, &thing, NULL );
+	INI::parseInt( ini, instance, &priority, NULL );
+
+	if( thing && thing->getName().isNotEmpty() )
+		((AIAttackPriority *)instance)->m_targets.push_back( AIAttackPriority::Target( thing->getName(), priority ) );
+}
+
+/** Parse "AttackPriority <name>". A known name loses its targets, but keeps its default. */
+static void parseAttackPriority( INI *ini, void *instance, void* /*store*/, const void* /*userData*/ )
+{
+	static const FieldParse myFieldParse[] = 
+		{
+			{ "Default",		INI::parseInt,							NULL, offsetof( AIAttackPriority, m_defaultPriority ) },
+			{ "Target",			parseAttackPriorityTarget,	NULL, NULL },
+			{ NULL,					NULL,												NULL, 0 }  // keep this last
+		};
+
+	std::vector<AIAttackPriority> &priorities = ((TAiData *)instance)->m_attackPriorities;
+	AsciiString name( ini->getNextToken() );
+
+	size_t i = 0;
+	while( i < priorities.size() && !(priorities[i].m_name == name) )
+		++i;
+
+	if( i == priorities.size() )
+	{
+		priorities.push_back( AIAttackPriority() );
+		priorities[i].m_name = name;
+	}
+	else
+	{
+		priorities[i].m_targets.clear();
+	}
+
+	ini->initFromINI( &priorities[i], myFieldParse );
+}
+
 static const FieldParse TheAIFieldParseTable[] = 
 {
 																	 
@@ -204,6 +247,37 @@ static const FieldParse TheAIFieldParseTable[] =
 
  	{ "MaxRetaliationDistance",	INI::parseReal,NULL,			offsetof( TAiData, m_maxRetaliateDistance ) },
  	{ "RetaliationFriendsRadius",	INI::parseReal,NULL,			offsetof( TAiData, m_retaliateFriendsRadius ) },
+
+	// The Battle for Middle-earth. The first two are its names for the two above
+	{ "MaxRetaliateDistance",			INI::parseReal,NULL,			offsetof( TAiData, m_maxRetaliateDistance ) },
+	{ "RetaliateFriendsRadius",		INI::parseReal,NULL,			offsetof( TAiData, m_retaliateFriendsRadius ) },
+	{ "AttackPriority",						parseAttackPriority,NULL,	NULL },
+	{ "FormationEnemyDistance",		INI::parseReal,NULL,			offsetof( TAiData, m_formationEnemyDistance ) },
+	{ "MeleeApproachTolerance",		INI::parseReal,NULL,			offsetof( TAiData, m_meleeApproachTolerance ) },
+	{ "MeleeApproachDist",				INI::parseReal,NULL,			offsetof( TAiData, m_meleeApproachDist ) },
+	{ "MeleeAcquireLimitDist",		INI::parseReal,NULL,			offsetof( TAiData, m_meleeAcquireLimitDist ) },
+	{ "WadeWaterDepth",						INI::parseReal,NULL,			offsetof( TAiData, m_wadeWaterDepth ) },
+	{ "FormationColumnWidth",			INI::parseReal,NULL,			offsetof( TAiData, m_formationColumnWidth ) },
+	{ "FormationRowDepth",				INI::parseReal,NULL,			offsetof( TAiData, m_formationRowDepth ) },
+	{ "FormationSquadSpacing",		INI::parseReal,NULL,			offsetof( TAiData, m_formationSquadSpacing ) },
+	{ "FormationColumns",					INI::parseInt,NULL,				offsetof( TAiData, m_formationColumns ) },
+	{ "NarrowPassageScale",				INI::parseReal,NULL,			offsetof( TAiData, m_narrowPassageScale ) },
+	{ "HordesWaitForHordes",			INI::parseBool,NULL,			offsetof( TAiData, m_hordesWaitForHordes ) },
+	{ "AttackMoveUsesFormations",	INI::parseBool,NULL,			offsetof( TAiData, m_attackMoveUsesFormations ) },
+	{ "ForceHordesToLowLOD",			INI::parseBool,NULL,			offsetof( TAiData, m_forceHordesToLowLOD ) },
+	{ "AllowForestFires",					INI::parseBool,NULL,			offsetof( TAiData, m_allowForestFires ) },
+	{ "UseFormations",						INI::parseBool,NULL,			offsetof( TAiData, m_useFormations ) },
+	{ "WaitForOthers",						INI::parseBool,NULL,			offsetof( TAiData, m_waitForOthers ) },
+	{ "AltCameraZoomOverride",		INI::parseReal,NULL,			offsetof( TAiData, m_altCameraZoomOverride ) },
+	{ "AltCameraPitchOverride",		INI::parseReal,NULL,			offsetof( TAiData, m_altCameraPitchOverride ) },
+	{ "ChaseFromBehindLimit",			INI::parseReal,NULL,			offsetof( TAiData, m_chaseFromBehindLimit ) },
+	{ "CastleSiegeStandBackDistance",	INI::parseReal,NULL,	offsetof( TAiData, m_castleSiegeStandBackDistance ) },
+	{ "UseLowLODTrees",						INI::parseBool,NULL,			offsetof( TAiData, m_useLowLODTrees ) },
+	{ "DisableTrees",							INI::parseBool,NULL,			offsetof( TAiData, m_disableTrees ) },
+	{ "LowLodTreeName",						INI::parseAsciiString,NULL,	offsetof( TAiData, m_lowLodTreeName ) },
+	{ "LowLodTreeNameNoGrab",			INI::parseAsciiString,NULL,	offsetof( TAiData, m_lowLodTreeNameNoGrab ) },
+	{ "LowLodTreeNameNoHarvest",	INI::parseAsciiString,NULL,	offsetof( TAiData, m_lowLodTreeNameNoHarvest ) },
+	{ "LowLodTreeScale",					INI::parseReal,NULL,			offsetof( TAiData, m_lowLodTreeScale ) },
 
 
 	{ NULL,					NULL,						NULL,						0 }  // keep this last
@@ -955,7 +1029,34 @@ m_teamWealthyMod(0.0f),
 m_aiDozerBoredRadiusModifier(2.0),
 m_aiCrushesInfantry(true), 
 m_maxRetaliateDistance(210.0f), 
-m_retaliateFriendsRadius(120.0f)
+m_retaliateFriendsRadius(120.0f),
+// The Battle for Middle-earth
+m_formationEnemyDistance(600.0f),
+m_meleeApproachTolerance(20.0f),
+m_meleeApproachDist(60.0f),
+m_meleeAcquireLimitDist(100.0f),
+m_wadeWaterDepth(5.0f),
+m_formationColumnWidth(65.0f),
+m_formationRowDepth(65.0f),
+m_formationSquadSpacing(30.0f),
+m_narrowPassageScale(1.0f),
+m_formationColumns(2),
+m_waitForOthers(false),
+m_hordesWaitForHordes(true),
+m_attackMoveUsesFormations(true),
+m_forceHordesToLowLOD(true),
+m_allowForestFires(false),
+m_useFormations(true),
+m_altCameraZoomOverride(1.4f),
+m_altCameraPitchOverride(0.5f),
+m_chaseFromBehindLimit(50.0f),
+m_castleSiegeStandBackDistance(100.0f),
+m_useLowLODTrees(false),
+m_disableTrees(false),
+m_lowLodTreeName("TreeF03"),
+m_lowLodTreeNameNoGrab("TreeF02"),
+m_lowLodTreeNameNoHarvest("PTStump02"),
+m_lowLodTreeScale(0.55f)
 //
 {
 }

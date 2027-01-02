@@ -134,6 +134,22 @@ public:
 
 
 
+/** What to attack first, as the AttackPriority blocks of The Battle for Middle-earth say it. The scripts of
+		Generals and Zero Hour make theirs at run time, see AttackPriorityInfo.
+		The names of this class, its members and its functions are guessed.
+		@todo only read: nothing looks at these yet. */
+class AIAttackPriority
+{
+public:
+	AIAttackPriority( void ) : m_defaultPriority(1) { }
+
+	typedef std::pair<AsciiString, Int> Target;	///< name of the object, and its priority
+
+	AsciiString					m_name;
+	Int									m_defaultPriority;		///< for every object without a Target
+	std::vector<Target>	m_targets;
+};
+
 class TAiData : public Snapshot
 {
 public:
@@ -226,6 +242,35 @@ public:
 	Real	m_maxRetaliateDistance; // If attacker is > this distance, don't retaliate. [8/25/2003]
 	Real	m_retaliateFriendsRadius; // If we have friends within this radius, get them to help retaliate. [8/25/2003]
 
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	Real	m_formationEnemyDistance;		///< don't move in formation if an enemy is closer than this to the center of the group
+	Real	m_meleeApproachTolerance;
+	Real	m_meleeApproachDist;				///< melee units move towards targets that are farther away than this
+	Real	m_meleeAcquireLimitDist;		///< melee units of a player don't pick enemies on their own that are farther away than this
+	Real	m_wadeWaterDepth;						///< how deep units can wade into water
+	Real	m_formationColumnWidth;			///< space between columns
+	Real	m_formationRowDepth;				///< space between rows
+	Real	m_formationSquadSpacing;		///< extra space between squads
+	Real	m_narrowPassageScale;
+	Int		m_formationColumns;					///< how many hordes walk abreast: 2 or 3
+	Bool	m_waitForOthers;						///< wait for the others of the formation at the first waypoint
+	Bool	m_hordesWaitForHordes;			///< hordes stop to let others pass, instead of running through each other
+	Bool	m_attackMoveUsesFormations;
+	Bool	m_forceHordesToLowLOD;
+	Bool	m_allowForestFires;
+	Bool	m_useFormations;
+	Real	m_altCameraZoomOverride;
+	Real	m_altCameraPitchOverride;
+	Real	m_chaseFromBehindLimit;			///< how far from behind units can do melee attacks when they chase others
+	Real	m_castleSiegeStandBackDistance;	///< how far units stand back if they cannot enter the castle
+	Bool	m_useLowLODTrees;
+	Bool	m_disableTrees;
+	AsciiString	m_lowLodTreeName;
+	AsciiString	m_lowLodTreeNameNoGrab;
+	AsciiString	m_lowLodTreeNameNoHarvest;
+	Real	m_lowLodTreeScale;
+
+	std::vector<AIAttackPriority>	m_attackPriorities;
 
 	AISideInfo *m_sideInfo;
 
