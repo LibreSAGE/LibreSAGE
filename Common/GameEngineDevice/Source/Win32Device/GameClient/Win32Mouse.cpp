@@ -385,20 +385,12 @@ void Win32Mouse::initCursorResources(void)
 		for (Int direction=0; direction<m_cursorInfo[cursor].numDirections; direction++)
 		{	if (!cursorResources[cursor][direction] && !m_cursorInfo[cursor].textureName.isEmpty())
 			{	//this cursor has never been loaded before.
-				char resourcePath[256];
-				//Check if this is a directional cursor
-				if (m_cursorInfo[cursor].numDirections > 1)
-					sprintf(resourcePath,"data\\cursors\\%s%d.ANI",m_cursorInfo[cursor].textureName.str(),direction);
-				else
-					sprintf(resourcePath,"data\\cursors\\%s.ANI",m_cursorInfo[cursor].textureName.str());
+				AsciiString resourcePath = getCursorFileName(cursor, direction);
 				Bool loaded = FALSE;
 				if (TheGlobalData->m_modDir.isNotEmpty())
 				{
 					AsciiString fname;
-					if (m_cursorInfo[cursor].numDirections > 1)
-						fname.format("%sdata\\cursors\\%s%d.ANI", TheGlobalData->m_modDir.str(), m_cursorInfo[cursor].textureName.str(), direction);
-					else
-						fname.format("%sdata\\cursors\\%s.ANI", TheGlobalData->m_modDir.str(), m_cursorInfo[cursor].textureName.str());
+					fname.format("%s%s", TheGlobalData->m_modDir.str(), resourcePath.str());
 
 					if (TheLocalFileSystem->doesFileExist(fname.str()))
 					{
@@ -409,8 +401,8 @@ void Win32Mouse::initCursorResources(void)
 
 				if (!loaded)
 
-				cursorResources[cursor][direction]=LoadCursorFromFile(resourcePath);
-				DEBUG_ASSERTCRASH(cursorResources[cursor][direction], ("MissingCursor %s\n",resourcePath));
+				cursorResources[cursor][direction]=LoadCursorFromFile(resourcePath.str());
+				DEBUG_ASSERTCRASH(cursorResources[cursor][direction], ("MissingCursor %s\n",resourcePath.str()));
 			}
 		}
 //		SetCursor(cursorResources[cursor][m_directionFrame]);

@@ -41,7 +41,8 @@ public:
 	SDL3AnimatedCursor();
 	~SDL3AnimatedCursor();
 
-	/// Reads a .ani file. FALSE if it is no animated cursor of Windows (or is damaged).
+	/// Reads a .ani file, or a .cur file as a cursor with one frame. FALSE if it is no cursor of
+	/// Windows (or is damaged).
 	bool load(const void *data, size_t size);
 
 	/// Creates the SDL cursors of the frames (needs SDL's video subsystem).
@@ -61,11 +62,12 @@ public:
 	SDL_Cursor *getCursorAt(Uint64 milliseconds) const;
 
 	/// Decodes the first image of an icon or cursor file (.ico, .cur) into an ARGB surface,
-	/// with the hot spot of a cursor (0, 0 for an icon). NULL if it can't.
+	/// with the hot spot of a cursor (the centre for an icon). NULL if it can't.
 	static SDL_Surface *decodeIconImage(const void *data, size_t size, int *hotSpotX, int *hotSpotY);
 
 private:
 	void clear();
+	bool loadCursorFile(const void *data, size_t size);
 
 	struct Frame
 	{

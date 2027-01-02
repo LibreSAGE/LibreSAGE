@@ -1080,8 +1080,34 @@ void Mouse::drawCursorText( void )
 
 }  // end drawCursorText
 
-// ------------------------------------------------------------------------------------------------
-// ------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------
+/** The file of a cursor, one for each direction if there are more. Texture is the name of a .ani
+	* file. In The Battle for Middle-earth it can also end with .cur, which is a cursor without
+	* animation. This function is new, it is not from the original. */
+//-------------------------------------------------------------------------------------------------
+AsciiString Mouse::getCursorFileName( Int cursor, Int direction ) const
+{
+	AsciiString name = m_cursorInfo[cursor].textureName;
+	const char *extension = "ANI";
+	if (name.endsWithNoCase(".cur"))
+	{
+		extension = "cur";
+		for (Int i=0; i<4; i++)
+			name.removeLastChar();
+	}
+
+	AsciiString path;
+	//Check if this is a directional cursor
+	if (m_cursorInfo[cursor].numDirections > 1)
+		path.format("data\\cursors\\%s%d.%s", name.str(), direction, extension);
+	else
+		path.format("data\\cursors\\%s.%s", name.str(), extension);
+	return path;
+}
+
+//-------------------------------------------------------------------------------------------------
+/** The index of a cursor by its name in the INI files, INVALID_MOUSE_CURSOR if it is unknown */
+//-------------------------------------------------------------------------------------------------
 Int Mouse::getCursorIndex(const AsciiString& name)
 {
 	if (name.isEmpty())
@@ -1144,6 +1170,18 @@ Int Mouse::getCursorIndex(const AsciiString& name)
 		"PlaceChargeInvalid",
 		"Hack",
 		"ParticleUplinkCannon",
+
+		// The Battle for Middle-earth
+		"LivingWorldZoom",
+		"LightPointParticle",
+		"JoinHorde",
+		"WeaponUpgrade",
+		"ArmorUpgrade",
+		"Beam",
+		"Bombard",
+		"Axe",
+		"EvilAbilityObj",
+		"PickUp",
 
 	};
 

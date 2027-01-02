@@ -93,8 +93,10 @@ bool SDL3AnimatedCursor::load(const void *data, size_t size)
 	clear();
 
 	const Uint8 *bytes = static_cast<const Uint8 *>(data);
-	if (bytes == NULL || size < 12 || !isId(bytes, "RIFF") || !isId(bytes + 8, "ACON"))
+	if (bytes == NULL || size < 12)
 		return false;
+	if (!isId(bytes, "RIFF") || !isId(bytes + 8, "ACON"))
+		return loadCursorFile(data, size);
 
 	size_t end = (size_t)readU32(bytes + 4) + 8;
 	if (end > size)
@@ -177,6 +179,23 @@ bool SDL3AnimatedCursor::load(const void *data, size_t size)
 	return true;
 }
 
+bool SDL3AnimatedCursor::loadCursorFile(const void *data, size_t size)
+{
+	Frame frame;
+	frame.cursor = NULL;
+	frame.surface = decodeIconImage(data, size, &frame.hotSpotX, &frame.hotSpotY);
+	if (frame.surface == NULL)
+		return false;
+	m_frames.push_back(frame);
+
+	Step step;
+	step.frame = 0;
+	step.jiffies = DEFAULT_JIFFIES;
+	m_steps.push_back(step);
+	m_totalJiffies = step.jiffies;
+	return true;
+}
+
 bool SDL3AnimatedCursor::createCursors()
 {
 	for (size_t i = 0; i < m_frames.size(); ++i) {
@@ -214,15 +233,14 @@ SDL_Surface *SDL3AnimatedCursor::decodeIconImage(const void *data, size_t size, 
 {
 	const Uint8 *bytes = static_cast<const Uint8 *>(data);
 
-	// ICONDIR and the first ICONDIRENTRY
-	if (bytes == NULL || size < 6 + 16 || readU16(bytes) != 0)
+	// ICONDIR and the first ICONDIRENTRY. The first field is reserved and should be 0, but Windows
+	// doesn't mind: Beam.ani of The Battle for Middle-earth has another value there.
+	if (bytes == NULL || size < 6 + 16)
 		return NULL;
 	const Uint16 type = readU16(bytes + 2);	// 1: icon, 2: cursor
 	if ((type != 1 && type != 2) || readU16(bytes + 4) == 0)
 		return NULL;
 	const Uint8 *entry = bytes + 6;
-	int hotX = type == 2 ? readU16(entry + 4) : 0;
-	int hotY = type == 2 ? readU16(entry + 6) : 0;
 	const Uint32 imageSize = readU32(entry + 8);
 	const Uint32 imageOffset = readU32(entry + 12);
 	if (imageOffset > size || imageSize > size - imageOffset || imageSize < 40)
@@ -245,6 +263,10 @@ SDL_Surface *SDL3AnimatedCursor::decodeIconImage(const void *data, size_t size, 
 	const bool bottomUp = doubleHeight > 0;
 	if (width <= 0 || width > 256 || height <= 0 || height > 256)
 		return NULL;
+
+	// as in Windows, the hot spot of an icon is its centre
+	int hotX = type == 2 ? readU16(entry + 4) : width / 2;
+	int hotY = type == 2 ? readU16(entry + 6) : height / 2;
 
 	const Uint32 numColors = bitCount <= 8 ? (colorsUsed != 0 ? colorsUsed : 1u << bitCount) : 0;
 	if (numColors > 256)

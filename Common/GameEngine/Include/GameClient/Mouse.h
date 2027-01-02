@@ -216,6 +216,18 @@ public:  // enumerations and types
 		HACK,
 		PARTICLE_UPLINK_CANNON,
 
+		// The Battle for Middle-earth. The names of these values are guessed
+		LIVING_WORLD_ZOOM,
+		LIGHT_POINT_PARTICLE,
+		JOIN_HORDE,
+		WEAPON_UPGRADE,
+		ARMOR_UPGRADE,
+		BEAM,
+		BOMBARD,
+		AXE,
+		EVIL_ABILITY_OBJECT,
+		PICK_UP,
+
 
 		// ***** dont forget to update CursorININames[] *****
 		NUM_MOUSE_CURSORS  // keep this last
@@ -235,6 +247,8 @@ public:  // enumerations and types
 	static const char *RedrawModeName[RM_MAX];
 
 	CursorInfo m_cursorInfo[NUM_MOUSE_CURSORS];
+
+	AsciiString getCursorFileName( Int cursor, Int direction ) const;	///< path of the file of a cursor
 
 public:
 

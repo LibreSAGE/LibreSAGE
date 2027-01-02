@@ -385,6 +385,33 @@ TEST(SDL3AnimatedCursor, ReadsFramesStepsAndPadding)
 	EXPECT_EQ(cursor.getHotSpotY(0), 7);
 }
 
+TEST(SDL3AnimatedCursor, ReadsCursorsWithoutAnimation)
+{
+	std::string cur = makeCursor(1);
+	SDL3AnimatedCursor cursor;
+	ASSERT_TRUE(cursor.load(cur.data(), cur.size()));
+	ASSERT_EQ(cursor.getNumFrames(), 1);
+	ASSERT_EQ(cursor.getNumSteps(), 1);
+	EXPECT_EQ(cursor.getStepAt(0), 0);
+	EXPECT_EQ(cursor.getStepAt(5000), 0);
+	EXPECT_EQ(pixelAt(cursor.getFrameSurface(0), 1, 0), 0xFFFF0000u);
+	EXPECT_EQ(cursor.getHotSpotX(0), 5);
+	EXPECT_EQ(cursor.getHotSpotY(0), 7);
+}
+
+// Beam.ani of The Battle for Middle-earth: an icon with a reserved field that isn't 0
+TEST(SDL3AnimatedCursor, ReadsIconsAsCursors)
+{
+	std::string icon = makeCursor(1);
+	icon[1] = 2;	// reserved
+	icon[2] = 1;	// type: icon
+	SDL3AnimatedCursor cursor;
+	ASSERT_TRUE(cursor.load(icon.data(), icon.size()));
+	EXPECT_EQ(pixelAt(cursor.getFrameSurface(0), 1, 0), 0xFFFF0000u);
+	EXPECT_EQ(cursor.getHotSpotX(0), 16);
+	EXPECT_EQ(cursor.getHotSpotY(0), 16);
+}
+
 TEST(SDL3AnimatedCursor, RefusesOtherFiles)
 {
 	SDL3AnimatedCursor cursor;

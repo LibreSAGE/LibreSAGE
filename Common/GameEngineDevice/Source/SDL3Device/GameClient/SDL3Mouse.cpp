@@ -364,15 +364,10 @@ void SDL3Mouse::initCursorResources(void)
 		for (Int direction=0; direction<m_cursorInfo[cursor].numDirections; direction++)
 		{	if (!m_cursorResources[cursor][direction] && !m_cursorInfo[cursor].textureName.isEmpty())
 			{	//this cursor has never been loaded before.
-				char resourcePath[256];
-				//Check if this is a directional cursor
-				if (m_cursorInfo[cursor].numDirections > 1)
-					snprintf(resourcePath,sizeof(resourcePath),"data\\cursors\\%s%d.ANI",m_cursorInfo[cursor].textureName.str(),direction);
-				else
-					snprintf(resourcePath,sizeof(resourcePath),"data\\cursors\\%s.ANI",m_cursorInfo[cursor].textureName.str());
+				AsciiString resourcePath = getCursorFileName(cursor, direction);
 
-				m_cursorResources[cursor][direction]=loadAnimatedCursor(resourcePath);
-				DEBUG_ASSERTCRASH(m_cursorResources[cursor][direction], ("MissingCursor %s\n",resourcePath));
+				m_cursorResources[cursor][direction]=loadAnimatedCursor(resourcePath.str());
+				DEBUG_ASSERTCRASH(m_cursorResources[cursor][direction], ("MissingCursor %s\n",resourcePath.str()));
 			}
 		}
 	}
