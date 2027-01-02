@@ -18,6 +18,10 @@ target_sources(b_gameengine PRIVATE
     Source/GameClient/Drawable/Behavior/RandomSoundSelectorClientBehavior.h
     Source/GameClient/Drawable/Behavior/UpgradeSoundSelectorClientBehavior.cpp
     Source/GameClient/Drawable/Behavior/UpgradeSoundSelectorClientBehavior.h
+    Source/GameClient/GUI/AptPlayer.cpp
+    Source/GameClient/GUI/AptPlayer.h
+    Source/GameClient/GUI/GUICallbacks/Apt/AptQuitMenu.cpp
+    Source/GameClient/GUI/GUICallbacks/Apt/AptQuitMenu.h
     Source/GameClient/System/FXParticleSystem.cpp
     Source/GameClient/System/FXParticleSystem.h
     Source/GameClient/System/FXParticleSystem/fxpsbutterflydrawmodule.cpp
@@ -399,6 +403,8 @@ target_link_libraries(b_gameengine
         $<$<BOOL:${WIN32}>:c_eabrowserdispatch>
     PRIVATE
         rts_config
+        # The user interface (AptPlayer.cpp).
+        c_apt
         c_compression
         nbench::benchmark
         $<$<BOOL:${WIN32}>:rts_dbghelp>

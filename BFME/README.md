@@ -97,7 +97,7 @@ The programs mix upper and lower case (`Gui` and `GUI`, `Ai` and `AI`). Names th
 
 `Common/Libraries/{Include,Source}/Apt` is the library that plays the user interface, made with Flash. BFME's version was never released. This one is EA's later version 3.02.02, reduced to what BFME uses, in BFME's folders. 51 of the 57 known files are there. The others have no counterpart in 3.02.02: `_AptValuePtrArray.h`, `AptCharacterInstSprite.cpp`, `AptInput.cpp`, `AptFloat.inl`, `AptInteger.inl` and `StringPool.inl`. Files that BFME does not name are kept from 3.02.02, except for `AptFileConvert`, which is new: it converts the movies for 64-bit programs.
 
-The side of the game (`AptPlayer.cpp`, `W3DAptAux.cpp`, `W3DAptRenderer.cpp`, ...) is not there yet.
+The side of the game has begun: `AptPlayer.cpp` loads the movies and connects them with the game, `W3DAptAux.cpp` and `W3DAptRenderer.cpp` draw them, and `AptQuitMenu.cpp` is the first screen. The game does not create the player yet. Input (`AptTranslator.cpp`), windows (`AptMovieGameWindow.cpp`) and the other screens are missing.
 
 ## Compared with Generals and Zero Hour
 

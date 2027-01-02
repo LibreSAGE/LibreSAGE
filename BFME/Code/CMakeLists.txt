@@ -22,3 +22,7 @@ endif()
 if(RTS_SDL3 AND (WIN32 OR RTS_DXVK))
     add_subdirectory(Main)
 endif()
+
+if(RTS_BUILD_TESTS)
+    add_subdirectory(Tests)
+endif()

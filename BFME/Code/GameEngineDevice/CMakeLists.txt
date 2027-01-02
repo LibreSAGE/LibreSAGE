@@ -32,6 +32,10 @@ target_sources(b_gameenginedevice PRIVATE
     Source/W3DDevice/GameClient/Drawable/W3DScriptedModelDraw.h
     Source/W3DDevice/GameClient/Drawable/W3DStreakDraw.cpp
     Source/W3DDevice/GameClient/Drawable/W3DStreakDraw.h
+    Source/W3DDevice/GameClient/GUI/W3DAptAux.cpp
+    Source/W3DDevice/GameClient/GUI/W3DAptAux.h
+    Source/W3DDevice/GameClient/GUI/W3DAptRenderer.cpp
+    Source/W3DDevice/GameClient/GUI/W3DAptRenderer.h
 )
 target_include_directories(b_gameenginedevice PUBLIC Source)
 
@@ -60,6 +64,7 @@ target_link_libraries(b_gameenginedevice
         $<TARGET_NAME_IF_EXISTS:bink-sdk-stub::binkw32>
     PRIVATE
         rts_config
+        c_apt
         c_compression
         $<$<BOOL:${WIN32}>:c_eabrowserdispatch>
         nbench::benchmark
