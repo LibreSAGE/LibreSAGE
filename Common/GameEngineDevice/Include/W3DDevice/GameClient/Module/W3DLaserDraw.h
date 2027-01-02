@@ -60,9 +60,27 @@ public:
 	Real m_segmentOverlapRatio;
 	Real m_tilingScalar;
 
+	// The Battle for Middle-earth. Only read, and the names are guessed.
+	struct Envelope							///< how the opacity changes over time
+	{
+		Real initialOpacity;
+		Real peakOpacity;
+		Real sustainOpacity;
+		UnsignedInt initialDelayFrames;
+		UnsignedInt attackFrames;
+		UnsignedInt decayFrames;
+		UnsignedInt sustainFrames;
+		UnsignedInt releaseFrames;
+	};
+	Real m_fanWidth;
+	Envelope m_envelope;
+
 	W3DLaserDrawModuleData();
 	~W3DLaserDrawModuleData();
 	static void buildFieldParse(MultiIniFieldParse& p);
+
+private:
+	static void parseEnvelope( INI *ini, void *instance, void *store, const void *userData );
 };
 
 //-------------------------------------------------------------------------------------------------

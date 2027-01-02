@@ -69,7 +69,7 @@ W3DTruckDrawModuleData::~W3DTruckDrawModuleData()
 //-------------------------------------------------------------------------------------------------
 void W3DTruckDrawModuleData::buildFieldParse(MultiIniFieldParse& p) 
 {
-  W3DModelDrawModuleData::buildFieldParse(p);
+  W3DModelDrawModuleDataBase::buildFieldParse(p);
 
 	static const FieldParse dataFieldParse[] = 
 	{
@@ -87,6 +87,12 @@ void W3DTruckDrawModuleData::buildFieldParse(MultiIniFieldParse& p)
 		{ "MidRightRearTireBone", INI::parseAsciiString, NULL, offsetof(W3DTruckDrawModuleData, m_midRearRightTireBoneName) },
 		{ "MidLeftMidTireBone", INI::parseAsciiString, NULL, offsetof(W3DTruckDrawModuleData, m_midMidLeftTireBoneName) },
 		{ "MidRightMidTireBone", INI::parseAsciiString, NULL, offsetof(W3DTruckDrawModuleData, m_midMidRightTireBoneName) },
+		{ "LeftFrontTireBone2", INI::parseAsciiString, NULL, offsetof(W3DTruckDrawModuleData, m_frontLeftTireBoneName2) },
+		{ "RightFrontTireBone2", INI::parseAsciiString, NULL, offsetof(W3DTruckDrawModuleData, m_frontRightTireBoneName2) },
+		{ "LeftRearTireBone2", INI::parseAsciiString, NULL, offsetof(W3DTruckDrawModuleData, m_rearLeftTireBoneName2) },
+		{ "RightRearTireBone2", INI::parseAsciiString, NULL, offsetof(W3DTruckDrawModuleData, m_rearRightTireBoneName2) },
+		{ "MidLeftMidTireBone2", INI::parseAsciiString, NULL, offsetof(W3DTruckDrawModuleData, m_midMidLeftTireBoneName2) },
+		{ "MidRightMidTireBone2", INI::parseAsciiString, NULL, offsetof(W3DTruckDrawModuleData, m_midMidRightTireBoneName2) },
 
 		{ "TireRotationMultiplier", INI::parseReal, NULL, offsetof(W3DTruckDrawModuleData, m_rotationSpeedMultiplier) },
 		{ "PowerslideRotationAddition", INI::parseReal, NULL, offsetof(W3DTruckDrawModuleData, m_powerslideRotationAddition) },
@@ -103,7 +109,7 @@ void W3DTruckDrawModuleData::buildFieldParse(MultiIniFieldParse& p)
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-W3DTruckDraw::W3DTruckDraw( Thing *thing, const ModuleData* moduleData ) : W3DModelDraw( thing, moduleData ),
+W3DTruckDraw::W3DTruckDraw( Thing *thing, const ModuleData* moduleData ) : W3DModelDrawBase( thing, moduleData ),
 m_dirtEffect(NULL), m_dustEffect(NULL), m_powerslideEffect(NULL), m_effectsInitialized(false),
 m_wasAirborne(false), m_isPowersliding(false), 
 m_frontWheelRotation(0), m_rearWheelRotation(0), m_midFrontWheelRotation(0), m_midRearWheelRotation(0),
@@ -647,7 +653,7 @@ void W3DTruckDraw::crc( Xfer *xfer )
 {
 
 	// extend base class
-	W3DModelDraw::crc( xfer );
+	W3DModelDrawBase::crc( xfer );
 
 }  // end crc
 
@@ -665,7 +671,7 @@ void W3DTruckDraw::xfer( Xfer *xfer )
 	xfer->xferVersion( &version, currentVersion );
 
 	// extend base class
-	W3DModelDraw::xfer( xfer );
+	W3DModelDrawBase::xfer( xfer );
 
 	// John A and Mark W say there is no data to save here
 
@@ -678,7 +684,7 @@ void W3DTruckDraw::loadPostProcess( void )
 {
 
 	// extend base class
-	W3DModelDraw::loadPostProcess();
+	W3DModelDrawBase::loadPostProcess();
 
 	// toss any existing ones (no need to re-create; we'll do that on demand)
 	tossEmitters();

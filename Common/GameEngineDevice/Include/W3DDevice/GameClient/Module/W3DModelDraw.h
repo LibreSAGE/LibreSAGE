@@ -527,5 +527,17 @@ private:
 #endif
 };
 
+// The base of the modules for trucks, tanks and supplies, which is another one in The Battle for
+// Middle-earth. The names of the types are guessed.
+#ifdef RTS_GAME_BFME
+class W3DScriptedModelDraw;
+class W3DScriptedModelDrawModuleData;
+typedef W3DScriptedModelDraw W3DModelDrawBase;
+typedef W3DScriptedModelDrawModuleData W3DModelDrawModuleDataBase;
+#else
+typedef W3DModelDraw W3DModelDrawBase;
+typedef W3DModelDrawModuleData W3DModelDrawModuleDataBase;
+#endif
+
 #endif // __W3DModelDraw_H_
 

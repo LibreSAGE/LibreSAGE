@@ -35,9 +35,12 @@
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "W3DDevice/GameClient/Module/W3DModelDraw.h"
+#ifdef RTS_GAME_BFME
+#include "W3DDevice/GameClient/Drawable/W3DScriptedModelDraw.h"
+#endif
 
 //-------------------------------------------------------------------------------------------------
-class W3DSupplyDrawModuleData : public W3DModelDrawModuleData
+class W3DSupplyDrawModuleData : public W3DModelDrawModuleDataBase
 {
 public:
 	AsciiString m_supplyBonePrefix;
@@ -48,7 +51,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-class W3DSupplyDraw : public W3DModelDraw
+class W3DSupplyDraw : public W3DModelDrawBase
 {
 
  	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE( W3DSupplyDraw, "W3DSupplyDraw" )

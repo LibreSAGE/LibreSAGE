@@ -76,12 +76,50 @@ W3DLaserDrawModuleData::W3DLaserDrawModuleData()
 	m_arcHeight = 0.0f;
 	m_segmentOverlapRatio = 0.0f;
 	m_tilingScalar = 1.0f;
+	m_fanWidth = 0.0f;
+	m_envelope.initialOpacity = 1.0f;
+	m_envelope.peakOpacity = 1.0f;
+	m_envelope.sustainOpacity = 1.0f;
+	m_envelope.initialDelayFrames = 0;
+	m_envelope.attackFrames = 0;
+	m_envelope.decayFrames = 0;
+	m_envelope.sustainFrames = 0;
+	m_envelope.releaseFrames = 0;
 }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 W3DLaserDrawModuleData::~W3DLaserDrawModuleData()
 {
+}
+
+//-------------------------------------------------------------------------------------------------
+/** Envelope = <word> = <value> ..., all in one line */
+//-------------------------------------------------------------------------------------------------
+void W3DLaserDrawModuleData::parseEnvelope( INI *ini, void * /*instance*/, void *store, const void * /*userData*/ )
+{
+	Envelope *envelope = (Envelope *)store;
+	for( const char *token = ini->getNextTokenOrNull(); token != NULL; token = ini->getNextTokenOrNull() )
+	{
+		if( strcmp( token, "InitialOpacity" ) == 0 )
+			envelope->initialOpacity = INI::scanReal( ini->getNextToken() );
+		else if( strcmp( token, "PeakOpacity" ) == 0 )
+			envelope->peakOpacity = INI::scanReal( ini->getNextToken() );
+		else if( strcmp( token, "SustainOpacity" ) == 0 )
+			envelope->sustainOpacity = INI::scanReal( ini->getNextToken() );
+		else if( strcmp( token, "InitialDelay" ) == 0 )
+			INI::parseDurationUnsignedInt( ini, NULL, &envelope->initialDelayFrames, NULL );
+		else if( strcmp( token, "AttackTime" ) == 0 )
+			INI::parseDurationUnsignedInt( ini, NULL, &envelope->attackFrames, NULL );
+		else if( strcmp( token, "DecayTime" ) == 0 )
+			INI::parseDurationUnsignedInt( ini, NULL, &envelope->decayFrames, NULL );
+		else if( strcmp( token, "SustainTime" ) == 0 )
+			INI::parseDurationUnsignedInt( ini, NULL, &envelope->sustainFrames, NULL );
+		else if( strcmp( token, "ReleaseTime" ) == 0 )
+			INI::parseDurationUnsignedInt( ini, NULL, &envelope->releaseFrames, NULL );
+		else if( strcmp( token, "End" ) == 0 )
+			break;
+	}
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -106,6 +144,8 @@ void W3DLaserDrawModuleData::buildFieldParse(MultiIniFieldParse& p)
     { "ArcHeight",						INI::parseReal,									NULL, offsetof( W3DLaserDrawModuleData, m_arcHeight ) },
 		{ "SegmentOverlapRatio",	INI::parseReal,									NULL, offsetof( W3DLaserDrawModuleData, m_segmentOverlapRatio ) },
 		{ "TilingScalar",					INI::parseReal,									NULL, offsetof( W3DLaserDrawModuleData, m_tilingScalar ) },
+		{ "FanWidth",							INI::parseReal,									NULL, offsetof( W3DLaserDrawModuleData, m_fanWidth ) },
+		{ "Envelope",							parseEnvelope,									NULL, offsetof( W3DLaserDrawModuleData, m_envelope ) },
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);

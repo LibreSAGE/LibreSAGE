@@ -37,12 +37,15 @@
 #include "Common/DrawModule.h"
 #include "GameClient/ParticleSys.h"
 #include "W3DDevice/GameClient/Module/W3DModelDraw.h"
+#ifdef RTS_GAME_BFME
+#include "W3DDevice/GameClient/Drawable/W3DScriptedModelDraw.h"
+#endif
 #include "WW3D2/hanim.h"
 #include "WW3D2/rendobj.h"
 #include "WW3D2/part_emt.h"
 
 //-------------------------------------------------------------------------------------------------
-class W3DTankDrawModuleData : public W3DModelDrawModuleData
+class W3DTankDrawModuleData : public W3DModelDrawModuleDataBase
 {
 public:
 	AsciiString m_treadDebrisNameLeft;
@@ -58,7 +61,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-class W3DTankDraw : public W3DModelDraw
+class W3DTankDraw : public W3DModelDrawBase
 {
 
 	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE( W3DTankDraw, "W3DTankDraw" )

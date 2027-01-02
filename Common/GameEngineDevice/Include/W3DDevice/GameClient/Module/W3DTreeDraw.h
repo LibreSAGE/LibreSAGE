@@ -64,6 +64,15 @@ public:
 
 	Bool m_doShadow;
 
+	// The Battle for Middle-earth. Only read, and the names are guessed.
+	AsciiString m_morphTreeName;	///< the tree that this one turns into
+	UnsignedInt m_morphFrames;
+	const FXList* m_morphFX;
+	Bool m_taintedTree;
+	UnsignedInt m_fadeRate;
+	UnsignedInt m_fadeTarget;
+	Real m_fadeDistance;
+
 	W3DTreeDrawModuleData();
 	~W3DTreeDrawModuleData();
 	static void buildFieldParse(MultiIniFieldParse& p);

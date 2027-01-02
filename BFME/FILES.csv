@@ -540,13 +540,13 @@ Code/GameEngineDevice/Source/W3DDevice/GameClient/BaseHeightMap.cpp,wb,same path
 Code/GameEngineDevice/Source/W3DDevice/GameClient/camerashakesystem.cpp,wb,same path,ZH,,Common/GameEngineDevice/Source/W3DDevice/GameClient/camerashakesystem.cpp,Common
 Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DDebrisDraw.cpp,wb,moved,G+ZH,GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DDebrisDraw.cpp,Common/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DDebrisDraw.cpp,Common
 Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DDefaultDraw.cpp,wb,moved,G+ZH,GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DDefaultDraw.cpp,Common/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DDefaultDraw.cpp,Common
-Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DHordeModelDraw.cpp,game+wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DHordeModelDraw.cpp,game+wb,new,,,BFME/Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DHordeModelDraw.cpp,BFME
 Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DLaserDraw.cpp,wb,moved,G+ZH,GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DLaserDraw.cpp,Common/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DLaserDraw.cpp,Common
-Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DLightDraw.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DLightDraw.cpp,wb,new,,,BFME/Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DLightDraw.cpp,BFME
 Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DPoliceCarDraw.cpp,game,moved,G+ZH,GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DPoliceCarDraw.cpp,Common/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DPoliceCarDraw.cpp,Common
-Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DQuadrupedDraw.cpp,wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DQuadrupedDraw.cpp,wb,new,,,BFME/Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DQuadrupedDraw.cpp,BFME
 Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DRopeDraw.cpp,game+wb,moved,G+ZH,GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DRopeDraw.cpp,Common/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DRopeDraw.cpp,Common
-Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DScriptedModelDraw.cpp,game+wb,new,,,,BFME
+Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DScriptedModelDraw.cpp,game+wb,new,,,BFME/Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DScriptedModelDraw.cpp,BFME
 Code/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/W3DTruckDraw.cpp,wb,moved,G+ZH,GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTruckDraw.cpp,Common/GameEngineDevice/Source/W3DDevice/GameClient/Drawable/Draw/W3DTruckDraw.cpp,Common
 Code/GameEngineDevice/Source/W3DDevice/GameClient/GUI/W3DAptAux.cpp,wb,new,,,,BFME
 Code/GameEngineDevice/Source/W3DDevice/GameClient/GUI/W3DAptComponentView3D.cpp,wb,new,,,,BFME

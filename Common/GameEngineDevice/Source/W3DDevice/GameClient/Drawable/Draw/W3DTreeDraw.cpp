@@ -71,6 +71,13 @@ m_maxOutwardMovement(1.0f)
 	m_sinkFrames = 10*LOGICFRAMES_PER_SECOND;
 	m_sinkDistance = 20.0f;
 
+	m_morphFrames = 10*LOGICFRAMES_PER_SECOND;
+	m_morphFX = NULL;
+	m_taintedTree = false;
+	m_fadeRate = 5;
+	m_fadeTarget = 105;
+	m_fadeDistance = 40.0f;
+
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -104,6 +111,13 @@ void W3DTreeDrawModuleData::buildFieldParse(MultiIniFieldParse& p)
     { "SinkDistance",	INI::parsePositiveNonZeroReal, NULL, offsetof( W3DTreeDrawModuleData, m_sinkDistance ) },
 		{ "SinkTime", INI::parseDurationUnsignedInt, NULL, offsetof(W3DTreeDrawModuleData, m_sinkFrames) },
 		{ "DoShadow",	INI::parseBool, NULL, offsetof( W3DTreeDrawModuleData, m_doShadow ) },
+		{ "MorphTree",	INI::parseAsciiString, NULL, offsetof( W3DTreeDrawModuleData, m_morphTreeName ) },
+		{ "MorphTime",	INI::parseDurationUnsignedInt, NULL, offsetof( W3DTreeDrawModuleData, m_morphFrames ) },
+		{ "MorphFX",	INI::parseFXList, NULL, offsetof( W3DTreeDrawModuleData, m_morphFX ) },
+		{ "TaintedTree",	INI::parseBool, NULL, offsetof( W3DTreeDrawModuleData, m_taintedTree ) },
+		{ "FadeRate",	INI::parseUnsignedInt, NULL, offsetof( W3DTreeDrawModuleData, m_fadeRate ) },
+		{ "FadeTarget",	INI::parseUnsignedInt, NULL, offsetof( W3DTreeDrawModuleData, m_fadeTarget ) },
+		{ "FadeDistance",	INI::parseReal, NULL, offsetof( W3DTreeDrawModuleData, m_fadeDistance ) },
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);

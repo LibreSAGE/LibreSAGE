@@ -335,6 +335,7 @@ public:
 	static void parseDeathTypeFlags(INI* ini, void* instance, void* store, const void* userData);
 	static void parseVeterancyLevelFlags(INI* ini, void* instance, void* store, const void* userData);
 	static void parseSoundsList( INI* ini, void *instance, void *store, const void* /*userData*/ );
+	static void parseScript( INI *ini, void *instance, void *store, const void *userData );	///< all lines up to EndScript, as an AsciiString (The Battle for Middle-earth, the name is guessed)
 	
 	
 	/**
@@ -434,6 +435,7 @@ protected:
 	const char *m_sepsColon;									///< m_seps with colon delimiter as well
 	const char *m_sepsQuote;									///< token to represent a quoted ascii string
 	const char *m_blockEndToken;							///< token to represent end of data block
+	const char *m_endScriptToken;							///< token to represent the end of a script (the name is guessed)
 	Bool m_endOfFile;													///< TRUE when we've hit EOF
 #if defined(_DEBUG) || defined(_INTERNAL)
 	char m_curBlockStart[ INI_MAX_CHARS_PER_LINE ];	///< first line of cur block

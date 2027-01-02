@@ -16,6 +16,25 @@ target_sources(b_gameenginedevice PRIVATE
 )
 target_include_directories(b_gameenginedevice PUBLIC "${zerohour}/GameEngineDevice/Include")
 
+# The files only The Battle for Middle-earth has. Its headers are next to the sources.
+target_sources(b_gameenginedevice PRIVATE
+    Source/W3DDevice/GameClient/Drawable/W3DBuffDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/W3DBuffDraw.h
+    Source/W3DDevice/GameClient/Drawable/W3DFloorDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/W3DFloorDraw.h
+    Source/W3DDevice/GameClient/Drawable/W3DHordeModelDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/W3DHordeModelDraw.h
+    Source/W3DDevice/GameClient/Drawable/W3DLightDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/W3DLightDraw.h
+    Source/W3DDevice/GameClient/Drawable/W3DQuadrupedDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/W3DQuadrupedDraw.h
+    Source/W3DDevice/GameClient/Drawable/W3DScriptedModelDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/W3DScriptedModelDraw.h
+    Source/W3DDevice/GameClient/Drawable/W3DStreakDraw.cpp
+    Source/W3DDevice/GameClient/Drawable/W3DStreakDraw.h
+)
+target_include_directories(b_gameenginedevice PUBLIC Source)
+
 target_include_directories(b_gameenginedevice PRIVATE
     "${PROJECT_SOURCE_DIR}/Common/Main"
 )

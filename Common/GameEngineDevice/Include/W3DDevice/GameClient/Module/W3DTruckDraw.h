@@ -38,12 +38,15 @@
 #include "Common/AudioEventRTS.h"
 #include "GameClient/ParticleSys.h"
 #include "W3DDevice/GameClient/Module/W3DModelDraw.h"
+#ifdef RTS_GAME_BFME
+#include "W3DDevice/GameClient/Drawable/W3DScriptedModelDraw.h"
+#endif
 #include "WW3D2/hanim.h"
 #include "WW3D2/rendobj.h"
 #include "WW3D2/part_emt.h"
 
 //-------------------------------------------------------------------------------------------------
-class W3DTruckDrawModuleData : public W3DModelDrawModuleData
+class W3DTruckDrawModuleData : public W3DModelDrawModuleDataBase
 {
 public:
 	AsciiString m_dustEffectName;
@@ -62,6 +65,13 @@ public:
 	//And some more
 	AsciiString m_midMidLeftTireBoneName;
 	AsciiString m_midMidRightTireBoneName;
+	// The Battle for Middle-earth. Only read, and the names are guessed.
+	AsciiString m_frontLeftTireBoneName2;
+	AsciiString m_frontRightTireBoneName2;
+	AsciiString m_rearLeftTireBoneName2;
+	AsciiString m_rearRightTireBoneName2;
+	AsciiString m_midMidLeftTireBoneName2;
+	AsciiString m_midMidRightTireBoneName2;
 
 	// Cab bone for a segmented truck.
 	AsciiString m_cabBoneName;
@@ -80,7 +90,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-class W3DTruckDraw : public W3DModelDraw
+class W3DTruckDraw : public W3DModelDrawBase
 {
 
  	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE( W3DTruckDraw, "W3DTruckDraw" )

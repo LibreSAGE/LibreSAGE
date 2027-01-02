@@ -45,7 +45,7 @@ W3DSupplyDrawModuleData::~W3DSupplyDrawModuleData()
 //-------------------------------------------------------------------------------------------------
 void W3DSupplyDrawModuleData::buildFieldParse(MultiIniFieldParse& p) 
 {
-  W3DModelDrawModuleData::buildFieldParse(p);
+  W3DModelDrawModuleDataBase::buildFieldParse(p);
 
 	static const FieldParse dataFieldParse[] = 
 	{
@@ -58,7 +58,7 @@ void W3DSupplyDrawModuleData::buildFieldParse(MultiIniFieldParse& p)
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-W3DSupplyDraw::W3DSupplyDraw( Thing *thing, const ModuleData* moduleData ) : W3DModelDraw( thing, moduleData )
+W3DSupplyDraw::W3DSupplyDraw( Thing *thing, const ModuleData* moduleData ) : W3DModelDrawBase( thing, moduleData )
 {	 
 	m_totalBones = -1;
 	m_lastNumberShown = 0;
@@ -118,7 +118,7 @@ void W3DSupplyDraw::crc( Xfer *xfer )
 {
 
 	// extend base class
-	W3DModelDraw::crc( xfer );
+	W3DModelDrawBase::crc( xfer );
 
 }  // end crc
 
@@ -136,7 +136,7 @@ void W3DSupplyDraw::xfer( Xfer *xfer )
 	xfer->xferVersion( &version, currentVersion );
 
 	// extend base class
-	W3DModelDraw::xfer( xfer );
+	W3DModelDrawBase::xfer( xfer );
 
 	// Graham says there's no data to save here
 
@@ -149,7 +149,7 @@ void W3DSupplyDraw::loadPostProcess( void )
 {
 
 	// extend base class
-	W3DModelDraw::loadPostProcess();
+	W3DModelDrawBase::loadPostProcess();
 
 }  // end loadPostProcess
 

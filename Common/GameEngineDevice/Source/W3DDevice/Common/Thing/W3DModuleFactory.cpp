@@ -40,6 +40,15 @@
 #include "W3DDevice/GameClient/Module/W3DOverlordTruckDraw.h"
 #include "W3DDevice/GameClient/Module/W3DOverlordAircraftDraw.h"
 #endif
+#ifdef RTS_GAME_BFME
+#include "W3DDevice/GameClient/Drawable/W3DBuffDraw.h"
+#include "W3DDevice/GameClient/Drawable/W3DFloorDraw.h"
+#include "W3DDevice/GameClient/Drawable/W3DHordeModelDraw.h"
+#include "W3DDevice/GameClient/Drawable/W3DLightDraw.h"
+#include "W3DDevice/GameClient/Drawable/W3DQuadrupedDraw.h"
+#include "W3DDevice/GameClient/Drawable/W3DScriptedModelDraw.h"
+#include "W3DDevice/GameClient/Drawable/W3DStreakDraw.h"
+#endif
 #include "W3DDevice/GameClient/Module/W3DPoliceCarDraw.h"
 #include "W3DDevice/GameClient/Module/W3DProjectileStreamDraw.h"
 #include "W3DDevice/GameClient/Module/W3DRopeDraw.h"
@@ -72,6 +81,15 @@ void W3DModuleFactory::init( void )
 #ifdef RTS_GAME_ZEROHOUR
 	addModule( W3DOverlordTruckDraw );
 	addModule( W3DOverlordAircraftDraw );
+#endif
+#ifdef RTS_GAME_BFME
+	addModule( W3DScriptedModelDraw );
+	addModule( W3DHordeModelDraw );
+	addModule( W3DQuadrupedDraw );
+	addModule( W3DFloorDraw );
+	addModule( W3DLightDraw );
+	addModule( W3DBuffDraw );
+	addModule( W3DStreakDraw );
 #endif
 	addModule( W3DProjectileStreamDraw );
 	addModule( W3DPoliceCarDraw );

@@ -74,7 +74,7 @@ W3DTankDrawModuleData::~W3DTankDrawModuleData()
 //-------------------------------------------------------------------------------------------------
 void W3DTankDrawModuleData::buildFieldParse(MultiIniFieldParse& p) 
 {
-  W3DModelDrawModuleData::buildFieldParse(p);
+  W3DModelDrawModuleDataBase::buildFieldParse(p);
 
 	static const FieldParse dataFieldParse[] = 
 	{
@@ -91,7 +91,7 @@ void W3DTankDrawModuleData::buildFieldParse(MultiIniFieldParse& p)
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 W3DTankDraw::W3DTankDraw( Thing *thing, const ModuleData* moduleData )
-: W3DModelDraw( thing, moduleData ),m_prevRenderObj(NULL), m_treadDebrisLeft(NULL), m_treadDebrisRight(NULL)
+: W3DModelDrawBase( thing, moduleData ),m_prevRenderObj(NULL), m_treadDebrisLeft(NULL), m_treadDebrisRight(NULL)
 {
 	m_treadDebrisLeft = NULL;
 	m_treadDebrisRight = NULL;
@@ -413,7 +413,7 @@ void W3DTankDraw::crc( Xfer *xfer )
 {
 
 	// extend base class
-	W3DModelDraw::crc( xfer );
+	W3DModelDrawBase::crc( xfer );
 
 }  // end crc
 
@@ -431,7 +431,7 @@ void W3DTankDraw::xfer( Xfer *xfer )
 	xfer->xferVersion( &version, currentVersion );
 
 	// extend base class
-	W3DModelDraw::xfer( xfer );
+	W3DModelDrawBase::xfer( xfer );
 
 	// John A and Mark W say there is no data to save here
 
@@ -444,7 +444,7 @@ void W3DTankDraw::loadPostProcess( void )
 {
 
 	// extend base class
-	W3DModelDraw::loadPostProcess();
+	W3DModelDrawBase::loadPostProcess();
 
 	// toss any existing ones and re-create 'em (since this module expects 'em to always be around)
 	tossEmitters();

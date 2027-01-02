@@ -118,6 +118,7 @@ INI::INI( void )
 	m_sepsColon					= " \n\r\t=:";
 	m_sepsQuote					= "\"\n=";				///< stop at " = EOL
 	m_blockEndToken			= "END";
+	m_endScriptToken		= "ENDSCRIPT";
 	m_endOfFile					= FALSE;
 	m_buffer[0]					= 0;
 #if defined(_DEBUG) || defined(_INTERNAL)
@@ -444,6 +445,33 @@ void INI::readLine( void )
 		//DEBUG_LOG(("Xfer val is now 0x%8.8X in %s, line %s\n", ((XferCRC *)s_xfer)->getCRC(),
 			//m_filename.str(), m_buffer));
 	}
+}
+
+//-------------------------------------------------------------------------------------------------
+/** Read the lines of a script up to EndScript into the AsciiString at 'store' */
+//-------------------------------------------------------------------------------------------------
+void INI::parseScript( INI *ini, void * /*instance*/, void *store, const void * /*userData*/ )
+{
+	AsciiString script;
+	for( ;; )
+	{
+		ini->readLine();
+		AsciiString line = ini->m_buffer;		// strtok changes the buffer
+
+		const char *token = strtok( ini->m_buffer, ini->m_seps );
+		if( token != NULL && stricmp( token, ini->m_endScriptToken ) == 0 )
+			break;
+
+		if( ini->m_endOfFile )
+		{
+			DEBUG_CRASH(( "Missing '%s' in '%s'\n", ini->m_endScriptToken, ini->getFilename().str() ));
+			throw INI_MISSING_END_TOKEN;
+		}
+
+		script.concat( line );
+		script.concat( "\n" );
+	}
+	*(AsciiString *)store = script;
 }
 
 //-------------------------------------------------------------------------------------------------
