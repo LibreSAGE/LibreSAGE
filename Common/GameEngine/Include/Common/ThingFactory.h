@@ -95,7 +95,7 @@ public:
 	*/
 	Drawable *newDrawable(const ThingTemplate *tmplate, DrawableStatus statusBits = DRAWABLE_STATUS_NONE );
 
-	static void parseObjectDefinition( INI* ini, const AsciiString& name, const AsciiString& reskinFrom );
+	static void parseObjectDefinition( INI* ini, const AsciiString& name, const AsciiString& reskinFrom, const AsciiString& childOf = AsciiString::TheEmptyString );	// the name childOf is guessed
 
 private:
 

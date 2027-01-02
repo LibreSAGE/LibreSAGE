@@ -529,8 +529,21 @@ void ModuleInfo::addModuleInfo(ThingTemplate *thingTemplate,
 															 const ModuleData* data, 
 															 Int interfaceMask, 
 															 Bool inheritable,
-                               Bool overrideableByLikeKind)
+                               Bool overrideableByLikeKind,
+                               Bool replaceSameTag)
 {
+
+	// The module of a ChildObject takes the place of the module of its parent with the same tag.
+	// A draw module has to be of the same type for that, otherwise the tag is an error below.
+	if( replaceSameTag )
+	{
+		const Nugget *drawNugget = thingTemplate->getDrawModuleInfo().getNuggetWithTag( moduleTag );
+		if( drawNugget == NULL || drawNugget->first == name )
+		{
+			AsciiString removedModuleName;
+			thingTemplate->removeModuleInfo( moduleTag, removedModuleName );
+		}
+	}
 
 	//
 	// there must be a module tag present, and it must be unique across all module infos
@@ -815,7 +828,7 @@ void ThingTemplate::parseModuleName(INI* ini, void *instance, void* store, const
 			throw INI_INVALID_DATA;
 		}
 	}
-	else
+	else if (ini->getLoadType() != INI_LOAD_CHILD_OBJECT)	// a child keeps the modules of its parent
 	{
 
 //    if (self->getName().compare("GLAVehicleQuadCannon"))
@@ -859,7 +872,8 @@ void ThingTemplate::parseModuleName(INI* ini, void *instance, void* store, const
 
 	Bool inheritable = (self->m_moduleParsingMode == MODULEPARSE_INHERITABLE);
   Bool overrideableByLikeKind = (self->m_moduleParsingMode == MODULEPARSE_OVERRIDEABLE_BY_LIKE_KIND);
-	mi->addModuleInfo(self, tokenStr, moduleTagStr, data, interfaceMask, inheritable, overrideableByLikeKind);
+	Bool replaceSameTag = (ini->getLoadType() == INI_LOAD_CHILD_OBJECT);
+	mi->addModuleInfo(self, tokenStr, moduleTagStr, data, interfaceMask, inheritable, overrideableByLikeKind, replaceSameTag);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1600,6 +1614,7 @@ void ThingTemplate::validate()
 		{
 			DEBUG_CRASH(("Structure %s has no armor, but probably should (StructureArmor) -- please fix it.)\n",getName().str()));
 		}
+#ifndef RTS_GAME_BFME	// The Battle for Middle-earth has structures without it
 		for (ArmorTemplateSetVector::const_iterator it = m_armorTemplateSets.begin(); it != m_armorTemplateSets.end(); ++it)
 		{
 			if (it->getDamageFX() == NULL)
@@ -1607,6 +1622,7 @@ void ThingTemplate::validate()
 				DEBUG_CRASH(("Structure %s has no ArmorDamageFX, and really should.\n",getName().str()));
 			}
 		}
+#endif
 	}
 
 #endif

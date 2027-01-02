@@ -375,7 +375,7 @@ AsciiString TheThingTemplateBeingParsedName;
 //-------------------------------------------------------------------------------------------------
 /** Parse Object entry */
 //-------------------------------------------------------------------------------------------------
-/*static*/ void ThingFactory::parseObjectDefinition( INI* ini, const AsciiString& name, const AsciiString& reskinFrom )
+/*static*/ void ThingFactory::parseObjectDefinition( INI* ini, const AsciiString& name, const AsciiString& reskinFrom, const AsciiString& childOf )
 {
 #if defined(_DEBUG) || defined(_INTERNAL)
 	TheThingTemplateBeingParsedName = name;
@@ -421,6 +421,26 @@ AsciiString TheThingTemplateBeingParsedName;
 		else
 		{
 			DEBUG_CRASH(("ObjectReskin must come after the original Object (%s, %s).\n",reskinFrom.str(),name.str()));
+			throw INI_INVALID_DATA;
+		}
+	}
+	else if (childOf.isNotEmpty())
+	{
+		const ThingTemplate* parentTmpl = TheThingFactory->findTemplate(childOf);
+		if (parentTmpl)
+		{
+			thingTemplate->copyFrom(parentTmpl);
+			thingTemplate->setCopiedFromDefault();
+
+			// a child may set every field, and its modules are added to those of its parent
+			INILoadType oldLoadType = ini->getLoadType();
+			ini->setLoadType( INI_LOAD_CHILD_OBJECT );
+			ini->initFromINI( thingTemplate, thingTemplate->getFieldParse() );
+			ini->setLoadType( oldLoadType );
+		}
+		else
+		{
+			DEBUG_CRASH(("ChildObject must come after the original Object (%s, %s).\n",childOf.str(),name.str()));
 			throw INI_INVALID_DATA;
 		}
 	}

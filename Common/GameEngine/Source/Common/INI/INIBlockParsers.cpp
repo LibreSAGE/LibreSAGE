@@ -74,6 +74,7 @@ static BlockParse theTypeTable[] =
 	{ NULL, "MultiplayerSettings",			INI::parseMultiplayerSettingsDefinition },
 	{ NULL, "MusicTrack",						INI::parseMusicTrackDefinition },
 	{ NULL, "Object",							INI::parseObjectDefinition },
+	{ NULL, "ChildObject",					INI::parseChildObjectDefinition },	// The Battle for Middle-earth
 	{ NULL, "ObjectCreationList",				INI::parseObjectCreationListDefinition },
 	{ NULL, "ObjectReskin",					INI::parseObjectReskinDefinition },
 	{ NULL, "ParticleSystem",					INI::parseParticleSystemDefinition },

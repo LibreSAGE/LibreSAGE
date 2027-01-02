@@ -59,4 +59,14 @@ void INI::parseObjectReskinDefinition( INI* ini )
 	ThingFactory::parseObjectDefinition(ini, name, reskinFrom);
 }
 
+//-------------------------------------------------------------------------------------------------
+/** Parse ChildObject entry of The Battle for Middle-earth. The name is guessed */
+//-------------------------------------------------------------------------------------------------
+void INI::parseChildObjectDefinition( INI* ini )
+{
+	AsciiString name = ini->getNextToken();
+	AsciiString childOf = ini->getNextToken();
+	ThingFactory::parseObjectDefinition(ini, name, AsciiString::TheEmptyString, childOf);
+}
+
 

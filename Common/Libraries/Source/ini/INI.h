@@ -51,7 +51,8 @@ enum INILoadType
 	INI_LOAD_INVALID,						///< invalid load type
 	INI_LOAD_OVERWRITE,					///< create new or load *over* existing data instance
 	INI_LOAD_CREATE_OVERRIDES,	///< create new or load into *new* override data instance
-	INI_LOAD_MULTIFILE					///< create new or continue loading into existing data instance.
+	INI_LOAD_MULTIFILE,					///< create new or continue loading into existing data instance.
+	INI_LOAD_CHILD_OBJECT				///< The Battle for Middle-earth: reading a ChildObject, which keeps the modules of its parent. The name is guessed
 };
 
 //-------------------------------------------------------------------------------------------------
@@ -200,6 +201,7 @@ public:
 	// data type parsing (the highest level of what type of thing we're parsing)
 	static void parseObjectDefinition( INI *ini );
 	static void parseObjectReskinDefinition( INI *ini );
+	static void parseChildObjectDefinition( INI *ini );	///< The name is guessed
 	static void parseWeaponTemplateDefinition( INI *ini );
 	static void parseScienceDefinition( INI *ini );
 	static void parseRankDefinition( INI *ini );
@@ -265,6 +267,7 @@ public:
 
 	inline AsciiString getFilename( void ) const { return m_filename; }
 	inline INILoadType getLoadType( void ) const { return m_loadType; }
+	inline void setLoadType( INILoadType loadType ) { m_loadType = loadType; }	///< The name is guessed
 	inline UnsignedInt getLineNum( void ) const { return m_lineNum; }
 	inline const char *getSeps( void ) const { return m_seps; }
 	inline const char *getSepsPercent( void ) const { return m_sepsPercent; }

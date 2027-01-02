@@ -43,17 +43,18 @@ Differences to Zero Hour that are done:
 - 15 new damage types, such as `SLASH`, and `DamageScalar` for the armor. The effects of damage (`DamageFX.ini`) have 16 types of their own, such as `GOOD_ARROW_PIERCE`. They are only read.
 - 85 new fields and 81 new sounds for the objects, and 96 new values of `KindOf`. An object can consist of several shapes (`AdditionalGeometry`) and has contact points, a weapon set can be limited with `OnlyAgainst`, and the block `LocomotorSet` replaces the field `Locomotor`. All of this is only read, so objects still collide with their first shape alone. Most new modules of the objects are not known yet.
 - Seven new modules that draw: `W3DScriptedModelDraw`, which most objects use, `W3DHordeModelDraw`, `W3DQuadrupedDraw`, `W3DFloorDraw`, `W3DLightDraw`, `W3DBuffDraw` and `W3DStreakDraw`. The ones for trucks, tanks and supplies build on the first, and there are 197 new model conditions. They are only read: animations, scripts (`BeginScript`) and effects of an animation do nothing.
+- `ChildObject`, an object that starts as a copy of another one. Unlike with `ObjectReskin`, it can change every field. It keeps the modules of its parent, and a module with the same tag replaces the parent's.
 
 Subsystems that are missing are listed in a comment in `GameEngine.cpp`.
 
 The original has 96 kinds of INI blocks, not counting those inside other blocks. Compared with the fields that its data uses:
 
-- **59 have no known gap**, but the comparison does not see inside blocks such as `Object` and its modules, nor unknown values of known fields.
+- **60 have no known gap**, but the comparison does not see inside blocks such as `Object` and its modules, nor unknown values of known fields.
 - **5 are known, but lack fields:** `AIData`, `CommandButton`, `ControlBarScheme`, `MouseCursor`, `Weather`.
-- **30 are unknown:**
+- **29 are unknown:**
   - Sound: `MiscEvaData`, `NewEvaEvent`, `PredefinedEvaEvent`
   - Campaign map: `LivingWorldAnimObject`, `LivingWorldArmyIcon`, `LivingWorldCampaign`, `LivingWorldMapInfo`, `LivingWorldObject`, `LivingWorldPlayerArmy`, `LivingWorldRegionCampaign`, `LivingWorldSound`
-  - Objects and rules: `AerialPathfindNoFlyZone`, `ChildObject`, `EmotionNugget`, `ExperienceLevel`, `ExperienceScalarTable`, `FactionVictoryData`, `HouseColor`, `LightPointLevel`, `ModifierList`, `VictorySystemData`
+  - Objects and rules: `AerialPathfindNoFlyZone`, `EmotionNugget`, `ExperienceLevel`, `ExperienceScalarTable`, `FactionVictoryData`, `HouseColor`, `LightPointLevel`, `ModifierList`, `VictorySystemData`
   - Display and input: `BannerType`, `BannerUI`, `CloudBreakEffect`, `DebugCommandMap`, `FontDefaultSettings`, `FontSubstitution`, `OptionGroup`, `WaterTextureList`, `WeatherData`
 
 ## What is not here

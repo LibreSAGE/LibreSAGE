@@ -441,7 +441,7 @@ public:
 
 	ModuleInfo() { }
 
-	void addModuleInfo( ThingTemplate *thingTemplate, const AsciiString& name, const AsciiString& moduleTag, const ModuleData* data, Int interfaceMask, Bool inheritable, Bool overrideableByLikeKind = FALSE );
+	void addModuleInfo( ThingTemplate *thingTemplate, const AsciiString& name, const AsciiString& moduleTag, const ModuleData* data, Int interfaceMask, Bool inheritable, Bool overrideableByLikeKind = FALSE, Bool replaceSameTag = FALSE );	// the name replaceSameTag is guessed
 	const ModuleInfo::Nugget *getNuggetWithTag( const AsciiString& tag ) const;
 
 	Int getCount() const 
@@ -825,6 +825,8 @@ protected:
 	static void parseLocomotorSetBlock(INI *ini, void *instance, void *store, const void *userData);
 
 	Bool removeModuleInfo(const AsciiString& moduleToRemove, AsciiString& clearedModuleNameOut);
+
+	friend class ModuleInfo;	// a module of a child object removes the one with its tag
 
 private:
 	static const FieldParse s_objectFieldParseTable[];		///< the parse table
