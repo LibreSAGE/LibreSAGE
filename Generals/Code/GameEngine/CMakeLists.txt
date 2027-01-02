@@ -2,7 +2,6 @@
 add_library(g_gameengine STATIC)
 
 target_sources(g_gameengine PRIVATE
-    Source/Common/Thing/ThingTemplate.cpp
     Source/Common/System/BuildAssistant.cpp
     Source/Common/System/MemoryInit.cpp
     Source/Common/RTS/ActionManager.cpp

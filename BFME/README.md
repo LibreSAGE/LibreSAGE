@@ -129,7 +129,7 @@ The main differences:
 - **New in BFME:** Apt (the user interface), `LivingWorld` (the campaign map), `HordeContain`, `WeaponEffects`, `LargeGroupAudio`, `assetmanager`, `taintmanager`, `W3DShader`.
 - **Based on Zero Hour code, at least in part.** 15 files exist in Zero Hour but not in Generals, such as `AIGuardRetaliate.cpp` and `W3DPropBuffer.cpp`. None exists only in Generals.
 
-Of the 509 files with a counterpart, 449 are in `Common` here; the other 60 are still in `Generals` or `GeneralsMD`.
+Of the 509 files with a counterpart, 450 are in `Common` here; the other 59 are still in `Generals` or `GeneralsMD`.
 
 ## Columns of FILES.csv
 

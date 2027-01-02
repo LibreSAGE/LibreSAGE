@@ -77,7 +77,7 @@ Code/GameEngine/Source/Common/Thing/Thing.cpp,wb,same path,G+ZH,,Common/GameEngi
 Code/GameEngine/Source/Common/Thing/Thing.h,wb,moved,G+ZH,GameEngine/Include/Common/Thing.h,Common/GameEngine/Include/Common/Thing.h,Common
 Code/GameEngine/Source/Common/Thing/ThingFactory.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/Common/Thing/ThingFactory.cpp,Common
 Code/GameEngine/Source/Common/Thing/ThingFactoryIniStatsHelper.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/Common/Thing/ThingTemplate.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/Common/Thing/ThingTemplate.cpp | GeneralsMD/Code/GameEngine/Source/Common/Thing/ThingTemplate.cpp,BFME
+Code/GameEngine/Source/Common/Thing/ThingTemplate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/Common/Thing/ThingTemplate.cpp,Common
 Code/GameEngine/Source/Common/UserPreferences.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/Common/UserPreferences.cpp | GeneralsMD/Code/GameEngine/Source/Common/UserPreferences.cpp,BFME
 Code/GameEngine/Source/Common/WaterTextureCollections.h,wb,new,,,,BFME
 Code/GameEngine/Source/GameClient/AnimationSoundModuleManager.cpp,wb,new,,,,BFME

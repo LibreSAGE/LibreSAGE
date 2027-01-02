@@ -42,7 +42,6 @@ target_sources(b_gameengine PRIVATE
     "${zerohour}/GameEngine/Source/Common/RTS/Player.cpp"
     "${zerohour}/GameEngine/Source/Common/System/BuildAssistant.cpp"
     "${zerohour}/GameEngine/Source/Common/System/MemoryInit.cpp"
-    "${zerohour}/GameEngine/Source/Common/Thing/ThingTemplate.cpp"
     "${zerohour}/GameEngine/Source/Common/UserPreferences.cpp"
     "${zerohour}/GameEngine/Source/GameClient/Drawable.cpp"
     "${zerohour}/GameEngine/Source/GameClient/GUI/ControlBar/ControlBar.cpp"

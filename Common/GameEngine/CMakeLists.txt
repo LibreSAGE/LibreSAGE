@@ -907,6 +907,7 @@ set(sources
     Source/Common/System/SaveGame/GameStateMap.cpp
     Source/Common/System/xferhelp.cpp
     Source/Common/Thing/ThingFactory.cpp
+    Source/Common/Thing/ThingTemplate.cpp
     Source/Common/Thing/Module.cpp
     Source/Common/Thing/ModuleFactory.cpp
     Source/GameClient/GUI/ControlBar/ControlBarMultiSelect.cpp
