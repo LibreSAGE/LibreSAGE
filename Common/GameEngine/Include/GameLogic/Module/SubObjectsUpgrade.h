@@ -67,7 +67,7 @@ public:
 	std::vector<AsciiString>					m_showSubObjectNames;
 	std::vector<AsciiString>					m_hideSubObjectNames;
 
-	// The Battle for Middle-earth. Only read. The names are guessed
+	// The Battle for Middle-earth. @todo only read. The names are guessed
 	struct UpgradeTexture
 	{
 		AsciiString oldTexture;

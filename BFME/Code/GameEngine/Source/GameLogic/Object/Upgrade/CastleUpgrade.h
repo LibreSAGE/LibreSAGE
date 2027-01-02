@@ -42,7 +42,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-/** Only read: nothing gets the upgrade */
+/** @todo only read: nothing gets the upgrade */
 //-------------------------------------------------------------------------------------------------
 class CastleUpgrade : public UpgradeModule
 {

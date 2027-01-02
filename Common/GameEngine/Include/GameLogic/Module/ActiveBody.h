@@ -62,7 +62,7 @@ public:
 	UnsignedInt m_subdualDamageHealRate;		///< Every this often, we drop subdual damage...
 	Real m_subdualDamageHealAmount;					///< by this much.
 
-	// The Battle for Middle-earth. Only read, except that InitialHealth is MaxHealth by default. The
+	// The Battle for Middle-earth. @todo only read, except that InitialHealth is MaxHealth by default. The
 	// names of the members and the type are guessed.
 	struct DamageCreation						///< something that is created when it gets damaged
 	{

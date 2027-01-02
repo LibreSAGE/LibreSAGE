@@ -261,7 +261,7 @@ public:
 	DamageTypeFlags m_damageParticleTypes;		///< flags used to play or not play the effects
 	FXDamageParticleSystemInfo m_particleSystem[ BODYDAMAGETYPE_COUNT ][ DAMAGE_MODULE_MAX_FX ];
 
-	// The Battle for Middle-earth. Only read. The names are guessed
+	// The Battle for Middle-earth. @todo only read. The names are guessed
 	std::vector<RubbleNeighbor> m_rubbleNeighbors;
 	std::vector<AsciiString> m_showSubObjects[ BODYDAMAGETYPE_COUNT ];
 	std::vector<AsciiString> m_hideSubObjects[ BODYDAMAGETYPE_COUNT ];

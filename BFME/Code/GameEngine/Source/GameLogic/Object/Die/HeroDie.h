@@ -45,7 +45,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-/** Only read: it does nothing when the object dies */
+/** @todo only read: it does nothing when the object dies */
 //-------------------------------------------------------------------------------------------------
 class HeroDie : public DieModule
 {

@@ -30,7 +30,7 @@
 #include "GameLogic/Module/CollideModule.h"
 
 //-------------------------------------------------------------------------------------------------
-/** Does nothing yet */
+/** @todo does nothing yet */
 //-------------------------------------------------------------------------------------------------
 class HordeMemberCollide : public CollideModule
 {

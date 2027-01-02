@@ -43,7 +43,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-/** Only read: the modifier is not applied */
+/** @todo only read: the modifier is not applied */
 //-------------------------------------------------------------------------------------------------
 class AttributeModifierUpgrade : public UpgradeModule
 {

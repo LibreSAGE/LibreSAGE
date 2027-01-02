@@ -44,7 +44,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-/** Only read: the tooltip stays as it is */
+/** @todo only read: the tooltip stays as it is */
 //-------------------------------------------------------------------------------------------------
 class TooltipUpgrade : public UpgradeModule
 {

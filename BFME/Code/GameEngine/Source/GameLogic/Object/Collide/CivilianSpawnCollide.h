@@ -44,7 +44,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-/** Only read: nobody is deleted */
+/** @todo only read: nobody is deleted */
 //-------------------------------------------------------------------------------------------------
 class CivilianSpawnCollide : public CollideModule
 {

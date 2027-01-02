@@ -120,7 +120,7 @@ private:
 	enum { MAX_PREREQ = 32 };
 	Int calcNumPrereqUnitsOwned(const Player *player, Int counts[MAX_PREREQ]) const;
 
-	std::vector<AsciiString>		m_prereqUpgrades;	///< PlayerUpgrade of The Battle for Middle-earth. Only read so far. The name is guessed.
+	std::vector<AsciiString>		m_prereqUpgrades;	///< PlayerUpgrade of The Battle for Middle-earth. @todo only read so far. The name is guessed.
 	std::vector<PrereqUnitRec>	m_prereqUnits;
 	ScienceVec									m_prereqSciences;
 };

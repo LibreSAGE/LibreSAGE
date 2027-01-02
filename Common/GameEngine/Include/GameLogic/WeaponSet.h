@@ -150,7 +150,7 @@ private:
 	const WeaponTemplate*		m_template[WEAPONSLOT_COUNT];
 	UnsignedInt							m_autoChooseMask[WEAPONSLOT_COUNT];
 	KindOfMaskType					m_preferredAgainst[WEAPONSLOT_COUNT];
-	KindOfMaskType					m_onlyAgainst[WEAPONSLOT_COUNT];	///< The Battle for Middle-earth. Only read so far. The name is guessed.
+	KindOfMaskType					m_onlyAgainst[WEAPONSLOT_COUNT];	///< The Battle for Middle-earth. @todo only read so far. The name is guessed.
 	Bool										m_isReloadTimeShared;
 	Bool										m_isWeaponLockSharedAcrossSets; ///< A weapon set so similar that it is safe to hold locks across
 

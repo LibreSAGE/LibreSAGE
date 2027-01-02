@@ -47,7 +47,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-/** Only read: the shapes stay as they are */
+/** @todo only read: the shapes stay as they are */
 //-------------------------------------------------------------------------------------------------
 class GeometryUpgrade : public UpgradeModule
 {

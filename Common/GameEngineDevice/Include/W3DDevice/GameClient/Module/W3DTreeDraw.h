@@ -64,7 +64,7 @@ public:
 
 	Bool m_doShadow;
 
-	// The Battle for Middle-earth. Only read, and the names are guessed.
+	// The Battle for Middle-earth. @todo only read, and the names are guessed.
 	AsciiString m_morphTreeName;	///< the tree that this one turns into
 	UnsignedInt m_morphFrames;
 	const FXList* m_morphFX;

@@ -93,7 +93,7 @@ public:
 	mutable UpgradeMaskType						m_activationMask;				///< Activation only supports a single name currently
 	mutable UpgradeMaskType						m_conflictingMask;			///< Conflicts support multiple listings, and they are an OR
 	mutable Bool											m_requiresAllTriggers;
-	AnimAndDuration										m_customAnimAndDuration;	///< The Battle for Middle-earth. Only read. The name is guessed
+	AnimAndDuration										m_customAnimAndDuration;	///< The Battle for Middle-earth. @todo only read. The name is guessed
 
 	UpgradeMuxData()
 	{

@@ -30,7 +30,7 @@
 #include "GameLogic/Module/ActiveBody.h"
 
 //-------------------------------------------------------------------------------------------------
-/** Not known yet how it differs from an ActiveBody */
+/** @todo not known yet how it differs from an ActiveBody */
 //-------------------------------------------------------------------------------------------------
 class OathbreakerBody : public ActiveBody
 {

@@ -42,7 +42,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-/** Only read: it has its own health */
+/** @todo only read: it has its own health */
 //-------------------------------------------------------------------------------------------------
 class SymbioticStructuresBody : public ActiveBody
 {

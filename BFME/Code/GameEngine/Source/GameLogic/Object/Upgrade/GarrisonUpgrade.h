@@ -30,7 +30,7 @@
 #include "GameLogic/Module/UpgradeModule.h"
 
 //-------------------------------------------------------------------------------------------------
-/** Does nothing yet */
+/** @todo does nothing yet */
 //-------------------------------------------------------------------------------------------------
 class GarrisonUpgrade : public UpgradeModule
 {

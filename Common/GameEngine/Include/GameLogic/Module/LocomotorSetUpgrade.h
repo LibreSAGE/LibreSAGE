@@ -45,7 +45,7 @@ class Thing;
 class LocomotorSetUpgradeModuleData : public UpgradeModuleData
 {
 public:
-	Bool m_killLocomotorUpgrade;	///< The Battle for Middle-earth. Only read. The name is guessed
+	Bool m_killLocomotorUpgrade;	///< The Battle for Middle-earth. @todo only read. The name is guessed
 
 	LocomotorSetUpgradeModuleData();
 

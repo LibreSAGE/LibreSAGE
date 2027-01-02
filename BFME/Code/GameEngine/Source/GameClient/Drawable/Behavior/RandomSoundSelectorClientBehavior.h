@@ -48,7 +48,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-/** Only read: drawables do not create it yet */
+/** @todo only read: drawables do not create it yet */
 //-------------------------------------------------------------------------------------------------
 class RandomSoundSelectorClientBehavior : public DrawableModule
 {

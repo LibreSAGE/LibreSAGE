@@ -44,7 +44,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-/** Only read: the level stays as it is */
+/** @todo only read: the level stays as it is */
 //-------------------------------------------------------------------------------------------------
 class LevelUpUpgrade : public UpgradeModule
 {

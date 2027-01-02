@@ -71,7 +71,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-/** Only read: nothing gets hurt. In the original it is an update, too */
+/** @todo only read: nothing gets hurt. In the original it is an update, too */
 //-------------------------------------------------------------------------------------------------
 class AODCrushCollide : public CollideModule
 {

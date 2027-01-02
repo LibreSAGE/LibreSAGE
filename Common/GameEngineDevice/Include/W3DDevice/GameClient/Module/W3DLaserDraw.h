@@ -60,7 +60,7 @@ public:
 	Real m_segmentOverlapRatio;
 	Real m_tilingScalar;
 
-	// The Battle for Middle-earth. Only read, and the names are guessed.
+	// The Battle for Middle-earth. @todo only read, and the names are guessed.
 	struct Envelope							///< how the opacity changes over time
 	{
 		Real initialOpacity;

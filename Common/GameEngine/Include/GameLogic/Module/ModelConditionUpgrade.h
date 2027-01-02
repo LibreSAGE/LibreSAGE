@@ -41,7 +41,7 @@ class ModelConditionUpgradeModuleData : public UpgradeModuleData
 public:
 	ModelConditionFlagType m_conditionFlag;
 
-	// The Battle for Middle-earth. Only read. The names are guessed
+	// The Battle for Middle-earth. @todo only read. The names are guessed
 	ModelConditionFlags m_addConditionFlags;
 	ModelConditionFlags m_removeConditionFlags;
 

@@ -52,7 +52,7 @@ public:
 	Int m_minimumMoney;		///< How much, if we get money
 	Int m_maximumMoney;		///< How much, if we get money
 
-	// The Battle for Middle-earth. Only read. The names are guessed
+	// The Battle for Middle-earth. @todo only read. The names are guessed
 	Real m_porterChance;
 	Real m_bannerChance;
 	Real m_levelUpChance;

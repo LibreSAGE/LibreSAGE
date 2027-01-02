@@ -46,7 +46,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-/** Only read: nobody gets hurt */
+/** @todo only read: nobody gets hurt */
 //-------------------------------------------------------------------------------------------------
 class PorcupineFormationBodyModule : public ActiveBody
 {

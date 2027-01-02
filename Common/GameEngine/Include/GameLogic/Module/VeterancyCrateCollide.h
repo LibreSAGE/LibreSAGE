@@ -47,7 +47,7 @@ public:
 	UnsignedInt m_rangeOfEffect;
 	Bool m_addsOwnerVeterancy;
 	Bool m_isPilot;
-	Int m_affectsUpToLevel;		///< The Battle for Middle-earth. Only read. The name is guessed
+	Int m_affectsUpToLevel;		///< The Battle for Middle-earth. @todo only read. The name is guessed
 
 	VeterancyCrateCollideModuleData()
 	{

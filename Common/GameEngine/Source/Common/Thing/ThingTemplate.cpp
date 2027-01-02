@@ -382,7 +382,7 @@ const FieldParse ThingTemplate::s_objectFieldParseTable[] =
 	{ "CrusherLevel",					ThingTemplate::parseCrushLevel,	NULL, offsetof( ThingTemplate, m_crusherLevel ) },
 	{ "CrushableLevel",				ThingTemplate::parseCrushLevel,	NULL, offsetof( ThingTemplate, m_crushableLevel ) },
 
-	// The Battle for Middle-earth. Only read so far.
+	// The Battle for Middle-earth. @todo only read so far.
 	{ "Hotkey", INI::parseAsciiString, NULL, offsetof( ThingTemplate, m_hotkey ) },
 	{ "ReviveText", INI::parseAndTranslateLabel, NULL, offsetof( ThingTemplate, m_reviveText ) },
 	{ "RecruitText", INI::parseAndTranslateLabel, NULL, offsetof( ThingTemplate, m_recruitText ) },

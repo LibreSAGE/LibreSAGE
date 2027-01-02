@@ -46,7 +46,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-/** Only read: it dies like an ActiveBody, and the upgrade does nothing */
+/** @todo only read: it dies like an ActiveBody, and the upgrade does nothing */
 //-------------------------------------------------------------------------------------------------
 class DetachableRiderBody : public ActiveBody
 {

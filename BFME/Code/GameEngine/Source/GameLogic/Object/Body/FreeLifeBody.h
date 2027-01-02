@@ -50,7 +50,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-/** Only read: it dies like an ActiveBody */
+/** @todo only read: it dies like an ActiveBody */
 //-------------------------------------------------------------------------------------------------
 class FreeLifeBody : public RespawnBody
 {

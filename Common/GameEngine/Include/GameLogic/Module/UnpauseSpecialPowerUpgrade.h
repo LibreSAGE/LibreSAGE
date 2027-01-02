@@ -53,7 +53,7 @@ public:
 	static void buildFieldParse(MultiIniFieldParse& p);
 
 	const SpecialPowerTemplate *m_specialPower;
-	Bool m_obeyRechargeOnTrigger;					///< The Battle for Middle-earth. Only read. The name is guessed
+	Bool m_obeyRechargeOnTrigger;					///< The Battle for Middle-earth. @todo only read. The name is guessed
 
 };
 

@@ -72,8 +72,8 @@ class ArmorUpgradeModuleData : public UpgradeModuleData
 public:
 	// The Battle for Middle-earth. The names are guessed
 	ArmorSetType	m_armorSetFlag;					///< the flag to set
-	Bool					m_killArmorUpgrade;			///< only read. Cancels earlier armor upgrades
-	Bool					m_ignoreArmorUpgrade;		///< only read
+	Bool					m_killArmorUpgrade;			///< @todo only read. Cancels earlier armor upgrades
+	Bool					m_ignoreArmorUpgrade;		///< @todo only read
 
 	ArmorUpgradeModuleData();
 

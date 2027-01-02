@@ -144,7 +144,7 @@ enum ThingTemplateAudioType
 	TTAUDIO_voiceAttackAir,						///< Unit is ordered to attack an airborne unit
 	TTAUDIO_voiceGuard,								///< Unit is ordered to guard an area
 
-	// The Battle for Middle-earth. Only read so far. "Group" is for a group of units. The names are
+	// The Battle for Middle-earth. @todo only read so far. "Group" is for a group of units. The names are
 	// guessed from the INI fields.
 	TTAUDIO_voiceSelectUnderConstruction,
 	TTAUDIO_voiceSelectGroup,
@@ -941,7 +941,7 @@ private:
 	Short					m_crusherLevel;							///< crusher > crushable level to actually crush
 	Short					m_crushableLevel;						///< Specifies the level of crushability (must be hit by a crusher greater than this to crush me).
 
-	// ---- The Battle for Middle-earth. Only read so far. The names of the members are guessed from
+	// ---- The Battle for Middle-earth. @todo only read so far. The names of the members are guessed from
 	// the INI fields: the original only contains the names of the fields.
 	AsciiString					m_hotkey;	///< label of the key
 	UnicodeString				m_reviveText;

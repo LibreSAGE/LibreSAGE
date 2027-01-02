@@ -59,7 +59,7 @@ public:
 	VeterancyLevelFlags		m_veterancyLevels;
 	ObjectStatusMaskType	m_exemptStatus;						///< die module is ignored if any of these status bits are set
 	ObjectStatusMaskType	m_requiredStatus;					///< die module is ignored if any of these status bits are clear
-	// The Battle for Middle-earth. Only read. The names are guessed
+	// The Battle for Middle-earth. @todo only read. The names are guessed
 	Real									m_damageAmountRequired;		///< the last hit needs this much damage, -1 for any
 	Real									m_minKillerAngle;					///< direction the last hit came from. Any if it is above the maximum
 	Real									m_maxKillerAngle;

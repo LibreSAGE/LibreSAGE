@@ -54,7 +54,7 @@ public:
 
 	const ObjectCreationList *m_ocl;			///< the object creation list to make
 
-	// The Battle for Middle-earth. Only read. The names are guessed
+	// The Battle for Middle-earth. @todo only read. The names are guessed
 	Real m_delay;
 	AsciiString m_removeUpgrade;
 	AsciiString m_grantUpgrade;

@@ -47,7 +47,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-/** Only read: it plays nothing. In the original it is an update and a die module, too */
+/** @todo only read: it plays nothing. In the original it is an update and a die module, too */
 //-------------------------------------------------------------------------------------------------
 class AudioLoopUpgrade : public UpgradeModule
 {

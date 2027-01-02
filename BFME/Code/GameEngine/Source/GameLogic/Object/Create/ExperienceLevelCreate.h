@@ -43,7 +43,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-/** Only read: the object starts with its normal level */
+/** @todo only read: the object starts with its normal level */
 //-------------------------------------------------------------------------------------------------
 class ExperienceLevelCreate : public CreateModule
 {

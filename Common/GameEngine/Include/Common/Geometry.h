@@ -121,7 +121,7 @@ private:
 	Real m_boundingCircleRadius;	///< not in INI file -- size of bounding circle (2d)
 	Real m_boundingSphereRadius;	///< not in INI -- size of bounding sphere (3d)
 
-	// The Battle for Middle-earth. Only read so far: everything else uses the first shape, without
+	// The Battle for Middle-earth. @todo only read so far: everything else uses the first shape, without
 	// its offset, and saved games do not have them. The names are guessed from the INI fields.
 	Coord3D m_offset;						///< of the first shape
 	AsciiString m_name;					///< of the first shape

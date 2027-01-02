@@ -65,7 +65,7 @@ public:
 	//And some more
 	AsciiString m_midMidLeftTireBoneName;
 	AsciiString m_midMidRightTireBoneName;
-	// The Battle for Middle-earth. Only read, and the names are guessed.
+	// The Battle for Middle-earth. @todo only read, and the names are guessed.
 	AsciiString m_frontLeftTireBoneName2;
 	AsciiString m_frontRightTireBoneName2;
 	AsciiString m_rearLeftTireBoneName2;

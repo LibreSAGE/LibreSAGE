@@ -20,7 +20,7 @@
 // Desc:   The particle systems: FXParticleSystem.ini
 //
 // A system is made of modules: what colors its particles, moves them, draws them and so on. So far
-// this only reads them. Nothing creates particles from them yet.
+// this only reads them. @todo nothing creates particles from them yet.
 //
 // The names of the files, the namespace, the classes, the fields and the default values are those of
 // the original. Most names of members are not known.
