@@ -131,6 +131,38 @@ public:
 };
 EMPTY_DTOR(EvaCheckInfo)
 
+//-------------------------------------------------------------------------------- EvaEventTemplate
+/** The Battle for Middle-earth has names instead of EvaMessage: 17 that the code knows
+	* (PredefinedEvaEvent), and others that the INI files define (NewEvaEvent). The names of the blocks
+	* and fields are those of the original, those of the structures and members are guessed.
+	* @todo The events are only read: nothing announces them yet. */
+struct EvaEventSideSound
+{
+	AsciiString m_side;
+	AsciiString m_sound;
+};
+
+struct EvaEventTemplate
+{
+	AsciiString m_name;
+	UnsignedInt m_priority;
+	UnsignedInt m_timeBetweenEventsMS;
+	UnsignedInt m_expirationTimeMS;
+	UnsignedInt m_quietTimeMS;			///< how long the event must not be reported before it can play
+	std::vector<EvaEventSideSound> m_sideSounds;
+
+	EvaEventTemplate() : m_priority(0), m_timeBetweenEventsMS(0), m_expirationTimeMS(0), m_quietTimeMS(0) { }
+};
+
+struct MiscEvaData
+{
+	Real m_enemySightedMaxVoicePositionScanRange;
+	UnsignedInt m_enemyCampDestroyedDamageTimeout;			///< in frames
+	UnsignedInt m_friendlyCampDestroyedDamageTimeout;	///< in frames
+
+	MiscEvaData() : m_enemySightedMaxVoicePositionScanRange(0.0f), m_enemyCampDestroyedDamageTimeout(0), m_friendlyCampDestroyedDamageTimeout(0) { }
+};
+
 //---------------------------------------------------------------------------------------- EvaCheck
 struct EvaCheck
 {
@@ -178,6 +210,10 @@ class Eva : public SubsystemInterface
 		
 		Bool m_enabled;
 
+		// The Battle for Middle-earth
+		std::vector<EvaEventTemplate> m_eventTemplates;
+		MiscEvaData m_miscData;
+
 	public:
 		Eva();
 		virtual ~Eva();
@@ -194,6 +230,11 @@ class Eva : public SubsystemInterface
 		const EvaCheckInfo *getEvaCheckInfo(AsciiString name);
 
 		void setShouldPlay(EvaMessage messageToPlay);
+
+		// The Battle for Middle-earth (the names are guessed)
+		EvaEventTemplate *findEventTemplate(const AsciiString& name);	///< NULL if there is none
+		EvaEventTemplate *newEventTemplate(const AsciiString& name);	///< with the values of DefaultEvaEvent
+		MiscEvaData *getMiscData() { return &m_miscData; }
 
 		void setEvaEnabled(Bool enabled);
 

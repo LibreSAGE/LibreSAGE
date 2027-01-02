@@ -508,6 +508,9 @@ const FieldParse VideoPlayer::m_videoFieldParseTable[] =
 {
 	{ "Filename",								INI::parseAsciiString,							NULL, offsetof( Video, m_filename) },
 	{ "Comment",								INI::parseAsciiString,							NULL, offsetof( Video, m_commentForWB) },
+	{ "HasSubtitles",						INI::parseBool,											NULL, offsetof( Video, m_hasSubtitles) },	// The Battle for Middle-earth
+	{ "Volume",									INI::parsePercentToReal,						NULL, offsetof( Video, m_volume) },	// The Battle for Middle-earth
+	{ "IsDefault",							INI::parseBool,											NULL, offsetof( Video, m_isDefault) },	// The Battle for Middle-earth
 	{ NULL,											NULL,																NULL, 0 },
 };
 

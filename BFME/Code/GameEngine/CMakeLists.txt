@@ -291,6 +291,7 @@ target_sources(b_gameengine PRIVATE
     Source/GameLogic/Object/WeaponEffects/ProjectileNugget.cpp
     Source/GameLogic/System/EmotionNugget.cpp
     Source/GameLogic/System/EmotionNugget.h
+    Source/GameLogic/System/GlobalWeatherSystem.cpp
 )
 
 # These differ between Generals and Zero Hour, so they are not in Common. BFME, which is based on

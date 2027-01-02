@@ -428,6 +428,22 @@ public:
 		MSG_META_PLACE_BEACON,
 		MSG_META_REMOVE_BEACON,
 
+		// The Battle for Middle-earth. The names of these values are guessed after those in CommandMap.ini
+		/// @todo nothing handles them yet
+		MSG_META_VIEW_HOME_BASE,
+		MSG_META_AUTO_SAVE,
+		MSG_META_CHAT_BUDDIES,
+		MSG_META_BEGIN_CAMERA_SCROLL_LEFT,
+		MSG_META_END_CAMERA_SCROLL_LEFT,
+		MSG_META_BEGIN_CAMERA_SCROLL_RIGHT,
+		MSG_META_END_CAMERA_SCROLL_RIGHT,
+		MSG_META_BEGIN_CAMERA_SCROLL_UP,
+		MSG_META_END_CAMERA_SCROLL_UP,
+		MSG_META_BEGIN_CAMERA_SCROLL_DOWN,
+		MSG_META_END_CAMERA_SCROLL_DOWN,
+		MSG_META_SPELL_STORE,
+		MSG_META_TOGGLE_FAST_FORWARD_MODE,
+
 		MSG_END_META_MESSAGES,											///< Marker to delineate "meta" messages
 
 		MSG_MOUSEOVER_DRAWABLE_HINT,								///< (drawableid) the given drawable is under the mouse, regardless of button states

@@ -27,6 +27,7 @@
 #include "Common/SubsystemInterface.h"
 #include "Common/Overridable.h"
 #include "Common/Override.h"
+#include "GameClient/ClientRandomValue.h"
 #include "WWMath/vector3.h"
 #include "WWMath/vector4.h"
 
@@ -53,6 +54,23 @@ class WeatherSetting : public Overridable
 		Bool    m_usePointSprites;		///<used to disable hardware point-sprite support.
 		Bool	m_snowEnabled;			///<enable/disable snow on the map.
 
+		// The Battle for Middle-earth. The names of these members are guessed after the fields.
+		// @todo only read: the snow uses the fields above, and there is no lightning yet
+		Real	m_snowBoxHeight;		///<height from which snow falls, instead of m_snowBoxDimensions
+		Real	m_snowSpacing;			///<instead of m_snowBoxDensity: less means more
+		Real	m_snowSpeed;			///<instead of m_snowVelocity
+		Bool	m_isSnowing;
+		Int		m_numberTiles;
+		Bool	m_lightningEnabled;
+		GameClientRandomVariable m_lightningFactor;	///<brightness of a flash, 0 to 1
+		Int		m_lightningDuration;	///<in frames
+		Real	m_lightningChance;
+		Bool	m_spellEnabled;
+		Int		m_spellDuration;
+		Coord2D	m_rampControl;			///<where the rain of a spell is faded in and out, 0 to 1 of its duration
+		Coord2D	m_rampSpacing;			///<least and greatest spacing
+		Coord2D	m_rampSpeed;			///<least and greatest speed
+
 	public:
 		WeatherSetting()
 		{
@@ -69,6 +87,23 @@ class WeatherSetting : public Overridable
 			m_snowEnabled=FALSE;
 			m_snowMaxPointSize=64.0f;
 			m_snowMinPointSize=0.0f;
+			m_snowBoxHeight=200.0f;
+			m_snowSpacing=50.0f;
+			m_snowSpeed=100.0f;
+			m_isSnowing=FALSE;
+			m_numberTiles=4;
+			m_lightningEnabled=FALSE;
+			m_lightningFactor.setRange(0.0f, 0.0f);
+			m_lightningDuration=30;
+			m_lightningChance=0.01f;
+			m_spellEnabled=TRUE;
+			m_spellDuration=200;
+			m_rampControl.x=0.3f;
+			m_rampControl.y=0.7f;
+			m_rampSpacing.x=50.0f;
+			m_rampSpacing.y=20.0f;
+			m_rampSpeed.x=0.0f;
+			m_rampSpeed.y=100.0f;
 		}
 
 		static const FieldParse m_weatherSettingFieldParseTable[];		///< the parse table for INI definition

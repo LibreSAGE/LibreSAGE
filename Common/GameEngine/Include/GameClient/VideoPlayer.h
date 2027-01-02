@@ -78,6 +78,14 @@ struct Video
 	AsciiString m_filename;																	///< should be filled with the filename on disk
 	AsciiString m_internalName;															///< should be our internal reference name
 	AsciiString m_commentForWB;
+
+	// The Battle for Middle-earth. The names of these members are guessed after the fields.
+	// @todo only read: nothing uses them yet
+	Bool m_hasSubtitles;
+	Real m_volume;																						///< 0 to 1
+	Bool m_isDefault;																				///< the block DefaultVideoData, which is no video
+
+	Video() : m_hasSubtitles(FALSE), m_volume(1.0f), m_isDefault(FALSE) { }
 };
 
 //===============================

@@ -51,6 +51,14 @@ void INI::parseVideoDefinition( INI* ini )
 	const char* c = ini->getNextToken();
 
 	Video video;
+
+	// The Battle for Middle-earth: the values that a video doesn't have are those of DefaultVideoData
+	const Video *defaultVideo = TheVideoPlayer->getVideo( AsciiString( "DefaultVideoData" ) );
+	if( defaultVideo )
+	{
+		video = *defaultVideo;
+		video.m_isDefault = FALSE;
+	}
 	video.m_internalName.set( c );
 
 	ini->initFromINI(&video, TheVideoPlayer->getFieldParse() );

@@ -182,6 +182,23 @@ static const LookupListRec GameMessageMetaTypeNames[] =
 	{ "CAMERA_RESET",															GameMessage::MSG_META_CAMERA_RESET },
 	{ "TOGGLE_CAMERA_TRACKING_DRAWABLE",					GameMessage::MSG_META_TOGGLE_CAMERA_TRACKING_DRAWABLE },
 	{ "TOGGLE_FAST_FORWARD_REPLAY",              GameMessage::MSG_META_TOGGLE_FAST_FORWARD_REPLAY },
+
+	// The Battle for Middle-earth
+	{ "VIEW_HOME_BASE",	GameMessage::MSG_META_VIEW_HOME_BASE },
+	{ "AUTO_SAVE",	GameMessage::MSG_META_AUTO_SAVE },
+	{ "CHAT_BUDDIES",	GameMessage::MSG_META_CHAT_BUDDIES },
+	{ "TOGGLE_ATTACKMOVE",	GameMessage::MSG_META_TOGGLE_ATTACKMOVE },
+	{ "BEGIN_CAMERA_SCROLL_LEFT",	GameMessage::MSG_META_BEGIN_CAMERA_SCROLL_LEFT },
+	{ "END_CAMERA_SCROLL_LEFT",	GameMessage::MSG_META_END_CAMERA_SCROLL_LEFT },
+	{ "BEGIN_CAMERA_SCROLL_RIGHT",	GameMessage::MSG_META_BEGIN_CAMERA_SCROLL_RIGHT },
+	{ "END_CAMERA_SCROLL_RIGHT",	GameMessage::MSG_META_END_CAMERA_SCROLL_RIGHT },
+	{ "BEGIN_CAMERA_SCROLL_UP",	GameMessage::MSG_META_BEGIN_CAMERA_SCROLL_UP },
+	{ "END_CAMERA_SCROLL_UP",	GameMessage::MSG_META_END_CAMERA_SCROLL_UP },
+	{ "BEGIN_CAMERA_SCROLL_DOWN",	GameMessage::MSG_META_BEGIN_CAMERA_SCROLL_DOWN },
+	{ "END_CAMERA_SCROLL_DOWN",	GameMessage::MSG_META_END_CAMERA_SCROLL_DOWN },
+	{ "SPELL_STORE",	GameMessage::MSG_META_SPELL_STORE },
+	{ "TOGGLE_FAST_FORWARD_MODE",	GameMessage::MSG_META_TOGGLE_FAST_FORWARD_MODE },
+
   	{ "DEMO_INSTANT_QUIT",												GameMessage::MSG_META_DEMO_INSTANT_QUIT },
 
 #if defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)//may be defined in GameCommon.h
@@ -716,6 +733,27 @@ MetaMapRec *MetaMap::getMetaMapRec(GameMessage::Type t)
 		throw INI_INVALID_DATA;
 
 	ini->initFromINI(map, TheMetaMapFieldParseTable);
+}
+
+//-------------------------------------------------------------------------------------------------
+/** DebugCommandMap of The Battle for Middle-earth, the keys of its debug builds. The original reads
+	* the blocks and throws them away. Here the commands that Zero Hour's debug builds have work. */
+//-------------------------------------------------------------------------------------------------
+/*static */ void MetaMap::parseDebugMetaMap(INI* ini)
+{
+	AsciiString name( ini->getNextToken() );
+	for (const LookupListRec* metaNames = GameMessageMetaTypeNames; metaNames->name; metaNames++)
+	{
+		if (name.compareNoCase( metaNames->name ) == 0)
+		{
+			ini->initFromINI( TheMetaMap->getMetaMapRec( (GameMessage::Type)metaNames->value ), TheMetaMapFieldParseTable );
+			return;
+		}
+	}
+
+	MetaMapRec *unused = newInstance(MetaMapRec);
+	ini->initFromINI( unused, TheMetaMapFieldParseTable );
+	unused->deleteInstance();
 }
 
 //-------------------------------------------------------------------------------------------------

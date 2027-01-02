@@ -27,11 +27,16 @@
 
 #include "Common/INI.h"
 #include "Common/INIBlockParsers.h"
+#include "GameClient/KeyDefs.h"
+#include "GameClient/MetaEvent.h"
 #include "GameLogic/ScriptEngine.h"
 
 extern void parseReallyLowMHz( INI* ini);		// GameLOD.cpp
 extern void parseAudioLowMHz( INI* ini);		// GameLOD.cpp
 extern void parseAudioLODDefinition( INI* ini);		// GameLOD.cpp
+extern void parsePredefinedEvaEvent( INI* ini);		// Eva.cpp (the names of these three are guessed)
+extern void parseNewEvaEvent( INI* ini);		// Eva.cpp
+extern void parseMiscEvaData( INI* ini);		// Eva.cpp
 
 //-------------------------------------------------------------------------------------------------
 /** This is the table of data types we can have in INI files.  To add a new data type
@@ -48,6 +53,7 @@ static BlockParse theTypeTable[] =
 	{ NULL, "Campaign",						INI::parseCampaignDefinition },
 	{ NULL, "CommandButton",					INI::parseCommandButtonDefinition },
 	{ NULL, "CommandMap",						INI::parseMetaMapDefinition },
+	{ NULL, "DebugCommandMap",				MetaMap::parseDebugMetaMap },	// The Battle for Middle-earth
 	{ NULL, "CommandSet",						INI::parseCommandSetDefinition },
 	{ NULL, "ControlBarScheme",				INI::parseControlBarSchemeDefinition },
 	{ NULL, "ControlBarResizer",				INI::parseControlBarResizerDefinition },
@@ -58,6 +64,9 @@ static BlockParse theTypeTable[] =
 	{ NULL, "DialogEvent",					INI::parseDialogDefinition },
 	{ NULL, "DrawGroupInfo",					INI::parseDrawGroupNumberDefinition },
 	{ NULL, "EvaEvent",						INI::parseEvaEvent },
+	{ NULL, "PredefinedEvaEvent",	parsePredefinedEvaEvent },	// The Battle for Middle-earth
+	{ NULL, "NewEvaEvent",				parseNewEvaEvent },					// The Battle for Middle-earth
+	{ NULL, "MiscEvaData",				parseMiscEvaData },					// The Battle for Middle-earth
 	{ NULL, "FXList",							INI::parseFXListDefinition },
 	{ NULL, "GameData",						INI::parseGameDataDefinition },
 	{ NULL, "InGameUI",						INI::parseInGameUIDefinition },

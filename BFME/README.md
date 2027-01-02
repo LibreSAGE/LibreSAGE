@@ -22,7 +22,7 @@ Of the modules that Zero Hour added, BFME registers only `ModelConditionUpgrade`
 
 `GameEngine.cpp` starts the subsystems in the order of the original. As in the original, `Data\INI\Default\SubsystemLegend.ini` says which files each of them loads.
 
-It loads `GameData.ini`, `GameLOD.ini`, `GameLODPresets.ini`, `Water.ini`, `Environment.ini`, `Language.ini`, the texts (`Lotr.csf`), the sounds (`AudioSettings.ini` to `MiscAudio.ini`), the sciences, upgrades, multiplayer settings, terrains, roads, ranks, kinds of computer players, `PlayerTemplate.ini`, `FXParticleSystem.ini`, `FXList.ini`, `Weapon.ini`, `ObjectCreationList.ini`, `Locomotor.ini`, `SpecialPower.ini`, `DamageFX.ini` and `Armor.ini`, and **stops with an error message at `Default\Object.ini`**, which uses modules that are not known yet, such as `AttributeModifierPoolUpdate`. Nothing is shown before that but an empty window. Many values are read but not used yet; the comments at the members say so.
+It loads `GameData.ini`, `GameLOD.ini`, `GameLODPresets.ini`, `Water.ini`, `Environment.ini`, `Language.ini`, the texts (`Lotr.csf`), the sounds (`AudioSettings.ini` to `MiscAudio.ini`), the sciences, upgrades, multiplayer settings, terrains, roads, ranks, kinds of computer players, `PlayerTemplate.ini`, `FXParticleSystem.ini`, `FXList.ini`, `Weapon.ini`, `ObjectCreationList.ini`, `Locomotor.ini`, `SpecialPower.ini`, `DamageFX.ini`, `Armor.ini`, `Weather.ini`, all objects, and everything that the user interface needs, such as `Mouse.ini`, `WindowTransitions.ini`, `InGameUI.ini`, `CommandButton.ini`, `CommandSet.ini`, `Eva.ini` and `Video.ini`, and **stops with an error message at `Default\AIData.ini`**, whose field `UseLowLODTrees` is not known yet. Nothing is shown before that but an empty window. Many values are read but not used yet; the comments at the members say so.
 
 Differences to Zero Hour that are done:
 
@@ -50,19 +50,23 @@ Differences to Zero Hour that are done:
 - Six new AI modules, such as `HordeAIUpdate` and `GiantBirdAIUpdate`, and the new fields of the known ones, such as `AttackPriority`, `AILuaEventsList` and, for workers, `HarvestTrees`. They are only read, so all but `FoundationAIUpdate` behave like an `AIUpdateInterface`.
 - 36 new special powers and abilities, such as `GiveUpgradeUpdate` and `TaintSpecialPower`, `SpecialPowerModule` as a module of its own, and the new fields of the known ones, such as `AttributeModifier`. They are only read, so the powers recharge without an effect.
 - The hordes and castles: `HordeContain`, `SiegeEngineContain`, `CastleBehavior` and eight other modules, `RiderChangeContain` of Zero Hour, and the new fields of `OpenContain` and `TransportContain`. They are only read: units of a horde are inside of it as in a transport, and castles do not unpack.
+- Cursors: ten new ones, and `.cur` files besides `.ani`.
+- Window transitions have a block `Transition` of their own instead of `Style`, and four new styles: `SOUNDFADE`, `IMAGEFADE`, `IMAGECROSSFADE` and `FREEZE_POST_LOAD_SOUNDS`. The new styles do nothing, and the frames and colors of the block are only read.
+- The user interface: new fields of `InGameUI`, 31 radius cursors, 36 fields, 13 options and 25 commands of the buttons, and sets of up to 20 buttons. Buttons can have several texts, images and sounds, one for each state, of which only the first is used. The rest is only read. The window for the sciences is that of Generals, with fewer buttons than in Zero Hour. The original shows its interface with Apt, which is not connected yet.
+- The announcements (`Eva.ini`) have names instead of a fixed list, 17 of which the code knows. They are only read, as are the kinds of weather (`WeatherData`), the lightning and the rain of a spell in `Weather.ini`, and the volume of the videos.
+- `DebugCommandMap`, the keys of the debug builds. The original reads and ignores them. Here those that Zero Hour's debug builds have work.
 - `ChildObject`, an object that starts as a copy of another one. Unlike with `ObjectReskin`, it can change every field. It keeps the modules of its parent, and a module with the same tag replaces the parent's.
 
 Subsystems that are missing are listed in a comment in `GameEngine.cpp`.
 
 The original has 96 kinds of INI blocks, not counting those inside other blocks. Compared with the fields that its data uses:
 
-- **60 have no known gap**, but the comparison does not see inside blocks such as `Object` and its modules, nor unknown values of known fields.
-- **5 are known, but lack fields:** `AIData`, `CommandButton`, `ControlBarScheme`, `MouseCursor`, `Weather`.
-- **29 are unknown:**
-  - Sound: `MiscEvaData`, `NewEvaEvent`, `PredefinedEvaEvent`
+- **69 have no known gap**, but the comparison does not see inside blocks such as `Object` and its modules, nor unknown values of known fields.
+- **1 is known, but lacks fields:** `AIData`.
+- **24 are unknown:**
   - Campaign map: `LivingWorldAnimObject`, `LivingWorldArmyIcon`, `LivingWorldCampaign`, `LivingWorldMapInfo`, `LivingWorldObject`, `LivingWorldPlayerArmy`, `LivingWorldRegionCampaign`, `LivingWorldSound`
   - Objects and rules: `AerialPathfindNoFlyZone`, `EmotionNugget`, `ExperienceLevel`, `ExperienceScalarTable`, `FactionVictoryData`, `HouseColor`, `LightPointLevel`, `ModifierList`, `VictorySystemData`
-  - Display and input: `BannerType`, `BannerUI`, `CloudBreakEffect`, `DebugCommandMap`, `FontDefaultSettings`, `FontSubstitution`, `OptionGroup`, `WaterTextureList`, `WeatherData`
+  - Display and input: `BannerType`, `BannerUI`, `CloudBreakEffect`, `FontDefaultSettings`, `FontSubstitution`, `OptionGroup`, `WaterTextureList`
 
 ## What is not here
 

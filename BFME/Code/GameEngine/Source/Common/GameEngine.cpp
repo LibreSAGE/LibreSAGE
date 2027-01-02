@@ -115,6 +115,8 @@
 
 extern void registerEnvironmentBlocks( void );		// INIEnvironment.cpp
 extern void clearEnvironmentSettings( void );			// INIEnvironment.cpp
+extern SubsystemInterface *TheGlobalWeatherSystem;	// GlobalWeatherSystem.cpp
+extern SubsystemInterface *createGlobalWeatherSystem( void );	// GlobalWeatherSystem.cpp
 extern SubsystemInterface *TheLargeGroupAudio;			// LargeGroupAudio.cpp
 extern SubsystemInterface *createLargeGroupAudio( void );	// LargeGroupAudio.cpp
 
@@ -264,7 +266,7 @@ void GameEngine::setFramesPerSecondLimit( Int fps )
 void GameEngine::init( void ) {} /// @todo: I changed this to take argc & argv so we can parse those after the GDF is loaded.  We need to rethink this immediately as it is a nasty hack
 
 /** The order of the subsystems is that of lotrbfme.exe. These are missing, as there is no code for them
-	* yet: TheGlobalWeatherSystem, TheEmotionSystem, TheLightPointSystem,
+	* yet: TheEmotionSystem, TheLightPointSystem,
 	* TheExperienceLevelSystem, TheAptPlayer, TheLivingWorldManager, TheAerialPathfinder,
 	* TheLivingWorldLogic, TheSplineService, TheAttributeModifierStore, TheTaintManager,
 	* TheLuaScriptEngine, TheHouseColorSystem, TheLivingWorldCampaignManager and TheVictorySystem.
@@ -346,6 +348,7 @@ void GameEngine::init( int argc, char *argv[] )
 		initSubsystem(TheTerrainTypes,"TheTerrainTypes", MSGNEW("GameEngineSubsystem") TerrainTypeCollection(), &xferCRC);
 		initSubsystem(TheTerrainRoads,"TheTerrainRoads", MSGNEW("GameEngineSubsystem") TerrainRoadCollection(), &xferCRC);
 		initSubsystem(TheCDManager,"TheCDManager", CreateCDManager(), NULL);
+		initSubsystem(TheGlobalWeatherSystem,"TheGlobalWeatherSystem", createGlobalWeatherSystem(), NULL);
 		initSubsystem(TheFunctionLexicon,"TheFunctionLexicon", createFunctionLexicon(), NULL);
 		initSubsystem(TheModuleFactory,"TheModuleFactory", createModuleFactory(), NULL);
 		initSubsystem(TheMessageStream,"TheMessageStream", createMessageStream(), NULL);

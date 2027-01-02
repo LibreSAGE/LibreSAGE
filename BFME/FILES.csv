@@ -480,7 +480,7 @@ Code/GameEngine/Source/GameLogic/System/EmotionSystem.cpp,wb,new,,,,BFME
 Code/GameEngine/Source/GameLogic/System/ExperienceLevelSystem.cpp,wb,new,,,,BFME
 Code/GameEngine/Source/GameLogic/System/GameLogic.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/System/GameLogic.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/System/GameLogic.cpp,BFME
 Code/GameEngine/Source/GameLogic/System/GameLogicDispatch.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/System/GameLogicDispatch.cpp,Common
-Code/GameEngine/Source/GameLogic/System/GlobalWeatherSystem.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/GlobalWeatherSystem.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/System/GlobalWeatherSystem.cpp,BFME
 Code/GameEngine/Source/GameLogic/System/HouseColor.cpp,wb,new,,,,BFME
 Code/GameEngine/Source/GameLogic/System/LightPointSystem.cpp,wb,new,,,,BFME
 Code/GameEngine/Source/GameLogic/System/LivingWorld/LivingWorldArmy.cpp,wb,new,,,,BFME

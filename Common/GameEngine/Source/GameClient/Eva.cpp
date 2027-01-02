@@ -187,6 +187,131 @@ void INI::parseEvaEvent( INI* ini )
 	ini->initFromINI( check, check->getFieldParse() );
 }
 
+//-------------------------------------------------------------------------------- EvaEventTemplate
+/// The events that the code of The Battle for Middle-earth knows, in the order of the original
+static const char *ThePredefinedEvaEventNames[] =
+{
+	"DefaultEvaEvent",
+	"BaseUnderAttack",
+	"AllyUnderAttack",
+	"BeaconDetected",
+	"GeneralLevelUp",
+	"UnitLevelUp",
+	"UpgradeComplete",
+	"CastleBreached",
+	"EnemyCampSighted",
+	"AllyDefeated",
+	"EnemyCampDestroyed",
+	"CampDestroyed",
+	"AllyCampDestroyed",
+	"BuildQueuePausedDueToCPLimit",
+	"CannotBuildDueToCPLimit",
+	"BuildingBeingStolen",
+	"BuildingStolen",
+	NULL
+};
+
+//-------------------------------------------------------------------------------------------------
+static Bool isPredefinedEvaEvent( const AsciiString& name )
+{
+	for (Int i = 0; ThePredefinedEvaEventNames[i]; ++i) {
+		if (name.compareNoCase(ThePredefinedEvaEventNames[i]) == 0)
+			return TRUE;
+	}
+	return FALSE;
+}
+
+//-------------------------------------------------------------------------------------------------
+static void parseEvaEventSideSound( INI *ini, void *instance, void *store, const void* userData )
+{
+	static const FieldParse myFieldParse[] =
+	{
+		{ "Side",		INI::parseAsciiString,	NULL,	offsetof( EvaEventSideSound, m_side ) },
+		{ "Sound",	INI::parseAsciiString,	NULL,	offsetof( EvaEventSideSound, m_sound ) },
+		{ 0, 0, 0, 0 },
+	};
+	EvaEventSideSound sound;
+	ini->initFromINI( &sound, myFieldParse );
+
+	((std::vector<EvaEventSideSound> *)store)->push_back( sound );
+}
+
+//-------------------------------------------------------------------------------------------------
+static const FieldParse TheEvaEventTemplateFieldParseTable[] =
+{
+	{ "Priority",							INI::parseUnsignedInt,		NULL,	offsetof( EvaEventTemplate, m_priority ) },
+	{ "TimeBetweenEventsMS",	INI::parseUnsignedInt,		NULL,	offsetof( EvaEventTemplate, m_timeBetweenEventsMS ) },
+	{ "ExpirationTimeMS",			INI::parseUnsignedInt,		NULL,	offsetof( EvaEventTemplate, m_expirationTimeMS ) },
+	{ "QuietTimeMS",					INI::parseUnsignedInt,		NULL,	offsetof( EvaEventTemplate, m_quietTimeMS ) },
+	{ "SideSound",						parseEvaEventSideSound,		NULL,	offsetof( EvaEventTemplate, m_sideSounds ) },
+	{ 0, 0, 0, 0 },
+};
+
+//-------------------------------------------------------------------------------------------------
+void parsePredefinedEvaEvent( INI *ini )
+{
+	AsciiString name( ini->getNextToken() );
+	if (!isPredefinedEvaEvent( name )) {
+		DEBUG_CRASH(("'%s' is not a predefined Eva event name", name.str()));
+		throw INI_INVALID_DATA;
+	}
+	ini->initFromINI( TheEva->newEventTemplate( name ), TheEvaEventTemplateFieldParseTable );
+}
+
+//-------------------------------------------------------------------------------------------------
+/** @todo a map.ini can define an event again, until the map ends */
+//-------------------------------------------------------------------------------------------------
+void parseNewEvaEvent( INI *ini )
+{
+	AsciiString name( ini->getNextToken() );
+	if (name.compareNoCase( "None" ) == 0 || isPredefinedEvaEvent( name ) || TheEva->findEventTemplate( name )) {
+		DEBUG_CRASH(("'%s' cannot be used as a new Eva event's name", name.str()));
+		throw INI_INVALID_DATA;
+	}
+	ini->initFromINI( TheEva->newEventTemplate( name ), TheEvaEventTemplateFieldParseTable );
+}
+
+//-------------------------------------------------------------------------------------------------
+void parseMiscEvaData( INI *ini )
+{
+	static const FieldParse myFieldParse[] =
+	{
+		{ "EnemySightedMaxVoicePositionScanRange",	INI::parseReal,									NULL,	offsetof( MiscEvaData, m_enemySightedMaxVoicePositionScanRange ) },
+		{ "EnemyCampDestroyedDamageTimeoutMS",			INI::parseDurationUnsignedInt,	NULL,	offsetof( MiscEvaData, m_enemyCampDestroyedDamageTimeout ) },
+		{ "FriendlyCampDestroyedDamageTimeoutMS",		INI::parseDurationUnsignedInt,	NULL,	offsetof( MiscEvaData, m_friendlyCampDestroyedDamageTimeout ) },
+		{ 0, 0, 0, 0 },
+	};
+	ini->initFromINI( TheEva->getMiscData(), myFieldParse );
+}
+
+//-------------------------------------------------------------------------------------------------
+EvaEventTemplate *Eva::findEventTemplate(const AsciiString& name)
+{
+	for (size_t i = 0; i < m_eventTemplates.size(); ++i) {
+		if (name.compareNoCase(m_eventTemplates[i].m_name) == 0)
+			return &m_eventTemplates[i];
+	}
+	return NULL;
+}
+
+//-------------------------------------------------------------------------------------------------
+EvaEventTemplate *Eva::newEventTemplate(const AsciiString& name)
+{
+	EvaEventTemplate event;
+	EvaEventTemplate *found = findEventTemplate( AsciiString( ThePredefinedEvaEventNames[0] ) );
+	if (found)
+		event = *found;
+	event.m_name = name;
+
+	found = findEventTemplate( name );
+	if (found) {
+		*found = event;
+		return found;
+	}
+	m_eventTemplates.push_back( event );
+	return &m_eventTemplates.back();
+}
+
 //----------------------------------------------------------------------------------- EvaSideSounds
 static void parseSideSoundsList( INI *ini, void *instance, void *store, const void* userData )
 {
@@ -267,6 +392,9 @@ void Eva::init()
 {
 	// parse the INI here, etc.
 	INI ini;
+#ifdef RTS_GAME_BFME
+	ini.load( AsciiString( "Data\\INI\\Default\\Eva.ini" ), INI_LOAD_OVERWRITE, NULL);
+#endif
 	ini.load( AsciiString( "Data\\INI\\Eva.ini" ), INI_LOAD_OVERWRITE, NULL);
 }
 

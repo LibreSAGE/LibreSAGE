@@ -120,6 +120,22 @@ const FieldParse WeatherSetting::m_weatherSettingFieldParseTable[] =
 	{ "SnowVelocity",							INI::parseReal,NULL,			offsetof( WeatherSetting, m_snowVelocity ) },
 	{ "SnowPointSprites",						INI::parseBool,NULL,			offsetof( WeatherSetting, m_usePointSprites ) },
 	{ "SnowEnabled",							INI::parseBool,NULL,			offsetof( WeatherSetting, m_snowEnabled ) },
+
+	// The Battle for Middle-earth
+	{ "SnowBoxHeight",	INI::parseReal,	NULL,	offsetof( WeatherSetting, m_snowBoxHeight ) },
+	{ "SnowSpacing",	INI::parseReal,	NULL,	offsetof( WeatherSetting, m_snowSpacing ) },
+	{ "SnowSpeed",	INI::parseReal,	NULL,	offsetof( WeatherSetting, m_snowSpeed ) },
+	{ "IsSnowing",	INI::parseBool,	NULL,	offsetof( WeatherSetting, m_isSnowing ) },
+	{ "NumberTiles",	INI::parseInt,	NULL,	offsetof( WeatherSetting, m_numberTiles ) },
+	{ "LightningEnabled",	INI::parseBool,	NULL,	offsetof( WeatherSetting, m_lightningEnabled ) },
+	{ "LightningFactor",	INI::parseGameClientRandomVariable,	NULL,	offsetof( WeatherSetting, m_lightningFactor ) },
+	{ "LightningDuration",	INI::parseInt,	NULL,	offsetof( WeatherSetting, m_lightningDuration ) },
+	{ "LightningChance",	INI::parseReal,	NULL,	offsetof( WeatherSetting, m_lightningChance ) },
+	{ "SpellEnabled",	INI::parseBool,	NULL,	offsetof( WeatherSetting, m_spellEnabled ) },
+	{ "SpellDuration",	INI::parseInt,	NULL,	offsetof( WeatherSetting, m_spellDuration ) },
+	{ "RampControl",	INI::parseCoord2D,	NULL,	offsetof( WeatherSetting, m_rampControl ) },
+	{ "RampSpacing",	INI::parseCoord2D,	NULL,	offsetof( WeatherSetting, m_rampSpacing ) },
+	{ "RampSpeed",	INI::parseCoord2D,	NULL,	offsetof( WeatherSetting, m_rampSpeed ) },
 	{ 0, 0, 0, 0 },
 };
 

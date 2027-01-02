@@ -372,6 +372,7 @@ public:
 	void update() { }
 
 	static void parseMetaMap(INI* ini);
+	static void parseDebugMetaMap(INI* ini);	///< DebugCommandMap of The Battle for Middle-earth (the name is guessed)
 	const MetaMapRec *getFirstMetaMapRec() const { return m_metaMaps; }
 };
 
