@@ -2274,7 +2274,7 @@ void HeightMapRenderObjClass::renderExtraBlendTiles(void)
 
 		if (!vb || !ib) return;
 
-		const UnsignedByte* data = m_map->getDataPtr();
+		const HeightSampleType* data = m_map->getDataPtr();
 
 		//Loop over visible terrain and extract all the tiles that need extra blend
 		Int drawEdgeY=m_map->getDrawOrgY()+m_map->getDrawHeight()-1;

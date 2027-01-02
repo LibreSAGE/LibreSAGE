@@ -57,6 +57,7 @@ Differences to Zero Hour that are done:
 - `DebugCommandMap`, the keys of the debug builds. The original reads and ignores them. Here those that Zero Hour's debug builds have work.
 - New fields of `AIData.ini`, such as `FormationColumns` and `MeleeApproachDist`, and its block `AttackPriority`, which says what a unit attacks first. They are only read, except for `MaxRetaliateDistance` and `RetaliateFriendsRadius`, new names for known fields.
 - The list of the maps has descriptions, `isScenarioMP`, and who can play at which position (`PlayerPosition`). They are only read and written back. The names of the maps are labels, which are not looked up yet.
+- Maps: [MAP.md](../doc/MAP.md#support-in-this-repository) lists what is read, skipped, and read but not used. There are 141 script actions and 47 conditions that Zero Hour does not have. They do nothing yet.
 - `ChildObject`, an object that starts as a copy of another one. Unlike with `ObjectReskin`, it can change every field. It keeps the modules of its parent, and a module with the same tag replaces the parent's.
 
 Subsystems that are missing are listed in a comment in `GameEngine.cpp`.

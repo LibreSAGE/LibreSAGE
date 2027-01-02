@@ -857,6 +857,20 @@ Bool WorldHeightMap::ParseLightingDataChunk(DataChunkInput &file, DataChunkInfo 
 					TheWritableGlobalData->m_terrainLighting[i+TIME_OF_DAY_FIRST][j].lightPos.z = file.readReal();
 				}
 			}
+			if (info->version >= K_LIGHTING_VERSION_7) {
+				/// @todo Use the 3 lights for infantry: ambient, diffuse and position of each.
+				for (Int j=0; j<3*9; j++) {
+					file.readReal();
+				}
+			}
+		}
+		if (info->version >= K_LIGHTING_VERSION_7) {
+			/// @todo Use the value for shadows, which is no color here. What follows it is unknown.
+			file.readReal();
+			while (!file.atEndOfChunk()) {
+				file.readByte();
+			}
+			return true;
 		}
 		if (!file.atEndOfChunk()) {
 			UnsignedInt shadowColor = file.readInt();
@@ -926,7 +940,7 @@ Bool WorldHeightMap::ParseHeightMapData(DataChunkInput &file, DataChunkInfo *inf
 	}
 
 	m_dataSize = file.readInt();
-	m_data = MSGNEW("WorldHeightMap_ParseHeightMapData") UnsignedByte[m_dataSize];
+	m_data = MSGNEW("WorldHeightMap_ParseHeightMapData") HeightSampleType[m_dataSize];
 	if (m_dataSize <= 0 || (m_dataSize != (m_width*m_height))) {
 		throw ERROR_CORRUPT_FILE_FORMAT	;
 	}
@@ -940,7 +954,7 @@ Bool WorldHeightMap::ParseHeightMapData(DataChunkInput &file, DataChunkInfo *inf
   fillSeismicZVelocities( 0 );
 
 
-	file.readArrayOfBytes((char *)m_data, m_dataSize);
+	readHeights(file, info->version);
 	// Resize me. 
 	if (info->version == K_HEIGHT_MAP_VERSION_1) {
 		Int newWidth = (m_width+1)/2;
@@ -1000,11 +1014,11 @@ Bool WorldHeightMap::ParseSizeOnly(DataChunkInput &file, DataChunkInfo *info, vo
 	}
 
 	m_dataSize = file.readInt();
-	m_data = MSGNEW("WorldHeightMap_ParseSizeOnly") UnsignedByte[m_dataSize];
+	m_data = MSGNEW("WorldHeightMap_ParseSizeOnly") HeightSampleType[m_dataSize];
 	if (m_dataSize <= 0 || (m_dataSize != (m_width*m_height))) {
 		throw ERROR_CORRUPT_FILE_FORMAT	;
 	}
-	file.readArrayOfBytes((char *)m_data, m_dataSize);
+	readHeights(file, info->version);
 	// Resize me. 
 	if (info->version == K_HEIGHT_MAP_VERSION_1) {
 		Int newWidth = (m_width+1)/2;
@@ -1032,6 +1046,40 @@ Bool WorldHeightMap::ParseBlendTileDataChunk(DataChunkInput &file, DataChunkInfo
 {
 	WorldHeightMap *pThis = (WorldHeightMap *)userData;
 	return pThis->ParseBlendTileData(file, info, userData);
+}
+
+/** Reads the heights. Up to version 4 they have 8 bits. */
+void WorldHeightMap::readHeights(DataChunkInput &file, Int version)
+{
+#ifdef RTS_GAME_BFME
+	if (version < K_HEIGHT_MAP_VERSION_5) {
+		UnsignedByte *data = new UnsignedByte[m_dataSize];
+		file.readArrayOfBytes((char *)data, m_dataSize);
+		for (Int i=0; i<m_dataSize; i++) {
+			m_data[i] = data[i]*16;
+		}
+		delete[] data;
+		return;
+	}
+#endif
+	file.readArrayOfBytes((char *)m_data, m_dataSize*sizeof(HeightSampleType));
+}
+
+/** Reads the index of a blend or a cliff mapping for each cell. They have 32 bits since version 14. */
+void WorldHeightMap::readBlendIndices(DataChunkInput &file, Int version, BlendIndexType *indices)
+{
+#ifdef RTS_GAME_BFME
+	if (version < K_BLEND_TILE_VERSION_14) {
+		Short *data = new Short[m_dataSize];
+		file.readArrayOfBytes((char *)data, m_dataSize*sizeof(Short));
+		for (Int i=0; i<m_dataSize; i++) {
+			indices[i] = data[i];
+		}
+		delete[] data;
+		return;
+	}
+#endif
+	file.readArrayOfBytes((char *)indices, m_dataSize*sizeof(BlendIndexType));
 }
 
 /** Function to read in the tiles for a texture class. */
@@ -1091,9 +1139,9 @@ Bool WorldHeightMap::ParseBlendTileData(DataChunkInput &file, DataChunkInfo *inf
 		throw ERROR_CORRUPT_FILE_FORMAT	;
 	}
 	m_tileNdxes = MSGNEW("WorldHeightMap_ParseBlendTileData") Short[m_dataSize];
-	m_cliffInfoNdxes = MSGNEW("WorldHeightMap_ParseBlendTileData") Short[m_dataSize]; 
-	m_blendTileNdxes = MSGNEW("WorldHeightMap_ParseBlendTileData") Short[m_dataSize];
-	m_extraBlendTileNdxes = MSGNEW("WorldHeightMap_ParseBlendTileData") Short[m_dataSize];
+	m_cliffInfoNdxes = MSGNEW("WorldHeightMap_ParseBlendTileData") BlendIndexType[m_dataSize]; 
+	m_blendTileNdxes = MSGNEW("WorldHeightMap_ParseBlendTileData") BlendIndexType[m_dataSize];
+	m_extraBlendTileNdxes = MSGNEW("WorldHeightMap_ParseBlendTileData") BlendIndexType[m_dataSize];
 	// Note - we have one less cell than the width & height. But for paranoia, allocate
 	// extra row. jba.
 	// 
@@ -1108,16 +1156,16 @@ Bool WorldHeightMap::ParseBlendTileData(DataChunkInput &file, DataChunkInfo *inf
 	memset(m_cellCliffState,0,numBytesX*numBytesY);	//clear all flags
 
 	file.readArrayOfBytes((char*)m_tileNdxes, m_dataSize*sizeof(Short));
-	file.readArrayOfBytes((char*)m_blendTileNdxes, m_dataSize*sizeof(Short));
+	readBlendIndices(file, info->version, m_blendTileNdxes);
 	if (info->version >= K_BLEND_TILE_VERSION_6) {
-		file.readArrayOfBytes((char*)m_extraBlendTileNdxes, m_dataSize*sizeof(Short));
+		readBlendIndices(file, info->version, m_extraBlendTileNdxes);
 		//Allow clearing of extra blend tiles via ini and resaving of map.
 		//Useful for flushing out initial maps made with buggy 3-way blending.
 		if (!TheGlobalData->m_use3WayTerrainBlends)
-			memset(m_extraBlendTileNdxes,0,m_dataSize*sizeof(Short));		
+			memset(m_extraBlendTileNdxes,0,m_dataSize*sizeof(BlendIndexType));		
 	} 
 	if (info->version >= K_BLEND_TILE_VERSION_5) {
-		file.readArrayOfBytes((char*)m_cliffInfoNdxes, m_dataSize*sizeof(Short));
+		readBlendIndices(file, info->version, m_cliffInfoNdxes);
 	} 
 	if (info->version >= K_BLEND_TILE_VERSION_7) {
 		Int byteWidth = (m_width+7)/8;
@@ -1138,6 +1186,19 @@ Bool WorldHeightMap::ParseBlendTileData(DataChunkInput &file, DataChunkInfo *inf
 		}
 	} else {
 		initCliffFlagsFromHeights();
+	}
+	if (info->version >= K_BLEND_TILE_VERSION_10) {
+		/// @todo Use these flags: impassable to players, narrow passage, taintable, extra passable.
+		Int numFlags = 1;
+		if (info->version >= K_BLEND_TILE_VERSION_11) numFlags++;
+		if (info->version >= K_BLEND_TILE_VERSION_14) numFlags++;
+		if (info->version >= K_BLEND_TILE_VERSION_15) numFlags++;
+		Int flagBytes = m_height*((m_width+7)/8);
+		UnsignedByte *data = new UnsignedByte[flagBytes];
+		for (i=0; i<numFlags; i++) {
+			file.readArrayOfBytes((char*)data, flagBytes);
+		}
+		delete[] data;
 	}
 	m_numBitmapTiles = file.readInt();
 	DEBUG_ASSERTCRASH(m_numBitmapTiles>0 && m_numBitmapTiles<2048, ("Unlikely numBitmapTiles."));
@@ -2003,7 +2064,7 @@ Bool WorldHeightMap::getExtraAlphaUVData(Int xIndex, Int yIndex, float U[4], flo
 	*cliff = FALSE;
 
 	if ( (ndx>=0) && (ndx<m_dataSize) && m_tileNdxes) {
-		Short blendNdx = m_extraBlendTileNdxes[ndx];
+		BlendIndexType blendNdx = m_extraBlendTileNdxes[ndx];
 		if (blendNdx == 0) {
 			return FALSE;
 		} else {
@@ -2092,7 +2153,7 @@ void WorldHeightMap::getAlphaUVData(Int xIndex, Int yIndex, float U[4], float V[
 	Bool needFlip = false;
 
 	if ((ndx<m_dataSize) && m_tileNdxes) {
-		Short blendNdx = m_blendTileNdxes[ndx];
+		BlendIndexType blendNdx = m_blendTileNdxes[ndx];
 		if (fullTile) blendNdx = 0;
 		if (blendNdx == 0) {
 			stretchedForCliff = getUVForTileIndex(ndx, m_tileNdxes[ndx], U, V, fullTile);		
@@ -2439,7 +2500,7 @@ UnsignedByte * WorldHeightMap::getPointerToTileData(Int xIndex, Int yIndex, Int 
 	TBlendTileInfo *pBlend = NULL;  
 	Short tileNdx = m_tileNdxes[ndx];
 	if (getRawTileData(tileNdx, width, s_buffer, DATA_LEN_BYTES)) {
-		Short blendTileNdx = m_blendTileNdxes[ndx];
+		BlendIndexType blendTileNdx = m_blendTileNdxes[ndx];
 		if (blendTileNdx>0 && blendTileNdx < NUM_BLEND_TILES) {
 			pBlend = &m_blendedTiles[blendTileNdx];
 			if (getRawTileData(pBlend->blendNdx, width, s_blendBuffer, DATA_LEN_BYTES)) {

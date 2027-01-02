@@ -166,6 +166,18 @@ Bool PolygonTrigger::ParsePolygonTriggersDataChunk(DataChunkInput &file, DataChu
 			isRiver = file.readByte();
 			riverStart = file.readInt();
 		}
+		if (info->version >= K_TRIGGERS_VERSION_5) {
+			/// @todo Use the look of the water.
+			Int k;
+			for (k=0; k<6; k++) {
+				file.readAsciiString();	// textures: river, noise, alpha edge, sparkle, bump map, sky
+			}
+			file.readByte();	// additive blending
+			file.readInt();		// color, four bytes
+			for (k=0; k<3; k++) {
+				file.readReal();	// scroll speed U and V, alpha
+			}
+		}
 
 		numPoints = file.readInt(); 
 		PolygonTrigger *pTrig = newInstance(PolygonTrigger)(numPoints+1);	

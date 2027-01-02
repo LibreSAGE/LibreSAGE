@@ -610,12 +610,13 @@ Only ROTWK ships `.scb` files (five). The entries for the other games come from 
 
 ## Support in this repository
 
-The games here read the chunks of Generals and Zero Hour. Newer chunks are skipped, but **newer versions of known chunks are not rejected**: the parsers only check for minimum versions. From reading the code (not tested), a BFME map would go wrong at these places:
+Generals and Zero Hour read their own chunks. Newer chunks are skipped, but **newer versions of known chunks are not rejected**: the parsers only check for minimum versions. A BFME map would go wrong there, for example because its heights have 16 bits.
 
-- `HeightMapData` 5: the 16-bit samples would be read as 8-bit ones.
-- `BlendTileData` 10 and later: the additional flags and 32-bit indices would shift everything that follows.
-- `SidesList` 5 and 6: teams and scripts would be expected inside.
-- `PolygonTriggers` 5: the water settings would be read as points.
+The BFME build also reads `HeightMapData` 5, `BlendTileData` 10 to 15, `SidesList` 5 and 6 with `Teams` and `PlayerScriptsList`, `ScriptGroup` 3, `PolygonTriggers` 5 and `GlobalLighting` 7. Some of it is read but not used yet: the additional flags of the cells, the look of the water, the lights for infantry and the value for shadows. Script actions and conditions that Zero Hour does not have do nothing.
+
+It skips `BuildLists`, `MPPositionList`, `LibraryMapLists`, `CastleTemplates`, `EnvironmentData`, `NamedCameras` and `SkyboxSettings`.
+
+Objects name their owner as `player/team`, because several players can have teams of the same name. If there is no such team, and the name begins with `Plyr`, the original takes the first team of the player whose faction has the rest of the name: `PlyrGondor/...` is for `FactionGondor`.
 
 | Chunk | Code |
 |---|---|

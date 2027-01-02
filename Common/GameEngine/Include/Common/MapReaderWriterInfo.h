@@ -36,6 +36,7 @@
 #define K_HEIGHT_MAP_VERSION_2	2	// Height map cell = 10.0
 #define K_HEIGHT_MAP_VERSION_3	3	// Added m_borderSize
 #define K_HEIGHT_MAP_VERSION_4	4	// Major rev. See comments at bottom of file.
+#define K_HEIGHT_MAP_VERSION_5	5	// The Battle for Middle-earth: heights have 16 bits.
 #define K_BLEND_TILE_VERSION_1	1	// Height map cell = 5.0
 #define K_BLEND_TILE_VERSION_2	2	// Height map cell = 10.0
 #define K_BLEND_TILE_VERSION_3	3	// Added long diagonal blends.
@@ -44,6 +45,11 @@
 #define K_BLEND_TILE_VERSION_6	6	// Added extra blend layer for 3 textures in cell.
 #define K_BLEND_TILE_VERSION_7	7	// Added flag for painting passable/impassable to cells.
 #define K_BLEND_TILE_VERSION_8	8	// Added flag for painting passable/impassable to cells.
+// The Battle for Middle-earth:
+#define K_BLEND_TILE_VERSION_10	10	// Added flag for cells that are impassable to players.
+#define K_BLEND_TILE_VERSION_11	11	// Added flag for narrow passages.
+#define K_BLEND_TILE_VERSION_14	14	// Blend and cliff indices have 32 bits. Added flag for taintable cells.
+#define K_BLEND_TILE_VERSION_15	15	// Added flag for extra passable cells.
 #define K_OBJECTS_VERSION_1			1	// no dict
 #define K_OBJECTS_VERSION_2			2	// includes dict
 #define K_OBJECTS_VERSION_3			3	// includes dict
@@ -54,9 +60,11 @@
 #define K_TRIGGERS_VERSION_2 2		// Added m_isWaterArea
 #define K_TRIGGERS_VERSION_3 3		// Added m_isRiver & m_riverStart
 #define K_TRIGGERS_VERSION_4 4		// Added layer name.
+#define K_TRIGGERS_VERSION_5 5		// The Battle for Middle-earth: added the look of water.
 #define K_LIGHTING_VERSION_1	1
 #define K_LIGHTING_VERSION_2	2	// Added 2 additional global lights for objects.
 #define K_LIGHTING_VERSION_3	3	// Added 2 additional global lights for terrain.
+#define K_LIGHTING_VERSION_7	7	// The Battle for Middle-earth: added 3 lights for infantry.
 #define K_WORLDDICT_VERSION_1 1
 #define K_MAPPREVIEW_VERSION_1 1
 /** Virtual helper class, so that we can write map data using FILE* or CFile. */

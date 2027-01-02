@@ -60,7 +60,11 @@ class Shadow;
 enum WaypointID ENUM_INT;
 
 #define MAP_XY_FACTOR			(10.0f)	 //How wide and tall each height map square is in world space.
+#ifdef RTS_GAME_BFME
+#define MAP_HEIGHT_SCALE	(MAP_XY_FACTOR/256.0f)	//the heights have 16 bits, in steps of 1/16 of those below.
+#else
 #define MAP_HEIGHT_SCALE	(MAP_XY_FACTOR/16.0f)		//divide all map heights by 8.
+#endif
 
 // m_flags bit values.
 enum {
