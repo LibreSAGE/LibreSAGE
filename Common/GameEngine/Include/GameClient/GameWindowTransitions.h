@@ -85,6 +85,12 @@ CONTROL_BAR_ARROW_TRANSITION,
 SCORE_SCALE_UP_TRANSITION,
 REVERSE_SOUND_TRANSITION,
 
+// The Battle for Middle-earth. The names of these values are guessed
+FREEZE_POST_LOAD_SOUNDS_TRANSITION,
+IMAGE_CROSS_FADE_TRANSITION,
+IMAGE_FADE_TRANSITION,
+SOUND_FADE_TRANSITION,
+
 MAX_TRANSITION_WINDOW_STYLES				///< Keep this last
 };
 
@@ -105,6 +111,12 @@ static const LookupListRec TransitionStyleNames[] =
 	{ "CONTROLBARARROW",			CONTROL_BAR_ARROW_TRANSITION },
 	{ "SCORESCALEUP",			SCORE_SCALE_UP_TRANSITION },
 	{ "REVERSESOUND",			REVERSE_SOUND_TRANSITION },
+
+	// The Battle for Middle-earth
+	{ "FREEZE_POST_LOAD_SOUNDS",	FREEZE_POST_LOAD_SOUNDS_TRANSITION },
+	{ "IMAGECROSSFADE",			IMAGE_CROSS_FADE_TRANSITION },
+	{ "IMAGEFADE",			IMAGE_FADE_TRANSITION },
+	{ "SOUNDFADE",			SOUND_FADE_TRANSITION },
 	
 	
 
@@ -620,6 +632,19 @@ public:
 	Int m_frameDelay;					// what frame number we start on
 	Int m_style;							// the style we'll be using
 
+// The Battle for Middle-earth: the fields of the block Transition. The names of the members are
+// guessed.
+// @todo They are only read: the transitions use the frames and the colour of Zero Hour, and the
+//       four new styles do nothing.
+	Int m_startFrame;					// -1 if it isn't in the INI file: then that of the style
+	Int m_endFrame;						// as m_startFrame
+	RGBColor m_fadeColor;
+	const Image *m_fadeImage;
+	const Image *m_crossFadeImage;
+	UnsignedInt m_viewsToFade;	// bits of Tactical, World and Shell: whose sounds SOUNDFADE fades
+	Bool m_leaveSilent;
+	Bool m_fadeInUnfrozenSounds;
+
 // standard vars
 	NameKeyType	m_winID;
 	GameWindow *m_win;
@@ -671,6 +696,7 @@ public:
 	const FieldParse *getFieldParse() const { return m_gameWindowTransitionsFieldParseTable; }								///< returns the parsing fields
 	static const FieldParse m_gameWindowTransitionsFieldParseTable[];																				///< the parse table
 	static void parseWindow( INI* ini, void *instance, void *store, const void *userData );
+	static void parseTransition( INI* ini, void *instance, void *store, const void *userData );	///< the block Transition of The Battle for Middle-earth (the name is guessed)
 
 	void setGroup(AsciiString groupName, Bool immidiate = FALSE);		// THis will be the next group to fire off.
 	void reverse( AsciiString groupName );// reverse the animations for the current group.

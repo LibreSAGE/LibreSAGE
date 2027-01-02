@@ -140,6 +140,14 @@ Transition *getTransitionForStyle( Int style )
 	case SCORE_SCALE_UP_TRANSITION:
 		return NEW ScoreScaleUpTransition;
 
+	// The Battle for Middle-earth
+	/// @todo write these transitions, in files of their own (GUI/Transitions/SoundFadeTransition.cpp ...)
+	case FREEZE_POST_LOAD_SOUNDS_TRANSITION:
+	case IMAGE_CROSS_FADE_TRANSITION:
+	case IMAGE_FADE_TRANSITION:
+	case SOUND_FADE_TRANSITION:
+		return NULL;
+
 	default:
 		DEBUG_ASSERTCRASH(FALSE, ("getTransitionForStyle:: An invalid style was passed in. Style = %d", style));
 		return NULL;
@@ -151,6 +159,15 @@ TransitionWindow::TransitionWindow( void )
 {
 	m_currentFrameDelay = m_frameDelay = 0;
 	m_style = 0;
+
+	m_startFrame = -1;
+	m_endFrame = -1;
+	m_fadeColor.red = m_fadeColor.green = m_fadeColor.blue = 0.0f;
+	m_fadeImage = NULL;
+	m_crossFadeImage = NULL;
+	m_viewsToFade = 0;
+	m_leaveSilent = FALSE;
+	m_fadeInUnfrozenSounds = FALSE;
 
 	m_winID = NAMEKEY_INVALID;
 	m_win = NULL;
@@ -186,7 +203,8 @@ Bool TransitionWindow::init( void )
 		delete m_transition;
 
 	m_transition = getTransitionForStyle( m_style );
-	m_transition->init(m_win);
+	if(m_transition)
+		m_transition->init(m_win);
 
 	// The window tells us when it is destroyed.
 	if(m_win)
@@ -197,6 +215,9 @@ Bool TransitionWindow::init( void )
 
 void TransitionWindow::update( Int frame )
 {
+	if(m_transition == NULL)
+		return;
+
 	if(frame < m_currentFrameDelay || frame > (m_currentFrameDelay + m_transition->getFrameLength()))
 		return;
 	
@@ -235,7 +256,8 @@ void TransitionWindow::unlinkGameWindow(GameWindow* win)
 	if (m_win != win)
 		return;
 
-	m_transition->unlinkGameWindow(win);
+	if(m_transition)
+		m_transition->unlinkGameWindow(win);
 	m_win = NULL;
 }
 
@@ -581,12 +603,35 @@ TransitionGroup *GameWindowTransitionsHandler::findGroup( AsciiString groupName 
 	return NULL;
 }
 
+/** Transition = <style> ... End. In the original each style has a table of its own: StartFrame and
+	* EndFrame for all of them, and the others for the styles that use them. */
+void GameWindowTransitionsHandler::parseTransition( INI* ini, void *instance, void *store, const void *userData )
+{
+	static const char *viewNames[] = { "Tactical", "World", "Shell", NULL };
+	static const FieldParse myFieldParse[] = 
+		{
+			{ "StartFrame",						INI::parseInt,					NULL,				offsetof( TransitionWindow, m_startFrame ) },
+			{ "EndFrame",							INI::parseInt,					NULL,				offsetof( TransitionWindow, m_endFrame ) },
+			{ "FadeColor",						INI::parseRGBColor,			NULL,				offsetof( TransitionWindow, m_fadeColor ) },							// SCREENFADE
+			{ "FadeImage",						INI::parseMappedImage,	NULL,				offsetof( TransitionWindow, m_fadeImage ) },							// IMAGEFADE, IMAGECROSSFADE
+			{ "CrossFadeImage",				INI::parseMappedImage,	NULL,				offsetof( TransitionWindow, m_crossFadeImage ) },				// IMAGECROSSFADE
+			{ "ViewsToFade",					INI::parseBitString32,	viewNames,	offsetof( TransitionWindow, m_viewsToFade ) },						// SOUNDFADE
+			{ "LeaveSilent",					INI::parseBool,					NULL,				offsetof( TransitionWindow, m_leaveSilent ) },						// SOUNDFADE
+			{ "FadeInUnfrozenSounds",	INI::parseBool,					NULL,				offsetof( TransitionWindow, m_fadeInUnfrozenSounds ) },	// FREEZE_POST_LOAD_SOUNDS
+			{ NULL,							NULL,											NULL, 0 }  // keep this last
+		};
+	TransitionWindow *transWin = (TransitionWindow *)instance;
+	INI::parseLookupList( ini, instance, &transWin->m_style, TransitionStyleNames );
+	ini->initFromINI( transWin, myFieldParse );
+}
+
 void GameWindowTransitionsHandler::parseWindow( INI* ini, void *instance, void *store, const void *userData )
 {
 	static const FieldParse myFieldParse[] = 
 		{
 			{ "WinName",				INI::parseAsciiString,		NULL,									offsetof( TransitionWindow, m_winName ) },
       { "Style",					INI::parseLookupList,			TransitionStyleNames,	offsetof( TransitionWindow, m_style ) },
+			{ "Transition",			GameWindowTransitionsHandler::parseTransition,	NULL,	0 },	// The Battle for Middle-earth, instead of Style
 			{ "FrameDelay",			INI::parseInt,						NULL,									offsetof( TransitionWindow, m_frameDelay ) },
 			{ NULL,							NULL,											NULL, 0 }  // keep this last
 		};
