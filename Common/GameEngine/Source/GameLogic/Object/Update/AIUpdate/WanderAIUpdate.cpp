@@ -42,11 +42,11 @@ WanderAIUpdateModuleData::WanderAIUpdateModuleData()
 }
 
 //-------------------------------------------------------------------------------------------------
-/** ModelConditionState <condition>. The name of this function is guessed. */
+/** ModelConditionState:<condition>. The name of this function is guessed. */
 //-------------------------------------------------------------------------------------------------
 static void parseConditionForEntry( INI *ini, void * /*instance*/, void *store, const void * /*userData*/ )
 {
-	if( stricmp( ini->getNextToken(), "ModelConditionState" ) != 0 )
+	if( strcmp( ini->getNextToken( ini->getSepsColon() ), "ModelConditionState" ) != 0 )
 	{
 		DEBUG_CRASH(( "[LINE: %d - FILE: '%s'] ModelConditionState expected\n", ini->getLineNum(), ini->getFilename().str() ));
 		throw INI_INVALID_DATA;
