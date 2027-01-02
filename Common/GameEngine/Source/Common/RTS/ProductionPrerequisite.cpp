@@ -75,6 +75,7 @@ void ProductionPrerequisite::init()
 {
 	m_prereqUnits.clear();
 	m_prereqSciences.clear();
+	m_prereqUpgrades.clear();
 	
 }
 

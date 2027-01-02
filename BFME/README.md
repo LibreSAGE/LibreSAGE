@@ -22,7 +22,7 @@ Of the modules that Zero Hour added, BFME registers only `ModelConditionUpgrade`
 
 `GameEngine.cpp` starts the subsystems in the order of the original. As in the original, `Data\INI\Default\SubsystemLegend.ini` says which files each of them loads.
 
-It loads `GameData.ini`, `GameLOD.ini`, `GameLODPresets.ini`, `Water.ini`, `Environment.ini`, `Language.ini`, the texts (`Lotr.csf`), the sounds (`AudioSettings.ini` to `MiscAudio.ini`), the sciences, upgrades, multiplayer settings, terrains, roads, ranks, kinds of computer players, `PlayerTemplate.ini`, `FXParticleSystem.ini`, `FXList.ini`, `Weapon.ini`, `ObjectCreationList.ini`, `Locomotor.ini`, `SpecialPower.ini`, `DamageFX.ini` and `Armor.ini`, and **stops with an error message at `Default\Object.ini`**, which has fields that are not known yet, such as `VoiceSelectGroup`. Nothing is shown before that but an empty window. Many values are read but not used yet; the comments at the members say so.
+It loads `GameData.ini`, `GameLOD.ini`, `GameLODPresets.ini`, `Water.ini`, `Environment.ini`, `Language.ini`, the texts (`Lotr.csf`), the sounds (`AudioSettings.ini` to `MiscAudio.ini`), the sciences, upgrades, multiplayer settings, terrains, roads, ranks, kinds of computer players, `PlayerTemplate.ini`, `FXParticleSystem.ini`, `FXList.ini`, `Weapon.ini`, `ObjectCreationList.ini`, `Locomotor.ini`, `SpecialPower.ini`, `DamageFX.ini` and `Armor.ini`, and **stops with an error message at `Default\Object.ini`**, which uses modules that are not known yet, such as `AttributeModifierPoolUpdate`. Nothing is shown before that but an empty window. Many values are read but not used yet; the comments at the members say so.
 
 Differences to Zero Hour that are done:
 
@@ -41,6 +41,7 @@ Differences to Zero Hour that are done:
 - New fields for the locomotors, and other units for some known ones: `Acceleration` and `Braking` are times, and `MinSpeed`, `MinTurnSpeed`, `SpeedDamaged`, `Lift` and `LiftDamaged` are percentages. They are only read, so nothing can move yet.
 - 85 new special powers. They are only read, as are `LightPointCost` and `PalantirMovie`.
 - 15 new damage types, such as `SLASH`, and `DamageScalar` for the armor. The effects of damage (`DamageFX.ini`) have 16 types of their own, such as `GOOD_ARROW_PIERCE`. They are only read.
+- 85 new fields and 81 new sounds for the objects, and 96 new values of `KindOf`. An object can consist of several shapes (`AdditionalGeometry`) and has contact points, a weapon set can be limited with `OnlyAgainst`, and the block `LocomotorSet` replaces the field `Locomotor`. All of this is only read, so objects still collide with their first shape alone. The new modules of the objects are not known yet.
 
 Subsystems that are missing are listed in a comment in `GameEngine.cpp`.
 

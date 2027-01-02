@@ -35,6 +35,9 @@
 #define DEFINE_GEOMETRY_NAMES							// for GeometryNames[]
 #define DEFINE_BUILD_COMPLETION_NAMES			// for BuildCompletionNames[]
 #define DEFINE_EDITOR_SORTING_NAMES				// for EditorSortingNames[]
+#define DEFINE_THING_CLASS_NAMES					// for ThingClassNames[]
+#define DEFINE_DEAD_COLLIDE_SIZE_NAMES		// for DeadCollideSizeNames[]
+#define DEFINE_LOCOMOTORSET_NAMES					// for TheLocomotorSetNames[]
 #define DEFINE_RADAR_PRIORITY_NAMES				// for RadarPriorityNames[]
 #define DEFINE_BUILDABLE_STATUS_NAMES			// for BuildableStatusNames[]
 
@@ -64,6 +67,7 @@
 #include "GameClient/Shadow.h"
 
 #include "GameLogic/Armor.h"
+#include "GameLogic/Locomotor.h"
 #include "GameLogic/Module/AIUpdate.h"
 #include "GameLogic/Module/SpecialPowerModule.h"
 #include "GameLogic/Object.h"
@@ -109,6 +113,43 @@ AudioEventRTS ThingTemplate::s_audioEventNoSound;
 	after checking around for other opinions).
 
 */
+
+//-------------------------------------------------------------------------------------------------
+/** Where the editor lists an object (The Battle for Middle-earth). The first names are those of
+	* EditorSorting. The strings are from the original, the name of the list is guessed. */
+//-------------------------------------------------------------------------------------------------
+static const char *TheBrowserNames[] = 
+{
+	"NONE", "STRUCTURE", "UNIT", "SHRUBBERY", "MISC_MAN_MADE", "MISC_NATURAL", "DEBRIS",
+	"SYSTEM", "AUDIO", "TEST", "FOR_REVIEW", "ROAD", "WAYPOINT", "EMITTERS", "SCORCH",
+	"OBSOLETE", "NEXT", "GONDOR", "ROHAN", "MORDOR", "ISENGARD", "NEUTRAL", "PROPS", "HEROES",
+	"TROOPS", "REGION", "MINAS_TIRITH", "OSGILIATH", "DEAD_MARSHES", "EDORAS", "HELMS_DEEP",
+	"PATHS_OF_DEAD", "FANGORN_FOREST", "MISTY_MOUNTAINS", "RIVENDELL", "MORIA", "SHIRE",
+	"MISC_VILLAGE", "MISC_TALL_GRASSLAND", "MISC_TOWN", "MISC_WOODLAND", "MISC_WATER", "ROCKS",
+	"TREES", "WEATHERTOP", "LOTHLORIEN", "AMON_HEN", "CIRITH_UNGOL", "ITHILIEN", "MOUNTAINS",
+	"GRASSLANDS", "FORESTS", "BARREN", "AI", "TACTICAL_MARKERS", "CINEMATICS", "SKYBOXES",
+	"ATMOSPHERIC_EFFECTS",
+
+	NULL
+};
+
+//-------------------------------------------------------------------------------------------------
+/** A list of names, stored as their numbers. None clears it. The name of the function is guessed. */
+//-------------------------------------------------------------------------------------------------
+static void parseBrowser(INI *ini, void * /*instance*/, void *store, const void *userData)
+{
+	std::vector<Int> *v = (std::vector<Int>*)store;
+	v->clear();
+	for (const char *token = ini->getNextTokenOrNull(); token; token = ini->getNextTokenOrNull())
+	{
+		if (stricmp(token, "None") == 0)
+		{
+			v->clear();
+			return;
+		}
+		v->push_back(INI::scanIndexList(token, (ConstCharPtrArray)userData));
+	}
+}
 
 // NOTE NOTE NOTE -- s_objectFieldParseTable and s_objectReskinFieldParseTable must be updated in tandem -- see comment above
 const FieldParse ThingTemplate::s_objectFieldParseTable[] = 
@@ -196,6 +237,89 @@ const FieldParse ThingTemplate::s_objectFieldParseTable[] =
 	{ "VoiceSurrender",				INI::parseDynamicAudioEventRTS,	NULL,		offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceSurrender]) },
 #endif
 	{ "VoiceDefect",					INI::parseDynamicAudioEventRTS,	NULL,		offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceDefect]) },
+	// The Battle for Middle-earth
+	{ "VoiceSelectUnderConstruction", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceSelectUnderConstruction] ) },
+	{ "VoiceSelectGroup", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceSelectGroup] ) },
+	{ "VoiceSelectBattle", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceSelectBattle] ) },
+	{ "VoiceSelectBattleGroup", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceSelectBattleGroup] ) },
+	{ "VoiceMoveGroup", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceMoveGroup] ) },
+	{ "VoiceAttackGroup", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackGroup] ) },
+	{ "VoiceAttackCharge", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackCharge] ) },
+	{ "VoiceAttackChargeGroup", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackChargeGroup] ) },
+	{ "VoiceAttackAirGroup", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackAirGroup] ) },
+	{ "VoiceGuardGroup", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceGuardGroup] ) },
+	{ "VoiceAlert", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAlert] ) },
+	{ "VoiceFullyCreated", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceFullyCreated] ) },
+	{ "VoiceRetreatToCastle", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceRetreatToCastle] ) },
+	{ "VoiceRetreatToCastleGroup", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceRetreatToCastleGroup] ) },
+	{ "VoiceMoveToCamp", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceMoveToCamp] ) },
+	{ "VoiceMoveToCampGroup", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceMoveToCampGroup] ) },
+	{ "VoiceAttackStructure", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackStructure] ) },
+	{ "VoiceAttackStructureGroup", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackStructureGroup] ) },
+	{ "VoiceAttackMachine", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackMachine] ) },
+	{ "VoiceAttackMachineGroup", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackMachineGroup] ) },
+	{ "VoiceMoveWhileAttacking", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceMoveWhileAttacking] ) },
+	{ "VoiceMoveWhileAttackingGroup", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceMoveWhileAttackingGroup] ) },
+	{ "VoiceAmbushed", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAmbushed] ) },
+	{ "VoiceCombineWithHorde", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceCombineWithHorde] ) },
+	{ "VoiceEnterStateAttack", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceEnterStateAttack] ) },
+	{ "VoiceEnterStateAttackCharge", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceEnterStateAttackCharge] ) },
+	{ "VoiceEnterStateAttackAir", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceEnterStateAttackAir] ) },
+	{ "VoiceEnterStateAttackStructure", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceEnterStateAttackStructure] ) },
+	{ "VoiceEnterStateAttackMachine", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceEnterStateAttackMachine] ) },
+	{ "VoiceEnterStateMove", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceEnterStateMove] ) },
+	{ "VoiceEnterStateRetreatToCastle", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceEnterStateRetreatToCastle] ) },
+	{ "VoiceEnterStateMoveToCamp", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceEnterStateMoveToCamp] ) },
+	{ "VoiceEnterStateMoveWhileAttacking", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceEnterStateMoveWhileAttacking] ) },
+	{ "VoiceSelect2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceSelect2] ) },
+	{ "VoiceSelectGroup2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceSelectGroup2] ) },
+	{ "VoiceSelectBattle2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceSelectBattle2] ) },
+	{ "VoiceSelectBattleGroup2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceSelectBattleGroup2] ) },
+	{ "VoiceMove2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceMove2] ) },
+	{ "VoiceMoveGroup2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceMoveGroup2] ) },
+	{ "VoiceAttack2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttack2] ) },
+	{ "VoiceAttackGroup2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackGroup2] ) },
+	{ "VoiceAttackCharge2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackCharge2] ) },
+	{ "VoiceAttackChargeGroup2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackChargeGroup2] ) },
+	{ "VoiceFear2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceFear2] ) },
+	{ "VoiceCreated2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceCreated2] ) },
+	{ "VoiceTaskComplete2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceTaskComplete2] ) },
+	{ "VoiceDefect2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceDefect2] ) },
+	{ "VoiceAttackAir2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackAir2] ) },
+	{ "VoiceAttackAirGroup2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackAirGroup2] ) },
+	{ "VoiceGuard2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceGuard2] ) },
+	{ "VoiceGuardGroup2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceGuardGroup2] ) },
+	{ "VoiceAlert2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAlert2] ) },
+	{ "VoiceFullyCreated2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceFullyCreated2] ) },
+	{ "VoiceRetreatToCastle2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceRetreatToCastle2] ) },
+	{ "VoiceRetreatToCastleGroup2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceRetreatToCastleGroup2] ) },
+	{ "VoiceMoveToCamp2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceMoveToCamp2] ) },
+	{ "VoiceMoveToCampGroup2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceMoveToCampGroup2] ) },
+	{ "VoiceAttackStructure2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackStructure2] ) },
+	{ "VoiceAttackStructureGroup2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackStructureGroup2] ) },
+	{ "VoiceAttackMachine2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackMachine2] ) },
+	{ "VoiceAttackMachineGroup2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackMachineGroup2] ) },
+	{ "VoiceMoveWhileAttacking2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceMoveWhileAttacking2] ) },
+	{ "VoiceMoveWhileAttackingGroup2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceMoveWhileAttackingGroup2] ) },
+	{ "VoiceAmbushed2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAmbushed2] ) },
+	{ "VoiceCombineWithHorde2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceCombineWithHorde2] ) },
+	{ "VoiceEnterStateAttack2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceEnterStateAttack2] ) },
+	{ "VoiceEnterStateAttackCharge2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceEnterStateAttackCharge2] ) },
+	{ "VoiceEnterStateAttackAir2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceEnterStateAttackAir2] ) },
+	{ "VoiceEnterStateAttackStructure2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceEnterStateAttackStructure2] ) },
+	{ "VoiceEnterStateAttackMachine2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceEnterStateAttackMachine2] ) },
+	{ "VoiceEnterStateMove2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceEnterStateMove2] ) },
+	{ "VoiceEnterStateRetreatToCastle2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceEnterStateRetreatToCastle2] ) },
+	{ "VoiceEnterStateMoveToCamp2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceEnterStateMoveToCamp2] ) },
+	{ "VoiceEnterStateMoveWhileAttacking2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceEnterStateMoveWhileAttacking2] ) },
+	{ "SoundAmbient2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_soundAmbient2] ) },
+	{ "SoundAmbientDamaged2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_soundAmbientDamaged2] ) },
+	{ "SoundAmbientReallyDamaged2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_soundAmbientReallyDamaged2] ) },
+	{ "SoundAmbientRubble2", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_soundAmbientRubble2] ) },
+	{ "SoundAmbientBattle", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_soundAmbientBattle] ) },
+	{ "SoundImpact", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_soundImpact] ) },
+	{ "SoundCrushing", INI::parseDynamicAudioEventRTS, NULL, offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_soundCrushing] ) },
+
 	{ "VoiceAttackSpecial",		INI::parseDynamicAudioEventRTS,	NULL,		offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackSpecial ]) },	
 	{ "VoiceAttackAir",				INI::parseDynamicAudioEventRTS,	NULL,		offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceAttackAir ]) },	
 	{ "VoiceGuard",						INI::parseDynamicAudioEventRTS,	NULL,		offsetof( ThingTemplate, m_audioarray.m_audio[TTAUDIO_voiceGuard ]) },	
@@ -235,7 +359,7 @@ const FieldParse ThingTemplate::s_objectFieldParseTable[] =
 	{ "GeometryMinorRadius",	GeometryInfo::parseGeometryMinorRadius,	NULL,		offsetof( ThingTemplate, m_geometryInfo ) },
 	{ "GeometryHeight",				GeometryInfo::parseGeometryHeight,			NULL,		offsetof( ThingTemplate, m_geometryInfo ) },
 	{ "GeometryIsSmall",			GeometryInfo::parseGeometryIsSmall,			NULL,		offsetof( ThingTemplate, m_geometryInfo ) },
-	{ "Shadow",								INI::parseBitString8,		TheShadowNames,		offsetof( ThingTemplate, m_shadowType ) },
+	{ "Shadow",								INI::parseBitString32,	TheShadowNames,		offsetof( ThingTemplate, m_shadowType ) },
 	{ "ShadowSizeX",					INI::parseReal,						NULL,	offsetof( ThingTemplate, m_shadowSizeX ) },
 	{ "ShadowSizeY",					INI::parseReal,						NULL,	offsetof( ThingTemplate, m_shadowSizeY ) },
 	{ "ShadowOffsetX",				INI::parseReal,						NULL,	offsetof( ThingTemplate, m_shadowOffsetX ) },
@@ -255,8 +379,95 @@ const FieldParse ThingTemplate::s_objectFieldParseTable[] =
 	{ "ThreatValue",						INI::parseUnsignedShort,		NULL, offsetof(ThingTemplate, m_threatValue ) }, 
   { "MaxSimultaneousOfType",	ThingTemplate::parseMaxSimultaneous,		NULL, offsetof(ThingTemplate, m_maxSimultaneousOfType ) }, 
   { "MaxSimultaneousLinkKey",	NameKeyGenerator::parseStringAsNameKeyType,		NULL, offsetof(ThingTemplate, m_maxSimultaneousLinkKey ) }, 
-	{ "CrusherLevel",					INI::parseUnsignedByte,			NULL, offsetof( ThingTemplate, m_crusherLevel ) },
-	{ "CrushableLevel",				INI::parseUnsignedByte,			NULL, offsetof( ThingTemplate, m_crushableLevel ) },
+	{ "CrusherLevel",					ThingTemplate::parseCrushLevel,	NULL, offsetof( ThingTemplate, m_crusherLevel ) },
+	{ "CrushableLevel",				ThingTemplate::parseCrushLevel,	NULL, offsetof( ThingTemplate, m_crushableLevel ) },
+
+	// The Battle for Middle-earth. Only read so far.
+	{ "Hotkey", INI::parseAsciiString, NULL, offsetof( ThingTemplate, m_hotkey ) },
+	{ "ReviveText", INI::parseAndTranslateLabel, NULL, offsetof( ThingTemplate, m_reviveText ) },
+	{ "RecruitText", INI::parseAndTranslateLabel, NULL, offsetof( ThingTemplate, m_recruitText ) },
+	{ "Description", INI::parseAndTranslateLabel, NULL, offsetof( ThingTemplate, m_description ) },
+	{ "EditorName", INI::parseAsciiString, NULL, offsetof( ThingTemplate, m_editorName ) },
+	{ "ExperienceScalarTable", INI::parseAsciiString, NULL, offsetof( ThingTemplate, m_experienceScalarTable ) },
+	{ "EvaEventDieOwner", INI::parseAsciiString, NULL, offsetof( ThingTemplate, m_evaEventDieOwner ) },
+	{ "EvaEventDieAlly", INI::parseAsciiString, NULL, offsetof( ThingTemplate, m_evaEventDieAlly ) },
+	{ "EvaEventDieEnemy", INI::parseAsciiString, NULL, offsetof( ThingTemplate, m_evaEventDieEnemy ) },
+	{ "EvaEventDamagedOwner", INI::parseAsciiString, NULL, offsetof( ThingTemplate, m_evaEventDamagedOwner ) },
+	{ "EvaEnemyUnitSightedEvent", INI::parseAsciiString, NULL, offsetof( ThingTemplate, m_evaEnemyUnitSightedEvent ) },
+	{ "BuildFadeInOnCreateList", INI::parseAsciiStringVector, NULL, offsetof( ThingTemplate, m_buildFadeInOnCreateList ) },
+	{ "BuildFadeInOnCreateTime", INI::parseReal, NULL, offsetof( ThingTemplate, m_buildFadeInOnCreateTime ) },
+	{ "EquivalentTo", INI::parseAsciiStringVector, NULL, offsetof( ThingTemplate, m_equivalentTo ) },
+	{ "Browser", parseBrowser, TheBrowserNames, offsetof( ThingTemplate, m_browser ) },
+	{ "ClientBehavior", ThingTemplate::parseModuleName, (const void*)MODULETYPE_CLIENT_BEHAVIOR, offsetof( ThingTemplate, m_clientBehaviorModuleInfo ) },
+	{ "LocomotorSet", ThingTemplate::parseLocomotorSetBlock, NULL, 0 },
+	{ "GeometryOther", GeometryInfo::parseGeometryOther, NULL, offsetof( ThingTemplate, m_otherGeometryInfos ) },
+	{ "AdditionalGeometry", GeometryInfo::parseAdditionalGeometry, NULL, offsetof( ThingTemplate, m_geometryInfo ) },
+	{ "GeometryOffset", GeometryInfo::parseGeometryOffset, NULL, offsetof( ThingTemplate, m_geometryInfo ) },
+	{ "GeometryName", GeometryInfo::parseGeometryName, NULL, offsetof( ThingTemplate, m_geometryInfo ) },
+	{ "GeometryActive", GeometryInfo::parseGeometryActive, NULL, offsetof( ThingTemplate, m_geometryInfo ) },
+	{ "GeometryRotationAnchorOffset", GeometryInfo::parseGeometryRotationAnchorOffset, NULL, offsetof( ThingTemplate, m_geometryInfo ) },
+	{ "GeometryContactPoint", GeometryInfo::parseGeometryContactPoint, NULL, offsetof( ThingTemplate, m_geometryInfo ) },
+	{ "AttackContactPoint", GeometryInfo::parseGeometryContactPoint, NULL, offsetof( ThingTemplate, m_geometryInfo ) },
+	{ "SwoopContactPoint", GeometryInfo::parseGeometryContactPoint, NULL, offsetof( ThingTemplate, m_geometryInfo ) },
+	{ "GeometryFrontAngle", INI::parseAngleReal, NULL, offsetof( ThingTemplate, m_geometryFrontAngle ) },
+	{ "PathfindDiameter", INI::parseReal, NULL, offsetof( ThingTemplate, m_pathfindDiameter ) },
+	{ "HealthBoxScale", INI::parseReal, NULL, offsetof( ThingTemplate, m_healthBoxScale ) },
+	{ "HealthBoxHeightOffset", INI::parseReal, NULL, offsetof( ThingTemplate, m_healthBoxHeightOffset ) },
+	{ "RemoveTerrainRadius", INI::parseReal, NULL, offsetof( ThingTemplate, m_removeTerrainRadius ) },
+	{ "EmotionRange", INI::parseReal, NULL, offsetof( ThingTemplate, m_emotionRange ) },
+	{ "BountyValue", INI::parseInt, NULL, offsetof( ThingTemplate, m_bountyValue ) },
+	{ "CommandPoints", INI::parseInt, NULL, offsetof( ThingTemplate, m_commandPoints ) },
+	{ "SupplyOverride", INI::parseInt, NULL, offsetof( ThingTemplate, m_supplyOverride ) },
+	{ "HeroSortOrder", INI::parseInt, NULL, offsetof( ThingTemplate, m_heroSortOrder ) },
+	{ "IsGrabbable", INI::parseBool, NULL, offsetof( ThingTemplate, m_isGrabbable ) },
+	{ "IsHarvestable", INI::parseBool, NULL, offsetof( ThingTemplate, m_isHarvestable ) },
+	{ "IsAutoBuilt", INI::parseBool, NULL, offsetof( ThingTemplate, m_isAutoBuilt ) },
+	{ "ThingClass", INI::parseIndexList, ThingClassNames, offsetof( ThingTemplate, m_thingClass ) },
+	{ "DeadCollideSize", INI::parseIndexList, DeadCollideSizeNames, offsetof( ThingTemplate, m_deadCollideSize ) },
+	{ "VoicePriority", INI::parseInt, NULL, offsetof( ThingTemplate, m_voicePriority ) },
+	{ "GroupVoiceThreshold", INI::parseInt, NULL, offsetof( ThingTemplate, m_groupVoiceThreshold ) },
+	{ "VoiceAmbushTimeout", INI::parseDurationUnsignedInt, NULL, offsetof( ThingTemplate, m_voiceAmbushTimeout ) },
+	{ "VoiceAmbushBlockingRadius", INI::parseReal, NULL, offsetof( ThingTemplate, m_voiceAmbushBlockingRadius ) },
+	{ "VoiceAttackChargeTimeout", INI::parseDurationUnsignedInt, NULL, offsetof( ThingTemplate, m_voiceAttackChargeTimeout ) },
+	{ "MaxDistanceForEngaged", INI::parseReal, NULL, offsetof( ThingTemplate, m_maxDistanceForEngaged ) },
+	{ "EngagedStateTimeout", INI::parseDurationUnsignedInt, NULL, offsetof( ThingTemplate, m_engagedStateTimeout ) },
+	{ "ShadowSunAngle", INI::parseReal, NULL, offsetof( ThingTemplate, m_shadowSunAngle ) },
+	{ "ShadowMaxHeight", INI::parseReal, NULL, offsetof( ThingTemplate, m_shadowMaxHeight ) },
+	{ "ShadowOpacityStart", INI::parseUnsignedInt, NULL, offsetof( ThingTemplate, m_shadowOpacityStart ) },
+	{ "ShadowOpacityFadeInTime", INI::parseReal, NULL, offsetof( ThingTemplate, m_shadowOpacityFadeInTime ) },
+	{ "ShadowOpacityPeak", INI::parseUnsignedInt, NULL, offsetof( ThingTemplate, m_shadowOpacityPeak ) },
+	{ "ShadowOpacityFadeOutTime", INI::parseReal, NULL, offsetof( ThingTemplate, m_shadowOpacityFadeOutTime ) },
+	{ "ShadowOpacityEnd", INI::parseUnsignedInt, NULL, offsetof( ThingTemplate, m_shadowOpacityEnd ) },
+	{ "ShadowOverrideLODVisibility", INI::parseBool, NULL, offsetof( ThingTemplate, m_shadowOverrideLODVisibility ) },
+	{ "ShadowUseHouseColor", INI::parseBool, NULL, offsetof( ThingTemplate, m_shadowUseHouseColor ) },
+	{ "ShadowIsRotatingWithObject", INI::parseBool, NULL, offsetof( ThingTemplate, m_shadowIsRotatingWithObject ) },
+	{ "LiveCameraOffset", INI::parseCoord3D, NULL, offsetof( ThingTemplate, m_liveCameraOffset ) },
+	{ "LiveCameraPitch", INI::parseReal, NULL, offsetof( ThingTemplate, m_liveCameraPitch ) },
+	{ "FormationWidth", INI::parseInt, NULL, offsetof( ThingTemplate, m_formationWidth ) },
+	{ "FormationDepth", INI::parseInt, NULL, offsetof( ThingTemplate, m_formationDepth ) },
+	{ "ThreatLevel", INI::parseReal, NULL, offsetof( ThingTemplate, m_threatLevel ) },
+	{ "ThreatRadius", INI::parseReal, NULL, offsetof( ThingTemplate, m_threatRadius ) },
+	{ "MountedCrusherLevel", ThingTemplate::parseCrushLevel, NULL, offsetof( ThingTemplate, m_mountedCrusherLevel ) },
+	{ "MountedCrushableLevel", ThingTemplate::parseCrushLevel, NULL, offsetof( ThingTemplate, m_mountedCrushableLevel ) },
+	{ "CrushKnockback", INI::parseVelocityReal, NULL, offsetof( ThingTemplate, m_crushKnockback ) },
+	{ "CrushZFactor", INI::parseReal, NULL, offsetof( ThingTemplate, m_crushZFactor ) },
+	{ "UseCrushAttack", INI::parseBool, NULL, offsetof( ThingTemplate, m_useCrushAttack ) },
+	{ "CrushAllies", INI::parseBool, NULL, offsetof( ThingTemplate, m_crushAllies ) },
+	{ "CrushWeapon", INI::parseWeaponTemplate, NULL, offsetof( ThingTemplate, m_crushWeapon ) },
+	{ "CrushRevengeWeapon", INI::parseWeaponTemplate, NULL, offsetof( ThingTemplate, m_crushRevengeWeapon ) },
+	{ "MinCrushVelocityPercent", INI::parsePercentToReal, NULL, offsetof( ThingTemplate, m_minCrushVelocityPercent ) },
+	{ "CrushDecelerationPercent", INI::parsePercentToReal, NULL, offsetof( ThingTemplate, m_crushDecelerationPercent ) },
+	{ "RamPower", INI::parseVelocityReal, NULL, offsetof( ThingTemplate, m_ramPower ) },
+	{ "RamZMult", INI::parseReal, NULL, offsetof( ThingTemplate, m_ramZMult ) },
+	{ "ImmuneToShockwave", INI::parseBool, NULL, offsetof( ThingTemplate, m_immuneToShockwave ) },
+	{ "ShowHealthInSelectionDecal", INI::parseBool, NULL, offsetof( ThingTemplate, m_showHealthInSelectionDecal ) },
+	{ "KeepSelectableWhenDead", INI::parseBool, NULL, offsetof( ThingTemplate, m_keepSelectableWhenDead ) },
+	{ "CanPathThroughGates", INI::parseBool, NULL, offsetof( ThingTemplate, m_canPathThroughGates ) },
+	{ "ShouldClearShotsOnIdle", INI::parseBool, NULL, offsetof( ThingTemplate, m_shouldClearShotsOnIdle ) },
+	{ "ForceLuaRegistration", INI::parseBool, NULL, offsetof( ThingTemplate, m_forceLuaRegistration ) },
+	{ "SlopeLimitIndex", INI::parseUnsignedInt, NULL, offsetof( ThingTemplate, m_slopeLimitIndex ) },
+	{ "DisplayMeleeDamage", INI::parseInt, NULL, offsetof( ThingTemplate, m_displayMeleeDamage ) },
+	{ "DisplayRangedDamage", INI::parseInt, NULL, offsetof( ThingTemplate, m_displayRangedDamage ) },
 
 	{ 0, 0, 0, 0 }  // keep this last
 
@@ -275,6 +486,14 @@ const FieldParse ThingTemplate::s_objectReskinFieldParseTable[] =
 	{ "GeometryIsSmall",			GeometryInfo::parseGeometryIsSmall,			NULL,		offsetof( ThingTemplate, m_geometryInfo ) },
 	{ "FenceWidth",						INI::parseReal,													NULL,		offsetof( ThingTemplate, m_fenceWidth ) },
 	{ "FenceXOffset",					INI::parseReal,													NULL,		offsetof( ThingTemplate, m_fenceXOffset ) },
+
+	// The Battle for Middle-earth
+	{ "PlacementViewAngle", INI::parseAngleReal, NULL, offsetof( ThingTemplate, m_placementViewAngle ) },
+	{ "Browser", parseBrowser, TheBrowserNames, offsetof( ThingTemplate, m_browser ) },
+	{ "GeometryOther", GeometryInfo::parseGeometryOther, NULL, offsetof( ThingTemplate, m_otherGeometryInfos ) },
+	{ "HealthBoxScale", INI::parseReal, NULL, offsetof( ThingTemplate, m_healthBoxScale ) },
+	{ "HealthBoxHeightOffset", INI::parseReal, NULL, offsetof( ThingTemplate, m_healthBoxHeightOffset ) },
+	{ "SupplyOverride", INI::parseInt, NULL, offsetof( ThingTemplate, m_supplyOverride ) },
 
   // Needed to avoid some cheats with the scud storm rebuild hole
   { "MaxSimultaneousOfType",	ThingTemplate::parseMaxSimultaneous,		NULL, offsetof(ThingTemplate, m_maxSimultaneousOfType ) }, 
@@ -358,6 +577,23 @@ void ModuleInfo::addModuleInfo(ThingTemplate *thingTemplate,
 	}  // end if
 
 	nugget = thingTemplate->getClientUpdateModuleInfo().getNuggetWithTag( moduleTag );
+	if( nugget != NULL )
+	{
+
+		// compare this nugget tag against the tag for the new data we're going to submit
+		DEBUG_ASSERTCRASH( nugget->m_moduleTag != moduleTag,
+											 ("addModuleInfo - ERROR defining module '%s' on thing template '%s'.  The module '%s' has the tag '%s' which must be unique among all modules for this object, but the tag '%s' is also already on module '%s' within this object.\n\nPlease make unique tag names within an object definition\n",
+												name.str(),
+												thingTemplate->getName().str(),
+												name.str(),
+												moduleTag.str(),
+												moduleTag.str(),
+												nugget->first.str()) );
+		// srj sez: prevent people from ignoring this.
+		throw INI_INVALID_DATA;
+	}  // end if
+
+	nugget = thingTemplate->getClientBehaviorModuleInfo().getNuggetWithTag( moduleTag );
 	if( nugget != NULL )
 	{
 
@@ -588,6 +824,7 @@ void ThingTemplate::parseModuleName(INI* ini, void *instance, void* store, const
 		self->m_behaviorModuleInfo.clearCopiedFromDefaultEntries(interfaceMask, tokenStr, self );
 		self->m_drawModuleInfo.clearCopiedFromDefaultEntries(interfaceMask, tokenStr, self );
 		self->m_clientUpdateModuleInfo.clearCopiedFromDefaultEntries(interfaceMask, tokenStr, self );
+		self->m_clientBehaviorModuleInfo.clearCopiedFromDefaultEntries(interfaceMask, tokenStr, self );
 	}
 
 	if (self->m_moduleParsingMode == MODULEPARSE_ADD_REMOVE_REPLACE 
@@ -666,6 +903,18 @@ static void parsePrerequisiteScience( INI* ini, void *instance, void * /*store*/
 }
 
 //-------------------------------------------------------------------------------------------------
+/// The name is guessed
+static void parsePrerequisiteUpgrade( INI* ini, void *instance, void * /*store*/, const void* /*userData*/ )
+{
+	std::vector<ProductionPrerequisite>* v = (std::vector<ProductionPrerequisite>*)instance;
+
+	ProductionPrerequisite prereq;
+	prereq.addUpgradePrereq(AsciiString(ini->getNextToken()));
+
+	v->push_back(prereq);
+}
+
+//-------------------------------------------------------------------------------------------------
 void ThingTemplate::parsePrerequisites( INI* ini, void *instance, void *store, const void* userData )
 {
 	ThingTemplate* self = (ThingTemplate*)instance;
@@ -674,6 +923,7 @@ void ThingTemplate::parsePrerequisites( INI* ini, void *instance, void *store, c
 	{
 		{ "Object", parsePrerequisiteUnit, 0, 0 },
 		{ "Science", parsePrerequisiteScience,	0, 0 },
+		{ "PlayerUpgrade", parsePrerequisiteUpgrade,	0, 0 },	// The Battle for Middle-earth
 		{ 0, 0, 0, 0 }
 	};
 
@@ -887,6 +1137,11 @@ Bool ThingTemplate::removeModuleInfo(const AsciiString& moduleToRemove, AsciiStr
 		DEBUG_ASSERTCRASH(!removed, ("Hmm, multiple removed in ThingTemplate::removeModuleInfo, should this be possible?"));
 		removed = true;
 	}
+	if (m_clientBehaviorModuleInfo.clearModuleDataWithTag(moduleToRemove, clearedModuleNameOut))
+	{
+		DEBUG_ASSERTCRASH(!removed, ("Hmm, multiple removed in ThingTemplate::removeModuleInfo, should this be possible?"));
+		removed = true;
+	}
 
 	return removed;
 }
@@ -960,6 +1215,65 @@ void ThingTemplate::parseWeaponTemplateSet( INI* ini, void *instance, void * /*s
 #endif
 	self->m_weaponTemplateSets.push_back(ws);
 	self->m_weaponTemplateSetFinder.clear();
+}
+
+//-------------------------------------------------------------------------------------------------
+/** The Battle for Middle-earth also allows -1, but nothing above 127 */
+//-------------------------------------------------------------------------------------------------
+void ThingTemplate::parseCrushLevel(INI *ini, void * /*instance*/, void *store, const void * /*userData*/)
+{
+#ifdef RTS_GAME_BFME
+	const Int lowest = -128;
+	const Int highest = 127;
+#else
+	const Int lowest = 0;
+	const Int highest = 255;
+#endif
+	Int value = INI::scanInt(ini->getNextToken());
+	if (value < lowest || value > highest)
+	{
+		DEBUG_CRASH(("Bad value ThingTemplate::parseCrushLevel"));
+		throw ERROR_BUG;
+	}
+	*(Short *)store = (Short)value;
+}
+
+//-------------------------------------------------------------------------------------------------
+/** The LocomotorSet block of The Battle for Middle-earth, which replaces the field Locomotor.
+	* Like the original, it needs an AI, and the last block for a condition wins. */
+//-------------------------------------------------------------------------------------------------
+void ThingTemplate::parseLocomotorSetBlock(INI *ini, void *instance, void * /*store*/, const void * /*userData*/)
+{
+	struct LocomotorSetBlock
+	{
+		AsciiString m_locomotor;
+		AsciiString m_condition;
+		Real m_speed;
+	};
+	static const FieldParse myFieldParse[] = 
+	{
+		{ "Speed", INI::parseReal, NULL, offsetof( LocomotorSetBlock, m_speed ) },
+		{ "Condition", INI::parseAsciiString, NULL, offsetof( LocomotorSetBlock, m_condition ) },
+		{ "Locomotor", INI::parseAsciiString, NULL, offsetof( LocomotorSetBlock, m_locomotor ) },
+		{ 0, 0, 0, 0 }
+	};
+
+	LocomotorSetBlock block;
+	block.m_speed = 0.0f;
+	ini->initFromINI(&block, myFieldParse);
+
+	ThingTemplate *self = (ThingTemplate *)instance;
+	if (!self->friend_getAIModuleInfo())
+	{
+		DEBUG_CRASH(("Attempted to specify a locomotor for object %s without an AIUpdate block.", self->getName().str()));
+		throw INI_INVALID_DATA;
+	}
+
+	Int set = INI::scanIndexList(block.m_condition.str(), TheLocomotorSetNames);
+	const LocomotorTemplate *locomotor = TheLocomotorStore->findLocomotorTemplate(NAMEKEY(block.m_locomotor));
+	DEBUG_ASSERTCRASH(locomotor, ("Locomotor %s not found!", block.m_locomotor.str()));
+	self->m_locomotorTemplates[set] = locomotor;
+	self->m_locomotorSpeeds[set] = block.m_speed;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1057,6 +1371,72 @@ ThingTemplate::ThingTemplate() :
 	m_crusherLevel = 0;			//Unspecified, this object is unable to crush anything!
 	m_crushableLevel = 255; //Unspecified, this object is unable to be crushed by anything!
 
+	// The Battle for Middle-earth
+	m_buildFadeInOnCreateTime = 0.0f;
+	m_geometryFrontAngle = 0.0f;
+	m_pathfindDiameter = -1.0f;
+	m_healthBoxScale = 1.5f;
+	m_healthBoxHeightOffset = 10.0f;
+	m_removeTerrainRadius = 0.0f;
+	m_emotionRange = 0.0f;
+	m_bountyValue = 0;
+	m_commandPoints = 0;
+	m_supplyOverride = 0;
+	m_heroSortOrder = 0x7fffffff;
+	m_isGrabbable = FALSE;
+	m_isHarvestable = FALSE;
+	m_isAutoBuilt = FALSE;
+	m_thingClass = THINGCLASS_UNSPECIFIED;
+	m_deadCollideSize = DEADCOLLIDESIZE_SMALL;
+	m_voicePriority = 5;
+	m_groupVoiceThreshold = 0;
+	m_voiceAmbushTimeout = 0;
+	m_voiceAmbushBlockingRadius = 0.0f;
+	m_voiceAttackChargeTimeout = TheGlobalData->m_defaultVoiceAttackChargeTimeout;
+	m_maxDistanceForEngaged = TheGlobalData->m_defaultMaxDistanceForEngaged;
+	m_engagedStateTimeout = TheGlobalData->m_defaultEngagedStateTimeout;
+	m_shadowSunAngle = 0.0f;
+	m_shadowMaxHeight = 20.0f;
+	m_shadowOpacityStart = 0;
+	m_shadowOpacityFadeInTime = 0.0f;
+	m_shadowOpacityPeak = 255;
+	m_shadowOpacityFadeOutTime = 0.0f;
+	m_shadowOpacityEnd = 0;
+	m_shadowOverrideLODVisibility = FALSE;
+	m_shadowUseHouseColor = FALSE;
+	m_shadowIsRotatingWithObject = TRUE;
+	m_liveCameraOffset.zero();
+	m_liveCameraPitch = 0.0f;
+	m_formationWidth = 1;
+	m_formationDepth = 1;
+	m_threatLevel = 1.0f;
+	m_threatRadius = -1.0f;
+	m_mountedCrusherLevel = -1;
+	m_mountedCrushableLevel = -1;
+	m_crushKnockback = 0.0f;
+	m_crushZFactor = 1.0f;
+	m_useCrushAttack = TRUE;
+	m_crushAllies = FALSE;
+	m_crushWeapon = NULL;
+	m_crushRevengeWeapon = NULL;
+	m_minCrushVelocityPercent = 0.01f;
+	m_crushDecelerationPercent = 0.0f;
+	m_ramPower = 0.0f;
+	m_ramZMult = 1.0f;
+	m_immuneToShockwave = FALSE;
+	m_showHealthInSelectionDecal = FALSE;
+	m_keepSelectableWhenDead = FALSE;
+	m_canPathThroughGates = TRUE;
+	m_shouldClearShotsOnIdle = FALSE;
+	m_forceLuaRegistration = FALSE;
+	m_slopeLimitIndex = 0;
+	m_displayMeleeDamage = -1;
+	m_displayRangedDamage = -1;
+
+#ifdef RTS_GAME_BFME
+	m_isTrainable = TRUE;
+	m_crushableLevel = 127;	// the highest it can read
+#endif
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1258,6 +1638,7 @@ void ThingTemplate::setCopiedFromDefault()
 	m_behaviorModuleInfo.setCopiedFromDefault(true);
 	m_drawModuleInfo.setCopiedFromDefault(true);
 	m_clientUpdateModuleInfo.setCopiedFromDefault(true);
+	m_clientBehaviorModuleInfo.setCopiedFromDefault(true);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1352,6 +1733,7 @@ void ThingTemplate::initForLTA(const AsciiString& name)
 	m_behaviorModuleInfo.clear();
 	m_drawModuleInfo.clear();
 	m_clientUpdateModuleInfo.clear();
+	m_clientBehaviorModuleInfo.clear();
 
 	AsciiString moduleTag;
 

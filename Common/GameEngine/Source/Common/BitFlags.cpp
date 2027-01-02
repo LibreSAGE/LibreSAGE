@@ -186,6 +186,14 @@ template<> const char* ArmorSetFlags::s_bitNameList[] =
 	"CRATE_UPGRADE_ONE",
 	"CRATE_UPGRADE_TWO",
 
+	// The Battle for Middle-earth
+	"ALTERNATE_FORMATION",
+	"MOUNTED",
+	"PLAYER_UPGRADE_2",
+	"PLAYER_UPGRADE_3",
+	"UNBESIEGEABLE",
+	"AS_TOWER",
+
 	NULL
 };
 

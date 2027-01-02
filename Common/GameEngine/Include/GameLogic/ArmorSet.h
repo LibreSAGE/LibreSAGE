@@ -56,6 +56,14 @@ enum ArmorSetType ENUM_INT
 	ARMORSET_CRATE_UPGRADE_ONE, ///< Just like weaponset type from salvage.
 	ARMORSET_CRATE_UPGRADE_TWO, 
 
+	// The Battle for Middle-earth. Named after the strings of the original.
+	ARMORSET_ALTERNATE_FORMATION,
+	ARMORSET_MOUNTED,
+	ARMORSET_PLAYER_UPGRADE_2,
+	ARMORSET_PLAYER_UPGRADE_3,
+	ARMORSET_UNBESIEGEABLE,
+	ARMORSET_AS_TOWER,
+
 	ARMORSET_COUNT			///< keep last, please
 };
 

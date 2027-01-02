@@ -83,6 +83,25 @@ template<> const char* WeaponSetFlags::s_bitNameList[] =
 	"WEAPON_RIDER7",
 	"WEAPON_RIDER8",
 
+	// The Battle for Middle-earth
+	"PASSENGER_TYPE_ONE",
+	"PASSENGER_TYPE_TWO",
+	"GARRISONED",
+	"CLOSE_RANGE",
+	"RAMPAGE",
+	"CONTESTING_BUILDING",
+	"SPECIAL_ONE",
+	"SPECIAL_TWO",
+	"CONTAINED",
+	"MOUNTED",
+	"ENRAGED",
+	"SPECIAL_UPGRADE",
+	"WEAPONSET_TOGGLE_1",
+	"WEAPONSET_TOGGLE_2",
+	"WEAPONSET_TOGGLE_3",
+	"WEAPONSET_HERO_MODE",
+	"WEAPONSET_ONE_RING_MODE",
+
 	NULL
 };
 
@@ -109,6 +128,7 @@ void WeaponTemplateSet::clear()
 		m_template[i] = NULL;
 		m_autoChooseMask[i] = 0xffffffff;					// by default, allow autochoosing from any CommandSource
 		CLEAR_KINDOFMASK(m_preferredAgainst[i]);	// by default, weapon isn't preferred against anything in particular
+		CLEAR_KINDOFMASK(m_onlyAgainst[i]);
 	}
 }
 
@@ -148,6 +168,14 @@ void WeaponTemplateSet::parsePreferredAgainst(INI* ini, void *instance, void * /
 }
 
 //-------------------------------------------------------------------------------------------------
+void WeaponTemplateSet::parseOnlyAgainst(INI* ini, void *instance, void * /*store*/, const void* userData)
+{
+	WeaponTemplateSet* self = (WeaponTemplateSet*)instance;
+	WeaponSlotType wslot = (WeaponSlotType)INI::scanIndexList(ini->getNextToken(), TheWeaponSlotTypeNames);
+	KindOfMaskType::parseFromINI(ini, instance, &self->m_onlyAgainst[wslot], NULL);
+}
+
+//-------------------------------------------------------------------------------------------------
 void WeaponTemplateSet::parseWeaponTemplateSet( INI* ini, const ThingTemplate* tt )
 {
 	static const FieldParse myFieldParse[] = 
@@ -156,6 +184,7 @@ void WeaponTemplateSet::parseWeaponTemplateSet( INI* ini, const ThingTemplate* t
 		{ "Weapon",	WeaponTemplateSet::parseWeapon,	NULL, 0 },
 		{ "AutoChooseSources",	WeaponTemplateSet::parseAutoChoose, NULL, 0 },
 		{ "PreferredAgainst", WeaponTemplateSet::parsePreferredAgainst, NULL, 0 },
+		{ "OnlyAgainst", WeaponTemplateSet::parseOnlyAgainst, NULL, 0 },
 		{ "ShareWeaponReloadTime", INI::parseBool, NULL, offsetof( WeaponTemplateSet, m_isReloadTimeShared ) },
 		{ "WeaponLockSharedAcrossSets", INI::parseBool, NULL, offsetof( WeaponTemplateSet, m_isWeaponLockSharedAcrossSets ) },
 		{ 0, 0, 0, 0 }

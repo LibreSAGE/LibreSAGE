@@ -53,6 +53,12 @@ enum EditorSortingType ENUM_INT
 	ES_ROAD,						// road objects...should never actually be in the object panel.
 	ES_WAYPOINT,					// waypoint objects...should never actually be in the object panel.
 
+	// The Battle for Middle-earth. Named after the strings of the original.
+	ES_UNIT,
+	ES_EMITTERS,
+	ES_SCORCH,
+	ES_OBSOLETE,
+
 	ES_NUM_SORTING_TYPES      // keep this last
 
 };
@@ -73,6 +79,12 @@ static char *EditorSortingNames[] =
 	"FOR_REVIEW",
 	"ROAD",
 	"WAYPOINT",
+
+	// The Battle for Middle-earth
+	"UNIT",
+	"EMITTERS",
+	"SCORCH",
+	"OBSOLETE",
 
 	NULL
 };

@@ -105,6 +105,25 @@ static const ModelConditionFlagType TheWeaponSetTypeToModelConditionTypeMap[WEAP
 	/*WEAPONSET_RIDER6*/								MODELCONDITION_RIDER6,
 	/*WEAPONSET_RIDER7*/								MODELCONDITION_RIDER7,
 	/*WEAPONSET_RIDER8*/								MODELCONDITION_RIDER8,
+
+	// The Battle for Middle-earth. @todo find out which model conditions it uses
+	/*WEAPONSET_PASSENGER_TYPE_ONE*/ MODELCONDITION_INVALID,
+	/*WEAPONSET_PASSENGER_TYPE_TWO*/ MODELCONDITION_INVALID,
+	/*WEAPONSET_GARRISONED*/ MODELCONDITION_INVALID,
+	/*WEAPONSET_CLOSE_RANGE*/ MODELCONDITION_INVALID,
+	/*WEAPONSET_RAMPAGE*/ MODELCONDITION_INVALID,
+	/*WEAPONSET_CONTESTING_BUILDING*/ MODELCONDITION_INVALID,
+	/*WEAPONSET_SPECIAL_ONE*/ MODELCONDITION_INVALID,
+	/*WEAPONSET_SPECIAL_TWO*/ MODELCONDITION_INVALID,
+	/*WEAPONSET_CONTAINED*/ MODELCONDITION_INVALID,
+	/*WEAPONSET_MOUNTED*/ MODELCONDITION_INVALID,
+	/*WEAPONSET_ENRAGED*/ MODELCONDITION_INVALID,
+	/*WEAPONSET_SPECIAL_UPGRADE*/ MODELCONDITION_INVALID,
+	/*WEAPONSET_TOGGLE_1*/ MODELCONDITION_INVALID,
+	/*WEAPONSET_TOGGLE_2*/ MODELCONDITION_INVALID,
+	/*WEAPONSET_TOGGLE_3*/ MODELCONDITION_INVALID,
+	/*WEAPONSET_HERO_MODE*/ MODELCONDITION_INVALID,
+	/*WEAPONSET_ONE_RING_MODE*/ MODELCONDITION_INVALID,
 };
 #endif
 
@@ -131,12 +150,14 @@ private:
 	const WeaponTemplate*		m_template[WEAPONSLOT_COUNT];
 	UnsignedInt							m_autoChooseMask[WEAPONSLOT_COUNT];
 	KindOfMaskType					m_preferredAgainst[WEAPONSLOT_COUNT];
+	KindOfMaskType					m_onlyAgainst[WEAPONSLOT_COUNT];	///< The Battle for Middle-earth. Only read so far. The name is guessed.
 	Bool										m_isReloadTimeShared;
 	Bool										m_isWeaponLockSharedAcrossSets; ///< A weapon set so similar that it is safe to hold locks across
 
 	static void parseWeapon(INI* ini, void *instance, void *store, const void* userData);
 	static void parseAutoChoose(INI* ini, void *instance, void *store, const void* userData);
 	static void parsePreferredAgainst(INI* ini, void *instance, void *store, const void* userData);
+	static void parseOnlyAgainst(INI* ini, void *instance, void *store, const void* userData);	// the name is guessed
 
 public:
 	inline WeaponTemplateSet()

@@ -51,6 +51,7 @@
 /*static*/ void GeometryInfo::parseGeometryType( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
 {
 	((GeometryInfo*)store)->m_type = (GeometryType)INI::scanIndexList(ini->getNextToken(), GeometryNames);
+	((GeometryInfo*)store)->m_additionalShapes.clear();
 	((GeometryInfo*)store)->calcBoundingStuff();
 }
 
@@ -64,22 +65,132 @@
 //=============================================================================
 /*static*/ void GeometryInfo::parseGeometryHeight( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
 {
-	((GeometryInfo*)store)->m_height = INI::scanReal(ini->getNextToken());
-	((GeometryInfo*)store)->calcBoundingStuff();
+	GeometryInfo *self = (GeometryInfo*)store;
+	Real value = INI::scanReal(ini->getNextToken());
+
+	// the values after an AdditionalGeometry belong to that shape
+	if (!self->m_additionalShapes.empty())
+		self->m_additionalShapes.back().height = value;
+	else
+		self->m_height = value;
+	self->calcBoundingStuff();
 }
 
 //=============================================================================
 /*static*/ void GeometryInfo::parseGeometryMajorRadius( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
 {
-	((GeometryInfo*)store)->m_majorRadius = INI::scanReal(ini->getNextToken());
-	((GeometryInfo*)store)->calcBoundingStuff();
+	GeometryInfo *self = (GeometryInfo*)store;
+	Real value = INI::scanReal(ini->getNextToken());
+
+	// the values after an AdditionalGeometry belong to that shape
+	if (!self->m_additionalShapes.empty())
+		self->m_additionalShapes.back().majorRadius = value;
+	else
+		self->m_majorRadius = value;
+	self->calcBoundingStuff();
 }
 
 //=============================================================================
 /*static*/ void GeometryInfo::parseGeometryMinorRadius( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
 {
-	((GeometryInfo*)store)->m_minorRadius = INI::scanReal(ini->getNextToken());
-	((GeometryInfo*)store)->calcBoundingStuff();
+	GeometryInfo *self = (GeometryInfo*)store;
+	Real value = INI::scanReal(ini->getNextToken());
+
+	// the values after an AdditionalGeometry belong to that shape
+	if (!self->m_additionalShapes.empty())
+		self->m_additionalShapes.back().minorRadius = value;
+	else
+		self->m_minorRadius = value;
+	self->calcBoundingStuff();
+}
+
+//=============================================================================
+/** Add a shape. The fields that follow are for it, up to the next AdditionalGeometry. */
+/*static*/ void GeometryInfo::parseAdditionalGeometry( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
+{
+	GeometryShape shape;
+	shape.type = (GeometryType)INI::scanIndexList(ini->getNextToken(), GeometryNames);
+	shape.height = 1.0f;
+	shape.majorRadius = 1.0f;
+	shape.minorRadius = 1.0f;
+	shape.offset.zero();
+	shape.isActive = TRUE;
+	((GeometryInfo*)store)->m_additionalShapes.push_back(shape);
+}
+
+//=============================================================================
+/*static*/ void GeometryInfo::parseGeometryOffset( INI* ini, void *instance, void *store, const void *userData )
+{
+	GeometryInfo *self = (GeometryInfo*)store;
+	INI::parseCoord3D(ini, instance, self->m_additionalShapes.empty() ? &self->m_offset : &self->m_additionalShapes.back().offset, userData);
+}
+
+//=============================================================================
+/*static*/ void GeometryInfo::parseGeometryName( INI* ini, void *instance, void *store, const void *userData )
+{
+	GeometryInfo *self = (GeometryInfo*)store;
+	INI::parseAsciiString(ini, instance, self->m_additionalShapes.empty() ? &self->m_name : &self->m_additionalShapes.back().name, userData);
+}
+
+//=============================================================================
+/*static*/ void GeometryInfo::parseGeometryActive( INI* ini, void *instance, void *store, const void *userData )
+{
+	GeometryInfo *self = (GeometryInfo*)store;
+	INI::parseBool(ini, instance, self->m_additionalShapes.empty() ? &self->m_isActive : &self->m_additionalShapes.back().isActive, userData);
+}
+
+//=============================================================================
+/*static*/ void GeometryInfo::parseGeometryRotationAnchorOffset( INI* ini, void *instance, void *store, const void *userData )
+{
+	INI::parseCoord2D(ini, instance, &((GeometryInfo*)store)->m_rotationAnchorOffset, userData);
+}
+
+//=============================================================================
+/** X:1 Y:2 Z:3 Name. The name is optional. */
+/*static*/ void GeometryInfo::parseGeometryContactPoint( INI* ini, void *instance, void *store, const void *userData )
+{
+	GeometryContactPoint point;
+	INI::parseCoord3D(ini, instance, &point.position, userData);
+	const char *name = ini->getNextTokenOrNull();
+	if (name)
+		point.name = name;
+	((GeometryInfo*)store)->m_contactPoints.push_back(point);
+}
+
+//=============================================================================
+/** A separate geometry in a single line: GeomType:BOX IsSmall:No Height:20 MajorRadius:25 ...
+		As in the original, unknown names are skipped. */
+/*static*/ void GeometryInfo::parseGeometryOther( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ )
+{
+	GeometryInfo geometry(GEOMETRY_SPHERE, FALSE, 10.0f, 10.0f, 10.0f);
+
+	for (const char *token = ini->getNextTokenOrNull(ini->getSepsColon()); token; token = ini->getNextTokenOrNull(ini->getSepsColon()))
+	{
+		AsciiString name = token;
+		const char *value = ini->getNextTokenOrNull(ini->getSepsColon());
+		if (!value)
+			break;
+
+		if (name == "GeomType")
+			geometry.m_type = (GeometryType)INI::scanIndexList(value, GeometryNames);
+		else if (name == "IsSmall")
+			geometry.m_isSmall = INI::scanBool(value);
+		else if (name == "Height")
+			geometry.m_height = INI::scanReal(value);
+		else if (name == "MajorRadius")
+			geometry.m_majorRadius = INI::scanReal(value);
+		else if (name == "MinorRadius")
+			geometry.m_minorRadius = INI::scanReal(value);
+		else if (name == "OffsetX")
+			geometry.m_offset.x = INI::scanReal(value);
+		else if (name == "OffsetY")
+			geometry.m_offset.y = INI::scanReal(value);
+		else if (name == "OffsetZ")
+			geometry.m_offset.z = INI::scanReal(value);
+	}
+
+	geometry.calcBoundingStuff();
+	((std::vector<GeometryInfo>*)store)->push_back(geometry);
 }
 
 //-----------------------------------------------------------------------------

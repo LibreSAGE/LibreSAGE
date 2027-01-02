@@ -50,7 +50,19 @@ enum ShadowType ENUM_INT
 	SHADOW_DYNAMIC_PROJECTION				= 0x00000008,		//extra setting for shadows which need dynamic updates
 	SHADOW_DIRECTIONAL_PROJECTION		= 0x00000010,		//extra setting for shadow decals that rotate with sun direction
 	SHADOW_ALPHA_DECAL							= 0x00000020,		//not really for shadows but for other decal uses. Alpha blended.
-	SHADOW_ADDITIVE_DECAL						= 0x00000040		//not really for shadows but for other decal uses. Additive blended. 
+	SHADOW_ADDITIVE_DECAL						= 0x00000040,		//not really for shadows but for other decal uses. Additive blended. 
+
+	// The Battle for Middle-earth. Named after the strings of the original, which has other values: there
+	// SHADOW_VOLUME_NEW replaced SHADOW_PROJECTION (4), and the others follow SHADOW_ADDITIVE_DECAL from
+	// 0x80 on. Only the names are in the INI files, but its savegames contain values.
+	// @todo the original has a shadow manager of its own for SHADOW_VOLUME_NEW
+	SHADOW_VOLUME_NEW = 0x00000080,
+	SHADOW_VOLUME_NON_SELF_1 = 0x00000100,
+	SHADOW_VOLUME_NON_SELF_2 = 0x00000200,
+	SHADOW_VOLUME_NON_SELF_3 = 0x00000400,
+	SHADOW_ALPHA_DECAL_DYNAMIC = 0x00000800,
+	SHADOW_ADDITIVE_DECAL_DYNAMIC = 0x00001000,
+	SHADOW_MERGE_DECAL = 0x00002000
 };
 #ifdef DEFINE_SHADOW_NAMES
 static const char* TheShadowNames[] = 
@@ -62,6 +74,16 @@ static const char* TheShadowNames[] =
 	"SHADOW_DIRECTIONAL_PROJECTION",
 	"SHADOW_ALPHA_DECAL",
 	"SHADOW_ADDITIVE_DECAL",
+
+	// The Battle for Middle-earth
+	"SHADOW_VOLUME_NEW",
+	"SHADOW_VOLUME_NON_SELF_1",
+	"SHADOW_VOLUME_NON_SELF_2",
+	"SHADOW_VOLUME_NON_SELF_3",
+	"SHADOW_ALPHA_DECAL_DYNAMIC",
+	"SHADOW_ADDITIVE_DECAL_DYNAMIC",
+	"SHADOW_MERGE_DECAL",
+
 	NULL
 };
 #endif  // end DEFINE_SHADOW_NAMES

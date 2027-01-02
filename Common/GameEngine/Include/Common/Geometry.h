@@ -36,6 +36,7 @@
 #include "Lib/BaseType.h"
 #include "Common/AsciiString.h"
 #include "Common/Snapshot.h"
+#include "Common/STLTypedefs.h"
 
 class INI;
 
@@ -81,6 +82,31 @@ static const Real EXTENT_BIG_CHANGE = 10.0f;
 #endif
 
 //-------------------------------------------------------------------------------------------------
+/** One more shape of an object that consists of several (The Battle for Middle-earth). The names of
+	* the struct and its members are guessed. */
+//-------------------------------------------------------------------------------------------------
+struct GeometryShape
+{
+	GeometryType type;
+	Real height;
+	Real majorRadius;
+	Real minorRadius;
+	Coord3D offset;
+	AsciiString name;			///< upgrades and gates switch shapes on and off by name
+	Bool isActive;
+};
+
+//-------------------------------------------------------------------------------------------------
+/** A point where others can touch an object (The Battle for Middle-earth). The names of the struct
+	* and its members are guessed. */
+//-------------------------------------------------------------------------------------------------
+struct GeometryContactPoint
+{
+	Coord3D position;
+	AsciiString name;			///< what it is for, such as Grab, Repair, Swoop or Ram. Can be empty.
+};
+
+//-------------------------------------------------------------------------------------------------
 /** Geometry information */
 //-------------------------------------------------------------------------------------------------
 class GeometryInfo : public Snapshot
@@ -94,6 +120,15 @@ private:
 	
 	Real m_boundingCircleRadius;	///< not in INI file -- size of bounding circle (2d)
 	Real m_boundingSphereRadius;	///< not in INI -- size of bounding sphere (3d)
+
+	// The Battle for Middle-earth. Only read so far: everything else uses the first shape, without
+	// its offset, and saved games do not have them. The names are guessed from the INI fields.
+	Coord3D m_offset;						///< of the first shape
+	AsciiString m_name;					///< of the first shape
+	Bool m_isActive;						///< of the first shape
+	Coord2D m_rotationAnchorOffset;
+	std::vector<GeometryShape> m_additionalShapes;
+	std::vector<GeometryContactPoint> m_contactPoints;
 
 	void calcBoundingStuff();
 
@@ -112,6 +147,15 @@ public:
 	static void parseGeometryMajorRadius( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ );
 	static void parseGeometryMinorRadius( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ );
 
+	// The Battle for Middle-earth. The names are guessed from the INI fields.
+	static void parseAdditionalGeometry( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ );
+	static void parseGeometryOffset( INI* ini, void *instance, void *store, const void *userData );
+	static void parseGeometryName( INI* ini, void *instance, void *store, const void *userData );
+	static void parseGeometryActive( INI* ini, void *instance, void *store, const void *userData );
+	static void parseGeometryRotationAnchorOffset( INI* ini, void *instance, void *store, const void *userData );
+	static void parseGeometryContactPoint( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ );
+	static void parseGeometryOther( INI* ini, void * /*instance*/, void *store, const void* /*userData*/ );
+
 	GeometryInfo(GeometryType type, Bool isSmall, Real height, Real majorRadius, Real minorRadius)
 	{
 		// Added by Sadullah Nader
@@ -119,6 +163,10 @@ public:
 		m_boundingCircleRadius = 0.0f;
 		m_boundingSphereRadius = 0.0f;
 		//
+		m_offset.zero();
+		m_isActive = TRUE;
+		m_rotationAnchorOffset.x = 0.0f;
+		m_rotationAnchorOffset.y = 0.0f;
 
 		set(type, isSmall, height, majorRadius, minorRadius);
 	}

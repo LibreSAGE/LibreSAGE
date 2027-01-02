@@ -70,6 +70,7 @@ enum ModuleType
 	MODULETYPE_DRAW = 1,
 	MODULETYPE_CLIENT_UPDATE = 2,
 	// put new drawable module types here
+	MODULETYPE_CLIENT_BEHAVIOR = 3,	///< The Battle for Middle-earth. Drawables do not create them yet. The name is guessed.
 
 	NUM_MODULE_TYPES,  // keep this last!
 

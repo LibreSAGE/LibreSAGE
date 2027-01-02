@@ -86,6 +86,15 @@ enum LocomotorSetType ENUM_INT
 	LOCOMOTORSET_SUPERSONIC,	// set used for high-speed attacks
 	LOCOMOTORSET_SLUGGISH,		// set used for abnormally slow (but not damaged) speeds
 
+	// The Battle for Middle-earth. Named after the strings of the original.
+	LOCOMOTORSET_MOUNTED,
+	LOCOMOTORSET_ENRAGED,
+	LOCOMOTORSET_SCARED,
+	LOCOMOTORSET_CONTAINED,
+	LOCOMOTORSET_COMBO,
+	LOCOMOTORSET_COMBO2,
+	LOCOMOTORSET_COMBO3,
+
 	LOCOMOTORSET_COUNT	///< keep last, please
 };
 
@@ -109,6 +118,15 @@ static const char *TheLocomotorSetNames[] =
 	"SET_TAXIING",
 	"SET_SUPERSONIC",
 	"SET_SLUGGISH",
+
+	// The Battle for Middle-earth
+	"SET_MOUNTED",
+	"SET_ENRAGED",
+	"SET_SCARED",
+	"SET_CONTAINED",
+	"SET_COMBO",
+	"SET_COMBO2",
+	"SET_COMBO3",
 
 	NULL
 };

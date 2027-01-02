@@ -72,6 +72,9 @@ public:
 	void resetSciences( void ) { m_prereqSciences.clear(); }
 	void addSciencePrereq( ScienceType science ) { m_prereqSciences.push_back(science); }
 
+	/// for the field PlayerUpgrade of The Battle for Middle-earth. The name is guessed.
+	void addUpgradePrereq( const AsciiString& upgrade ) { m_prereqUpgrades.push_back(upgrade); }
+
 	void resetUnits( void ) { m_prereqUnits.clear(); }
 	void addUnitPrereq( AsciiString units, Bool orUnitWithPrevious );
 	void addUnitPrereq( const std::vector<AsciiString>& units );
@@ -117,6 +120,7 @@ private:
 	enum { MAX_PREREQ = 32 };
 	Int calcNumPrereqUnitsOwned(const Player *player, Int counts[MAX_PREREQ]) const;
 
+	std::vector<AsciiString>		m_prereqUpgrades;	///< PlayerUpgrade of The Battle for Middle-earth. Only read so far. The name is guessed.
 	std::vector<PrereqUnitRec>	m_prereqUnits;
 	ScienceVec									m_prereqSciences;
 };

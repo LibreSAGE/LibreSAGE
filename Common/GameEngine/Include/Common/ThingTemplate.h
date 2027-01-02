@@ -68,6 +68,8 @@ enum ShadowType ENUM_INT;
 class WeaponTemplateSet;
 class ArmorTemplateSet;
 class FXList;
+class LocomotorTemplate;
+class WeaponTemplate;
 
 // TYPEDEFS FOR FILE //////////////////////////////////////////////////////////////////////////////
 typedef std::map<AsciiString, AudioEventRTS> PerUnitSoundMap;
@@ -141,6 +143,90 @@ enum ThingTemplateAudioType
 	TTAUDIO_voiceAttackSpecial,				///< Unit is ordered to use a special attack
 	TTAUDIO_voiceAttackAir,						///< Unit is ordered to attack an airborne unit
 	TTAUDIO_voiceGuard,								///< Unit is ordered to guard an area
+
+	// The Battle for Middle-earth. Only read so far. "Group" is for a group of units. The names are
+	// guessed from the INI fields.
+	TTAUDIO_voiceSelectUnderConstruction,
+	TTAUDIO_voiceSelectGroup,
+	TTAUDIO_voiceSelectBattle,
+	TTAUDIO_voiceSelectBattleGroup,
+	TTAUDIO_voiceMoveGroup,
+	TTAUDIO_voiceAttackGroup,
+	TTAUDIO_voiceAttackCharge,
+	TTAUDIO_voiceAttackChargeGroup,
+	TTAUDIO_voiceAttackAirGroup,
+	TTAUDIO_voiceGuardGroup,
+	TTAUDIO_voiceAlert,
+	TTAUDIO_voiceFullyCreated,
+	TTAUDIO_voiceRetreatToCastle,
+	TTAUDIO_voiceRetreatToCastleGroup,
+	TTAUDIO_voiceMoveToCamp,
+	TTAUDIO_voiceMoveToCampGroup,
+	TTAUDIO_voiceAttackStructure,
+	TTAUDIO_voiceAttackStructureGroup,
+	TTAUDIO_voiceAttackMachine,
+	TTAUDIO_voiceAttackMachineGroup,
+	TTAUDIO_voiceMoveWhileAttacking,
+	TTAUDIO_voiceMoveWhileAttackingGroup,
+	TTAUDIO_voiceAmbushed,
+	TTAUDIO_voiceCombineWithHorde,
+	TTAUDIO_voiceEnterStateAttack,
+	TTAUDIO_voiceEnterStateAttackCharge,
+	TTAUDIO_voiceEnterStateAttackAir,
+	TTAUDIO_voiceEnterStateAttackStructure,
+	TTAUDIO_voiceEnterStateAttackMachine,
+	TTAUDIO_voiceEnterStateMove,
+	TTAUDIO_voiceEnterStateRetreatToCastle,
+	TTAUDIO_voiceEnterStateMoveToCamp,
+	TTAUDIO_voiceEnterStateMoveWhileAttacking,
+	TTAUDIO_voiceSelect2,
+	TTAUDIO_voiceSelectGroup2,
+	TTAUDIO_voiceSelectBattle2,
+	TTAUDIO_voiceSelectBattleGroup2,
+	TTAUDIO_voiceMove2,
+	TTAUDIO_voiceMoveGroup2,
+	TTAUDIO_voiceAttack2,
+	TTAUDIO_voiceAttackGroup2,
+	TTAUDIO_voiceAttackCharge2,
+	TTAUDIO_voiceAttackChargeGroup2,
+	TTAUDIO_voiceFear2,
+	TTAUDIO_voiceCreated2,
+	TTAUDIO_voiceTaskComplete2,
+	TTAUDIO_voiceDefect2,
+	TTAUDIO_voiceAttackAir2,
+	TTAUDIO_voiceAttackAirGroup2,
+	TTAUDIO_voiceGuard2,
+	TTAUDIO_voiceGuardGroup2,
+	TTAUDIO_voiceAlert2,
+	TTAUDIO_voiceFullyCreated2,
+	TTAUDIO_voiceRetreatToCastle2,
+	TTAUDIO_voiceRetreatToCastleGroup2,
+	TTAUDIO_voiceMoveToCamp2,
+	TTAUDIO_voiceMoveToCampGroup2,
+	TTAUDIO_voiceAttackStructure2,
+	TTAUDIO_voiceAttackStructureGroup2,
+	TTAUDIO_voiceAttackMachine2,
+	TTAUDIO_voiceAttackMachineGroup2,
+	TTAUDIO_voiceMoveWhileAttacking2,
+	TTAUDIO_voiceMoveWhileAttackingGroup2,
+	TTAUDIO_voiceAmbushed2,
+	TTAUDIO_voiceCombineWithHorde2,
+	TTAUDIO_voiceEnterStateAttack2,
+	TTAUDIO_voiceEnterStateAttackCharge2,
+	TTAUDIO_voiceEnterStateAttackAir2,
+	TTAUDIO_voiceEnterStateAttackStructure2,
+	TTAUDIO_voiceEnterStateAttackMachine2,
+	TTAUDIO_voiceEnterStateMove2,
+	TTAUDIO_voiceEnterStateRetreatToCastle2,
+	TTAUDIO_voiceEnterStateMoveToCamp2,
+	TTAUDIO_voiceEnterStateMoveWhileAttacking2,
+	TTAUDIO_soundAmbient2,
+	TTAUDIO_soundAmbientDamaged2,
+	TTAUDIO_soundAmbientReallyDamaged2,
+	TTAUDIO_soundAmbientRubble2,
+	TTAUDIO_soundAmbientBattle,
+	TTAUDIO_soundImpact,
+	TTAUDIO_soundCrushing,
 
 	TTAUDIO_COUNT   // keep last!
 };
@@ -218,6 +304,78 @@ static const char *BuildCompletionNames[] =
 	NULL
 };
 #endif  // end DEFINE_BUILD_COMPLETION_NAMES
+
+//-------------------------------------------------------------------------------------------------
+/** What kind of thing it is (The Battle for Middle-earth). The strings are from the original, the
+	* other names are guessed. */
+//-------------------------------------------------------------------------------------------------
+enum ThingClassType
+{
+	THINGCLASS_UNSPECIFIED,
+	THINGCLASS_HORDE_UNIT,
+	THINGCLASS_CHARACTER_UNIT,
+	THINGCLASS_CAVALRY_UNIT,
+	THINGCLASS_MEDIUM_MONSTER,
+	THINGCLASS_LARGE_MONSTER,
+	THINGCLASS_PROP,
+	THINGCLASS_CIV_BUILDING,
+	THINGCLASS_WALL_PIECE,
+	THINGCLASS_FACTION_BUILDING,
+	THINGCLASS_LANDMARK_BUILDING,
+	THINGCLASS_GROUND_COVER,
+	THINGCLASS_BUSH,
+	THINGCLASS_TREE,
+	THINGCLASS_MACHINE,
+	THINGCLASS_BUFF,
+
+	THINGCLASS_COUNT	// leave this last
+};
+#ifdef DEFINE_THING_CLASS_NAMES
+static const char *ThingClassNames[] = 
+{
+	"UNSPECIFIED",
+	"HORDE_UNIT",
+	"CHARACTER_UNIT",
+	"CAVALRY_UNIT",
+	"MEDIUM_MONSTER",
+	"LARGE_MONSTER",
+	"PROP",
+	"CIV_BUILDING",
+	"WALL_PIECE",
+	"FACTION_BUILDING",
+	"LANDMARK_BUILDING",
+	"GROUND_COVER",
+	"BUSH",
+	"TREE",
+	"MACHINE",
+	"BUFF",
+
+	NULL
+};
+#endif	// end DEFINE_THING_CLASS_NAMES
+
+//-------------------------------------------------------------------------------------------------
+/** How much room it takes when dead (The Battle for Middle-earth). The strings are from the
+	* original, the other names are guessed. */
+//-------------------------------------------------------------------------------------------------
+enum DeadCollideSizeType
+{
+	DEADCOLLIDESIZE_SMALL = 0,
+	DEADCOLLIDESIZE_MEDIUM,
+	DEADCOLLIDESIZE_LARGE,
+
+	DEADCOLLIDESIZE_COUNT	// leave this last
+};
+#ifdef DEFINE_DEAD_COLLIDE_SIZE_NAMES
+static const char *DeadCollideSizeNames[] = 
+{
+	"SMALL",
+	"MEDIUM",
+	"LARGE",
+
+	NULL
+};
+#endif	// end DEFINE_DEAD_COLLIDE_SIZE_NAMES
 
 enum BuildableStatus ENUM_INT
 {
@@ -452,6 +610,7 @@ public:
 	const ModuleInfo& getBehaviorModuleInfo() const { return m_behaviorModuleInfo; }
 	const ModuleInfo& getDrawModuleInfo() const { return m_drawModuleInfo; }
 	const ModuleInfo& getClientUpdateModuleInfo() const { return m_clientUpdateModuleInfo; }
+	const ModuleInfo& getClientBehaviorModuleInfo() const { return m_clientBehaviorModuleInfo; }
 
 	const Image *getSelectedPortraitImage( void ) const { return m_selectedPortraitImage; }
 	const Image *getButtonImage( void ) const { return m_buttonImage; }
@@ -621,8 +780,8 @@ public:
 
 	Bool isEquivalentTo(const ThingTemplate* tt) const;
 
-	UnsignedByte getCrushableLevel() const { return m_crushableLevel; }
-	UnsignedByte getCrusherLevel() const { return m_crusherLevel; }
+	UnsignedByte getCrushableLevel() const { return (UnsignedByte)m_crushableLevel; }	// @todo it can be -1 in The Battle for Middle-earth
+	UnsignedByte getCrusherLevel() const { return (UnsignedByte)m_crusherLevel; }
 	
 	AsciiString getUpgradeCameoName( Int n)const{ return m_upgradeCameoUpgradeNames[n];	}
 
@@ -661,6 +820,9 @@ protected:
   static void OverrideableByLikeKind(INI *ini, void *instance, void *store, const void *userData);
 
   static void parseMaxSimultaneous(INI *ini, void *instance, void *store, const void *userData);
+	// for The Battle for Middle-earth, the names are guessed
+	static void parseCrushLevel(INI *ini, void *instance, void *store, const void *userData);
+	static void parseLocomotorSetBlock(INI *ini, void *instance, void *store, const void *userData);
 
 	Bool removeModuleInfo(const AsciiString& moduleToRemove, AsciiString& clearedModuleNameOut);
 
@@ -769,10 +931,91 @@ private:
 	Byte					m_buildCompletion;					///< how the units come into the world when build is complete
 	Byte					m_editorSorting;						///< editor sorting type, see EditorSortingType enum
 	Byte					m_structureRubbleHeight;
-	Byte					m_shadowType;								///< settings which determine the type of shadow rendered
+	UnsignedInt		m_shadowType;								///< settings which determine the type of shadow rendered
 	Byte					m_moduleParsingMode;
-	UnsignedByte	m_crusherLevel;							///< crusher > crushable level to actually crush
-	UnsignedByte	m_crushableLevel;						///< Specifies the level of crushability (must be hit by a crusher greater than this to crush me).
+	Short					m_crusherLevel;							///< crusher > crushable level to actually crush
+	Short					m_crushableLevel;						///< Specifies the level of crushability (must be hit by a crusher greater than this to crush me).
+
+	// ---- The Battle for Middle-earth. Only read so far. The names of the members are guessed from
+	// the INI fields: the original only contains the names of the fields.
+	AsciiString					m_hotkey;	///< label of the key
+	UnicodeString				m_reviveText;
+	UnicodeString				m_recruitText;
+	UnicodeString				m_description;
+	AsciiString					m_editorName;
+	AsciiString					m_experienceScalarTable;	///< @todo find it, once the block is read
+	AsciiString					m_evaEventDieOwner;	///< @todo find the events, once their blocks are read
+	AsciiString					m_evaEventDieAlly;
+	AsciiString					m_evaEventDieEnemy;
+	AsciiString					m_evaEventDamagedOwner;
+	AsciiString					m_evaEnemyUnitSightedEvent;
+	std::vector<AsciiString>	m_buildFadeInOnCreateList;
+	Real						m_buildFadeInOnCreateTime;
+	std::vector<AsciiString>	m_equivalentTo;
+	std::vector<Int>			m_browser;	///< where the editor lists it, see TheBrowserNames
+	ModuleInfo					m_clientBehaviorModuleInfo;
+	std::vector<GeometryInfo>	m_otherGeometryInfos;	///< GeometryOther
+	Real						m_geometryFrontAngle;
+	Real						m_pathfindDiameter;
+	Real						m_healthBoxScale;
+	Real						m_healthBoxHeightOffset;
+	Real						m_removeTerrainRadius;
+	Real						m_emotionRange;
+	Int							m_bountyValue;
+	Int							m_commandPoints;
+	Int							m_supplyOverride;
+	Int							m_heroSortOrder;
+	Bool						m_isGrabbable;
+	Bool						m_isHarvestable;
+	Bool						m_isAutoBuilt;
+	ThingClassType				m_thingClass;
+	DeadCollideSizeType			m_deadCollideSize;
+	Int							m_voicePriority;
+	Int							m_groupVoiceThreshold;
+	UnsignedInt					m_voiceAmbushTimeout;
+	Real						m_voiceAmbushBlockingRadius;
+	UnsignedInt					m_voiceAttackChargeTimeout;
+	Real						m_maxDistanceForEngaged;
+	UnsignedInt					m_engagedStateTimeout;
+	Real						m_shadowSunAngle;
+	Real						m_shadowMaxHeight;
+	UnsignedInt					m_shadowOpacityStart;
+	Real						m_shadowOpacityFadeInTime;
+	UnsignedInt					m_shadowOpacityPeak;
+	Real						m_shadowOpacityFadeOutTime;
+	UnsignedInt					m_shadowOpacityEnd;
+	Bool						m_shadowOverrideLODVisibility;
+	Bool						m_shadowUseHouseColor;
+	Bool						m_shadowIsRotatingWithObject;
+	Coord3D						m_liveCameraOffset;
+	Real						m_liveCameraPitch;
+	Int							m_formationWidth;
+	Int							m_formationDepth;
+	Real						m_threatLevel;
+	Real						m_threatRadius;
+	Short						m_mountedCrusherLevel;
+	Short						m_mountedCrushableLevel;
+	Real						m_crushKnockback;
+	Real						m_crushZFactor;
+	Bool						m_useCrushAttack;
+	Bool						m_crushAllies;
+	const WeaponTemplate*		m_crushWeapon;
+	const WeaponTemplate*		m_crushRevengeWeapon;
+	Real						m_minCrushVelocityPercent;
+	Real						m_crushDecelerationPercent;
+	Real						m_ramPower;
+	Real						m_ramZMult;
+	Bool						m_immuneToShockwave;
+	Bool						m_showHealthInSelectionDecal;
+	Bool						m_keepSelectableWhenDead;
+	Bool						m_canPathThroughGates;
+	Bool						m_shouldClearShotsOnIdle;
+	Bool						m_forceLuaRegistration;
+	UnsignedInt					m_slopeLimitIndex;
+	Int							m_displayMeleeDamage;
+	Int							m_displayRangedDamage;
+	std::map<Int, const LocomotorTemplate*>	m_locomotorTemplates;	///< LocomotorSet, by LocomotorSetType. Not connected to the AI yet.
+	std::map<Int, Real>			m_locomotorSpeeds;			///< LocomotorSet, by LocomotorSetType. As in the file, not converted to frames.
 
 
 };
