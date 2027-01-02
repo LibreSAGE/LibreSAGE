@@ -20,6 +20,14 @@ target_sources(b_gameengine PRIVATE
     Source/GameClient/Drawable/Behavior/UpgradeSoundSelectorClientBehavior.h
     Source/GameClient/GUI/AptPlayer.cpp
     Source/GameClient/GUI/AptPlayer.h
+    Source/GameClient/GUI/AptUtils.cpp
+    Source/GameClient/GUI/AptUtils.h
+    Source/GameClient/GUI/GUICallbacks/Apt/AptGuiFX.cpp
+    Source/GameClient/GUI/GUICallbacks/Apt/AptGuiFX.h
+    Source/GameClient/GUI/GUICallbacks/Apt/AptMainMenu.cpp
+    Source/GameClient/GUI/GUICallbacks/Apt/AptMainMenu.h
+    Source/GameClient/GUI/GUICallbacks/Apt/AptMessageBox.cpp
+    Source/GameClient/GUI/GUICallbacks/Apt/AptMessageBox.h
     Source/GameClient/GUI/GUICallbacks/Apt/AptQuitMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Apt/AptQuitMenu.h
     Source/GameClient/System/FXParticleSystem.cpp

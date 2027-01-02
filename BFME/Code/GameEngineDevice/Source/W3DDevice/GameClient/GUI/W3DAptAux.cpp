@@ -172,6 +172,7 @@ struct AptText
 	UnsignedInt m_color;	///< ARGB
 	AptStringAlignment m_alignment;
 	Bool m_wordWrap;
+	Bool m_centerVertically;
 	Bool m_dropShadow;
 	Real m_x0, m_y0, m_x1, m_y1;
 };
@@ -189,7 +190,7 @@ static AptCXForm s_colorTransform;
 static Real s_scaleX = 1.0f;
 static Real s_scaleY = 1.0f;
 
-/// Flash leaves this much space around a text.
+/// Space around a text, for fields that get the size of their text (guessed).
 static const Real TEXT_BORDER = 2.0f;
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -613,7 +614,8 @@ static Bool setTextFont( AptText *text, Real pixels )
 }
 
 //-------------------------------------------------------------------------------------------------
-/** @todo the scrolling of long texts and rotated texts are missing */
+/** @todo the scrolling of long texts and rotated texts are missing. The original also makes texts
+	* narrower that are wider than their field. */
 //-------------------------------------------------------------------------------------------------
 static void DisplayStringRender( AptText *text )
 {
@@ -633,10 +635,9 @@ static void DisplayStringRender( AptText *text )
 	if( text->m_alignment == AptStringAlignment_Center )
 		position.x += (boxWidth - width) * 0.5f;
 	else if( text->m_alignment == AptStringAlignment_Right )
-		position.x += boxWidth - width - TEXT_BORDER * scaleX;
-	else
-		position.x += TEXT_BORDER * scaleX;
-	position.y += TEXT_BORDER * scaleY;
+		position.x += boxWidth - width;
+	if( text->m_centerVertically )
+		position.y += ((text->m_y1 - text->m_y0) * scaleY - height) * 0.5f;
 
 	text->m_displayString->draw( (Int)floorf( position.x + 0.5f ), (Int)floorf( position.y + 0.5f ),
 		GameMakeColor( (color >> 16) & 0xFF, (color >> 8) & 0xFF, color & 0xFF, color >> 24 ), GameMakeColor( 0, 0, 0, text->m_dropShadow ? color >> 24 : 0 ) );
@@ -763,7 +764,10 @@ static AptAssetString AllocateString( AptAllocateStringParameters *parameters )
 	text->m_fontHeight = parameters->fFontHeight;
 	text->m_color = parameters->nColour;
 	text->m_alignment = parameters->eAlignment;
-	text->m_wordWrap = parameters->bWordWrap != 0;
+	// As in the original, the texts of fields with several lines are wrapped, even without bWordWrap:
+	// those of the message boxes do not have it. bWordWrap only decides where the text starts.
+	text->m_wordWrap = parameters->bMultiline != 0;
+	text->m_centerVertically = !(parameters->bMultiline && parameters->bWordWrap);
 	text->m_x0 = parameters->x0;
 	text->m_y0 = parameters->y0;
 	text->m_x1 = parameters->x1;

@@ -28,11 +28,12 @@
 
 #include <Apt/Apt.h>
 
-#include "Common/AudioEventRTS.h"
-#include "Common/GameAudio.h"
 #include "GameClient/GameText.h"
 #include "GameClient/Mouse.h"
 #include "GameClient/GUI/AptPlayer.h"
+#include "GameClient/GUI/AptUtils.h"
+#include "GameClient/GUI/GUICallbacks/Apt/AptMainMenu.h"
+#include "GameClient/GUI/GUICallbacks/Apt/AptMessageBox.h"
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 // PUBLIC DATA ////////////////////////////////////////////////////////////////////////////////////
@@ -68,31 +69,6 @@ static AsciiString getBaseName( AsciiString name )
 			name.removeLastChar();
 	}
 	return name;
-}
-
-//-------------------------------------------------------------------------------------------------
-/** @todo belongs to AptUtils.cpp, with the other commands and externs that all movies use: SetBackground,
-	* RenderImage, TimerOverlay, OnClickThroughPress, ... */
-//-------------------------------------------------------------------------------------------------
-static void playSoundCommand( const AsciiString& params )
-{
-	if( TheAudio == NULL || params.isEmpty() )
-		return;
-
-	AudioEventRTS event( params );
-	TheAudio->addAudioEvent( &event );
-}
-
-//-------------------------------------------------------------------------------------------------
-/** Tells a movie that it runs in the game, and not in the program that it was made with. Without it, the
-	* movies show what is for testing, and use own variables in place of the externs. So it is always 1.
-	* @todo belongs to AptUtils.cpp, too */
-//-------------------------------------------------------------------------------------------------
-static void inGameExtern( Int callbackID, AsciiString *value, Bool lvalue )
-{
-	DEBUG_ASSERTCRASH( !lvalue, ("Cannot be an lvalue\n") );
-	if( !lvalue )
-		*value = "1";
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -150,8 +126,7 @@ void AptPlayer::init( void )
 	m_initialized = TRUE;
 	m_lastUpdate = timeGetTime();
 
-	AddCommand( "PlaySound", playSoundCommand );
-	AddExternHandler( "InGame", inGameExtern );
+	AptRegisterUtils();
 
 	AddLevel( LEVEL0_MOVIE );
 }
@@ -191,6 +166,10 @@ void AptPlayer::updateMovies( UnsignedInt milliseconds )
 	updateBackground();
 	updateFocus();
 	updateTooltip();
+
+	// The screens that wait for something. They do nothing while they are closed.
+	AptMainMenu::update();
+	AptMessageBox::update();
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -209,14 +188,14 @@ void AptPlayer::draw( void )
 
 //-------------------------------------------------------------------------------------------------
 /** Takes the lowest free level, so that it is above those that are there (except where one of them was
-	* removed) */
+	* removed), unless it is given */
 //-------------------------------------------------------------------------------------------------
-Int AptPlayer::AddLevel( const AsciiString& name )
+Int AptPlayer::AddLevel( const AsciiString& name, Int level )
 {
 	DEBUG_ASSERTCRASH( GetLevelIndex( name ) == NO_LEVEL, ("%s - Level already loaded\n", name.str()) );
 
-	Int level = NO_LEVEL;
-	for( Int i = 0; i < MAX_LEVELS && level == NO_LEVEL; ++i )
+	DEBUG_ASSERTCRASH( level == NO_LEVEL || m_levelToAnimData[ level ].m_level == NO_LEVEL, ("The level %d is in use\n", level) );
+	for( Int i = 0; i < TOP_LEVEL && level == NO_LEVEL; ++i )
 	{
 		if( m_levelToAnimData[ i ].m_level == NO_LEVEL )
 			level = i;

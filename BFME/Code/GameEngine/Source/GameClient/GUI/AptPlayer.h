@@ -60,7 +60,7 @@ public:
 	*	- buttons, for the tooltip while the mouse is over them
 	*
 	* The names of the class, of the functions that start with a capital letter (except SetFocus,
-	* ShowBackground and the Remove functions of the maps), and of the members m_commandMap, m_externMap,
+	* ShowBackground, AddCommand, AddCustomRender and the Remove functions of the maps), and of the members m_commandMap, m_externMap,
 	* m_overButtonFuncMap, m_customRenderMap, m_levelToAnimData, m_focusLevel, m_level, m_load, m_loaded
 	* and m_hasFocus are those of the original, from its assertions and its log. Everything else is
 	* guessed, and so are the parameters.
@@ -78,7 +78,8 @@ public:
 	enum
 	{
 		NO_LEVEL = -1,
-		MAX_LEVELS = 12
+		MAX_LEVELS = 12,
+		TOP_LEVEL = MAX_LEVELS - 1	///< for AptGuiFX
 	};
 
 	/// The size of all movies. The device scales it to that of the display.
@@ -108,7 +109,8 @@ public:
 	void updateMovies( UnsignedInt milliseconds );	///< update() with the time since the last one
 
 	// the levels
-	Int AddLevel( const AsciiString& name );	///< "QuitMenu.apt"; starts with the next update
+	/// "QuitMenu.apt"; starts with the next update. NO_LEVEL: in front of the others, except the top level.
+	Int AddLevel( const AsciiString& name, Int level = NO_LEVEL );
 	void RemoveLevel( Int level );						///< also allowed in a command of the movie itself
 	Int GetLevelIndex( const AsciiString& name ) const;	///< NO_LEVEL if there is no such movie
 	Bool isLevelLoaded( Int level ) const;		///< its script has run, so its functions can be called

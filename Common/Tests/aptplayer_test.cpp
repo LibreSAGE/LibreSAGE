@@ -43,6 +43,9 @@
 #include "Common/NameKeyGenerator.h"
 #include "GameClient/GameText.h"
 #include "GameClient/GUI/AptPlayer.h"
+#include "GameClient/GUI/GUICallbacks/Apt/AptGuiFX.h"
+#include "GameClient/GUI/GUICallbacks/Apt/AptMainMenu.h"
+#include "GameClient/GUI/GUICallbacks/Apt/AptMessageBox.h"
 #include "GameClient/GUI/GUICallbacks/Apt/AptQuitMenu.h"
 #include "GameLogic/GameLogic.h"
 #include "W3DDevice/GameClient/GUI/W3DAptAux.h"
@@ -82,7 +85,10 @@ public:
 	virtual AsciiStringVec& getStringsWithLabelPrefix(AsciiString) { return m_none; }
 	virtual void initMapStringFile(const AsciiString&) {}
 
-	std::map<std::string, std::string> texts;
+	// As in the game, upper and lower case are the same.
+	struct Less { bool operator()(const std::string& a, const std::string& b) const { return SDL_strcasecmp(a.c_str(), b.c_str()) < 0; } };
+	typedef std::map<std::string, std::string, Less> Texts;
+	Texts texts;
 
 private:
 	AsciiStringVec m_none;
@@ -92,13 +98,13 @@ struct Picture
 {
 	std::vector<unsigned> pixels;
 	unsigned at(int x, int y) const { return pixels[y * WIDTH + x] & 0xFFFFFF; }
-	// The pixels in the rectangle that are not black
-	int count(int x0, int y0, int x1, int y1) const
+	// The pixels in the rectangle that are not black, or not of the background
+	int count(int x0, int y0, int x1, int y1, unsigned background = 0) const
 	{
 		int count = 0;
 		for (int y = y0; y < y1; ++y)
 			for (int x = x0; x < x1; ++x)
-				count += at(x, y) != 0;
+				count += at(x, y) != background;
 		return count;
 	}
 };
@@ -547,28 +553,244 @@ TEST_F(AptQuitMenuTest, ShowsTheBackground)
 	TheAptPlayer->RemoveCustomRender("View3D");
 }
 
-// All movies load and can be drawn. Nothing in the game answers them here.
+// The box of GuiFX.apt
+TEST_F(AptQuitMenuTest, ShowsMessageBoxes)
+{
+	AptGuiFX::init();
+	AptMessageBox::init();
+	EXPECT_EQ(TheAptPlayer->GetLevelIndex("GuiFX.apt"), (Int)AptPlayer::TOP_LEVEL);
+
+	// It waits until the movie is there.
+	std::vector<int> buttons;
+	auto onButton = [&](AptMessageBox::Button button) {
+		buttons.push_back(button);
+		if (buttons.size() == 1)
+			AptMessageBox::Show(AptMessageBox::MBT_OK, UnicodeString(L"Second"), UnicodeString(L"The answer was yes."), [&](AptMessageBox::Button b) { buttons.push_back(b); });
+	};
+	AptMessageBox::Show(AptMessageBox::MBT_YES_NO, UnicodeString(L"First"), UnicodeString(L"Is this a question?"), onButton);
+	EXPECT_TRUE(AptMessageBox::isVisible());
+	play(60);
+	Picture yesNo = draw("messagebox_yesno");
+	EXPECT_GT(yesNo.count(0, 0, WIDTH, HEIGHT), 10000);
+
+	click(427, 458);
+	play(60);
+	EXPECT_EQ(buttons, std::vector<int>({ AptMessageBox::BUTTON_YES }));
+	EXPECT_TRUE(AptMessageBox::isVisible());
+	EXPECT_NE(draw("messagebox_ok").pixels, yesNo.pixels);
+	click(512, 458);
+	click(512, 458);
+	play(60);
+	EXPECT_EQ(draw("messagebox_closed").count(0, 0, WIDTH, HEIGHT), 0);
+	EXPECT_EQ(buttons, std::vector<int>({ AptMessageBox::BUTTON_YES, AptMessageBox::BUTTON_OK }));
+	EXPECT_FALSE(AptMessageBox::isVisible());
+
+	std::wstring longText;
+	for (int i = 0; i < 60; ++i)
+		longText += L"words ";
+	AptMessageBox::Show(AptMessageBox::MBT_NON_INTERACTIVE, UnicodeString(L""), UnicodeString(longText.c_str()));
+	play(60);
+	Picture large = draw("messagebox_large");
+	EXPECT_GT(large.count(0, 0, WIDTH, HEIGHT), 10000);
+	// The box darkens the display. The text stays inside, only the shadow of the frame is wider.
+	EXPECT_EQ(large.count(0, 0, 130, HEIGHT, large.at(0, 0)), 0);
+	EXPECT_EQ(large.count(WIDTH - 130, 0, WIDTH, HEIGHT, large.at(0, 0)), 0);
+	AptMessageBox::Hide();
+	play(60);
+	EXPECT_EQ(draw("messagebox_hidden").count(0, 0, WIDTH, HEIGHT), 0);
+
+	AptMessageBox::Show(AptMessageBox::MBT_OK, UnicodeString(L""), UnicodeString(L"gone in a moment"), nullptr, 1);
+	play(60);
+	SDL_Delay(5);
+	play(60);
+	EXPECT_FALSE(AptMessageBox::isVisible());
+
+	AptMessageBox::shutdown();
+	AptGuiFX::shutdown();
+}
+
+TEST_F(AptQuitMenuTest, ShowsTooltips)
+{
+	AptGuiFX::init();
+	play(5);
+	EXPECT_EQ(draw("tooltip_none").count(0, 0, WIDTH, HEIGHT), 0);
+	AptGuiFX::ShowToolTip(UnicodeString(L"A tooltip that is long enough for more than one line of the box"), "Arial", 12, FALSE, 0xFFFFFFFF);
+	AptGuiFX::MoveToolTip(400, 300);
+	play(60);
+	Picture picture = draw("tooltip");
+	EXPECT_GT(picture.count(400, 250, 700, 350), 500);
+	EXPECT_EQ(picture.count(0, 0, 400, HEIGHT), 0);
+	AptGuiFX::HideToolTip();
+	play(60);
+	EXPECT_EQ(draw("tooltip_hidden").count(0, 0, WIDTH, HEIGHT), 0);
+	AptGuiFX::shutdown();
+}
+
+TEST_F(AptQuitMenuTest, ShowsTheMainMenu)
+{
+	AptMainMenu::show();
+	play(90);
+	Picture menu = draw("mainmenu");
+	EXPECT_GT(menu.count(0, 0, WIDTH, HEIGHT), 20000);
+
+	// A screen that does not exist leads back.
+	TheAptPlayer->SetExtern("MainMenuLevel", "SoloPlayMenu");
+	EXPECT_STREQ(TheAptPlayer->GetExtern("MainMenuLevel").str(), "SoloPlayMenu");
+	EXPECT_STREQ(TheAptPlayer->GetExtern("MainMenuContinueCampaign").str(), "0");
+	TheAptPlayer->OnCommand("AptMainMenu::Skirmish", "");
+	EXPECT_STREQ(TheAptPlayer->GetExtern("MainMenuLevel").str(), "");
+	play(90);
+	EXPECT_GT(draw("mainmenu_again").count(0, 0, WIDTH, HEIGHT), 20000);
+
+	EXPECT_STREQ(TheAptPlayer->GetExtern("BlinkBattleSchoolOff").str(), "0");
+	TheAptPlayer->OnCommand("AptMainMenu::BattleSchool", "");
+	EXPECT_STREQ(TheAptPlayer->GetExtern("BlinkBattleSchoolOff").str(), "1");
+
+	AptMainMenu::hide();
+	play(2);
+	EXPECT_EQ(draw("mainmenu_hidden").count(0, 0, WIDTH, HEIGHT), 0);
+}
+
+// The functions that open the screens of movies that are empty without the game
+struct Opening
+{
+	const char *movie;
+	const char *picture;
+	const char *function;
+	std::vector<AsciiString> params;
+	const char *move;  // puts it, with the same number, in the middle
+};
+const Opening OPENINGS[] = {
+	{ "mainmenu", "", "ShowMainMenu", {} },
+	{ "mainmenu", "_credits", "ShowCredits", {} },
+	{ "options", "", "assignOpen", { "normal" } },
+	{ "options", "_online", "assignOpen", { "online" } },
+	{ "options", "_advanced", "assignOpen", { "advanced" } },
+	{ "skirmish", "", "OpenDefault", {} },
+	{ "skirmish", "_persona", "PopUpPersona", {} },
+	{ "lanlobby", "", "StartLobby", {} },
+	{ "lanlobby", "_host", "HostGame", {} },
+	{ "lanlobby", "_join", "JoinGame", {} },
+	{ "onlinecustommatch", "", "StartLobby", {} },
+	{ "onlinecustommatch", "_create", "CreateGame", {} },
+	{ "onlinecustommatch", "_host", "HostGame", {} },
+	{ "guifx", "", "ShowMessageBox", { "YesNo", "0" } },
+	{ "guifx", "_large", "ShowMessageBox", { "YesNo", "1" } },
+	{ "guifx", "_status", "ShowStatusBox", {} },
+	{ "guifx", "_transfer", "FileTransferPopUpOpen", {} },
+	{ "guifx", "_end", "ShowEndGame", { "1" } },
+	{ "livingworldui", "", "CreateRegionPopup", { "1", "4294934592", "4294967295" }, "MoveRegionPopup" },
+	{ "livingworldui", "_conquered", "CreateRegionConqueredNotice", { "2", "RegionConqueredNoticeGood" }, "MoveRegionConqueredNotice" },
+	{ "bannerui", "", "AddBanner", { "0", "Flag", "Glow" } },
+	{ "background", "", "ShowFrontEndBackground", {} },
+	{ "palantir", "_commands", "ShowCommandInterface", {} },
+	{ "palantir", "_heroes", "ShowHeroSelectInterface", {} },
+};
+
+// The texts of the game: a list of labels, each with a text whose bits are inverted
+FakeGameText::Texts readTexts()
+{
+	FakeGameText::Texts texts;
+	File *file = TheFileSystem->openFile("lang\\english\\lotr.csf", File::READ | File::BINARY);
+	if (file == NULL)
+		return texts;
+	std::vector<unsigned char> data(file->size());
+	file->read(data.data(), (Int)data.size());
+	file->close();
+	size_t at = 24;
+	auto number = [&]() { UnsignedInt value = 0; if (at + 4 <= data.size()) memcpy(&value, &data[at], 4); at += 4; return value; };
+	while (at + 12 <= data.size() && number() == 'LBL ')
+	{
+		UnsignedInt count = number(), length = number();
+		if (at + length > data.size())
+			break;
+		std::string label((const char *)&data[at], length), text;
+		at += length;
+		for (UnsignedInt i = 0; i < count && at + 8 <= data.size(); ++i)
+		{
+			bool hasWave = number() == 'STRW';
+			UnsignedInt characters = number();
+			for (UnsignedInt c = 0; c < characters && at + 2 <= data.size(); ++c, at += 2)
+				if (i == 0)
+					text += data[at + 1] == 0xFF ? (char)~data[at] : '?';
+			if (hasWave)
+				at += number();
+		}
+		texts[label] = text;
+	}
+	return texts;
+}
+
+// All movies load and can be drawn, and what they import and show is there. Nothing in the game answers
+// them here.
 TEST_F(AptQuitMenuTest, DrawsTheOtherMovies)
 {
+	FakeGameText::Texts texts = readTexts();
+	if (!texts.empty())
+		m_texts.texts = texts;
 	FilenameList files;
 	TheArchiveFileSystem->getFileListInDirectory("", "", "*.apt", files, FALSE);
 	ASSERT_GT(files.size(), 0u);
 	// These make the movies ask for what the game does not have yet.
-	for (const char *name : { "NumOfPlayers", "DoTrace", "ShowSaveReplay", "ShowOnlineHomeMovies", "SaveLoadMode",
-			"PalantirMinLOD", "OnlineShellStartScreen", "NumberFormatter" })
-		TheAptPlayer->AddExternHandler(name, [](Int, AsciiString *value, Bool lvalue) { if (!lvalue) *value = "0"; });
+	std::map<std::string, std::string> externs = {
+		{ "NumOfPlayers", "4" }, { "ShowSaveReplay", "0" }, { "ShowOnlineHomeMovies", "0" }, { "SaveLoadMode", "Load" },
+		{ "GameTypes", "CampaignSkirmish" }, { "PalantirMinLOD", "0" }, { "OnlineShellStartScreen", "0" }, { "NumberFormatter", "0" },
+		{ "TotalCampaignScore", "1000" }, { "playerSideType", "good" }, { "MainMenuLevel", "" }, { "MainMenuContinueCampaign", "0" },
+		{ "BlinkBattleSchoolOff", "1" }, { "InSkirmish", "0" }, { "ScreenType", "0" }, { "PlayerFaction", "0" },
+	};
+	for (const auto& entry : externs)
+	{
+		std::string name = entry.first;
+		TheAptPlayer->AddExternHandler(name.c_str(), [&externs, name](Int, AsciiString *value, Bool lvalue) {
+			if (lvalue)
+				externs[name] = value->str();
+			else
+				*value = externs[name].c_str();
+		});
+	}
+	std::map<std::string, int> controls;
+	for (const char *name : { "View3D", "RenderImage", "ListBox", "ComboBox", "TextEntry", "CheckBox", "HorzSlider", "BinkMovie" })
+		TheAptPlayer->AddCustomRender(name, [&controls, name](const AsciiString&, const AsciiString&, const IRegion2D&) { ++controls[name]; });
+
 	for (const AsciiString& file : files)
 	{
 		std::string movie = std::filesystem::path(file.str()).stem().string();
 		SCOPED_TRACE(movie);
 		if (TheAptPlayer->GetLevelIndex(file) != AptPlayer::NO_LEVEL)
+		{
+			EXPECT_TRUE(TheAptPlayer->isLevelLoaded(TheAptPlayer->GetLevelIndex(file)));
 			continue;
-		Int level = TheAptPlayer->AddLevel(file);
-		play(60);
-		EXPECT_TRUE(TheAptPlayer->isLevelLoaded(level));
-		draw(("movie_" + movie).c_str());
-		TheAptPlayer->RemoveLevel(level);
-		play(2);
+		}
+		std::vector<const Opening *> openings;
+		for (const Opening& opening : OPENINGS)
+			if (movie == opening.movie)
+				openings.push_back(&opening);
+		if (openings.empty() || openings[0]->picture[0])
+			openings.insert(openings.begin(), (const Opening *)NULL);
+
+		// Each from the start, because most screens have to be closed before another one
+		for (const Opening *opening : openings)
+		{
+			controls.clear();
+			Int level = TheAptPlayer->AddLevel(file);
+			play(60);
+			EXPECT_TRUE(TheAptPlayer->isLevelLoaded(level));
+			if (opening)
+			{
+				TheAptPlayer->CallFunction(level, opening->function, opening->params);
+				if (opening->move)
+					TheAptPlayer->CallFunction(level, opening->move, { opening->params[0], "512", "384" });
+				play(90);
+			}
+			std::string name = movie + (opening ? opening->picture : "");
+			Picture picture = draw(("movie_" + name).c_str());
+			std::string list;
+			for (const auto& control : controls)
+				list += " " + control.first + "*" + std::to_string(control.second);
+			printf("%-28s %7d pixels; controls that the game has to draw:%s\n", name.c_str(), picture.count(0, 0, WIDTH, HEIGHT), list.c_str());
+			TheAptPlayer->RemoveLevel(level);
+			play(2);
+		}
 	}
 }
 
