@@ -292,24 +292,24 @@ Code/GameEngine/Source/GameLogic/Map/SidesList.cpp,wb,same path,G+ZH,,Common/Gam
 Code/GameEngine/Source/GameLogic/Map/SidesList.h,wb,moved,G+ZH,GameEngine/Include/GameLogic/SidesList.h,Common/GameEngine/Include/GameLogic/SidesList.h,Common
 Code/GameEngine/Source/GameLogic/Map/TerrainLogic.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Map/TerrainLogic.cpp,Common
 Code/GameEngine/Source/GameLogic/Map/TerrainLogic.h,wb,moved,G+ZH,GameEngine/Include/GameLogic/TerrainLogic.h,Common/GameEngine/Include/GameLogic/TerrainLogic.h,Common
-Code/GameEngine/Source/GameLogic/Object/Behavior/AutoAbilityBehavior.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/AutoAbilityBehavior.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Behavior/AutoAbilityBehavior.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Behavior/AutoHealBehavior.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Behavior/AutoHealBehavior.cpp,Common
-Code/GameEngine/Source/GameLogic/Object/Behavior/BezierProjectileBehavior.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/BezierProjectileBehavior.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Behavior/BezierProjectileBehavior.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehavior.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Behavior/BridgeBehavior.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Behavior/BridgeScaffoldBehavior.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Behavior/BridgeScaffoldBehavior.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Behavior/BridgeTowerBehavior.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Behavior/BridgeTowerBehavior.cpp,Common
-Code/GameEngine/Source/GameLogic/Object/Behavior/ClearanceTestingSlowDeathBehavior.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Behavior/ClickReactionBehavior.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Behavior/DynamicPortalBehaviour.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/ClearanceTestingSlowDeathBehavior.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Behavior/ClearanceTestingSlowDeathBehavior.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/ClickReactionBehavior.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Behavior/ClickReactionBehavior.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/DynamicPortalBehaviour.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Behavior/DynamicPortalBehaviour.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Behavior/FireWeaponWhenDamagedBehavior.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Behavior/FireWeaponWhenDamagedBehavior.cpp,Common
-Code/GameEngine/Source/GameLogic/Object/Behavior/GateOpenAndCloseBehavior.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Behavior/GettingBuiltBehavior.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Behavior/GiantBirdSlowDeathBehavior.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/GateOpenAndCloseBehavior.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Behavior/GateOpenAndCloseBehavior.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/GettingBuiltBehavior.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Behavior/GettingBuiltBehavior.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/GiantBirdSlowDeathBehavior.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Behavior/GiantBirdSlowDeathBehavior.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Behavior/InstantDeathBehavior.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Behavior/InstantDeathBehavior.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Behavior/PropagandaTowerBehavior.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Behavior/PropagandaTowerBehavior.cpp,Common
-Code/GameEngine/Source/GameLogic/Object/Behavior/ReplenishUnitsBehavior.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Behavior/RunOffMapBehavior.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Behavior/ShareExperienceBehavior.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/ReplenishUnitsBehavior.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Behavior/ReplenishUnitsBehavior.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/RunOffMapBehavior.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Behavior/RunOffMapBehavior.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Behavior/ShareExperienceBehavior.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Behavior/ShareExperienceBehavior.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehavior.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Behavior/SlowDeathBehavior.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Behavior/SpawnBehavior.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Behavior/SpawnBehavior.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Behavior/SpawnBehavior.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Body/ActiveBody.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Body/ActiveBody.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Body/ActiveBody.cpp,BFME
@@ -383,36 +383,36 @@ Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/SupplyTruckAIUpdate.cpp,
 Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/WanderAIUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/AIUpdate/WanderAIUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/WorkerAIUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/AIUpdate/WorkerAIUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/ArrowStormUpdate.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Update/AttributeModifierAuraUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/AttributeModifierAuraUpdate.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/AttributeModifierAuraUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/AutoDepositUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/AutoDepositUpdate.cpp,Common
-Code/GameEngine/Source/GameLogic/Object/Update/AutoPickUpUpdate.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Update/BannerCarrierUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/AutoPickUpUpdate.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/AutoPickUpUpdate.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/BannerCarrierUpdate.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/BannerCarrierUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/BattlePlanUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/BattlePlanUpdate.cpp,Common
-Code/GameEngine/Source/GameLogic/Object/Update/BloodthirstyUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/BloodthirstyUpdate.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/BloodthirstyUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/BoneFXUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/BoneFXUpdate.cpp,Common
-Code/GameEngine/Source/GameLogic/Object/Update/BroadcastStealthUpdate.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Update/CivilianSpawnUpdate.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Update/CritterEmitter.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/BroadcastStealthUpdate.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/BroadcastStealthUpdate.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/CivilianSpawnUpdate.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/CivilianSpawnUpdate.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/CritterEmitter.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/CritterEmitter.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/DeletionUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/DeletionUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/DemoTrapUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/DemoTrapUpdate.cpp,Common
-Code/GameEngine/Source/GameLogic/Object/Update/DestroyEnvironmentUpdate.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Update/DetachableRiderUpdate.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/DestroyEnvironmentUpdate.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/DestroyEnvironmentUpdate.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/DetachableRiderUpdate.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/DetachableRiderUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/DockUpdate/DockUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/DockUpdate/DockUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/DockUpdate/SupplyCenterDockUpdate.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Update/DockUpdate/SupplyCenterDockUpdate.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/DockUpdate/SupplyCenterDockUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/DockUpdate/SupplyWarehouseDockUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/DockUpdate/SupplyWarehouseDockUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/DynamicShroudClearingRangeUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/DynamicShroudClearingRangeUpdate.cpp,Common
-Code/GameEngine/Source/GameLogic/Object/Update/EmotionTrackerUpdate.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Update/EntEnraged.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/EmotionTrackerUpdate.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/EmotionTrackerUpdate.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/EntEnraged.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/EntEnraged.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/FireSpreadUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/FireSpreadUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/FlammableUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/FlammableUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/HijackerUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/HijackerUpdate.cpp,Common
-Code/GameEngine/Source/GameLogic/Object/Update/LargeGroupAudioUpdate.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Update/LargeGroupBonusUpdate.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/LargeGroupAudioUpdate.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/LargeGroupAudioUpdate.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/LargeGroupBonusUpdate.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/LargeGroupBonusUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/LaserUpdate.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Update/LaserUpdate.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/LaserUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/LifetimeUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/LifetimeUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/OCLUpdate.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Update/OCLUpdate.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/OCLUpdate.cpp,BFME
-Code/GameEngine/Source/GameLogic/Object/Update/OneRingPenaltyUpdate.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Update/PartTheHeavensUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/OneRingPenaltyUpdate.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/OneRingPenaltyUpdate.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/PartTheHeavensUpdate.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/PartTheHeavensUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/PhysicsUpdate.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Update/PhysicsUpdate.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/PhysicsUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/DefaultProductionExitUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/DefaultProductionExitUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/QueueProductionExitUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/QueueProductionExitUpdate.cpp,Common
@@ -420,20 +420,20 @@ Code/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/SpawnPointPr
 Code/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/SupplyCenterProductionExitUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/ProductionExitUpdate/SupplyCenterProductionExitUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/ProductionUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/ProductionUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/ProductionUpdate.h,wb,moved,G+ZH,GameEngine/Include/GameLogic/Module/ProductionUpdate.h,Common/GameEngine/Include/GameLogic/Module/ProductionUpdate.h,Common
-Code/GameEngine/Source/GameLogic/Object/Update/RainOfFireUpdate.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Update/RespawnUpdate.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Update/RubbleRiseUpdate.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/RainOfFireUpdate.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/RainOfFireUpdate.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/RespawnUpdate.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/RespawnUpdate.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/RubbleRiseUpdate.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/RubbleRiseUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/SlavedUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/SlavedUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/SpecialAbilityUpdate.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Update/SpecialAbilityUpdate.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/SpecialAbilityUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/StealthDetectorUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/StealthDetectorUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/StealthUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/StealthUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/StructureCollapseUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/StructureCollapseUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/StructureToppleUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/StructureToppleUpdate.cpp,Common
-Code/GameEngine/Source/GameLogic/Object/Update/TemporarilyDefectUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/TemporarilyDefectUpdate.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/TemporarilyDefectUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/ToppleUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/ToppleUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/UpdateModule.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/UpdateModule.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/UpdateModule.h,wb,moved,G+ZH,GameEngine/Include/GameLogic/Module/UpdateModule.h,Common/GameEngine/Include/GameLogic/Module/UpdateModule.h,Common
-Code/GameEngine/Source/GameLogic/Object/Update/WallUpgradeUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/WallUpgradeUpdate.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/WallUpgradeUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Upgrade/CastleUpgrade.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Upgrade/CastleUpgrade.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Upgrade/GeometryUpgrade.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Upgrade/GeometryUpgrade.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Upgrade/ModelConditionUpgrade.cpp,wb,same path,ZH,,Common/GameEngine/Source/GameLogic/Object/Upgrade/ModelConditionUpgrade.cpp,Common
@@ -475,7 +475,7 @@ Code/GameEngine/Source/GameLogic/System/AttributeModifierStore.cpp,wb,new,,,,BFM
 Code/GameEngine/Source/GameLogic/System/CastleSystem.cpp,wb,new,,,,BFME
 Code/GameEngine/Source/GameLogic/System/CaveSystem.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/System/CaveSystem.cpp,Common
 Code/GameEngine/Source/GameLogic/System/CrateSystem.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/System/CrateSystem.cpp,Common
-Code/GameEngine/Source/GameLogic/System/EmotionNugget.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/System/EmotionNugget.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/System/EmotionNugget.cpp,BFME
 Code/GameEngine/Source/GameLogic/System/EmotionSystem.cpp,wb,new,,,,BFME
 Code/GameEngine/Source/GameLogic/System/ExperienceLevelSystem.cpp,wb,new,,,,BFME
 Code/GameEngine/Source/GameLogic/System/GameLogic.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/System/GameLogic.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/System/GameLogic.cpp,BFME

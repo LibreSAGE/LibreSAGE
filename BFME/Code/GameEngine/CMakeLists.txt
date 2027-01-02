@@ -35,6 +35,54 @@ target_sources(b_gameengine PRIVATE
     Source/GameClient/System/FXParticleSystem/fxpsstreakdrawmodule.cpp
     Source/GameClient/System/FXParticleSystem/fxpswindmodule.cpp
     Source/GameLogic/LargeGroupAudio/LargeGroupAudio.cpp
+    Source/GameLogic/Object/Behavior/AimWeaponBehavior.cpp
+    Source/GameLogic/Object/Behavior/AimWeaponBehavior.h
+    Source/GameLogic/Object/Behavior/AutoAbilityBehavior.cpp
+    Source/GameLogic/Object/Behavior/AutoAbilityBehavior.h
+    Source/GameLogic/Object/Behavior/BezierProjectileBehavior.cpp
+    Source/GameLogic/Object/Behavior/BezierProjectileBehavior.h
+    Source/GameLogic/Object/Behavior/BuildingBehavior.cpp
+    Source/GameLogic/Object/Behavior/BuildingBehavior.h
+    Source/GameLogic/Object/Behavior/ClearanceTestingSlowDeathBehavior.cpp
+    Source/GameLogic/Object/Behavior/ClearanceTestingSlowDeathBehavior.h
+    Source/GameLogic/Object/Behavior/ClickReactionBehavior.cpp
+    Source/GameLogic/Object/Behavior/ClickReactionBehavior.h
+    Source/GameLogic/Object/Behavior/DualWeaponBehavior.cpp
+    Source/GameLogic/Object/Behavior/DualWeaponBehavior.h
+    Source/GameLogic/Object/Behavior/DynamicPortalBehaviour.cpp
+    Source/GameLogic/Object/Behavior/DynamicPortalBehaviour.h
+    Source/GameLogic/Object/Behavior/EnragedBehavior.cpp
+    Source/GameLogic/Object/Behavior/EnragedBehavior.h
+    Source/GameLogic/Object/Behavior/GateOpenAndCloseBehavior.cpp
+    Source/GameLogic/Object/Behavior/GateOpenAndCloseBehavior.h
+    Source/GameLogic/Object/Behavior/GateProxyBehavior.cpp
+    Source/GameLogic/Object/Behavior/GateProxyBehavior.h
+    Source/GameLogic/Object/Behavior/GettingBuiltBehavior.cpp
+    Source/GameLogic/Object/Behavior/GettingBuiltBehavior.h
+    Source/GameLogic/Object/Behavior/GiantBirdSlowDeathBehavior.cpp
+    Source/GameLogic/Object/Behavior/GiantBirdSlowDeathBehavior.h
+    Source/GameLogic/Object/Behavior/HitReactionBehavior.cpp
+    Source/GameLogic/Object/Behavior/HitReactionBehavior.h
+    Source/GameLogic/Object/Behavior/OathbreakersFadeAwayBehavior.cpp
+    Source/GameLogic/Object/Behavior/OathbreakersFadeAwayBehavior.h
+    Source/GameLogic/Object/Behavior/PassiveAreaEffectBehavior.cpp
+    Source/GameLogic/Object/Behavior/PassiveAreaEffectBehavior.h
+    Source/GameLogic/Object/Behavior/RampageBehavior.cpp
+    Source/GameLogic/Object/Behavior/RampageBehavior.h
+    Source/GameLogic/Object/Behavior/ReplenishUnitsBehavior.cpp
+    Source/GameLogic/Object/Behavior/ReplenishUnitsBehavior.h
+    Source/GameLogic/Object/Behavior/RunOffMapBehavior.cpp
+    Source/GameLogic/Object/Behavior/RunOffMapBehavior.h
+    Source/GameLogic/Object/Behavior/ShareExperienceBehavior.cpp
+    Source/GameLogic/Object/Behavior/ShareExperienceBehavior.h
+    Source/GameLogic/Object/Behavior/SiegeDockingBehavior.cpp
+    Source/GameLogic/Object/Behavior/SiegeDockingBehavior.h
+    Source/GameLogic/Object/Behavior/SlaveWatcherBehavior.cpp
+    Source/GameLogic/Object/Behavior/SlaveWatcherBehavior.h
+    Source/GameLogic/Object/Behavior/SpawnUnitBehavior.cpp
+    Source/GameLogic/Object/Behavior/SpawnUnitBehavior.h
+    Source/GameLogic/Object/Behavior/WargBehavior.cpp
+    Source/GameLogic/Object/Behavior/WargBehavior.h
     Source/GameLogic/Object/Body/DelayedDeathBody.cpp
     Source/GameLogic/Object/Body/DelayedDeathBody.h
     Source/GameLogic/Object/Body/DetachableRiderBody.cpp
@@ -65,6 +113,56 @@ target_sources(b_gameengine PRIVATE
     Source/GameLogic/Object/Die/HeroDie.h
     Source/GameLogic/Object/Die/RefundDie.cpp
     Source/GameLogic/Object/Die/RefundDie.h
+    Source/GameLogic/Object/Update/AttributeModifierAuraUpdate.cpp
+    Source/GameLogic/Object/Update/AttributeModifierAuraUpdate.h
+    Source/GameLogic/Object/Update/AttributeModifierPoolUpdate.cpp
+    Source/GameLogic/Object/Update/AttributeModifierPoolUpdate.h
+    Source/GameLogic/Object/Update/AutoPickUpUpdate.cpp
+    Source/GameLogic/Object/Update/AutoPickUpUpdate.h
+    Source/GameLogic/Object/Update/BannerCarrierUpdate.cpp
+    Source/GameLogic/Object/Update/BannerCarrierUpdate.h
+    Source/GameLogic/Object/Update/BloodthirstyUpdate.cpp
+    Source/GameLogic/Object/Update/BloodthirstyUpdate.h
+    Source/GameLogic/Object/Update/BroadcastStealthUpdate.cpp
+    Source/GameLogic/Object/Update/BroadcastStealthUpdate.h
+    Source/GameLogic/Object/Update/CivilianSpawnUpdate.cpp
+    Source/GameLogic/Object/Update/CivilianSpawnUpdate.h
+    Source/GameLogic/Object/Update/CritterEmitter.cpp
+    Source/GameLogic/Object/Update/CritterEmitter.h
+    Source/GameLogic/Object/Update/DelayedLuaEventUpdate.cpp
+    Source/GameLogic/Object/Update/DelayedLuaEventUpdate.h
+    Source/GameLogic/Object/Update/DestroyEnvironmentUpdate.cpp
+    Source/GameLogic/Object/Update/DestroyEnvironmentUpdate.h
+    Source/GameLogic/Object/Update/DetachableRiderUpdate.cpp
+    Source/GameLogic/Object/Update/DetachableRiderUpdate.h
+    Source/GameLogic/Object/Update/DockUpdate/MonsterDockUpdate.cpp
+    Source/GameLogic/Object/Update/DockUpdate/MonsterDockUpdate.h
+    Source/GameLogic/Object/Update/EmotionTrackerUpdate.cpp
+    Source/GameLogic/Object/Update/EmotionTrackerUpdate.h
+    Source/GameLogic/Object/Update/EntEnraged.cpp
+    Source/GameLogic/Object/Update/EntEnraged.h
+    Source/GameLogic/Object/Update/FadeAndDieOrnamentUpdate.cpp
+    Source/GameLogic/Object/Update/FadeAndDieOrnamentUpdate.h
+    Source/GameLogic/Object/Update/LargeGroupAudioUpdate.cpp
+    Source/GameLogic/Object/Update/LargeGroupAudioUpdate.h
+    Source/GameLogic/Object/Update/LargeGroupBonusUpdate.cpp
+    Source/GameLogic/Object/Update/LargeGroupBonusUpdate.h
+    Source/GameLogic/Object/Update/OneRingPenaltyUpdate.cpp
+    Source/GameLogic/Object/Update/OneRingPenaltyUpdate.h
+    Source/GameLogic/Object/Update/PartTheHeavensUpdate.cpp
+    Source/GameLogic/Object/Update/PartTheHeavensUpdate.h
+    Source/GameLogic/Object/Update/RainOfFireUpdate.cpp
+    Source/GameLogic/Object/Update/RainOfFireUpdate.h
+    Source/GameLogic/Object/Update/RespawnUpdate.cpp
+    Source/GameLogic/Object/Update/RespawnUpdate.h
+    Source/GameLogic/Object/Update/RubbleRiseUpdate.cpp
+    Source/GameLogic/Object/Update/RubbleRiseUpdate.h
+    Source/GameLogic/Object/Update/SpecialEnemySenseUpdate.cpp
+    Source/GameLogic/Object/Update/SpecialEnemySenseUpdate.h
+    Source/GameLogic/Object/Update/TemporarilyDefectUpdate.cpp
+    Source/GameLogic/Object/Update/TemporarilyDefectUpdate.h
+    Source/GameLogic/Object/Update/WallUpgradeUpdate.cpp
+    Source/GameLogic/Object/Update/WallUpgradeUpdate.h
     Source/GameLogic/Object/Upgrade/AttributeModifierUpgrade.cpp
     Source/GameLogic/Object/Upgrade/AttributeModifierUpgrade.h
     Source/GameLogic/Object/Upgrade/AudioLoopUpgrade.cpp
@@ -85,6 +183,8 @@ target_sources(b_gameengine PRIVATE
     Source/GameLogic/Object/WeaponEffects/DamageNugget.cpp
     Source/GameLogic/Object/WeaponEffects/MetaImpactNugget.cpp
     Source/GameLogic/Object/WeaponEffects/ProjectileNugget.cpp
+    Source/GameLogic/System/EmotionNugget.cpp
+    Source/GameLogic/System/EmotionNugget.h
 )
 
 # These differ between Generals and Zero Hour, so they are not in Common. BFME, which is based on

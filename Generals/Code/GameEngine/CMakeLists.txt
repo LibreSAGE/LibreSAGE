@@ -33,7 +33,6 @@ target_sources(g_gameengine PRIVATE
     Source/GameLogic/Object/Update/AIUpdate.cpp
     Source/GameLogic/Object/Update/AssistedTargetingUpdate.cpp
     Source/GameLogic/Object/Update/CommandButtonHuntUpdate.cpp
-    Source/GameLogic/Object/Update/DelayedWeaponSetUpgradeUpdate.cpp
     Source/GameLogic/Object/Update/OCLUpdate.cpp
     Source/GameLogic/Object/Update/ParticleUplinkCannonUpdate.cpp
     Source/GameLogic/Object/Update/SpecialAbilityUpdate.cpp
@@ -62,7 +61,6 @@ target_sources(g_gameengine PRIVATE
     Source/GameClient/Drawable.cpp
     Source/GameClient/GameClient.cpp
     Source/GameClient/InGameUI.cpp
-    Include/GameLogic/Module/DelayedWeaponSetUpgradeUpdate.h
 )
 
 # The sources and headers both games share (Common/GameEngine).

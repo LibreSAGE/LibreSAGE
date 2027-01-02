@@ -295,7 +295,57 @@
 // The modules that only The Battle for Middle-earth has.
 #ifdef RTS_GAME_BFME
 #include "GameLogic/Module/DelayedUpgrade.h"
+#include "GameLogic/Module/DelayedWeaponSetUpgradeUpdate.h"
 #include "GameLogic/Module/LockWeaponCreate.h"
+#include "GameLogic/Object/Update/AttributeModifierAuraUpdate.h"
+#include "GameLogic/Object/Update/LargeGroupAudioUpdate.h"
+#include "GameLogic/Object/Behavior/GettingBuiltBehavior.h"
+#include "GameLogic/Object/Behavior/BezierProjectileBehavior.h"
+#include "GameLogic/Object/Update/EmotionTrackerUpdate.h"
+#include "GameLogic/Object/Behavior/BuildingBehavior.h"
+#include "GameLogic/Object/Behavior/HitReactionBehavior.h"
+#include "GameLogic/Object/Behavior/DualWeaponBehavior.h"
+#include "GameLogic/Object/Update/RespawnUpdate.h"
+#include "GameLogic/Object/Behavior/SiegeDockingBehavior.h"
+#include "GameLogic/Object/Behavior/AutoAbilityBehavior.h"
+#include "GameLogic/Object/Behavior/ClearanceTestingSlowDeathBehavior.h"
+#include "GameLogic/Object/Update/AutoPickUpUpdate.h"
+#include "GameLogic/Object/Behavior/RunOffMapBehavior.h"
+#include "GameLogic/Object/Behavior/GateOpenAndCloseBehavior.h"
+#include "GameLogic/Object/Behavior/GateProxyBehavior.h"
+#include "GameLogic/Object/Update/RubbleRiseUpdate.h"
+#include "GameLogic/Object/Behavior/DynamicPortalBehaviour.h"
+#include "GameLogic/Object/Update/BannerCarrierUpdate.h"
+#include "GameLogic/Object/Behavior/AimWeaponBehavior.h"
+#include "GameLogic/Object/Behavior/OathbreakersFadeAwayBehavior.h"
+#include "GameLogic/Object/Behavior/ClickReactionBehavior.h"
+#include "GameLogic/Object/Behavior/PassiveAreaEffectBehavior.h"
+#include "GameLogic/Object/Update/LargeGroupBonusUpdate.h"
+#include "GameLogic/Object/Update/SpecialEnemySenseUpdate.h"
+#include "GameLogic/Object/Update/EntEnraged.h"
+#include "GameLogic/Object/Behavior/ReplenishUnitsBehavior.h"
+#include "GameLogic/Object/Update/OneRingPenaltyUpdate.h"
+#include "GameLogic/Object/Update/DestroyEnvironmentUpdate.h"
+#include "GameLogic/Object/Update/WallUpgradeUpdate.h"
+#include "GameLogic/Object/Update/DetachableRiderUpdate.h"
+#include "GameLogic/Object/Update/BloodthirstyUpdate.h"
+#include "GameLogic/Object/Behavior/SpawnUnitBehavior.h"
+#include "GameLogic/Object/Update/CritterEmitter.h"
+#include "GameLogic/Object/Behavior/SlaveWatcherBehavior.h"
+#include "GameLogic/Object/Update/DelayedLuaEventUpdate.h"
+#include "GameLogic/Object/Update/RainOfFireUpdate.h"
+#include "GameLogic/Object/Update/PartTheHeavensUpdate.h"
+#include "GameLogic/Object/Update/CivilianSpawnUpdate.h"
+#include "GameLogic/Object/Behavior/ShareExperienceBehavior.h"
+#include "GameLogic/Object/Update/FadeAndDieOrnamentUpdate.h"
+#include "GameLogic/Object/Update/AttributeModifierPoolUpdate.h"
+#include "GameLogic/Object/Update/TemporarilyDefectUpdate.h"
+#include "GameLogic/Object/Behavior/RampageBehavior.h"
+#include "GameLogic/Object/Behavior/EnragedBehavior.h"
+#include "GameLogic/Object/Behavior/GiantBirdSlowDeathBehavior.h"
+#include "GameLogic/Object/Behavior/WargBehavior.h"
+#include "GameLogic/Object/Update/BroadcastStealthUpdate.h"
+#include "GameLogic/Object/Update/DockUpdate/MonsterDockUpdate.h"
 #include "GameLogic/Object/Upgrade/GeometryUpgrade.h"
 #include "GameLogic/Object/Upgrade/AttributeModifierUpgrade.h"
 #include "GameLogic/Object/Upgrade/LevelUpUpgrade.h"
@@ -440,6 +490,30 @@ void ModuleFactory::init( void )
 	addModule( JetSlowDeathBehavior );
 	addModule( RailroadBehavior );
 	addModule( SpawnBehavior );
+	addModuleFor( BFME, GettingBuiltBehavior );
+	addModuleFor( BFME, BezierProjectileBehavior );
+	addModuleFor( BFME, BuildingBehavior );
+	addModuleFor( BFME, HitReactionBehavior );
+	addModuleFor( BFME, DualWeaponBehavior );
+	addModuleFor( BFME, SiegeDockingBehavior );
+	addModuleFor( BFME, AutoAbilityBehavior );
+	addModuleFor( BFME, ClearanceTestingSlowDeathBehavior );
+	addModuleFor( BFME, RunOffMapBehavior );
+	addModuleFor( BFME, GateOpenAndCloseBehavior );
+	addModuleFor( BFME, GateProxyBehavior );
+	addModuleFor( BFME, DynamicPortalBehaviour );
+	addModuleFor( BFME, AimWeaponBehavior );
+	addModuleFor( BFME, OathbreakersFadeAwayBehavior );
+	addModuleFor( BFME, ClickReactionBehavior );
+	addModuleFor( BFME, PassiveAreaEffectBehavior );
+	addModuleFor( BFME, ReplenishUnitsBehavior );
+	addModuleFor( BFME, SpawnUnitBehavior );
+	addModuleFor( BFME, SlaveWatcherBehavior );
+	addModuleFor( BFME, ShareExperienceBehavior );
+	addModuleFor( BFME, RampageBehavior );
+	addModuleFor( BFME, EnragedBehavior );
+	addModuleFor( BFME, GiantBirdSlowDeathBehavior );
+	addModuleFor( BFME, WargBehavior );
 
 	// die modules
 	addModule( DestroyDie );
@@ -543,6 +617,32 @@ void ModuleFactory::init( void )
 	addModule( WorkerAIUpdate );
 	addModule( PowerPlantUpdate );
 	addModule( CheckpointUpdate );
+	addModuleFor( BFME, AttributeModifierAuraUpdate );
+	addModuleFor( BFME, LargeGroupAudioUpdate );
+	addModuleFor( BFME, EmotionTrackerUpdate );
+	addModuleFor( BFME, RespawnUpdate );
+	addModuleFor( BFME, AutoPickUpUpdate );
+	addModuleFor( BFME, RubbleRiseUpdate );
+	addModuleFor( BFME, BannerCarrierUpdate );
+	addModuleFor( BFME, LargeGroupBonusUpdate );
+	addModuleFor( BFME, SpecialEnemySenseUpdate );
+	addModuleFor( BFME, EntEnragedUpdate );
+	addModuleFor( BFME, OneRingPenaltyUpdate );
+	addModuleFor( BFME, DestroyEnvironmentUpdate );
+	addModuleFor( BFME, WallUpgradeUpdate );
+	addModuleFor( BFME, DetachableRiderUpdate );
+	addModuleFor( BFME, BloodthirstyUpdate );
+	addModuleFor( BFME, CritterEmitterUpdate );
+	addModuleFor( BFME, DelayedLuaEventUpdate );
+	addModuleFor( BFME, RainOfFireUpdate );
+	addModuleFor( BFME, PartTheHeavensUpdate );
+	addModuleFor( BFME, CivilianSpawnUpdate );
+	addModuleFor( BFME, FadeAndDieOrnamentUpdate );
+	addModuleFor( BFME, AttributeModifierPoolUpdate );
+	addModuleFor( BFME, TemporarilyDefectUpdate );
+	addModuleFor( BFME, BroadcastStealthUpdate );
+	addModuleFor( BFME, MonsterDockUpdate );
+	addModuleFor( BFME, DelayedWeaponSetUpgradeUpdate );
 
 	// upgrade modules
 	addModule( CostModifierUpgrade );

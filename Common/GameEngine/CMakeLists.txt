@@ -443,6 +443,7 @@ set(sources
     Source/GameLogic/Object/Update/BoneFXUpdate.cpp
     Source/GameLogic/Object/Update/CheckpointUpdate.cpp
     Source/GameLogic/Object/Update/CleanupHazardUpdate.cpp
+    Source/GameLogic/Object/Update/DelayedWeaponSetUpgradeUpdate.cpp
     Source/GameLogic/Object/Update/DeletionUpdate.cpp
     Source/GameLogic/Object/Update/DemoTrapUpdate.cpp
     Source/GameLogic/Object/Update/DynamicGeometryInfoUpdate.cpp
@@ -958,6 +959,7 @@ set(sources
     Include/GameLogic/Module/CrateCollide.h
     Include/GameLogic/Module/DefaultProductionExitUpdate.h
     Include/GameLogic/Module/DelayedUpgrade.h
+    Include/GameLogic/Module/DelayedWeaponSetUpgradeUpdate.h
     Include/GameLogic/Module/DeployStyleAIUpdate.h
     Include/GameLogic/Module/FireOCLAfterWeaponCooldownUpdate.h
     Include/GameLogic/Module/FireWeaponWhenDamagedBehavior.h
