@@ -85,7 +85,59 @@ OpenContainModuleData::OpenContainModuleData( void )
  	m_allowAlliesInside = TRUE;
  	m_allowEnemiesInside = TRUE;
  	m_allowNeutralInside = TRUE;
+
+	// The Battle for Middle-earth
+	m_passengersTestCollisionHeight = -1000.0f;
+	m_allowOwnPlayerInsideOverride = FALSE;
+	m_showPips = TRUE;
+	m_collidePickup = TRUE;
+	m_ejectPassengersOnDeath = TRUE;
+	m_killPassengersOnDeath = FALSE;
+	m_enabled = TRUE;
+	m_objectStatusOfContainedSet = FALSE;
+	m_modifierRequiredTime = 20 * LOGICFRAMES_PER_SECOND;
 }  // end OpenContainModuleData
+
+//-------------------------------------------------------------------------------------------------
+/** PassengerBone:<prefix> KindOf:<kind>. The Battle for Middle-earth. The name of this function is guessed. */
+//-------------------------------------------------------------------------------------------------
+static void parsePassengerBonePrefix( INI *ini, void * /*instance*/, void *store, const void * /*userData*/ )
+{
+	if( strcmp( ini->getNextToken( ini->getSepsColon() ), "PassengerBone" ) != 0 )
+	{
+		DEBUG_CRASH(( "[LINE: %d - FILE: '%s'] PassengerBone expected\n", ini->getLineNum(), ini->getFilename().str() ));
+		throw INI_INVALID_DATA;
+	}
+	PassengerBonePrefix prefix;
+	prefix.m_passengerBone = ini->getNextToken( ini->getSepsColon() );
+	if( strcmp( ini->getNextToken( ini->getSepsColon() ), "KindOf" ) != 0 )
+	{
+		DEBUG_CRASH(( "[LINE: %d - FILE: '%s'] KindOf expected\n", ini->getLineNum(), ini->getFilename().str() ));
+		throw INI_INVALID_DATA;
+	}
+	prefix.m_kindOf = INI::scanIndexList( ini->getNextToken( ini->getSepsColon() ), KindOfMaskType::getBitNames() );
+	((std::vector<PassengerBonePrefix> *)store)->push_back( prefix );
+}
+
+//-------------------------------------------------------------------------------------------------
+/** <number> <model conditions>. The Battle for Middle-earth. The name of this function is guessed. */
+//-------------------------------------------------------------------------------------------------
+static void parseBoneSpecificConditionState( INI *ini, void * /*instance*/, void *store, const void * /*userData*/ )
+{
+	BoneSpecificConditionState state;
+	state.m_bone = INI::scanInt( ini->getNextToken() );
+	state.m_conditions.parse( ini, NULL );
+	((std::vector<BoneSpecificConditionState> *)store)->push_back( state );
+}
+
+//-------------------------------------------------------------------------------------------------
+/** <object statuses>. The Battle for Middle-earth. The name of this function is guessed. */
+//-------------------------------------------------------------------------------------------------
+static void parseObjectStatusOfContained( INI *ini, void *instance, void *store, const void * /*userData*/ )
+{
+	ObjectStatusMaskType::parseFromINI( ini, instance, store, NULL );
+	((OpenContainModuleData *)instance)->m_objectStatusOfContainedSet = TRUE;
+}
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
@@ -110,6 +162,22 @@ OpenContainModuleData::OpenContainModuleData( void )
  		{ "AllowAlliesInside",				INI::parseBool,	NULL, offsetof( OpenContainModuleData, m_allowAlliesInside ) },
  		{ "AllowEnemiesInside",				INI::parseBool,	NULL, offsetof( OpenContainModuleData, m_allowEnemiesInside ) },
  		{ "AllowNeutralInside",				INI::parseBool,	NULL, offsetof( OpenContainModuleData, m_allowNeutralInside ) },
+
+		// The Battle for Middle-earth
+		{ "PassengerFilter", INI::parseAsciiStringVector, NULL, offsetof( OpenContainModuleData, m_passengerFilter ) },
+		{ "ManualPickUpFilter", INI::parseAsciiStringVector, NULL, offsetof( OpenContainModuleData, m_manualPickUpFilter ) },
+		{ "PassengersTestCollisionHeight", INI::parseReal, NULL, offsetof( OpenContainModuleData, m_passengersTestCollisionHeight ) },
+		{ "AllowOwnPlayerInsideOverride", INI::parseBool, NULL, offsetof( OpenContainModuleData, m_allowOwnPlayerInsideOverride ) },
+		{ "ShowPips", INI::parseBool, NULL, offsetof( OpenContainModuleData, m_showPips ) },
+		{ "CollidePickup", INI::parseBool, NULL, offsetof( OpenContainModuleData, m_collidePickup ) },
+		{ "PassengerBonePrefix", parsePassengerBonePrefix, NULL, offsetof( OpenContainModuleData, m_passengerBonePrefixes ) },
+		{ "BoneSpecificConditionState", parseBoneSpecificConditionState, NULL, offsetof( OpenContainModuleData, m_boneSpecificConditionStates ) },
+		{ "EjectPassengersOnDeath", INI::parseBool, NULL, offsetof( OpenContainModuleData, m_ejectPassengersOnDeath ) },
+		{ "KillPassengersOnDeath", INI::parseBool, NULL, offsetof( OpenContainModuleData, m_killPassengersOnDeath ) },
+		{ "Enabled", INI::parseBool, NULL, offsetof( OpenContainModuleData, m_enabled ) },
+		{ "ObjectStatusOfContained", parseObjectStatusOfContained, NULL, offsetof( OpenContainModuleData, m_objectStatusOfContained ) },
+		{ "ModifierToGiveOnExit", INI::parseAsciiStringVector, NULL, offsetof( OpenContainModuleData, m_modifierToGiveOnExit ) },
+		{ "ModifierRequiredTime", INI::parseDurationUnsignedInt, NULL, offsetof( OpenContainModuleData, m_modifierRequiredTime ) },
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);

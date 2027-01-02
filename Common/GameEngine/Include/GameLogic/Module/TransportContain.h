@@ -36,6 +36,8 @@
 // USER INCLUDES //////////////////////////////////////////////////////////////////////////////////
 #include "GameLogic/Module/OpenContain.h"
 
+class WeaponTemplate;
+
 //-------------------------------------------------------------------------------------------------
 class TransportContainModuleData : public OpenContainModuleData
 {
@@ -60,6 +62,26 @@ public:
 	Bool							m_resetMoodCheckTimeOnExit;
 	Bool							m_destroyRidersWhoAreNotFreeToExit;
 	Bool							m_isDelayExitInAir;
+
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	std::vector<InitialPayload> m_initialPayloads;	///< all of them, only the last one is created
+	KindOfMaskType m_typeOneForWeaponSet;	///< units of this kind change the weapon set
+	KindOfMaskType m_typeTwoForWeaponSet;
+	KindOfMaskType m_typeOneForWeaponState;
+	KindOfMaskType m_typeTwoForWeaponState;
+	KindOfMaskType m_typeThreeForWeaponState;
+	Bool m_forceOrientationContainer;
+	Bool m_canGrabStructure;
+	const WeaponTemplate * m_grabWeapon;
+	Bool m_fireGrabWeaponOnVictim;
+	Int m_conditionForEntry;	///< a ModelConditionFlagType or -1
+	std::vector<AsciiString> m_fadeFilter;	///< the types of object it names, see ObjectFilter.cpp
+	Bool m_fadePassengerOnEnter;
+	Bool m_fadePassengerOnExit;
+	Real m_enterFadeTime;
+	Real m_exitFadeTime;
+	Bool m_fadeReverse;
+	Real m_releaseSnappyness;
 
 	TransportContainModuleData();
 

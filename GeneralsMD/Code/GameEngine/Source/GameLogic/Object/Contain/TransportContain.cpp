@@ -77,6 +77,19 @@ TransportContainModuleData::TransportContainModuleData()
 	//
 	m_allowInsideKindOf = MAKE_KINDOF_MASK( KINDOF_INFANTRY );
 
+	// The Battle for Middle-earth
+	m_forceOrientationContainer = TRUE;
+	m_canGrabStructure = FALSE;
+	m_grabWeapon = NULL;
+	m_fireGrabWeaponOnVictim = TRUE;
+	m_conditionForEntry = -1;
+	m_fadePassengerOnEnter = FALSE;
+	m_fadePassengerOnExit = FALSE;
+	m_enterFadeTime = 0.0f;
+	m_exitFadeTime = 0.0f;
+	m_fadeReverse = FALSE;
+	m_releaseSnappyness = 0.7f;
+
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -90,6 +103,21 @@ void TransportContainModuleData::parseInitialPayload( INI* ini, void *instance, 
 	
 	self->m_initialPayload.name.set(name);
 	self->m_initialPayload.count = count;
+	self->m_initialPayloads.push_back( self->m_initialPayload );
+}
+
+//-------------------------------------------------------------------------------------------------
+/** ModelConditionState:<condition>. The Battle for Middle-earth. The name of this function is guessed. */
+//-------------------------------------------------------------------------------------------------
+static void parseConditionForEntry( INI *ini, void * /*instance*/, void *store, const void * /*userData*/ )
+{
+	if( strcmp( ini->getNextToken( ini->getSepsColon() ), "ModelConditionState" ) != 0 )
+	{
+		DEBUG_CRASH(( "[LINE: %d - FILE: '%s'] ModelConditionState expected\n", ini->getLineNum(), ini->getFilename().str() ));
+		throw INI_INVALID_DATA;
+	}
+
+	*(Int *)store = INI::scanIndexList( ini->getNextToken(), ModelConditionFlags::getBitNames() );
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -114,7 +142,25 @@ void TransportContainModuleData::buildFieldParse(MultiIniFieldParse& p)
 		{ "ExitDelay",	INI::parseDurationUnsignedInt,		NULL, offsetof( TransportContainModuleData, m_exitDelay ) },
 		{ "ArmedRidersUpgradeMyWeaponSet",	INI::parseBool,		NULL, offsetof( TransportContainModuleData, m_armedRidersUpgradeWeaponSet ) },
 		{ "DelayExitInAir",	INI::parseBool,		NULL, offsetof( TransportContainModuleData, m_isDelayExitInAir ) },
-	
+
+		// The Battle for Middle-earth
+		{ "TypeOneForWeaponSet", KindOfMaskType::parseFromINI, NULL, offsetof( TransportContainModuleData, m_typeOneForWeaponSet ) },
+		{ "TypeTwoForWeaponSet", KindOfMaskType::parseFromINI, NULL, offsetof( TransportContainModuleData, m_typeTwoForWeaponSet ) },
+		{ "TypeOneForWeaponState", KindOfMaskType::parseFromINI, NULL, offsetof( TransportContainModuleData, m_typeOneForWeaponState ) },
+		{ "TypeTwoForWeaponState", KindOfMaskType::parseFromINI, NULL, offsetof( TransportContainModuleData, m_typeTwoForWeaponState ) },
+		{ "TypeThreeForWeaponState", KindOfMaskType::parseFromINI, NULL, offsetof( TransportContainModuleData, m_typeThreeForWeaponState ) },
+		{ "ForceOrientationContainer", INI::parseBool, NULL, offsetof( TransportContainModuleData, m_forceOrientationContainer ) },
+		{ "CanGrabStructure", INI::parseBool, NULL, offsetof( TransportContainModuleData, m_canGrabStructure ) },
+		{ "GrabWeapon", INI::parseWeaponTemplate, NULL, offsetof( TransportContainModuleData, m_grabWeapon ) },
+		{ "FireGrabWeaponOnVictim", INI::parseBool, NULL, offsetof( TransportContainModuleData, m_fireGrabWeaponOnVictim ) },
+		{ "ConditionForEntry", parseConditionForEntry, NULL, offsetof( TransportContainModuleData, m_conditionForEntry ) },
+		{ "FadeFilter", INI::parseAsciiStringVector, NULL, offsetof( TransportContainModuleData, m_fadeFilter ) },
+		{ "FadePassengerOnEnter", INI::parseBool, NULL, offsetof( TransportContainModuleData, m_fadePassengerOnEnter ) },
+		{ "FadePassengerOnExit", INI::parseBool, NULL, offsetof( TransportContainModuleData, m_fadePassengerOnExit ) },
+		{ "EnterFadeTime", INI::parseReal, NULL, offsetof( TransportContainModuleData, m_enterFadeTime ) },
+		{ "ExitFadeTime", INI::parseReal, NULL, offsetof( TransportContainModuleData, m_exitFadeTime ) },
+		{ "FadeReverse", INI::parseBool, NULL, offsetof( TransportContainModuleData, m_fadeReverse ) },
+		{ "ReleaseSnappyness", INI::parseReal, NULL, offsetof( TransportContainModuleData, m_releaseSnappyness ) },
     { 0, 0, 0, 0 }
   };
   p.add(dataFieldParse);

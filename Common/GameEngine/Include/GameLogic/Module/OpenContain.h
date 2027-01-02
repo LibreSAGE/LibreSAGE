@@ -48,9 +48,26 @@
 #include "Common/KindOf.h"
 #include "Common/GameMemory.h"
 #include "Common/ModelState.h"
+#include "Common/ObjectStatusTypes.h"
+#include <vector>
 
 // ------------------------------------------------------------------------------------------------
 enum { CONTAIN_MAX_UNKNOWN = -1 };  // means we don't care, infinite, unassigned, whatever
+
+//-------------------------------------------------------------------------------------------------
+// The Battle for Middle-earth. The names of the types and members are guessed.
+//-------------------------------------------------------------------------------------------------
+struct PassengerBonePrefix
+{
+	AsciiString m_passengerBone;	///< start of the names of the bones
+	Int m_kindOf;		///< kind of objects that it is for, a KindOfType
+};
+
+struct BoneSpecificConditionState
+{
+	Int m_bone;	///< number of the bone
+	ModelConditionFlags m_conditions;
+};
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -74,6 +91,23 @@ public:
  	Bool m_allowAlliesInside;				///< allow allies inside us
  	Bool m_allowEnemiesInside;			///< allow enemies inside us
  	Bool m_allowNeutralInside;			///< allow neutral inside us
+
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	std::vector<AsciiString> m_passengerFilter;		///< the types of object it names, see ObjectFilter.cpp
+	std::vector<AsciiString> m_manualPickUpFilter;	///< the types of object it names, see ObjectFilter.cpp
+	Real m_passengersTestCollisionHeight;
+	Bool m_allowOwnPlayerInsideOverride;
+	Bool m_showPips;
+	Bool m_collidePickup;
+	Bool m_ejectPassengersOnDeath;
+	Bool m_killPassengersOnDeath;
+	Bool m_enabled;
+	Bool m_objectStatusOfContainedSet;		///< ObjectStatusOfContained was given
+	ObjectStatusMaskType m_objectStatusOfContained;
+	std::vector<PassengerBonePrefix> m_passengerBonePrefixes;
+	std::vector<BoneSpecificConditionState> m_boneSpecificConditionStates;
+	std::vector<AsciiString> m_modifierToGiveOnExit;	///< names of ModifierLists
+	UnsignedInt m_modifierRequiredTime;
 
 	OpenContainModuleData( void );
 	static void buildFieldParse(MultiIniFieldParse& p);
