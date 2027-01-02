@@ -103,6 +103,39 @@ enum RadiusCursorType ENUM_INT
 	RADIUSCURSOR_CLEARMINES,
 	RADIUSCURSOR_AMBULANCE,
 
+	// The Battle for Middle-earth
+	RADIUSCURSOR_REVEAL_MAP_AREA,
+	RADIUSCURSOR_SPELL_BOOK_ELVEN_WOOD,
+	RADIUSCURSOR_SPELL_BOOK_TAINT,
+	RADIUSCURSOR_ARROWSTORM,
+	RADIUSCURSOR_LIGHTNING_SWORD,
+	RADIUSCURSOR_SUMMON_BALROG,
+	RADIUSCURSOR_FIRE_BREATH,
+	RADIUSCURSOR_TRAINING,
+	RADIUSCURSOR_LEAP,
+	RADIUSCURSOR_SUMMON_OATH_BREAKERS,
+	RADIUSCURSOR_ATHELAS,
+	RADIUSCURSOR_FELL_BEAST_SWOOP,
+	RADIUSCURSOR_EAGLE_SWOOP,
+	RADIUSCURSOR_INDUSTRY,
+	RADIUSCURSOR_DEVASTATION,
+	RADIUSCURSOR_TAINT,
+	RADIUSCURSOR_EYE_OF_SAURON,
+	RADIUSCURSOR_HEAL,
+	RADIUSCURSOR_ELVEN_ALLIES,
+	RADIUSCURSOR_ROHAN_ALLIES,
+	RADIUSCURSOR_ELVEN_WOOD,
+	RADIUSCURSOR_ENT_ALLIES,
+	RADIUSCURSOR_ARMY_OF_THE_DEAD,
+	RADIUSCURSOR_EAGLE_ALLIES,
+	RADIUSCURSOR_KINGS_FAVOR,
+	RADIUSCURSOR_DOMINATE,
+	RADIUSCURSOR_SPEECH_CRAFT,
+	RADIUSCURSOR_CAPTAIN_OF_GONDOR,
+	RADIUSCURSOR_ARCHERY_TRAINING,
+	RADIUSCURSOR_WAR_CHANT,
+	RADIUSCURSOR_PALANTIR_VISION,
+
 
 	RADIUSCURSOR_COUNT	// keep last
 };
@@ -144,6 +177,39 @@ static const char *TheRadiusCursorNames[] =
 	
 	"CLEARMINES",
 	"AMBULANCE",
+
+	// The Battle for Middle-earth
+	"REVEAL_MAP_AREA",
+	"SPELL_BOOK_ELVEN_WOOD",
+	"SPELL_BOOK_TAINT",
+	"ARROWSTORM",
+	"LIGHTNING_SWORD",
+	"SUMMON_BALROG",
+	"FIRE_BREATH",
+	"TRAINING",
+	"LEAP",
+	"SUMMON_OATH_BREAKERS",
+	"ATHELAS",
+	"FELL_BEAST_SWOOP",
+	"EAGLE_SWOOP",
+	"INDUSTRY",
+	"DEVASTATION",
+	"TAINT",
+	"EYE_OF_SAURON",
+	"HEAL",
+	"ELVEN_ALLIES",
+	"ROHAN_ALLIES",
+	"ELVEN_WOOD",
+	"ENT_ALLIES",
+	"ARMY_OF_THE_DEAD",
+	"EAGLE_ALLIES",
+	"KINGS_FAVOR",
+	"DOMINATE",
+	"SPEECH_CRAFT",
+	"CAPTAIN_OF_GONDOR",
+	"ARCHERY_TRAINING",
+	"WAR_CHANT",
+	"PALANTIR_VISION",
 
 	NULL
 };
@@ -819,6 +885,30 @@ protected:
 
 	Bool												m_militaryCaptionRandomizeTyping;
 	Int													m_militaryCaptionSpeed;
+
+	// The Battle for Middle-earth. The names of these members are guessed.
+	// @todo only read: nothing uses them yet
+	Coord2D											m_militaryCaptionScreenPosition;		///< MilitaryCaptionPosition as a part of the screen, instead of m_militaryCaptionPosition
+	Bool												m_militaryCaptionCentered;
+	Int													m_militaryCaptionDelayMS;
+	Bool												m_namedTimerCentered;
+	AsciiString									m_helpBoxNameFont;
+	Int													m_helpBoxNamePointSize;
+	Bool												m_helpBoxNameBold;
+	Color												m_helpBoxNameColor;
+	AsciiString									m_helpBoxCostFont;
+	Int													m_helpBoxCostPointSize;
+	Bool												m_helpBoxCostBold;
+	Color												m_helpBoxCostColor;
+	AsciiString									m_helpBoxShortcutFont;
+	Int													m_helpBoxShortcutPointSize;
+	Bool												m_helpBoxShortcutBold;
+	Color												m_helpBoxShortcutColor;
+	AsciiString									m_helpBoxDescriptionFont;
+	Int													m_helpBoxDescriptionPointSize;
+	Bool												m_helpBoxDescriptionBold;
+	Color												m_helpBoxDescriptionColor;
+	Real												m_unitHelpTextDelay;
 
 	RadiusDecalTemplate					m_radiusCursors[RADIUSCURSOR_COUNT];
 	RadiusDecal									m_curRadiusCursor;

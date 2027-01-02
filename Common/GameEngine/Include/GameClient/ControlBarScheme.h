@@ -152,6 +152,7 @@ public:
 	Color m_borderActionColor;								///< we can setup the color for the button border colors
 	Color m_borderUpgradeColor;								///< we can setup the color for the button border colors
 	Color m_borderSystemColor;								///< we can setup the color for the button border colors
+	Color m_borderAlteredColor;								///< The Battle for Middle-earth (the name is guessed). @todo only read
 
 	Color m_commandBarBorderColor;
 

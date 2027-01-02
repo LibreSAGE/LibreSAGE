@@ -36,9 +36,12 @@
 #include "Common/GameCommon.h"
 #include "Common/AudioEventRTS.h"
 #include "Common/GameType.h"
+#include "Common/KindOf.h"
+#include "Common/ModelState.h"
 #include "Common/Overridable.h"
 #include "Common/Science.h"
 #include "GameClient/Color.h"
+#include "GameLogic/WeaponSetFlags.h"
 
 // FORWARD REFERENCES /////////////////////////////////////////////////////////////////////////////
 class Drawable;
@@ -83,6 +86,9 @@ enum CommandOption ENUM_INT
 #ifdef ALLOW_SURRENDER
 	NEED_TARGET_PRISONER				= 0x00000008, // needs user to now select prisoner object
 #endif
+#ifdef RTS_GAME_BFME
+	NO_PLAY_UNIT_SPECIFIC_SOUND_FOR_AUTO_ABILITY	= 0x00000008,	///< @todo only read
+#endif
 	ALLOW_SHRUBBERY_TARGET			= 0x00000010, // allow neutral shrubbery as a target
 	NEED_TARGET_POS							= 0x00000020, // command now needs user to select target position
 	NEED_UPGRADE								= 0x00000040, // command requires upgrade to be enabled
@@ -90,7 +96,12 @@ enum CommandOption ENUM_INT
 	OK_FOR_MULTI_SELECT					= 0x00000100, // command is ok to show when multiple objects selected
 	CONTEXTMODE_COMMAND					= 0x00000200, // a context sensitive command mode that requires code to determine whether cursor is valid or not.
 	CHECK_LIKE									= 0x00000400, // dynamically change the UI element push button to be "check like"
+#ifdef RTS_GAME_BFME
+	ALLOW_MINE_TARGET						= 0,					// not in The Battle for Middle-earth
+	NEEDS_CASTLE_KINDOF					= 0x00000800, ///< @todo only read
+#else
 	ALLOW_MINE_TARGET						= 0x00000800, // allow (land)mines as a target
+#endif
 	ATTACK_OBJECTS_POSITION			=	0x00001000, // for weapons that need an object target but attack the position indirectly (like burning trees)
 	OPTION_ONE									= 0x00002000, // User data -- option 1
 	OPTION_TWO									= 0x00004000,	// User data -- option 2
@@ -100,9 +111,27 @@ enum CommandOption ENUM_INT
 	COMMAND_FIRED_BY_SCRIPT			= 0x00040000, // Used only by code to tell special powers that they have been fired by a script.
 	SCRIPT_ONLY									= 0x00080000, // Only a script can use this command (not by users)
 	IGNORES_UNDERPOWERED				= 0x00100000, // this button isn't disabled if its object is merely underpowered
+#ifdef RTS_GAME_BFME
+	USES_MINE_CLEARING_WEAPONSET= 0,					// these three are not in The Battle for Middle-earth
+	CAN_USE_WAYPOINTS						= 0,
+	MUST_BE_STOPPED							= 0,
+	/// @todo the options from here on are only read
+	ALLOW_ROCK_TARGET           = 0x00200000,
+	HIDE_WHILE_DISABLED         = 0x00400000,
+	TOGGLE_IMAGE_ON_WEAPON      = 0x00800000,
+	TOGGLE_IMAGE_ON_WEAPONSET   = 0x01000000,
+	TOGGLE_IMAGE_ON_FORMATION   = 0x02000000,
+	MOUNTED_ONLY                = 0x04000000,
+	UNMOUNTED_ONLY              = 0x08000000,
+	NONPRESSABLE                = 0x10000000,
+	AUTO_ABILITY_TRIGGERED      = 0x20000000,
+	ON_GROUND_ONLY              = 0x40000000,
+	CANCELABLE                  = (Int)0x80000000,
+#else
 	USES_MINE_CLEARING_WEAPONSET= 0x00200000,	// uses the special mine-clearing weaponset, even if not current
 	CAN_USE_WAYPOINTS						= 0x00400000, // button has option to use a waypoint path
 	MUST_BE_STOPPED							= 0x00800000, // Unit must be stopped in order to be able to use button.
+#endif
 
 	NUM_COMMAND_OPTIONS						// keep this last
 };
@@ -115,6 +144,8 @@ static const char *TheCommandOptionNames[] =
 	"NEED_TARGET_ALLY_OBJECT",
 #ifdef ALLOW_SURRENDER
 	"NEED_TARGET_PRISONER",
+#elif defined(RTS_GAME_BFME)
+	"NO_PLAY_UNIT_SPECIFIC_SOUND_FOR_AUTO_ABILITY",
 #else
 	"unused-reserved",
 #endif
@@ -125,7 +156,11 @@ static const char *TheCommandOptionNames[] =
 	"OK_FOR_MULTI_SELECT",
 	"CONTEXTMODE_COMMAND",
 	"CHECK_LIKE",
+#ifdef RTS_GAME_BFME
+	"NEEDS_CASTLE_KINDOF",
+#else
 	"ALLOW_MINE_TARGET",
+#endif
 	"ATTACK_OBJECTS_POSITION",
 	"OPTION_ONE",
 	"OPTION_TWO",
@@ -135,9 +170,23 @@ static const char *TheCommandOptionNames[] =
 	"---DO-NOT-USE---", //COMMAND_FIRED_BY_SCRIPT
 	"SCRIPT_ONLY",
 	"IGNORES_UNDERPOWERED",
+#ifdef RTS_GAME_BFME
+	"ALLOW_ROCK_TARGET",
+	"HIDE_WHILE_DISABLED",
+	"TOGGLE_IMAGE_ON_WEAPON",
+	"TOGGLE_IMAGE_ON_WEAPONSET",
+	"TOGGLE_IMAGE_ON_FORMATION",
+	"MOUNTED_ONLY",
+	"UNMOUNTED_ONLY",
+	"NONPRESSABLE",
+	"AUTO_ABILITY_TRIGGERED",
+	"ON_GROUND_ONLY",
+	"CANCELABLE",
+#else
 	"USES_MINE_CLEARING_WEAPONSET",
 	"CAN_USE_WAYPOINTS",
 	"MUST_BE_STOPPED",
+#endif
 
 	NULL
 };
@@ -220,6 +269,34 @@ enum GUICommandType ENUM_INT
 	// add more commands here, don't forget to update the string command list below too ...
 	GUI_COMMAND_SPECIAL_POWER_FROM_COMMAND_CENTER,
 
+	// The Battle for Middle-earth. The names of these values are guessed after those in the INI files
+	/// @todo they are only read: buttons with them do nothing
+	GUI_COMMAND_FOUNDATION_CONSTRUCT,
+	GUI_COMMAND_FOUNDATION_CONSTRUCT_CANCEL,
+	GUI_COMMAND_CASTLE_UPGRADE,
+	GUI_COMMAND_EVACUATE_CONTESTED,
+	GUI_COMMAND_EXECUTE_UNUSED_01,
+	GUI_COMMAND_AUTOCAST_WEAPON,
+	GUI_COMMAND_CASTLE_UNPACK,
+	GUI_COMMAND_CASTLE_PACK,
+	GUI_COMMAND_TOGGLE_WEAPON,
+	GUI_COMMAND_HORDE_TOGGLE_FORMATION,
+	GUI_COMMAND_SPELL_BOOK,
+	GUI_COMMAND_ONE_RING,
+	GUI_COMMAND_CREW_EVACUATE,
+	GUI_COMMAND_BLOODTHIRSTY,
+	GUI_COMMAND_CLOSE_GATE,
+	GUI_COMMAND_OPEN_GATE,
+	GUI_COMMAND_TOGGLE_GATE,
+	GUI_COMMAND_TOGGLE_WEAPONSET,
+	GUI_COMMAND_REVIVE,
+	GUI_COMMAND_MONSTERDOCK,
+	GUI_COMMAND_TOGGLE_NO_AUTO_ACQUIRE,
+	GUI_COMMAND_WAKE_AUTO_PICKUP,
+	GUI_COMMAND_CASTLE_UNPACK_EXPLICIT_OBJECT,
+	GUI_COMMAND_START_SELF_REPAIR,
+	GUI_COMMAND_HORDE_SET_FORMATION,
+
 	GUI_COMMAND_NUM_COMMANDS							// keep this last
 };
 
@@ -269,6 +346,33 @@ static const char *TheGuiCommandNames[] =
 	"SELECT_ALL_UNITS_OF_TYPE",
 	"SPECIAL_POWER_FROM_COMMAND_CENTER",
 
+	// The Battle for Middle-earth
+	"FOUNDATION_CONSTRUCT",
+	"FOUNDATION_CONSTRUCT_CANCEL",
+	"CASTLE_UPGRADE",
+	"EVACUATE_CONTESTED",
+	"EXECUTE_UNUSED_01",
+	"AUTOCAST_WEAPON",
+	"CASTLE_UNPACK",
+	"CASTLE_PACK",
+	"TOGGLE_WEAPON",
+	"HORDE_TOGGLE_FORMATION",
+	"SPELL_BOOK",
+	"ONE_RING",
+	"CREW_EVACUATE",
+	"BLOODTHIRSTY",
+	"CLOSE_GATE",
+	"OPEN_GATE",
+	"TOGGLE_GATE",
+	"TOGGLE_WEAPONSET",
+	"REVIVE",
+	"MONSTERDOCK",
+	"TOGGLE_NO_AUTO_ACQUIRE",
+	"WAKE_AUTO_PICKUP",
+	"CASTLE_UNPACK_EXPLICIT_OBJECT",
+	"START_SELF_REPAIR",
+	"HORDE_SET_FORMATION",
+
 	NULL
 };
 #endif  // end DEFINE_GUI_COMMAND_NAMES
@@ -313,6 +417,13 @@ public:
 	const FieldParse *getFieldParse() const { return s_commandButtonFieldParseTable; }
 	static const FieldParse s_commandButtonFieldParseTable[];		///< the parse table
 	static void parseCommand( INI* ini, void *instance, void *store, const void *userData );
+#ifdef RTS_GAME_BFME
+	// fields that are lists in The Battle for Middle-earth (the names of the functions are guessed)
+	static void parseTextLabels( INI* ini, void *instance, void *store, const void *userData );
+	static void parseDescriptionLabels( INI* ini, void *instance, void *store, const void *userData );
+	static void parseButtonImages( INI* ini, void *instance, void *store, const void *userData );
+	static void parseUnitSpecificSounds( INI* ini, void *instance, void *store, const void *userData );
+#endif
 
 	Bool isContextCommand() const;									///< determines if this is a context sensitive command.
 	Bool isValidRelationshipTarget(Relationship r) const;
@@ -400,6 +511,47 @@ private:
 	// bleah. shouldn't be mutable, but is. sue me. (srj)
 	mutable Int										m_flashCount;                 ///< the number of times a cameo is supposed to flash
 
+	// The Battle for Middle-earth. The names of these members are guessed after the fields.
+	// @todo only read: nothing uses them yet
+	std::vector<AsciiString>			m_textLabels;									///< all of TextLabel: a button that toggles has one for each state. m_textLabel is the first
+	std::vector<AsciiString>			m_descriptionLabels;					///< as m_textLabels, for DescriptLabel
+	std::vector<AsciiString>			m_buttonImageNames;						///< as m_textLabels, for ButtonImage
+	std::vector<AsciiString>			m_unitSpecificSounds;					///< as m_textLabels, for UnitSpecificSound
+	std::vector<AsciiString>			m_unitSpecificSoundGroup;
+	std::vector<AsciiString>			m_unitSpecificSound2;
+	std::vector<AsciiString>			m_unitSpecificSoundGroup2;
+	std::vector<AsciiString>			m_setAutoAbilityUnitSound;
+	std::vector<AsciiString>			m_setAutoAbilityUnitSoundGroup;
+	std::vector<AsciiString>			m_setAutoAbilityUnitSound2;
+	std::vector<AsciiString>			m_setAutoAbilityUnitSoundGroup2;
+	std::vector<AsciiString>			m_unsetAutoAbilityUnitSound;
+	std::vector<AsciiString>			m_unsetAutoAbilityUnitSoundGroup;
+	std::vector<AsciiString>			m_unsetAutoAbilityUnitSound2;
+	std::vector<AsciiString>			m_unsetAutoAbilityUnitSoundGroup2;
+	AsciiString										m_lacksPrerequisiteLabel;
+	AsciiString										m_commandTrigger;							///< name of another command button
+	const UpgradeTemplate*				m_neededUpgrade;
+	std::vector<AsciiString>			m_buildUpgrades;
+	WeaponSlotType								m_weaponSlotToggle[3];				///< WEAPONSLOT_COUNT: none
+	WeaponSetFlags								m_flagsUsedForToggle;
+	KindOfMaskType								m_affectsKindOf;
+	ModelConditionFlags						m_enableOnModelCondition;
+	ModelConditionFlags						m_disableOnModelCondition;
+	Int														m_requireLevel;
+	Real													m_presetRange;
+	Real													m_autoDelay;
+	Bool													m_doubleClick;
+	Bool													m_radial;
+	Bool													m_showProductionCount;
+	Bool													m_inPalantir;
+	Bool													m_isClickable;
+	Bool													m_showButton;
+	Bool													m_requiresValidContainer;
+	Bool													m_autoAbility;
+	Bool													m_affectsAllies;
+	Bool													m_triggerWhenReady;
+	Bool													m_needDamagedTarget;
+
 };
 
 //-------------------------------------------------------------------------------------------------
@@ -408,12 +560,14 @@ private:
 //-------------------------------------------------------------------------------------------------
 #ifdef RTS_GAME_GENERALS	// as many as the windows of the game have buttons
 enum { MAX_COMMANDS_PER_SET = 12 };  // user interface max button limit for commands
+#elif defined(RTS_GAME_BFME)
+enum { MAX_COMMANDS_PER_SET = 20 };
 #else
 enum { MAX_COMMANDS_PER_SET = 18 };  // user interface max is 14 (but internally it's 18 for script only buttons!)
 #endif
 enum { MAX_RIGHT_HUD_UPGRADE_CAMEOS = 5};
 enum { 
-#ifdef RTS_GAME_GENERALS
+#if defined(RTS_GAME_GENERALS) || defined(RTS_GAME_BFME)	// BFME has the window of Generals
 			 MAX_PURCHASE_SCIENCE_RANK_1 = 3,
 			 MAX_PURCHASE_SCIENCE_RANK_3 = 12,
 			 MAX_PURCHASE_SCIENCE_RANK_8 = 1,

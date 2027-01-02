@@ -91,6 +91,7 @@ const FieldParse ControlBarSchemeManager::m_controlBarSchemeFieldParseTable[] =
 	{ "ButtonBorderActionColor",		INI::parseColorInt,						NULL, offsetof( ControlBarScheme, m_borderActionColor ) },
 	{ "ButtonBorderUpgradeColor",		INI::parseColorInt,						NULL, offsetof( ControlBarScheme, m_borderUpgradeColor ) },
 	{ "ButtonBorderSystemColor",		INI::parseColorInt,						NULL, offsetof( ControlBarScheme, m_borderSystemColor ) },
+	{ "ButtonBorderAlteredColor",		INI::parseColorInt,						NULL, offsetof( ControlBarScheme, m_borderAlteredColor ) },	// The Battle for Middle-earth
 	{ "OptionsButtonEnable",				INI::parseMappedImage,				NULL, offsetof( ControlBarScheme, m_optionsButtonEnable ) },
 	{ "OptionsButtonHightlited",				INI::parseMappedImage,				NULL, offsetof( ControlBarScheme, m_optionsButtonHightlited ) },
 	{ "OptionsButtonPushed",				INI::parseMappedImage,				NULL, offsetof( ControlBarScheme, m_optionsButtonPushed ) },
@@ -310,6 +311,7 @@ ControlBarScheme::ControlBarScheme(void)
 	m_borderActionColor = GAME_COLOR_UNDEFINED;
 	m_borderUpgradeColor = GAME_COLOR_UNDEFINED;
 	m_borderSystemColor = GAME_COLOR_UNDEFINED;
+	m_borderAlteredColor = GAME_COLOR_UNDEFINED;
 	//m_buttonQueueImage = TheMappedImageCollection("")
 	m_optionsButtonEnable = NULL;
 	m_optionsButtonHightlited = NULL;

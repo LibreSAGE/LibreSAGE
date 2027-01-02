@@ -537,6 +537,23 @@ CommandButton::CommandButton( void )
 	//m_prev = NULL;
 	m_next = NULL;			
 	m_radiusCursor = RADIUSCURSOR_NONE;													
+
+	m_neededUpgrade = NULL;
+	m_weaponSlotToggle[0] = m_weaponSlotToggle[1] = m_weaponSlotToggle[2] = WEAPONSLOT_COUNT;
+	m_requireLevel = 0;
+	m_presetRange = 0.0f;
+	m_autoDelay = 0.0f;
+	m_doubleClick = FALSE;
+	m_radial = FALSE;
+	m_showProductionCount = FALSE;
+	m_inPalantir = FALSE;
+	m_isClickable = TRUE;
+	m_showButton = TRUE;
+	m_requiresValidContainer = FALSE;
+	m_autoAbility = FALSE;
+	m_affectsAllies = FALSE;
+	m_triggerWhenReady = FALSE;
+	m_needDamagedTarget = FALSE;
 	
 }
 

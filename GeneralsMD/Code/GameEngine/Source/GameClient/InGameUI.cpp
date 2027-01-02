@@ -786,7 +786,11 @@ const FieldParse InGameUI::s_fieldParseTable[] =
 	{ "MessageDelayMS",									INI::parseInt,					NULL,		offsetof( InGameUI, m_messageDelayMS ) },
 
 	{ "MilitaryCaptionColor",						INI::parseRGBAColorInt,	NULL,		offsetof( InGameUI, m_militaryCaptionColor ) },
+#ifdef RTS_GAME_BFME
+	{ "MilitaryCaptionPosition",				INI::parseCoord2D,			NULL,		offsetof( InGameUI, m_militaryCaptionScreenPosition ) },
+#else
 	{ "MilitaryCaptionPosition",				INI::parseICoord2D,			NULL,		offsetof( InGameUI, m_militaryCaptionPosition ) },
+#endif
 
 	{ "MilitaryCaptionTitleFont",				INI::parseAsciiString,	NULL,		offsetof( InGameUI, m_militaryCaptionTitleFont ) },
 	{ "MilitaryCaptionTitlePointSize",	INI::parseInt,					NULL,		offsetof( InGameUI, m_militaryCaptionTitlePointSize ) },
@@ -876,6 +880,59 @@ const FieldParse InGameUI::s_fieldParseTable[] =
 	{ "ClearMinesRadiusCursor",			RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_CLEARMINES] ) },
 	{ "AmbulanceRadiusCursor",			RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_AMBULANCE] ) },
 
+	// The Battle for Middle-earth
+	{ "MilitaryCaptionCentered",				INI::parseBool,					NULL,		offsetof( InGameUI, m_militaryCaptionCentered ) },
+	{ "MilitaryCaptionDelayMS",					INI::parseInt,					NULL,		offsetof( InGameUI, m_militaryCaptionDelayMS ) },
+	{ "NamedTimerCountdownCentered",		INI::parseBool,					NULL,		offsetof( InGameUI, m_namedTimerCentered ) },
+	{ "UnitHelpTextDelay",							INI::parseDurationReal,	NULL,		offsetof( InGameUI, m_unitHelpTextDelay ) },
+	{ "HelpBoxNameFont",	INI::parseAsciiString,	NULL,	offsetof( InGameUI, m_helpBoxNameFont ) },
+	{ "HelpBoxNamePointSize",	INI::parseInt,	NULL,	offsetof( InGameUI, m_helpBoxNamePointSize ) },
+	{ "HelpBoxNameBold",	INI::parseBool,	NULL,	offsetof( InGameUI, m_helpBoxNameBold ) },
+	{ "HelpBoxNameColor",	INI::parseColorInt,	NULL,	offsetof( InGameUI, m_helpBoxNameColor ) },
+	{ "HelpBoxCostFont",	INI::parseAsciiString,	NULL,	offsetof( InGameUI, m_helpBoxCostFont ) },
+	{ "HelpBoxCostPointSize",	INI::parseInt,	NULL,	offsetof( InGameUI, m_helpBoxCostPointSize ) },
+	{ "HelpBoxCostBold",	INI::parseBool,	NULL,	offsetof( InGameUI, m_helpBoxCostBold ) },
+	{ "HelpBoxCostColor",	INI::parseColorInt,	NULL,	offsetof( InGameUI, m_helpBoxCostColor ) },
+	{ "HelpBoxShortcutFont",	INI::parseAsciiString,	NULL,	offsetof( InGameUI, m_helpBoxShortcutFont ) },
+	{ "HelpBoxShortcutPointSize",	INI::parseInt,	NULL,	offsetof( InGameUI, m_helpBoxShortcutPointSize ) },
+	{ "HelpBoxShortcutBold",	INI::parseBool,	NULL,	offsetof( InGameUI, m_helpBoxShortcutBold ) },
+	{ "HelpBoxShortcutColor",	INI::parseColorInt,	NULL,	offsetof( InGameUI, m_helpBoxShortcutColor ) },
+	{ "HelpBoxDescriptionFont",	INI::parseAsciiString,	NULL,	offsetof( InGameUI, m_helpBoxDescriptionFont ) },
+	{ "HelpBoxDescriptionPointSize",	INI::parseInt,	NULL,	offsetof( InGameUI, m_helpBoxDescriptionPointSize ) },
+	{ "HelpBoxDescriptionBold",	INI::parseBool,	NULL,	offsetof( InGameUI, m_helpBoxDescriptionBold ) },
+	{ "HelpBoxDescriptionColor",	INI::parseColorInt,	NULL,	offsetof( InGameUI, m_helpBoxDescriptionColor ) },
+	{ "RevealMapAreaRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_REVEAL_MAP_AREA ] ) },
+	{ "ElvenWoodMapRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_SPELL_BOOK_ELVEN_WOOD ] ) },
+	{ "TaintMapRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_SPELL_BOOK_TAINT ] ) },
+	{ "ArrowStormRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_ARROWSTORM ] ) },
+	{ "TrainingRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_TRAINING ] ) },
+	{ "ArcheryTrainingRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_ARCHERY_TRAINING ] ) },
+	{ "LightningSwordRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_LIGHTNING_SWORD ] ) },
+	{ "FireBreathRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_FIRE_BREATH ] ) },
+	{ "SummonBalrogRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_SUMMON_BALROG ] ) },
+	{ "LeapRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_LEAP ] ) },
+	{ "SummonOathBreakersRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_SUMMON_OATH_BREAKERS ] ) },
+	{ "AthelasRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_ATHELAS ] ) },
+	{ "FellBeastSwoopRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_FELL_BEAST_SWOOP ] ) },
+	{ "EagleSwoopRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_EAGLE_SWOOP ] ) },
+	{ "IndustryRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_INDUSTRY ] ) },
+	{ "DevastationRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_DEVASTATION ] ) },
+	{ "TaintRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_TAINT ] ) },
+	{ "EyeOfSauronRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_EYE_OF_SAURON ] ) },
+	{ "HealRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_HEAL ] ) },
+	{ "ElvenAlliesRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_ELVEN_ALLIES ] ) },
+	{ "RohanAlliesRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_ROHAN_ALLIES ] ) },
+	{ "ElvenWoodRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_ELVEN_WOOD ] ) },
+	{ "EntAlliesRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_ENT_ALLIES ] ) },
+	{ "ArmyOfTheDeadRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_ARMY_OF_THE_DEAD ] ) },
+	{ "EagleAlliesRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_EAGLE_ALLIES ] ) },
+	{ "KingsFavorRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_KINGS_FAVOR ] ) },
+	{ "DominateRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_DOMINATE ] ) },
+	{ "SpeechCraftRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_SPEECH_CRAFT ] ) },
+	{ "CaptainOfGondorRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_CAPTAIN_OF_GONDOR ] ) },
+	{ "WarChantRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_WAR_CHANT ] ) },
+	{ "PalantirVisionRadiusCursor",	RadiusDecalTemplate::parseRadiusDecalTemplate, NULL, offsetof( InGameUI, m_radiusCursors[ RADIUSCURSOR_PALANTIR_VISION ] ) },
+
 	{ NULL,													NULL,										NULL,		0 }  // keep this last
 };
 
@@ -946,6 +1003,30 @@ InGameUI::InGameUI()
 
 	m_militaryCaptionRandomizeTyping = FALSE;
 	m_militaryCaptionSpeed = 1;
+
+	m_militaryCaptionScreenPosition.x = 0.5f;
+	m_militaryCaptionScreenPosition.y = 0.01f;
+	m_militaryCaptionCentered = TRUE;
+	m_militaryCaptionDelayMS = 750;
+	m_namedTimerCentered = FALSE;
+	m_helpBoxNameFont = "Albertus MT";
+	m_helpBoxNamePointSize = 16;
+	m_helpBoxNameBold = FALSE;
+	m_helpBoxNameColor = GameMakeColor( 255, 255, 255, 255 );
+	m_helpBoxCostFont = "Albertus MT";
+	m_helpBoxCostPointSize = 14;
+	m_helpBoxCostBold = FALSE;
+	m_helpBoxCostColor = GameMakeColor( 255, 204, 0, 255 );
+	m_helpBoxShortcutFont = "Albertus MT";
+	m_helpBoxShortcutPointSize = 14;
+	m_helpBoxShortcutBold = FALSE;
+	m_helpBoxShortcutColor = GameMakeColor( 255, 204, 0, 255 );
+	m_helpBoxDescriptionFont = "Albertus MT";
+	m_helpBoxDescriptionPointSize = 14;
+	m_helpBoxDescriptionBold = FALSE;
+	m_helpBoxDescriptionColor = GameMakeColor( 255, 204, 0, 255 );
+	m_unitHelpTextDelay = 0.0f;
+
 	m_popupMessageColor = GameMakeColor(255,255,255,255);
 
 	m_tooltipsDisabledUntil = 0;

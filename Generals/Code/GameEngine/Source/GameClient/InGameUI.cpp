@@ -941,6 +941,30 @@ InGameUI::InGameUI()
 
 	m_militaryCaptionRandomizeTyping = FALSE;
 	m_militaryCaptionSpeed = 1;
+
+	m_militaryCaptionScreenPosition.x = 0.5f;
+	m_militaryCaptionScreenPosition.y = 0.01f;
+	m_militaryCaptionCentered = TRUE;
+	m_militaryCaptionDelayMS = 750;
+	m_namedTimerCentered = FALSE;
+	m_helpBoxNameFont = "Albertus MT";
+	m_helpBoxNamePointSize = 16;
+	m_helpBoxNameBold = FALSE;
+	m_helpBoxNameColor = GameMakeColor( 255, 255, 255, 255 );
+	m_helpBoxCostFont = "Albertus MT";
+	m_helpBoxCostPointSize = 14;
+	m_helpBoxCostBold = FALSE;
+	m_helpBoxCostColor = GameMakeColor( 255, 204, 0, 255 );
+	m_helpBoxShortcutFont = "Albertus MT";
+	m_helpBoxShortcutPointSize = 14;
+	m_helpBoxShortcutBold = FALSE;
+	m_helpBoxShortcutColor = GameMakeColor( 255, 204, 0, 255 );
+	m_helpBoxDescriptionFont = "Albertus MT";
+	m_helpBoxDescriptionPointSize = 14;
+	m_helpBoxDescriptionBold = FALSE;
+	m_helpBoxDescriptionColor = GameMakeColor( 255, 204, 0, 255 );
+	m_unitHelpTextDelay = 0.0f;
+
 	m_duringDoubleClickAttackMoveGuardHintTimer = 0;
 	m_duringDoubleClickAttackMoveGuardHintStashedPosition.zero();
 	m_cameraTrackingDrawable = FALSE;

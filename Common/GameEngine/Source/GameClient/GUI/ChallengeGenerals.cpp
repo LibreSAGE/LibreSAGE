@@ -62,7 +62,9 @@ ChallengeGenerals::~ChallengeGenerals()
 void ChallengeGenerals::init( void )
 {
 	INI ini;
+#ifndef RTS_GAME_BFME	// has no generals' challenge, but shares code that asks for it
 	ini.load( AsciiString( "Data\\INI\\ChallengeMode.ini" ), INI_LOAD_OVERWRITE, NULL );
+#endif
 }
 
 

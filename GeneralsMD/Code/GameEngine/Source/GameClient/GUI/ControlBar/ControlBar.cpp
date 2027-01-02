@@ -113,20 +113,118 @@ const FieldParse CommandButton::s_commandButtonFieldParseTable[] =
 	{ "MaxShotsToFire",				INI::parseInt,							 NULL, offsetof( CommandButton, m_maxShotsToFire ) },
 	{ "Science",							INI::parseScienceVector,					 NULL, offsetof( CommandButton, m_science ) },
 	{ "SpecialPower",					INI::parseSpecialPowerTemplate,			 NULL, offsetof( CommandButton, m_specialPower ) },
+#ifdef RTS_GAME_BFME
+	{ "TextLabel",	CommandButton::parseTextLabels,	NULL, 0 },
+#else
 	{ "TextLabel",						INI::parseAsciiString,			 NULL, offsetof( CommandButton, m_textLabel ) },
+#endif
+#ifdef RTS_GAME_BFME
+	{ "DescriptLabel",	CommandButton::parseDescriptionLabels,	NULL, 0 },
+#else
 	{ "DescriptLabel",				INI::parseAsciiString,			 NULL, offsetof( CommandButton, m_descriptionLabel ) },
+#endif
 	{ "PurchasedLabel",				INI::parseAsciiString,			 NULL, offsetof( CommandButton, m_purchasedLabel ) },
 	{ "ConflictingLabel",			INI::parseAsciiString,			 NULL, offsetof( CommandButton, m_conflictingLabel ) },
+#ifdef RTS_GAME_BFME
+	{ "ButtonImage",	CommandButton::parseButtonImages,	NULL, 0 },
+#else
 	{ "ButtonImage",					INI::parseAsciiString,			 NULL, offsetof( CommandButton, m_buttonImageName ) },
+#endif
 	{ "CursorName",						INI::parseAsciiString,			 NULL, offsetof( CommandButton, m_cursorName ) },
 	{ "InvalidCursorName",		INI::parseAsciiString,       NULL, offsetof( CommandButton, m_invalidCursorName ) },
 	{ "ButtonBorderType",			INI::parseLookupList,				 CommandButtonMappedBorderTypeNames, offsetof( CommandButton, m_commandButtonBorder ) },
 	{ "RadiusCursorType",			INI::parseIndexList,				 TheRadiusCursorNames, offsetof( CommandButton, m_radiusCursor ) },
+#ifdef RTS_GAME_BFME
+	{ "UnitSpecificSound",	CommandButton::parseUnitSpecificSounds,	NULL, 0 },
+#else
 	{ "UnitSpecificSound",		INI::parseAudioEventRTS,		 NULL, offsetof( CommandButton, m_unitSpecificSound ) }, 
+#endif
+
+	// The Battle for Middle-earth
+	{ "NeededUpgrade",	INI::parseUpgradeTemplate,	NULL, offsetof( CommandButton, m_neededUpgrade ) },
+	{ "BuildUpgrades",	INI::parseAsciiStringVector,	NULL, offsetof( CommandButton, m_buildUpgrades ) },
+	{ "WeaponSlotToggle1",	INI::parseLookupList,	TheWeaponSlotTypeNamesLookupList, offsetof( CommandButton, m_weaponSlotToggle[0] ) },
+	{ "WeaponSlotToggle2",	INI::parseLookupList,	TheWeaponSlotTypeNamesLookupList, offsetof( CommandButton, m_weaponSlotToggle[1] ) },
+	{ "WeaponSlotToggle3",	INI::parseLookupList,	TheWeaponSlotTypeNamesLookupList, offsetof( CommandButton, m_weaponSlotToggle[2] ) },
+	{ "FlagsUsedForToggle",	WeaponSetFlags::parseFromINI,	NULL, offsetof( CommandButton, m_flagsUsedForToggle ) },
+	{ "LacksPrerequisiteLabel",	INI::parseAsciiString,	NULL, offsetof( CommandButton, m_lacksPrerequisiteLabel ) },
+	{ "UnitSpecificSoundGroup",	INI::parseSoundsList,	NULL, offsetof( CommandButton, m_unitSpecificSoundGroup ) },
+	{ "UnitSpecificSound2",	INI::parseSoundsList,	NULL, offsetof( CommandButton, m_unitSpecificSound2 ) },
+	{ "UnitSpecificSoundGroup2",	INI::parseSoundsList,	NULL, offsetof( CommandButton, m_unitSpecificSoundGroup2 ) },
+	{ "SetAutoAbilityUnitSound",	INI::parseSoundsList,	NULL, offsetof( CommandButton, m_setAutoAbilityUnitSound ) },
+	{ "SetAutoAbilityUnitSoundGroup",	INI::parseSoundsList,	NULL, offsetof( CommandButton, m_setAutoAbilityUnitSoundGroup ) },
+	{ "SetAutoAbilityUnitSound2",	INI::parseSoundsList,	NULL, offsetof( CommandButton, m_setAutoAbilityUnitSound2 ) },
+	{ "SetAutoAbilityUnitSoundGroup2",	INI::parseSoundsList,	NULL, offsetof( CommandButton, m_setAutoAbilityUnitSoundGroup2 ) },
+	{ "UnsetAutoAbilityUnitSound",	INI::parseSoundsList,	NULL, offsetof( CommandButton, m_unsetAutoAbilityUnitSound ) },
+	{ "UnsetAutoAbilityUnitSoundGroup",	INI::parseSoundsList,	NULL, offsetof( CommandButton, m_unsetAutoAbilityUnitSoundGroup ) },
+	{ "UnsetAutoAbilityUnitSound2",	INI::parseSoundsList,	NULL, offsetof( CommandButton, m_unsetAutoAbilityUnitSound2 ) },
+	{ "UnsetAutoAbilityUnitSoundGroup2",	INI::parseSoundsList,	NULL, offsetof( CommandButton, m_unsetAutoAbilityUnitSoundGroup2 ) },
+	{ "DoubleClick",	INI::parseBool,	NULL, offsetof( CommandButton, m_doubleClick ) },
+	{ "Radial",	INI::parseBool,	NULL, offsetof( CommandButton, m_radial ) },
+	{ "ShowProductionCount",	INI::parseBool,	NULL, offsetof( CommandButton, m_showProductionCount ) },
+	{ "InPalantir",	INI::parseBool,	NULL, offsetof( CommandButton, m_inPalantir ) },
+	{ "IsClickable",	INI::parseBool,	NULL, offsetof( CommandButton, m_isClickable ) },
+	{ "ShowButton",	INI::parseBool,	NULL, offsetof( CommandButton, m_showButton ) },
+	{ "RequiresValidContainer",	INI::parseBool,	NULL, offsetof( CommandButton, m_requiresValidContainer ) },
+	{ "AutoAbility",	INI::parseBool,	NULL, offsetof( CommandButton, m_autoAbility ) },
+	{ "AffectsAllies",	INI::parseBool,	NULL, offsetof( CommandButton, m_affectsAllies ) },
+	{ "TriggerWhenReady",	INI::parseBool,	NULL, offsetof( CommandButton, m_triggerWhenReady ) },
+	{ "NeedDamagedTarget",	INI::parseBool,	NULL, offsetof( CommandButton, m_needDamagedTarget ) },
+	{ "RequireLevel",	INI::parseInt,	NULL, offsetof( CommandButton, m_requireLevel ) },
+	{ "AffectsKindOf",	KindOfMaskType::parseFromINI,	NULL, offsetof( CommandButton, m_affectsKindOf ) },
+	{ "PresetRange",	INI::parseReal,	NULL, offsetof( CommandButton, m_presetRange ) },
+	{ "AutoDelay",	INI::parseReal,	NULL, offsetof( CommandButton, m_autoDelay ) },
+	{ "CommandTrigger",	INI::parseAsciiString,	NULL, offsetof( CommandButton, m_commandTrigger ) },
+	{ "EnableOnModelCondition",	ModelConditionFlags::parseFromINI,	NULL, offsetof( CommandButton, m_enableOnModelCondition ) },
+	{ "DisableOnModelCondition",	ModelConditionFlags::parseFromINI,	NULL, offsetof( CommandButton, m_disableOnModelCondition ) },
 
 	{ NULL,						NULL,												 NULL, 0 }  // keep this last
 
 };
+
+#ifdef RTS_GAME_BFME
+//-------------------------------------------------------------------------------------------------
+/** A list, the first of which is what the rest of the code uses */
+//-------------------------------------------------------------------------------------------------
+static void parseNamesAndFirst( INI *ini, std::vector<AsciiString> *names, AsciiString *first )
+{
+	INI::parseAsciiStringVector( ini, NULL, names, NULL );
+	if( names->empty() )
+		first->clear();
+	else
+		*first = names->front();
+}
+
+//-------------------------------------------------------------------------------------------------
+void CommandButton::parseTextLabels( INI* ini, void *instance, void *store, const void *userData )
+{
+	CommandButton *self = (CommandButton *)instance;
+	parseNamesAndFirst( ini, &self->m_textLabels, &self->m_textLabel );
+}
+
+//-------------------------------------------------------------------------------------------------
+void CommandButton::parseDescriptionLabels( INI* ini, void *instance, void *store, const void *userData )
+{
+	CommandButton *self = (CommandButton *)instance;
+	parseNamesAndFirst( ini, &self->m_descriptionLabels, &self->m_descriptionLabel );
+}
+
+//-------------------------------------------------------------------------------------------------
+void CommandButton::parseButtonImages( INI* ini, void *instance, void *store, const void *userData )
+{
+	CommandButton *self = (CommandButton *)instance;
+	parseNamesAndFirst( ini, &self->m_buttonImageNames, &self->m_buttonImageName );
+}
+
+//-------------------------------------------------------------------------------------------------
+void CommandButton::parseUnitSpecificSounds( INI* ini, void *instance, void *store, const void *userData )
+{
+	CommandButton *self = (CommandButton *)instance;
+	INI::parseSoundsList( ini, NULL, &self->m_unitSpecificSounds, NULL );
+	self->m_unitSpecificSound.setEventName( self->m_unitSpecificSounds.empty() ? AsciiString::TheEmptyString : self->m_unitSpecificSounds.front() );
+}
+#endif
+
 static void commandButtonTooltip(GameWindow *window,
 													WinInstanceData *instData,
 													UnsignedInt mouse)
@@ -575,6 +673,23 @@ CommandButton::CommandButton( void )
 	//m_prev = NULL;
 	m_next = NULL;			
 	m_radiusCursor = RADIUSCURSOR_NONE;													
+
+	m_neededUpgrade = NULL;
+	m_weaponSlotToggle[0] = m_weaponSlotToggle[1] = m_weaponSlotToggle[2] = WEAPONSLOT_COUNT;
+	m_requireLevel = 0;
+	m_presetRange = 0.0f;
+	m_autoDelay = 0.0f;
+	m_doubleClick = FALSE;
+	m_radial = FALSE;
+	m_showProductionCount = FALSE;
+	m_inPalantir = FALSE;
+	m_isClickable = TRUE;
+	m_showButton = TRUE;
+	m_requiresValidContainer = FALSE;
+	m_autoAbility = FALSE;
+	m_affectsAllies = FALSE;
+	m_triggerWhenReady = FALSE;
+	m_needDamagedTarget = FALSE;
 	
 }
 
@@ -722,6 +837,10 @@ const FieldParse CommandSet::m_commandSetFieldParseTable[] =
 	{ "16",			CommandSet::parseCommandButton, (void *)15,		offsetof( CommandSet, m_command ) },
 	{ "17",			CommandSet::parseCommandButton, (void *)16,		offsetof( CommandSet, m_command ) },
 	{ "18",			CommandSet::parseCommandButton, (void *)17,		offsetof( CommandSet, m_command ) },
+#ifdef RTS_GAME_BFME
+	{ "19",			CommandSet::parseCommandButton, (void *)18,		offsetof( CommandSet, m_command ) },
+	{ "20",			CommandSet::parseCommandButton, (void *)19,		offsetof( CommandSet, m_command ) },
+#endif
 	{ NULL,			NULL,														 NULL,				0	}  // keep this last
 
 };
@@ -1214,7 +1333,12 @@ void ControlBar::init( void )
 		win = TheWindowManager->winGetWindowFromId(NULL,TheNameKeyGenerator->nameToKey("ControlBar.wnd:ButtonGeneral"));
 		if(win)
 		{
+#ifdef RTS_GAME_BFME
+			/// @todo NonCommand_EvilPlayerExperience for the players of the evil factions
+			setControlCommand(win, findCommandButton("NonCommand_GoodPlayerExperience") );
+#else
 			setControlCommand(win, findCommandButton("NonCommand_GeneralsExperience") );
+#endif
 			win->winSetTooltipFunc(commandButtonTooltip);
 		}
 		win = TheWindowManager->winGetWindowFromId(NULL,TheNameKeyGenerator->nameToKey("ControlBar.wnd:ButtonLarge"));
