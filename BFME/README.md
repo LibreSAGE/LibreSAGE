@@ -22,7 +22,7 @@ Of the modules that Zero Hour added, BFME registers only `ModelConditionUpgrade`
 
 `GameEngine.cpp` starts the subsystems in the order of the original. As in the original, `Data\INI\Default\SubsystemLegend.ini` says which files each of them loads.
 
-It loads `GameData.ini`, `GameLOD.ini`, `GameLODPresets.ini`, `Water.ini`, `Environment.ini`, `Language.ini`, the texts (`Lotr.csf`), the sounds (`AudioSettings.ini` to `MiscAudio.ini`), the sciences, upgrades, multiplayer settings, terrains, roads, ranks, kinds of computer players, `PlayerTemplate.ini`, `FXParticleSystem.ini`, `FXList.ini`, `Weapon.ini`, `ObjectCreationList.ini`, `Locomotor.ini`, `SpecialPower.ini`, `DamageFX.ini`, `Armor.ini`, `Weather.ini`, all objects, and everything that the user interface needs, such as `Mouse.ini`, `WindowTransitions.ini`, `InGameUI.ini`, `CommandButton.ini`, `CommandSet.ini`, `Eva.ini` and `Video.ini`, and **stops with an error message at `Default\AIData.ini`**, whose field `UseLowLODTrees` is not known yet. Nothing is shown before that but an empty window. Many values are read but not used yet; the comments at the members say so.
+It loads `GameData.ini`, `GameLOD.ini`, `GameLODPresets.ini`, `Water.ini`, `Environment.ini`, `Language.ini`, the texts (`Lotr.csf`), the sounds (`AudioSettings.ini` to `MiscAudio.ini`), the sciences, upgrades, multiplayer settings, terrains, roads, ranks, kinds of computer players, `PlayerTemplate.ini`, `FXParticleSystem.ini`, `FXList.ini`, `Weapon.ini`, `ObjectCreationList.ini`, `Locomotor.ini`, `SpecialPower.ini`, `DamageFX.ini`, `Armor.ini`, `Weather.ini`, all objects, and everything that the user interface needs, such as `Mouse.ini`, `WindowTransitions.ini`, `InGameUI.ini`, `CommandButton.ini`, `CommandSet.ini`, `Eva.ini` and `Video.ini`, then `AIData.ini`, `Crate.ini`, `CommandMap.ini` and the list of the maps (`MapCache.ini`). With that the start is complete, except for the missing subsystems. The program then **stops with an error message when it loads the map behind the main menu**, as it cannot read the maps of The Battle for Middle-earth yet. Nothing is shown before that but an empty window. Many values are read but not used yet; the comments at the members say so.
 
 Differences to Zero Hour that are done:
 
@@ -55,14 +55,15 @@ Differences to Zero Hour that are done:
 - The user interface: new fields of `InGameUI`, 31 radius cursors, 36 fields, 13 options and 25 commands of the buttons, and sets of up to 20 buttons. Buttons can have several texts, images and sounds, one for each state, of which only the first is used. The rest is only read. The window for the sciences is that of Generals, with fewer buttons than in Zero Hour. The original shows its interface with Apt, which is not connected yet.
 - The announcements (`Eva.ini`) have names instead of a fixed list, 17 of which the code knows. They are only read, as are the kinds of weather (`WeatherData`), the lightning and the rain of a spell in `Weather.ini`, and the volume of the videos.
 - `DebugCommandMap`, the keys of the debug builds. The original reads and ignores them. Here those that Zero Hour's debug builds have work.
+- New fields of `AIData.ini`, such as `FormationColumns` and `MeleeApproachDist`, and its block `AttackPriority`, which says what a unit attacks first. They are only read, except for `MaxRetaliateDistance` and `RetaliateFriendsRadius`, new names for known fields.
+- The list of the maps has descriptions, `isScenarioMP`, and who can play at which position (`PlayerPosition`). They are only read and written back. The names of the maps are labels, which are not looked up yet.
 - `ChildObject`, an object that starts as a copy of another one. Unlike with `ObjectReskin`, it can change every field. It keeps the modules of its parent, and a module with the same tag replaces the parent's.
 
 Subsystems that are missing are listed in a comment in `GameEngine.cpp`.
 
 The original has 96 kinds of INI blocks, not counting those inside other blocks. Compared with the fields that its data uses:
 
-- **69 have no known gap**, but the comparison does not see inside blocks such as `Object` and its modules, nor unknown values of known fields.
-- **1 is known, but lacks fields:** `AIData`.
+- **70 have no known gap**, but the comparison does not see inside blocks such as `Object` and its modules, nor unknown values of known fields.
 - **24 are unknown:**
   - Campaign map: `LivingWorldAnimObject`, `LivingWorldArmyIcon`, `LivingWorldCampaign`, `LivingWorldMapInfo`, `LivingWorldObject`, `LivingWorldPlayerArmy`, `LivingWorldRegionCampaign`, `LivingWorldSound`
   - Objects and rules: `AerialPathfindNoFlyZone`, `EmotionNugget`, `ExperienceLevel`, `ExperienceScalarTable`, `FactionVictoryData`, `HouseColor`, `LightPointLevel`, `ModifierList`, `VictorySystemData`

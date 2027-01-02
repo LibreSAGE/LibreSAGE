@@ -50,7 +50,7 @@ class MapMetaDataReader
 {
 public:
 	/** Everything starts at zero, as in The Battle for Middle-earth: a map without an InitialCameraPosition had a random one */
-	MapMetaDataReader() : m_numPlayers(0), m_isMultiplayer(FALSE), m_isOfficial(FALSE), m_filesize(0), m_CRC(0)
+	MapMetaDataReader() : m_numPlayers(0), m_isMultiplayer(FALSE), m_isOfficial(FALSE), m_filesize(0), m_CRC(0), m_isScenarioMP(FALSE)
 	{
 		m_extent.zero();
 		m_timestamp.m_lowTimeStamp = 0;
@@ -75,6 +75,12 @@ public:
 	Coord3D m_initialCameraPosition;
 	Coord3DList m_supplyPositions;
 	Coord3DList m_techPositions;
+
+	// The Battle for Middle-earth. The names are guessed
+	Bool m_isScenarioMP;
+	AsciiString m_asciiDescription;
+	MapPlayerPosition m_playerPositions[MAX_SLOTS];
+
 	static const FieldParse m_mapFieldParseTable[];		///< the parse table for INI definition
 	const FieldParse *getFieldParse( void ) const { return m_mapFieldParseTable; }
 };
@@ -96,6 +102,42 @@ void parseTechPositionsCoord3D( INI* ini, void * instance, void * /*store*/, con
 	INI::parseCoord3D(ini, NULL, &coord3d,NULL );
 	mmdr->m_techPositions.push_front(coord3d);
 
+}
+
+/** The factions of a position. The names of this and the next function are guessed. */
+static void parseAllowedFactions( INI* ini, void * instance, void * /*store*/, const void* /*userData*/ )
+{
+	std::vector<AsciiString> factions;
+	INI::parseAsciiStringVector( ini, NULL, &factions, NULL );
+
+	std::set<AsciiString> &allowed = ((MapPlayerPosition *)instance)->m_allowedFactions;
+	allowed.clear();
+	for( size_t i = 0; i < factions.size(); ++i )
+		allowed.insert( factions[i] );
+}
+
+/** "PlayerPosition <1 to 8>" of The Battle for Middle-earth */
+static void parsePlayerPosition( INI* ini, void * instance, void * /*store*/, const void* /*userData*/ )
+{
+	static const FieldParse myFieldParse[] = 
+	{
+		{ "Human",						INI::parseBool,				NULL,	offsetof( MapPlayerPosition, m_human ) },
+		{ "Computer",					INI::parseBool,				NULL,	offsetof( MapPlayerPosition, m_computer ) },
+		{ "LoadAIScripts",		INI::parseBool,				NULL,	offsetof( MapPlayerPosition, m_loadAIScripts ) },
+		{ "ForcePlayerTeam",	INI::parseInt,				NULL,	offsetof( MapPlayerPosition, m_forcePlayerTeam ) },
+		{ "AllowedFactions",	parseAllowedFactions,	NULL,	NULL },
+		{ NULL,								NULL,									NULL,	0 }  // keep this last
+	};
+
+	// the original doesn't check the number
+	Int position = atoi( ini->getNextToken() );
+	if( position < 1 || position > MAX_SLOTS )
+	{
+		DEBUG_CRASH(( "PlayerPosition %d is not between 1 and %d", position, MAX_SLOTS ));
+		throw INI_INVALID_DATA;
+	}
+
+	ini->initFromINI( &((MapMetaDataReader *)instance)->m_playerPositions[position - 1], myFieldParse );
 }
 
 const FieldParse MapMetaDataReader::m_mapFieldParseTable[] = 
@@ -127,6 +169,11 @@ const FieldParse MapMetaDataReader::m_mapFieldParseTable[] =
 
 	{ "InitialCameraPosition",	INI::parseCoord3D,	NULL,	offsetof( MapMetaDataReader, m_initialCameraPosition ) },
 
+	// The Battle for Middle-earth
+	{ "isScenarioMP",						INI::parseBool,			NULL,	offsetof( MapMetaDataReader, m_isScenarioMP ) },
+	{ "description",						INI::parseAsciiString,	NULL,	offsetof( MapMetaDataReader, m_asciiDescription ) },
+	{ "PlayerPosition",					parsePlayerPosition,	NULL, NULL },
+
 	{ NULL,					NULL,						NULL,						0 }  // keep this last
 
 };
@@ -153,12 +200,16 @@ void INI::parseMapCacheDefinition( INI* ini )
 	md.m_filesize = mdr.m_filesize;
 	md.m_CRC = mdr.m_CRC;
 	md.m_timestamp = mdr.m_timestamp;
+	md.m_isScenarioMP = mdr.m_isScenarioMP;
+	md.m_description = QuotedPrintableToUnicodeString(mdr.m_asciiDescription);
+	for (Int position=0; position<MAX_SLOTS; ++position)
+		md.m_playerPositions[position] = mdr.m_playerPositions[position];
 
 	md.m_waypoints[TheNameKeyGenerator->keyToName(TheKey_InitialCameraPosition)] = mdr.m_initialCameraPosition;
 
 //	md.m_displayName = QuotedPrintableToUnicodeString(mdr.m_asciiDisplayName);
 // this string is never to be used, but we'll leave it in to allow people with an old mapcache.ini to parse it
-#ifdef RTS_GAME_GENERALS
+#if defined(RTS_GAME_GENERALS) || defined(RTS_GAME_BFME)
 	md.m_displayName = QuotedPrintableToUnicodeString(mdr.m_asciiDisplayName);
 #else
 	md.m_nameLookupTag = QuotedPrintableToAsciiString(mdr.m_asciiNameLookupTag);

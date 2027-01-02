@@ -37,6 +37,7 @@
 #include "Common/UnicodeString.h"
 
 #include "Common/STLTypedefs.h"
+#include "GameNetwork/NetworkDefs.h"	// MAX_SLOTS
 
 class GameWindow;
 class AsciiString;
@@ -72,9 +73,26 @@ public:
 
 typedef std::list <Coord3D> Coord3DList;
 
+/** Who can play at a start position of a map of The Battle for Middle-earth.
+		The names of this class and its members are guessed.
+		@todo only read from MapCache.ini and written back: the maps themselves are not asked yet, and nothing looks at it. */
+class MapPlayerPosition
+{
+public:
+	MapPlayerPosition() : m_human(TRUE), m_computer(TRUE), m_loadAIScripts(TRUE), m_forcePlayerTeam(-1) {}
+
+	Bool m_human;
+	Bool m_computer;
+	Bool m_loadAIScripts;
+	Int m_forcePlayerTeam;									///< -1 for none
+	std::set<AsciiString> m_allowedFactions;	///< empty for all
+};
+
 class MapMetaData
 {
 public:
+	MapMetaData() : m_isScenarioMP(FALSE) {}
+
 	UnicodeString m_displayName;
 	AsciiString m_nameLookupTag;
 	Region3D m_extent;
@@ -91,6 +109,13 @@ public:
 	Coord3DList m_supplyPositions;
 	Coord3DList m_techPositions;
 	AsciiString m_fileName;
+
+	// The Battle for Middle-earth. Its m_displayName is the text of the map: "$Map:MAPMPWold" stands for the
+	// label Map:MAPMPWold. m_description is a label. @todo only read: nothing looks the labels up yet.
+	// The names of the other two are guessed
+	UnicodeString m_description;
+	Bool m_isScenarioMP;
+	MapPlayerPosition m_playerPositions[MAX_SLOTS];
 };
 
 class MapCache : public std::map<AsciiString, MapMetaData>

@@ -238,7 +238,8 @@ void ControlBar::markUIDirty( void )
   m_UIDirty = TRUE;
 
 #if defined( _INTERNAL ) || defined( _DEBUG )
-	UnsignedInt now = TheGameLogic->getFrame();
+	// The Battle for Middle-earth creates the players before the logic
+	UnsignedInt now = TheGameLogic ? TheGameLogic->getFrame() : 0;
 	if( now == m_lastFrameMarkedDirty )
 	{
 		//Do nothing.

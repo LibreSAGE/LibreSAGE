@@ -412,12 +412,18 @@ void MapCache::writeCacheINI( Bool userDir )
 			fprintf(fp, "  isOfficial = %s\n", (md.m_isOfficial)?"yes":"no");
 
 			fprintf(fp, "  isMultiplayer = %s\n", (md.m_isMultiplayer)?"yes":"no");
+#ifdef RTS_GAME_BFME
+			fprintf(fp, "  isScenarioMP = %s\n", (md.m_isScenarioMP)?"yes":"no");
+#endif
 			fprintf(fp, "  numPlayers = %d\n", md.m_numPlayers);
 
 			fprintf(fp, "  extentMin = X:%2.2f Y:%2.2f Z:%2.2f\n", md.m_extent.lo.x, md.m_extent.lo.y, md.m_extent.lo.z);
 			fprintf(fp, "  extentMax = X:%2.2f Y:%2.2f Z:%2.2f\n", md.m_extent.hi.x, md.m_extent.hi.y, md.m_extent.hi.z);
 
-#ifdef RTS_GAME_GENERALS
+#if defined(RTS_GAME_BFME)
+			fprintf(fp, "  displayName = %s\n", UnicodeStringToQuotedPrintable(md.m_displayName).str());
+			fprintf(fp, "  description = %s\n", UnicodeStringToQuotedPrintable(md.m_description).str());
+#elif defined(RTS_GAME_GENERALS)
 			fprintf(fp, "  displayName = %s\n", UnicodeStringToQuotedPrintable(md.m_displayName).str());
 #else
 // BAD AND NOW UNUSED:  the mapcache.ini should not contain localized data... using the lookup tag instead
@@ -448,6 +454,26 @@ void MapCache::writeCacheINI( Bool userDir )
 				fprintf(fp, "  supplyPosition = X:%2.2f Y:%2.2f Z:%2.2f\n", pos.x, pos.y, pos.z);
 				itc3d++;
 			}
+#ifdef RTS_GAME_BFME
+			for (Int position=0; position<MAX_SLOTS; ++position)
+			{
+				const MapPlayerPosition &player = md.m_playerPositions[position];
+				fprintf(fp, "  PlayerPosition %d\n", position + 1);
+				fprintf(fp, "    Human = %s\n", player.m_human?"Yes":"No");
+				fprintf(fp, "    Computer = %s\n", player.m_computer?"Yes":"No");
+				fprintf(fp, "    LoadAIScripts = %s\n", player.m_loadAIScripts?"Yes":"No");
+				fprintf(fp, "    ForcePlayerTeam = %d\n", player.m_forcePlayerTeam);
+				if (!player.m_allowedFactions.empty())
+				{
+					fprintf(fp, "    AllowedFactions =");
+					std::set<AsciiString>::const_iterator faction = player.m_allowedFactions.begin();
+					for ( ; faction != player.m_allowedFactions.end(); ++faction)
+						fprintf(fp, " %s", faction->str());
+					fprintf(fp, "\n");
+				}
+				fprintf(fp, "  END\n");
+			}
+#endif
 			fprintf(fp, "END\n\n");
 		}
 		else
@@ -664,7 +690,7 @@ Bool MapCache::addMap( AsciiString dirName, AsciiString fname, FileInfo *fileInf
 		if ((md.m_filesize == filesize) &&
 				(md.m_CRC != 0))
 		{
-#ifndef RTS_GAME_GENERALS
+#if !defined(RTS_GAME_GENERALS) && !defined(RTS_GAME_BFME)
 			// Force a lookup so that we don't display the English localization in all builds.
 			if (md.m_nameLookupTag.isEmpty())
 			{
@@ -757,6 +783,8 @@ Bool MapCache::addMap( AsciiString dirName, AsciiString fname, FileInfo *fileInf
 	}
 
 	getExtent(&(md.m_extent));
+
+	// @todo The Battle for Middle-earth also takes the description, isScenarioMP and the player positions from the map
 
 	(*this)[lowerFname] = md;
 
