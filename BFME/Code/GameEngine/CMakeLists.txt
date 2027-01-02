@@ -43,6 +43,10 @@ target_sources(b_gameengine PRIVATE
     Source/GameLogic/Object/Behavior/BezierProjectileBehavior.h
     Source/GameLogic/Object/Behavior/BuildingBehavior.cpp
     Source/GameLogic/Object/Behavior/BuildingBehavior.h
+    Source/GameLogic/Object/Behavior/CastleBehavior.cpp
+    Source/GameLogic/Object/Behavior/CastleBehavior.h
+    Source/GameLogic/Object/Behavior/CastleMemberBehavior.cpp
+    Source/GameLogic/Object/Behavior/CastleMemberBehavior.h
     Source/GameLogic/Object/Behavior/ClearanceTestingSlowDeathBehavior.cpp
     Source/GameLogic/Object/Behavior/ClearanceTestingSlowDeathBehavior.h
     Source/GameLogic/Object/Behavior/ClickReactionBehavior.cpp
@@ -103,6 +107,24 @@ target_sources(b_gameengine PRIVATE
     Source/GameLogic/Object/Collide/CivilianSpawnCollide.h
     Source/GameLogic/Object/Collide/HordeMemberCollide.cpp
     Source/GameLogic/Object/Collide/HordeMemberCollide.h
+    Source/GameLogic/Object/Contain/ContestableContain.cpp
+    Source/GameLogic/Object/Contain/ContestableContain.h
+    Source/GameLogic/Object/Contain/HordeContain/AODHordeContain.cpp
+    Source/GameLogic/Object/Contain/HordeContain/AODHordeContain.h
+    Source/GameLogic/Object/Contain/HordeContain/HordeContain.cpp
+    Source/GameLogic/Object/Contain/HordeContain/HordeContain.h
+    Source/GameLogic/Object/Contain/HordeContain/HordeGarrisonContain.cpp
+    Source/GameLogic/Object/Contain/HordeContain/HordeGarrisonContain.h
+    Source/GameLogic/Object/Contain/HordeContain/HordeSiegeEngineContain.cpp
+    Source/GameLogic/Object/Contain/HordeContain/HordeSiegeEngineContain.h
+    Source/GameLogic/Object/Contain/HordeContain/HordeTransportContain.cpp
+    Source/GameLogic/Object/Contain/HordeContain/HordeTransportContain.h
+    Source/GameLogic/Object/Contain/HordeContain/HorseHordeContain.cpp
+    Source/GameLogic/Object/Contain/HordeContain/HorseHordeContain.h
+    Source/GameLogic/Object/Contain/HordeContain/SlaughterHordeContain.cpp
+    Source/GameLogic/Object/Contain/HordeContain/SlaughterHordeContain.h
+    Source/GameLogic/Object/Contain/SiegeEngineContain.cpp
+    Source/GameLogic/Object/Contain/SiegeEngineContain.h
     Source/GameLogic/Object/Create/ExperienceLevelCreate.cpp
     Source/GameLogic/Object/Create/ExperienceLevelCreate.h
     Source/GameLogic/Object/Damage/EvacuateDamage.cpp
@@ -312,6 +334,7 @@ target_sources(b_gameengine PRIVATE
     "${zerohour}/GameEngine/Source/GameLogic/Object/Contain/GarrisonContain.cpp"
     "${zerohour}/GameEngine/Source/GameLogic/Object/Contain/OpenContain.cpp"
     "${zerohour}/GameEngine/Source/GameLogic/Object/Contain/OverlordContain.cpp"
+    "${zerohour}/GameEngine/Source/GameLogic/Object/Contain/RiderChangeContain.cpp"
     "${zerohour}/GameEngine/Source/GameLogic/Object/Contain/TransportContain.cpp"
     "${zerohour}/GameEngine/Source/GameLogic/Object/Contain/TunnelContain.cpp"
     "${zerohour}/GameEngine/Source/GameLogic/Object/Create/LockWeaponCreate.cpp"

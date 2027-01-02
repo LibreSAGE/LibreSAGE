@@ -325,18 +325,18 @@ Code/GameEngine/Source/GameLogic/Object/CellGrid.cpp,wb,new,,,,BFME
 Code/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/SalvageCrateCollide.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Collide/CrateCollide/SalvageCrateCollide.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Collide/FireWeaponCollide.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Collide/FireWeaponCollide.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Contain/CaveContain.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Contain/CaveContain.cpp,Common
-Code/GameEngine/Source/GameLogic/Object/Contain/ContestableContain.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/ContestableContain.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Contain/ContestableContain.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Contain/GarrisonContain.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Contain/GarrisonContain.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Contain/GarrisonContain.cpp,BFME
-Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/AODHordeContain.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeContain.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeContain.h,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeGarrisonContain.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeSiegeEngineContain.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeTransportContain.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HorseHordeContain.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/SlaughterHordeContain.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/AODHordeContain.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/AODHordeContain.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeContain.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeContain.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeContain.h,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeContain.h,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeGarrisonContain.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeGarrisonContain.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeSiegeEngineContain.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeSiegeEngineContain.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeTransportContain.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HordeTransportContain.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HorseHordeContain.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/HorseHordeContain.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/SlaughterHordeContain.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Contain/HordeContain/SlaughterHordeContain.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Contain/OpenContain.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Contain/OpenContain.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Contain/OpenContain.cpp,BFME
-Code/GameEngine/Source/GameLogic/Object/Contain/SiegeEngineContain.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Contain/SiegeEngineContain.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Contain/SiegeEngineContain.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Contain/TransportContain.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Contain/TransportContain.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Contain/TransportContain.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Contain/TunnelContain.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Contain/TunnelContain.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Contain/TunnelContain.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Create/ExperienceLevelCreate.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Create/ExperienceLevelCreate.cpp,BFME

@@ -35,6 +35,16 @@
 // USER INCLUDES //////////////////////////////////////////////////////////////////////////////////
 #include "GameLogic/Module/TransportContain.h"
 
+// In The Battle for Middle-earth it is a siege engine, too. The names of the types are made up.
+#ifdef RTS_GAME_BFME
+#include "GameLogic/Object/Contain/SiegeEngineContain.h"
+typedef SiegeEngineContain RiderChangeContainBase;
+typedef SiegeEngineContainModuleData RiderChangeContainBaseModuleData;
+#else
+typedef TransportContain RiderChangeContainBase;
+typedef TransportContainModuleData RiderChangeContainBaseModuleData;
+#endif
+
 #define MAX_RIDERS 8 //***NOTE: If you change this, make sure you update the parsing section!
 
 enum WeaponSetType ENUM_INT;
@@ -52,13 +62,16 @@ struct RiderInfo
 };
 
 //-------------------------------------------------------------------------------------------------
-class RiderChangeContainModuleData : public TransportContainModuleData
+class RiderChangeContainModuleData : public RiderChangeContainBaseModuleData
 {
 public:
 	
 	RiderInfo m_riders[ MAX_RIDERS ];
 	UnsignedInt m_scuttleFrames;
 	ModelConditionFlagType m_scuttleState;
+
+	// The Battle for Middle-earth. @todo only read. The name is guessed
+	Bool m_killRiderWhenVehicleDies;
 
 	RiderChangeContainModuleData();
 
@@ -68,7 +81,7 @@ public:
 };
 
 //-------------------------------------------------------------------------------------------------
-class RiderChangeContain : public TransportContain
+class RiderChangeContain : public RiderChangeContainBase
 {
 
 	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE( RiderChangeContain, "RiderChangeContain" )

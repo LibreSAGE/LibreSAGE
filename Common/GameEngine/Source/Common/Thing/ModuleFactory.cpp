@@ -388,6 +388,18 @@
 #include "GameLogic/Object/Update/ArrowStormUpdate.h"
 #include "GameLogic/Object/Update/ModelConditionSpecialAbilityUpdate.h"
 #include "GameLogic/Object/Update/WeaponModeSpecialPowerUpdate.h"
+#include "GameLogic/Module/RiderChangeContain.h"
+#include "GameLogic/Object/Behavior/CastleBehavior.h"
+#include "GameLogic/Object/Behavior/CastleMemberBehavior.h"
+#include "GameLogic/Object/Contain/ContestableContain.h"
+#include "GameLogic/Object/Contain/HordeContain/AODHordeContain.h"
+#include "GameLogic/Object/Contain/HordeContain/HordeContain.h"
+#include "GameLogic/Object/Contain/HordeContain/HordeGarrisonContain.h"
+#include "GameLogic/Object/Contain/HordeContain/HordeSiegeEngineContain.h"
+#include "GameLogic/Object/Contain/HordeContain/HordeTransportContain.h"
+#include "GameLogic/Object/Contain/HordeContain/HorseHordeContain.h"
+#include "GameLogic/Object/Contain/HordeContain/SlaughterHordeContain.h"
+#include "GameLogic/Object/Contain/SiegeEngineContain.h"
 #include "GameLogic/Object/Upgrade/GeometryUpgrade.h"
 #include "GameLogic/Object/Upgrade/AttributeModifierUpgrade.h"
 #include "GameLogic/Object/Upgrade/LevelUpUpgrade.h"
@@ -728,6 +740,18 @@ void ModuleFactory::init( void )
 	addModuleFor( BFME, ArrowStormUpdate );
 	addModuleFor( BFME, ModelConditionSpecialAbilityUpdate );
 	addModuleFor( BFME, WeaponModeSpecialPowerUpdate );
+	addModuleFor( BFME, RiderChangeContain );
+	addModuleFor( BFME, CastleBehavior );
+	addModuleFor( BFME, CastleMemberBehavior );
+	addModuleFor( BFME, ContestableContain );
+	addModuleFor( BFME, AODHordeContain );
+	addModuleFor( BFME, HordeContain );
+	addModuleFor( BFME, HordeGarrisonContain );
+	addModuleFor( BFME, HordeSiegeEngineContain );
+	addModuleFor( BFME, HordeTransportContain );
+	addModuleFor( BFME, HorseHordeContain );
+	addModuleFor( BFME, SlaughterHordeContain );
+	addModuleFor( BFME, SiegeEngineContain );
 
 	// upgrade modules
 	addModule( CostModifierUpgrade );

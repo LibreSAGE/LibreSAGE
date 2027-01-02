@@ -49,6 +49,7 @@ Differences to Zero Hour that are done:
 - 50 behaviors and updates, such as `RespawnUpdate` for heroes and `GateOpenAndCloseBehavior` for gates, and the new fields of the known ones, such as `DeathDecal` of `SlowDeathBehavior`. They are only read. `EmotionNugget` is read where `EmotionTrackerUpdate` overrides one, but not yet as a block of its own.
 - Six new AI modules, such as `HordeAIUpdate` and `GiantBirdAIUpdate`, and the new fields of the known ones, such as `AttackPriority`, `AILuaEventsList` and, for workers, `HarvestTrees`. They are only read, so all but `FoundationAIUpdate` behave like an `AIUpdateInterface`.
 - 36 new special powers and abilities, such as `GiveUpgradeUpdate` and `TaintSpecialPower`, `SpecialPowerModule` as a module of its own, and the new fields of the known ones, such as `AttributeModifier`. They are only read, so the powers recharge without an effect.
+- The hordes and castles: `HordeContain`, `SiegeEngineContain`, `CastleBehavior` and eight other modules, `RiderChangeContain` of Zero Hour, and the new fields of `OpenContain` and `TransportContain`. They are only read: units of a horde are inside of it as in a transport, and castles do not unpack.
 - `ChildObject`, an object that starts as a copy of another one. Unlike with `ObjectReskin`, it can change every field. It keeps the modules of its parent, and a module with the same tag replaces the parent's.
 
 Subsystems that are missing are listed in a comment in `GameEngine.cpp`.

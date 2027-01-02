@@ -67,6 +67,7 @@ RiderChangeContainModuleData::RiderChangeContainModuleData()
 {
 	m_scuttleFrames = 0;
 	m_scuttleState = MODELCONDITION_TOPPLED;
+	m_killRiderWhenVehicleDies = FALSE;	// The Battle for Middle-earth
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -100,7 +101,7 @@ void RiderChangeContainModuleData::parseRiderInfo( INI* ini, void *instance, voi
 // ------------------------------------------------------------------------------------------------
 void RiderChangeContainModuleData::buildFieldParse(MultiIniFieldParse& p)
 {
-  TransportContainModuleData::buildFieldParse(p);
+  RiderChangeContainBaseModuleData::buildFieldParse(p);
 
 	static const FieldParse dataFieldParse[] = 
 	{
@@ -114,6 +115,9 @@ void RiderChangeContainModuleData::buildFieldParse(MultiIniFieldParse& p)
 		{ "Rider8",					parseRiderInfo,					NULL, offsetof( RiderChangeContainModuleData, m_riders[7] ) },
     { "ScuttleDelay",   INI::parseDurationUnsignedInt,	NULL, offsetof( RiderChangeContainModuleData, m_scuttleFrames ) },
     { "ScuttleStatus",  INI::parseIndexList,		ModelConditionFlags::getBitNames(), offsetof( RiderChangeContainModuleData, m_scuttleState ) },
+
+		// The Battle for Middle-earth
+		{ "KillRiderWhenVehicleDies", INI::parseBool, NULL, offsetof( RiderChangeContainModuleData, m_killRiderWhenVehicleDies ) },
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);
@@ -137,7 +141,7 @@ Int RiderChangeContain::getContainMax( void ) const
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 RiderChangeContain::RiderChangeContain( Thing *thing, const ModuleData *moduleData ) : 
-								 TransportContain( thing, moduleData )
+								 RiderChangeContainBase( thing, moduleData )
 {
 	m_extraSlotsInUse = 0;
 	m_frameExitNotBusy = 0;
@@ -161,7 +165,7 @@ RiderChangeContain::~RiderChangeContain( void )
 Bool RiderChangeContain::isValidContainerFor(const Object* rider, Bool checkCapacity) const
 {
 	//Don't check capacity because our rider will kick the other rider out!
-	if( TransportContain::isValidContainerFor( rider, FALSE ) )
+	if( RiderChangeContainBase::isValidContainerFor( rider, FALSE ) )
 	{
 		if( m_scuttledOnFrame != 0 )
 		{
@@ -259,7 +263,7 @@ void RiderChangeContain::onContaining( Object *rider, Bool wasSelected )
 	}
 	
 	//Extend base class
-	TransportContain::onContaining( rider, wasSelected );
+	RiderChangeContainBase::onContaining( rider, wasSelected );
 
 	m_containing = FALSE;
 }
@@ -279,7 +283,7 @@ void RiderChangeContain::onRemoving( Object *rider )
 	if( m_payloadCreated )
 	{
 		//Extend base class
-		TransportContain::onRemoving( rider );
+		RiderChangeContainBase::onRemoving( rider );
 	}
 
 	//Find the rider in the list and clear various data.
@@ -354,7 +358,7 @@ void RiderChangeContain::onRemoving( Object *rider )
 void RiderChangeContain::createPayload()
 {
 	// extend base class
-	TransportContain::createPayload();
+	RiderChangeContainBase::createPayload();
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -374,7 +378,7 @@ UpdateSleepTime RiderChangeContain::update()
 		}
 	}
 	// extend base class
-	return TransportContain::update(); //extend
+	return RiderChangeContainBase::update(); //extend
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -389,7 +393,7 @@ void RiderChangeContain::unreserveDoorForExit( ExitDoorType exitDoor )
 void RiderChangeContain::killRidersWhoAreNotFreeToExit()
 {
 	// extend base class
-	TransportContain::killRidersWhoAreNotFreeToExit();
+	RiderChangeContainBase::killRidersWhoAreNotFreeToExit();
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -397,7 +401,7 @@ void RiderChangeContain::killRidersWhoAreNotFreeToExit()
 Bool RiderChangeContain::isSpecificRiderFreeToExit(Object* specificObject)
 {
 	// extend base class
-	return TransportContain::isSpecificRiderFreeToExit( specificObject );
+	return RiderChangeContainBase::isSpecificRiderFreeToExit( specificObject );
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -405,7 +409,7 @@ Bool RiderChangeContain::isSpecificRiderFreeToExit(Object* specificObject)
 ExitDoorType RiderChangeContain::reserveDoorForExit( const ThingTemplate* objType, Object *specificObject )
 {
 	// extend base class
-	return TransportContain::reserveDoorForExit( objType, specificObject );
+	return RiderChangeContainBase::reserveDoorForExit( objType, specificObject );
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -413,7 +417,7 @@ ExitDoorType RiderChangeContain::reserveDoorForExit( const ThingTemplate* objTyp
 Bool RiderChangeContain::isExitBusy() const	///< Contain style exiters are getting the ability to space out exits, so ask this before reserveDoor as a kind of no-commitment check.
 {
 	// extend base class
-	return FALSE; //return TransportContain::isExitBusy();
+	return FALSE; //return RiderChangeContainBase::isExitBusy();
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -421,7 +425,7 @@ Bool RiderChangeContain::isExitBusy() const	///< Contain style exiters are getti
 void RiderChangeContain::onCapture( Player *oldOwner, Player *newOwner )
 {
 	// extend base class
-	TransportContain::onCapture( oldOwner, newOwner );
+	RiderChangeContainBase::onCapture( oldOwner, newOwner );
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -452,7 +456,7 @@ void RiderChangeContain::crc( Xfer *xfer )
 {
 
 	// extend base class
-	TransportContain::crc( xfer );
+	RiderChangeContainBase::crc( xfer );
 
 }  // end crc
 
@@ -470,7 +474,7 @@ void RiderChangeContain::xfer( Xfer *xfer )
 	xfer->xferVersion( &version, currentVersion );
 
 	// extend base class
-	TransportContain::xfer( xfer );
+	RiderChangeContainBase::xfer( xfer );
 
 	// payload created
 	xfer->xferBool( &m_payloadCreated );
@@ -490,6 +494,6 @@ void RiderChangeContain::loadPostProcess( void )
 {
 
 	// extend base class
-	TransportContain::loadPostProcess();
+	RiderChangeContainBase::loadPostProcess();
 
 }  // end loadPostProcess
