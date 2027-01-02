@@ -47,6 +47,7 @@ Differences to Zero Hour that are done:
 - `ClientBehavior`, a new type of module, with four modules for sounds: footsteps and the like in animations, and other voices depending on conditions, upgrades or chance. They are only read, and nothing creates them yet.
 - 16 new modules for upgrades, creation, death, damage and collisions, such as `GeometryUpgrade` for gates and `AODCrushCollide` for the army of the dead, and the new fields of the known ones, such as `UpgradeTexture` and, for walls, `RubbleNeighbor`. They are only read, except for `ArmorSetFlag` of `ArmorUpgrade`, which chooses the armor.
 - 50 behaviors and updates, such as `RespawnUpdate` for heroes and `GateOpenAndCloseBehavior` for gates, and the new fields of the known ones, such as `DeathDecal` of `SlowDeathBehavior`. They are only read. `EmotionNugget` is read where `EmotionTrackerUpdate` overrides one, but not yet as a block of its own.
+- Six new AI modules, such as `HordeAIUpdate` and `GiantBirdAIUpdate`, and the new fields of the known ones, such as `AttackPriority`, `AILuaEventsList` and, for workers, `HarvestTrees`. They are only read, so all but `FoundationAIUpdate` behave like an `AIUpdateInterface`.
 - `ChildObject`, an object that starts as a copy of another one. Unlike with `ObjectReskin`, it can change every field. It keeps the modules of its parent, and a module with the same tag replaces the parent's.
 
 Subsystems that are missing are listed in a comment in `GameEngine.cpp`.

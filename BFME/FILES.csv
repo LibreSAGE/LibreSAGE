@@ -374,11 +374,11 @@ Code/GameEngine/Source/GameLogic/Object/SpecialPower/StopSpecialPower.cpp,wb,new
 Code/GameEngine/Source/GameLogic/Object/SpecialPower/TaintSpecialPower.cpp,wb,new,,,,BFME
 Code/GameEngine/Source/GameLogic/Object/SpecialPower/WeaponFireSpecialAbilityUpdate.cpp,wb,new,,,,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate.cpp,BFME
-Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/AnimalAIUpdate.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/AnimalAIUpdate.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/AnimalAIUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerAIUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerAIUpdate.cpp,Common
-Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/FoundationAIUpdate.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/GiantBirdAIUpdate.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/HordeAIUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/FoundationAIUpdate.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/FoundationAIUpdate.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/GiantBirdAIUpdate.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/GiantBirdAIUpdate.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/HordeAIUpdate.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/HordeAIUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/SupplyTruckAIUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/AIUpdate/SupplyTruckAIUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/WanderAIUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/AIUpdate/WanderAIUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/WorkerAIUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/AIUpdate/WorkerAIUpdate.cpp,Common

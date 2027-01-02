@@ -113,6 +113,18 @@ target_sources(b_gameengine PRIVATE
     Source/GameLogic/Object/Die/HeroDie.h
     Source/GameLogic/Object/Die/RefundDie.cpp
     Source/GameLogic/Object/Die/RefundDie.h
+    Source/GameLogic/Object/Update/AIUpdate/AnimalAIUpdate.cpp
+    Source/GameLogic/Object/Update/AIUpdate/AnimalAIUpdate.h
+    Source/GameLogic/Object/Update/AIUpdate/FoundationAIUpdate.cpp
+    Source/GameLogic/Object/Update/AIUpdate/FoundationAIUpdate.h
+    Source/GameLogic/Object/Update/AIUpdate/GiantBirdAIUpdate.cpp
+    Source/GameLogic/Object/Update/AIUpdate/GiantBirdAIUpdate.h
+    Source/GameLogic/Object/Update/AIUpdate/HordeAIUpdate.cpp
+    Source/GameLogic/Object/Update/AIUpdate/HordeAIUpdate.h
+    Source/GameLogic/Object/Update/AIUpdate/HordeWorkerAIUpdate.cpp
+    Source/GameLogic/Object/Update/AIUpdate/HordeWorkerAIUpdate.h
+    Source/GameLogic/Object/Update/AIUpdate/SiegeAIUpdate.cpp
+    Source/GameLogic/Object/Update/AIUpdate/SiegeAIUpdate.h
     Source/GameLogic/Object/Update/AttributeModifierAuraUpdate.cpp
     Source/GameLogic/Object/Update/AttributeModifierAuraUpdate.h
     Source/GameLogic/Object/Update/AttributeModifierPoolUpdate.cpp

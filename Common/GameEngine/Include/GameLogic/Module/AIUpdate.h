@@ -218,6 +218,23 @@ public:
   Bool        m_forbidPlayerCommands;     ///< Should isAllowedToRespondToAiCommands() filter out commands from the player, thus making it ai-controllable only?
   Bool        m_turretsLinked;						///< Turrets are linked together and attack together.
 	UnsignedInt						m_autoAcquireEnemiesWhenIdle;
+
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	AsciiString						m_attackPriority;							///< name of an AttackPriority, which says what to attack first
+	Real									m_stopChaseDistance;
+	Bool									m_standGround;
+	Bool									m_canAttackWhileContained;
+	Real									m_holdGroundCloseRangeDistance;
+	AsciiString						m_aiLuaEventsList;						///< name of a list of Lua functions for events
+	UnsignedInt						m_minCowerTime;
+	UnsignedInt						m_maxCowerTime;
+	UnsignedInt						m_rampageTime;
+	Bool									m_rampageRequiresAflame;
+	UnsignedInt						m_timeToEjectPassengersOnRampage;
+	LocomotorSetType			m_comboLocomotorSet;
+	Real									m_comboLocoAttackDistance;
+	std::vector<AsciiString>	m_specialContactPoints;		///< kinds of contact points it uses, such as Repair
+	Bool									m_fadeOnPortals;
 #ifdef ALLOW_SURRENDER
  	UnsignedInt						m_surrenderDuration;					///< when we surrender, how long we stay surrendered.
 #endif

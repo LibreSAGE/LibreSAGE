@@ -34,6 +34,43 @@
 #include "GameLogic/Object.h"
 
 //-------------------------------------------------------------------------------------------------
+WanderAIUpdateModuleData::WanderAIUpdateModuleData()
+{
+	m_wildBeast = FALSE;
+	m_conditionForEntry = MODELCONDITION_INVALID;
+	m_selectable = TRUE;
+}
+
+//-------------------------------------------------------------------------------------------------
+/** ModelConditionState <condition>. The name of this function is guessed. */
+//-------------------------------------------------------------------------------------------------
+static void parseConditionForEntry( INI *ini, void * /*instance*/, void *store, const void * /*userData*/ )
+{
+	if( stricmp( ini->getNextToken(), "ModelConditionState" ) != 0 )
+	{
+		DEBUG_CRASH(( "[LINE: %d - FILE: '%s'] ModelConditionState expected\n", ini->getLineNum(), ini->getFilename().str() ));
+		throw INI_INVALID_DATA;
+	}
+
+	*(ModelConditionFlagType *)store = (ModelConditionFlagType)INI::scanIndexList( ini->getNextToken(), ModelConditionFlags::getBitNames() );
+}
+
+//-------------------------------------------------------------------------------------------------
+void WanderAIUpdateModuleData::buildFieldParse( MultiIniFieldParse& p )
+{
+	AIUpdateModuleData::buildFieldParse( p );
+
+	static const FieldParse dataFieldParse[] =
+	{
+		{ "WildBeast", INI::parseBool, NULL, offsetof( WanderAIUpdateModuleData, m_wildBeast ) },
+		{ "ConditionForEntry", parseConditionForEntry, NULL, offsetof( WanderAIUpdateModuleData, m_conditionForEntry ) },
+		{ "Selectable", INI::parseBool, NULL, offsetof( WanderAIUpdateModuleData, m_selectable ) },
+		{ 0, 0, 0, 0 }
+	};
+	p.add( dataFieldParse );
+}
+
+//-------------------------------------------------------------------------------------------------
 AIStateMachine* WanderAIUpdate::makeStateMachine()
 {
 	return newInstance(AIStateMachine)( getObject(), "WanderAIUpdateMachine");

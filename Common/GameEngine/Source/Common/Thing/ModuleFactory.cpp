@@ -346,6 +346,12 @@
 #include "GameLogic/Object/Behavior/WargBehavior.h"
 #include "GameLogic/Object/Update/BroadcastStealthUpdate.h"
 #include "GameLogic/Object/Update/DockUpdate/MonsterDockUpdate.h"
+#include "GameLogic/Object/Update/AIUpdate/AnimalAIUpdate.h"
+#include "GameLogic/Object/Update/AIUpdate/FoundationAIUpdate.h"
+#include "GameLogic/Object/Update/AIUpdate/GiantBirdAIUpdate.h"
+#include "GameLogic/Object/Update/AIUpdate/HordeAIUpdate.h"
+#include "GameLogic/Object/Update/AIUpdate/HordeWorkerAIUpdate.h"
+#include "GameLogic/Object/Update/AIUpdate/SiegeAIUpdate.h"
 #include "GameLogic/Object/Upgrade/GeometryUpgrade.h"
 #include "GameLogic/Object/Upgrade/AttributeModifierUpgrade.h"
 #include "GameLogic/Object/Upgrade/LevelUpUpgrade.h"
@@ -643,6 +649,12 @@ void ModuleFactory::init( void )
 	addModuleFor( BFME, BroadcastStealthUpdate );
 	addModuleFor( BFME, MonsterDockUpdate );
 	addModuleFor( BFME, DelayedWeaponSetUpgradeUpdate );
+	addModuleFor( BFME, AnimalAIUpdate );
+	addModuleFor( BFME, FoundationAIUpdate );
+	addModuleFor( BFME, GiantBirdAIUpdate );
+	addModuleFor( BFME, HordeAIUpdate );
+	addModuleFor( BFME, HordeWorkerAIUpdate );
+	addModuleFor( BFME, SiegeAIUpdate );
 
 	// upgrade modules
 	addModule( CostModifierUpgrade );

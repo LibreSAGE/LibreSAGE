@@ -92,6 +92,21 @@ AIUpdateModuleData::AIUpdateModuleData()
 #ifdef ALLOW_SURRENDER
 	m_surrenderDuration = LOGICFRAMES_PER_SECOND * 120;
 #endif
+
+	// The Battle for Middle-earth
+	m_attackPriority = "DefaultAttackPriority";
+	m_stopChaseDistance = 500.0f;
+	m_standGround = FALSE;
+	m_canAttackWhileContained = FALSE;
+	m_holdGroundCloseRangeDistance = 0.0f;
+	m_minCowerTime = 0;
+	m_maxCowerTime = 0;
+	m_rampageTime = 0;
+	m_rampageRequiresAflame = FALSE;
+	m_timeToEjectPassengersOnRampage = 0;
+	m_comboLocomotorSet = LOCOMOTORSET_NORMAL;
+	m_comboLocoAttackDistance = 80.0f;
+	m_fadeOnPortals = FALSE;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -139,6 +154,22 @@ const LocomotorTemplateVector* AIUpdateModuleData::findLocomotorTemplateVector(L
 #ifdef ALLOW_SURRENDER
 		{ "SurrenderDuration", INI::parseDurationUnsignedInt, NULL, offsetof(AIUpdateModuleData, m_surrenderDuration) },
 #endif
+		// The Battle for Middle-earth
+		{ "AttackPriority", INI::parseAsciiString, NULL, offsetof( AIUpdateModuleData, m_attackPriority ) },
+		{ "StopChaseDistance", INI::parseReal, NULL, offsetof( AIUpdateModuleData, m_stopChaseDistance ) },
+		{ "StandGround", INI::parseBool, NULL, offsetof( AIUpdateModuleData, m_standGround ) },
+		{ "CanAttackWhileContained", INI::parseBool, NULL, offsetof( AIUpdateModuleData, m_canAttackWhileContained ) },
+		{ "HoldGroundCloseRangeDistance", INI::parseReal, NULL, offsetof( AIUpdateModuleData, m_holdGroundCloseRangeDistance ) },
+		{ "AILuaEventsList", INI::parseAsciiString, NULL, offsetof( AIUpdateModuleData, m_aiLuaEventsList ) },
+		{ "MinCowerTime", INI::parseDurationUnsignedInt, NULL, offsetof( AIUpdateModuleData, m_minCowerTime ) },
+		{ "MaxCowerTime", INI::parseDurationUnsignedInt, NULL, offsetof( AIUpdateModuleData, m_maxCowerTime ) },
+		{ "RampageTime", INI::parseDurationUnsignedInt, NULL, offsetof( AIUpdateModuleData, m_rampageTime ) },
+		{ "RampageRequiresAflame", INI::parseBool, NULL, offsetof( AIUpdateModuleData, m_rampageRequiresAflame ) },
+		{ "TimeToEjectPassengersOnRampage", INI::parseDurationUnsignedInt, NULL, offsetof( AIUpdateModuleData, m_timeToEjectPassengersOnRampage ) },
+		{ "ComboLocomotorSet", INI::parseIndexList, TheLocomotorSetNames, offsetof( AIUpdateModuleData, m_comboLocomotorSet ) },
+		{ "ComboLocoAttackDistance", INI::parseReal, NULL, offsetof( AIUpdateModuleData, m_comboLocoAttackDistance ) },
+		{ "SpecialContactPoints", INI::parseAsciiStringVectorAppend, NULL, offsetof( AIUpdateModuleData, m_specialContactPoints ) },
+		{ "FadeOnPortals", INI::parseBool, NULL, offsetof( AIUpdateModuleData, m_fadeOnPortals ) },
 		{ 0, 0, 0, 0 }
 	};
   p.add(dataFieldParse);

@@ -1,0 +1,47 @@
+/*
+**	The Battle for Middle-earth(tm)
+**	Copyright 2026 Stephan Vedder
+**
+**	This program is free software: you can redistribute it and/or modify
+**	it under the terms of the GNU General Public License as published by
+**	the Free Software Foundation, either version 3 of the License, or
+**	(at your option) any later version.
+**
+**	This program is distributed in the hope that it will be useful,
+**	but WITHOUT ANY WARRANTY; without even the implied warranty of
+**	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**	GNU General Public License for more details.
+**
+**	You should have received a copy of the GNU General Public License
+**	along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+// FILE: HordeWorkerAIUpdate.h ////////////////////////////////////////////////////////////////////
+// Desc:   The AI of a horde that can build, such as the workers of Mordor
+//         The name of the module comes from the original, that of this file is guessed.
+///////////////////////////////////////////////////////////////////////////////////////////////////
+
+#pragma once
+
+#ifndef _HORDEWORKERAIUPDATE_H_
+#define _HORDEWORKERAIUPDATE_H_
+
+// INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+#include "GameLogic/Object/Update/AIUpdate/HordeAIUpdate.h"
+
+//-------------------------------------------------------------------------------------------------
+/** @todo only read: it behaves like an AIUpdateInterface and builds nothing */
+//-------------------------------------------------------------------------------------------------
+class HordeWorkerAIUpdate : public HordeAIUpdate
+{
+
+	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE( HordeWorkerAIUpdate, "HordeWorkerAIUpdate" )
+	MAKE_STANDARD_MODULE_MACRO( HordeWorkerAIUpdate )
+
+public:
+
+	HordeWorkerAIUpdate( Thing *thing, const ModuleData* moduleData );
+	// virtual destructor prototype provided by memory pool declaration
+};
+
+#endif // _HORDEWORKERAIUPDATE_H_

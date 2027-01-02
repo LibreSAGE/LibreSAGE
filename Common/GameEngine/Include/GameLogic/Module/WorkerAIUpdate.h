@@ -81,6 +81,12 @@ public:
  	AudioEventRTS m_suppliesDepletedVoice;						///< Sound played when I take the last box.
 	Int m_upgradedSupplyBoost;
 
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	Bool m_harvestTrees;									///< gets its supplies from trees
+	Real m_harvestActivationRange;
+	UnsignedInt m_harvestPreparationTime;
+	UnsignedInt m_harvestActionTime;
+
 	WorkerAIUpdateModuleData()
 	{
 		m_maxBoxesData = 0;
@@ -91,6 +97,11 @@ public:
 		m_warehouseDelay = 0;
 		m_warehouseScanDistance = 100;
 		m_upgradedSupplyBoost = 0;
+
+		m_harvestTrees = FALSE;
+		m_harvestActivationRange = 50.0f;
+		m_harvestPreparationTime = 1;
+		m_harvestActionTime = 1;
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p) 
@@ -108,6 +119,10 @@ public:
 			{ "SupplyWarehouseScanDistance", INI::parseReal, NULL, offsetof( WorkerAIUpdateModuleData, m_warehouseScanDistance ) },
  			{ "SuppliesDepletedVoice", INI::parseAudioEventRTS, NULL, offsetof( WorkerAIUpdateModuleData, m_suppliesDepletedVoice) },
  			{ "UpgradedSupplyBoost", INI::parseInt, NULL, offsetof( WorkerAIUpdateModuleData, m_upgradedSupplyBoost) },
+			{ "HarvestTrees", INI::parseBool, NULL, offsetof( WorkerAIUpdateModuleData, m_harvestTrees ) },
+			{ "HarvestActivationRange", INI::parseReal, NULL, offsetof( WorkerAIUpdateModuleData, m_harvestActivationRange ) },
+			{ "HarvestPreparationTime", INI::parseDurationUnsignedInt, NULL, offsetof( WorkerAIUpdateModuleData, m_harvestPreparationTime ) },
+			{ "HarvestActionTime", INI::parseDurationUnsignedInt, NULL, offsetof( WorkerAIUpdateModuleData, m_harvestActionTime ) },
 			{ 0, 0, 0, 0 }
 		};
     p.add(dataFieldParse);
