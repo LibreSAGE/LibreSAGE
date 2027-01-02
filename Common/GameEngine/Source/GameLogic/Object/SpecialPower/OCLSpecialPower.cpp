@@ -64,6 +64,11 @@ static const char* TheOCLCreateLocTypeNames[] =
 	"USE_OWNER_OBJECT",
 	"CREATE_ABOVE_LOCATION",
 	"CREATE_AT_EDGE_FARTHEST_FROM_TARGET",
+
+	// The Battle for Middle-earth
+	"CREATE_AT_EDGE_NEAR_TARGET_AND_MOVE_TO_LOCATION",
+	"CREATE_CLOSEST_TO_SPAWN_POINT",
+
 	NULL
 };
 
@@ -103,6 +108,7 @@ static void parseOCLUpgradePair( INI* ini, void * /*instance*/, void *store, con
 		{ "CreateLocation", INI::parseIndexList, TheOCLCreateLocTypeNames, offsetof( OCLSpecialPowerModuleData, m_createLoc ) },
 		{ "ReferenceObject", INI::parseAsciiString, NULL, offsetof( OCLSpecialPowerModuleData, m_referenceThingName ) },
 		{ "OCLAdjustPositionToPassable", INI::parseBool, NULL, offsetof( OCLSpecialPowerModuleData, m_isOCLAdjustPositionToPassable ) },
+		{ "UpgradeName", INI::parseAsciiStringVectorAppend, NULL, offsetof( OCLSpecialPowerModuleData, m_upgradeNames ) },	// The Battle for Middle-earth
 		{ 0, 0, 0, 0 }
 	};
 	p.add(dataFieldParse);

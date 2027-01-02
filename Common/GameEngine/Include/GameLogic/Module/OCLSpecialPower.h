@@ -48,6 +48,10 @@ enum OCLCreateLocType
 	USE_OWNER_OBJECT,
 	CREATE_ABOVE_LOCATION,
 	CREATE_AT_EDGE_FARTHEST_FROM_TARGET,
+
+	// The Battle for Middle-earth. @todo only read, nothing is created there yet
+	CREATE_AT_EDGE_NEAR_TARGET_AND_MOVE_TO_LOCATION,
+	CREATE_CLOSEST_TO_SPAWN_POINT,
 };
 
 //-------------------------------------------------------------------------------------------------
@@ -75,6 +79,8 @@ public:
 	//We need to know what the final product is going to be for script placement calculations 
 	//for construction sites like the sneak attack.
 	AsciiString				m_referenceThingName;
+
+	std::vector<AsciiString>	m_upgradeNames;	///< The Battle for Middle-earth. @todo only read. The name is guessed
 
 	OCLSpecialPowerModuleData( void );
 	static void buildFieldParse(MultiIniFieldParse& p);

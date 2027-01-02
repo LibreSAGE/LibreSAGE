@@ -21,29 +21,18 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
+#define DEFINE_MODIFIER_CATEGORY_NAMES
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 #include "Common/Xfer.h"
+#include "GameLogic/Module/SpecialPowerModule.h"
 #include "AttributeModifierAuraUpdate.h"
 
-// The names of the arrays are guessed.
+// The name of the array is guessed.
 static const char *TheRequiredConditionNames[] =
 {
 	"MOUNTED",
 	"TAINT",
 	"ELVEN_WOOD",
-
-	NULL
-};
-
-static const char *TheModifierCategoryNames[] =
-{
-	"NONE",
-	"LEADERSHIP",
-	"FORMATION",
-	"SPELL",
-	"WEAPON",
-	"STRUCTURE",
-	"LEVEL",
 
 	NULL
 };

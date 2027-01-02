@@ -37,6 +37,7 @@
 #include "Common/AudioEventRTS.h"
 #include "Common/INI.h"
 #include "GameLogic/Module/SpecialPowerUpdateModule.h"
+#include "GameLogic/Module/UpgradeModule.h"
 #include "GameClient/ParticleSys.h"	
 
 class DamageInfo;
@@ -87,6 +88,25 @@ public:
 	AudioEventRTS					m_prepSoundLoop;
 	AudioEventRTS					m_triggerSound;
 
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	UnsignedInt						m_paralyzeDurationWhenCompleted;
+	UnsignedInt						m_paralyzeDurationWhenAborted;
+	DynamicAudioEventRTS *	m_activeLoopSound;
+	Bool									m_chargeAttackSpeedBoost;
+	AnimAndDuration				m_customAnimAndDuration;
+	Int										m_unpackingVariation;		///< chooses the animation
+	Bool									m_mustFinishAbility;
+	UnsignedInt						m_freezeAfterTriggerDuration;
+	Bool									m_disableWhenWearingTheRing;
+	UnsignedInt						m_requiredConditions;		///< a bit for each name
+	UnsignedInt						m_rejectedConditions;		///< a bit for each name
+	AsciiString						m_contactPointOverride;	///< kind of contact point, such as Grab
+	AsciiString						m_triggerAttributeModifier;	///< name of a ModifierList
+	UnsignedInt						m_attributeModifierDuration;
+	Bool									m_killAttributeModifierOnExit;
+	Bool									m_instant;
+	Bool									m_needCollisionBeforeTrigger;
+
 	SpecialAbilityUpdateModuleData()
 	{
 		m_specialPowerTemplate = NULL;
@@ -117,11 +137,36 @@ public:
 		m_preTriggerUnstealthFrames = 0;
     m_needToFaceTarget = TRUE;
     m_persistenceRequiresRecharge = FALSE;
+
+		// The Battle for Middle-earth
+		m_paralyzeDurationWhenCompleted = 0;
+		m_paralyzeDurationWhenAborted = 0;
+		m_activeLoopSound = NULL;
+		m_chargeAttackSpeedBoost = FALSE;
+		m_unpackingVariation = 0;
+		m_mustFinishAbility = FALSE;
+		m_freezeAfterTriggerDuration = 0;
+		m_disableWhenWearingTheRing = FALSE;
+		m_requiredConditions = 0;
+		m_rejectedConditions = 0;
+		m_attributeModifierDuration = 0;
+		m_killAttributeModifierOnExit = FALSE;
+		m_instant = FALSE;
+		m_needCollisionBeforeTrigger = FALSE;
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p) 
 	{
     UpdateModuleData::buildFieldParse(p);
+
+		// The Battle for Middle-earth. The name of the array is guessed.
+		static const char *conditionNames[] =
+		{
+			"MOUNTED",
+			"WEAPON_TOGGLE",
+
+			NULL
+		};
 
 		static const FieldParse dataFieldParse[] = 
 		{
@@ -163,6 +208,25 @@ public:
 			{ "ApproachRequiresLOS",				INI::parseBool,										NULL, offsetof( SpecialAbilityUpdateModuleData, m_approachRequiresLOS ) },
       { "NeedToFaceTarget",           INI::parseBool,										NULL, offsetof( SpecialAbilityUpdateModuleData, m_needToFaceTarget ) },
       { "PersistenceRequiresRecharge",INI::parseBool,										NULL, offsetof( SpecialAbilityUpdateModuleData, m_persistenceRequiresRecharge ) },
+
+			// The Battle for Middle-earth
+			{ "ParalyzeDurationWhenCompleted", INI::parseDurationUnsignedInt, NULL, offsetof( SpecialAbilityUpdateModuleData, m_paralyzeDurationWhenCompleted ) },
+			{ "ParalyzeDurationWhenAborted", INI::parseDurationUnsignedInt, NULL, offsetof( SpecialAbilityUpdateModuleData, m_paralyzeDurationWhenAborted ) },
+			{ "ActiveLoopSound", INI::parseDynamicAudioEventRTS, NULL, offsetof( SpecialAbilityUpdateModuleData, m_activeLoopSound ) },
+			{ "ChargeAttackSpeedBoost", INI::parseBool, NULL, offsetof( SpecialAbilityUpdateModuleData, m_chargeAttackSpeedBoost ) },
+			{ "UnpackingVariation", INI::parseInt, NULL, offsetof( SpecialAbilityUpdateModuleData, m_unpackingVariation ) },
+			{ "MustFinishAbility", INI::parseBool, NULL, offsetof( SpecialAbilityUpdateModuleData, m_mustFinishAbility ) },
+			{ "FreezeAfterTriggerDuration", INI::parseDurationUnsignedInt, NULL, offsetof( SpecialAbilityUpdateModuleData, m_freezeAfterTriggerDuration ) },
+			{ "DisableWhenWearingTheRing", INI::parseBool, NULL, offsetof( SpecialAbilityUpdateModuleData, m_disableWhenWearingTheRing ) },
+			{ "ContactPointOverride", INI::parseAsciiString, NULL, offsetof( SpecialAbilityUpdateModuleData, m_contactPointOverride ) },
+			{ "TriggerAttributeModifier", INI::parseAsciiString, NULL, offsetof( SpecialAbilityUpdateModuleData, m_triggerAttributeModifier ) },
+			{ "AttributeModifierDuration", INI::parseDurationUnsignedInt, NULL, offsetof( SpecialAbilityUpdateModuleData, m_attributeModifierDuration ) },
+			{ "KillAttributeModifierOnExit", INI::parseBool, NULL, offsetof( SpecialAbilityUpdateModuleData, m_killAttributeModifierOnExit ) },
+			{ "Instant", INI::parseBool, NULL, offsetof( SpecialAbilityUpdateModuleData, m_instant ) },
+			{ "NeedCollisionBeforeTrigger", INI::parseBool, NULL, offsetof( SpecialAbilityUpdateModuleData, m_needCollisionBeforeTrigger ) },
+			{ "CustomAnimAndDuration", AnimAndDuration::parse, NULL, offsetof( SpecialAbilityUpdateModuleData, m_customAnimAndDuration ) },
+			{ "RequiredConditions", INI::parseBitString32, conditionNames, offsetof( SpecialAbilityUpdateModuleData, m_requiredConditions ) },
+			{ "RejectedConditions", INI::parseBitString32, conditionNames, offsetof( SpecialAbilityUpdateModuleData, m_rejectedConditions ) },
 			{ 0, 0, 0, 0 }
 		};
     p.add(dataFieldParse);

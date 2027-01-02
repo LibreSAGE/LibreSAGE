@@ -28,11 +28,13 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 // USER INCLUDES //////////////////////////////////////////////////////////////////////////////////
+#define DEFINE_MODIFIER_CATEGORY_NAMES
 #include "PreRTS.h"	// This must go first in EVERY cpp file int the GameEngine
 
 #include "Common/GameAudio.h"
 #include "Common/GlobalData.h"
 #include "Common/INI.h"
+#include "Common/ModelState.h"
 #include "Common/Player.h"
 #include "Common/PlayerList.h"
 #include "Common/Science.h"
@@ -70,7 +72,43 @@ SpecialPowerModuleData::SpecialPowerModuleData()
 	m_startsPaused = FALSE;
 	m_scriptedSpecialPowerOnly = FALSE;
 
+	// The Battle for Middle-earth
+	m_attributeModifierRange = 0.0f;
+	m_attributeModifierAffectsSelf = FALSE;
+	m_attributeModifierFX = NULL;
+	m_attributeModifierWeatherBased = FALSE;
+	m_antiCategory = 0;
+	m_antiFX = NULL;
+	m_reEnableAntiCategory = FALSE;
+	m_targetEnemy = FALSE;
+	m_targetAllSides = FALSE;
+	m_initiateFX = NULL;
+	m_triggerFX = NULL;
+	m_setModelCondition = -1;
+	m_setModelConditionTime = 1.0f;
+	m_giveLevels = 0;
+	m_disableDuringAnimDuration = FALSE;
+	m_idleWhenStartingPower = FALSE;
+	m_affectGood = FALSE;
+	m_affectEvil = FALSE;
+	m_affectAllies = TRUE;
+	m_availableAtStart = TRUE;
+
 }  // end SpecialPowerModuleData
+
+//-------------------------------------------------------------------------------------------------
+/** ModelConditionState:<condition>. The name of this function is guessed. */
+//-------------------------------------------------------------------------------------------------
+static void parseSetModelCondition( INI *ini, void * /*instance*/, void *store, const void * /*userData*/ )
+{
+	if( strcmp( ini->getNextToken( ini->getSepsColon() ), "ModelConditionState" ) != 0 )
+	{
+		DEBUG_CRASH(( "[LINE: %d - FILE: '%s'] ModelConditionState expected\n", ini->getLineNum(), ini->getFilename().str() ));
+		throw INI_INVALID_DATA;
+	}
+
+	*(Int *)store = INI::scanIndexList( ini->getNextToken(), ModelConditionFlags::getBitNames() );
+}
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -85,6 +123,33 @@ SpecialPowerModuleData::SpecialPowerModuleData()
 		{ "StartsPaused",							INI::parseBool,									NULL, offsetof( SpecialPowerModuleData, m_startsPaused ) },
 		{ "InitiateSound",						INI::parseAudioEventRTS,				NULL, offsetof( SpecialPowerModuleData, m_initiateSound ) },
 		{ "ScriptedSpecialPowerOnly", INI::parseBool,									NULL, offsetof( SpecialPowerModuleData, m_scriptedSpecialPowerOnly ) },
+
+		// The Battle for Middle-earth
+		{ "InitiateSoundGroup", INI::parseAudioEventRTS, NULL, offsetof( SpecialPowerModuleData, m_initiateSoundGroup ) },
+		{ "InitiateSound2", INI::parseAudioEventRTS, NULL, offsetof( SpecialPowerModuleData, m_initiateSound2 ) },
+		{ "InitiateSoundGroup2", INI::parseAudioEventRTS, NULL, offsetof( SpecialPowerModuleData, m_initiateSoundGroup2 ) },
+		{ "AttributeModifier", INI::parseAsciiString, NULL, offsetof( SpecialPowerModuleData, m_attributeModifier ) },
+		{ "AttributeModifierRange", INI::parseReal, NULL, offsetof( SpecialPowerModuleData, m_attributeModifierRange ) },
+		{ "AttributeModifierAffectsSelf", INI::parseBool, NULL, offsetof( SpecialPowerModuleData, m_attributeModifierAffectsSelf ) },
+		{ "AttributeModifierAffects", INI::parseAsciiStringVector, NULL, offsetof( SpecialPowerModuleData, m_attributeModifierAffects ) },
+		{ "AttributeModifierFX", INI::parseFXList, NULL, offsetof( SpecialPowerModuleData, m_attributeModifierFX ) },
+		{ "AttributeModifierWeatherBased", INI::parseBool, NULL, offsetof( SpecialPowerModuleData, m_attributeModifierWeatherBased ) },
+		{ "AntiCategory", INI::parseIndexList, TheModifierCategoryNames, offsetof( SpecialPowerModuleData, m_antiCategory ) },
+		{ "AntiFX", INI::parseFXList, NULL, offsetof( SpecialPowerModuleData, m_antiFX ) },
+		{ "ReEnableAntiCategory", INI::parseBool, NULL, offsetof( SpecialPowerModuleData, m_reEnableAntiCategory ) },
+		{ "TargetEnemy", INI::parseBool, NULL, offsetof( SpecialPowerModuleData, m_targetEnemy ) },
+		{ "TargetAllSides", INI::parseBool, NULL, offsetof( SpecialPowerModuleData, m_targetAllSides ) },
+		{ "InitiateFX", INI::parseFXList, NULL, offsetof( SpecialPowerModuleData, m_initiateFX ) },
+		{ "TriggerFX", INI::parseFXList, NULL, offsetof( SpecialPowerModuleData, m_triggerFX ) },
+		{ "SetModelCondition", parseSetModelCondition, NULL, offsetof( SpecialPowerModuleData, m_setModelCondition ) },
+		{ "SetModelConditionTime", INI::parseReal, NULL, offsetof( SpecialPowerModuleData, m_setModelConditionTime ) },
+		{ "GiveLevels", INI::parseInt, NULL, offsetof( SpecialPowerModuleData, m_giveLevels ) },
+		{ "DisableDuringAnimDuration", INI::parseBool, NULL, offsetof( SpecialPowerModuleData, m_disableDuringAnimDuration ) },
+		{ "IdleWhenStartingPower", INI::parseBool, NULL, offsetof( SpecialPowerModuleData, m_idleWhenStartingPower ) },
+		{ "AffectGood", INI::parseBool, NULL, offsetof( SpecialPowerModuleData, m_affectGood ) },
+		{ "AffectEvil", INI::parseBool, NULL, offsetof( SpecialPowerModuleData, m_affectEvil ) },
+		{ "AffectAllies", INI::parseBool, NULL, offsetof( SpecialPowerModuleData, m_affectAllies ) },
+		{ "AvailableAtStart", INI::parseBool, NULL, offsetof( SpecialPowerModuleData, m_availableAtStart ) },
 		{ 0, 0, 0, 0 }
 	};
 	p.add(dataFieldParse);

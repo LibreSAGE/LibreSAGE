@@ -49,6 +49,31 @@
 #endif
 
 //-------------------------------------------------------------------------------------------------
+SpecialPowerUpdateModuleData::SpecialPowerUpdateModuleData()
+{
+	m_specialPowerTemplate = NULL;
+	m_startsPaused = FALSE;
+}
+
+//-------------------------------------------------------------------------------------------------
+void SpecialPowerUpdateModuleData::buildFieldParse( MultiIniFieldParse& p )
+{
+	UpdateModuleData::buildFieldParse( p );
+
+	static const FieldParse dataFieldParse[] =
+	{
+		{ "SpecialPowerTemplate", INI::parseSpecialPowerTemplate, NULL, offsetof( SpecialPowerUpdateModuleData, m_specialPowerTemplate ) },
+		{ "InitiateSound", INI::parseAudioEventRTS, NULL, offsetof( SpecialPowerUpdateModuleData, m_initiateSound ) },
+		{ "StartsPaused", INI::parseBool, NULL, offsetof( SpecialPowerUpdateModuleData, m_startsPaused ) },
+		{ "GroupInitiateSound", INI::parseAudioEventRTS, NULL, offsetof( SpecialPowerUpdateModuleData, m_groupInitiateSound ) },
+		{ "InitiateSound2", INI::parseAudioEventRTS, NULL, offsetof( SpecialPowerUpdateModuleData, m_initiateSound2 ) },
+		{ "GroupInitiateSound2", INI::parseAudioEventRTS, NULL, offsetof( SpecialPowerUpdateModuleData, m_groupInitiateSound2 ) },
+		{ 0, 0, 0, 0 }
+	};
+	p.add( dataFieldParse );
+}
+
+//-------------------------------------------------------------------------------------------------
 SpecialPowerUpdateModule::SpecialPowerUpdateModule( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData ) 
 {
 }

@@ -360,19 +360,19 @@ Code/GameEngine/Source/GameLogic/Object/ObjectCreationList.cpp,game+wb,same path
 Code/GameEngine/Source/GameLogic/Object/ObjectTypes.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/ObjectTypes.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/partitionfilter.cpp,wb,new,,,,BFME
 Code/GameEngine/Source/GameLogic/Object/SimpleObjectIterator.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/SimpleObjectIterator.cpp,Common
-Code/GameEngine/Source/GameLogic/Object/SpecialPower/CloudBreakSpecialPower.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/SpecialPower/ElvenWoodSpecialPower.cpp,game+wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/SpecialPower/GiveUpgradeUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/CloudBreakSpecialPower.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/SpecialPower/CloudBreakSpecialPower.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/ElvenWoodSpecialPower.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/SpecialPower/ElvenWoodSpecialPower.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/GiveUpgradeUpdate.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/SpecialPower/GiveUpgradeUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/SpecialPower/OCLSpecialPower.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/SpecialPower/OCLSpecialPower.cpp,Common
-Code/GameEngine/Source/GameLogic/Object/SpecialPower/PlayerUpgradeSpecialPower.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/SpecialPower/RousingSpeechUpdate.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/SpecialPower/SiegeDeploySpecialPower.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/PlayerUpgradeSpecialPower.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/SpecialPower/PlayerUpgradeSpecialPower.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/RousingSpeechUpdate.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/SpecialPower/RousingSpeechUpdate.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/SiegeDeploySpecialPower.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/SpecialPower/SiegeDeploySpecialPower.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule.cpp,wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerModule.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/SpecialPower/SpecialPowerUpdateModule.cpp,wb,moved,ZH,GameEngine/Source/GameLogic/Object/Update/SpecialPowerUpdateModule.cpp,Common/GameEngine/Source/GameLogic/Object/Update/SpecialPowerUpdateModule.cpp,Common
-Code/GameEngine/Source/GameLogic/Object/SpecialPower/SplitHordeSpecialPower.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/SpecialPower/StopSpecialPower.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/SpecialPower/TaintSpecialPower.cpp,wb,new,,,,BFME
-Code/GameEngine/Source/GameLogic/Object/SpecialPower/WeaponFireSpecialAbilityUpdate.cpp,wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/SplitHordeSpecialPower.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/SpecialPower/SplitHordeSpecialPower.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/StopSpecialPower.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/SpecialPower/StopSpecialPower.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/TaintSpecialPower.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/SpecialPower/TaintSpecialPower.cpp,BFME
+Code/GameEngine/Source/GameLogic/Object/SpecialPower/WeaponFireSpecialAbilityUpdate.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/SpecialPower/WeaponFireSpecialAbilityUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate.cpp,game+wb,same path,G+ZH,,Generals/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate.cpp | GeneralsMD/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/AnimalAIUpdate.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/AnimalAIUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerAIUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/AIUpdate/DozerAIUpdate.cpp,Common
@@ -382,7 +382,7 @@ Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/HordeAIUpdate.cpp,wb,new
 Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/SupplyTruckAIUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/AIUpdate/SupplyTruckAIUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/WanderAIUpdate.cpp,game+wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/AIUpdate/WanderAIUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/AIUpdate/WorkerAIUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/AIUpdate/WorkerAIUpdate.cpp,Common
-Code/GameEngine/Source/GameLogic/Object/Update/ArrowStormUpdate.cpp,game+wb,new,,,,BFME
+Code/GameEngine/Source/GameLogic/Object/Update/ArrowStormUpdate.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/ArrowStormUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/AttributeModifierAuraUpdate.cpp,wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/AttributeModifierAuraUpdate.cpp,BFME
 Code/GameEngine/Source/GameLogic/Object/Update/AutoDepositUpdate.cpp,wb,same path,G+ZH,,Common/GameEngine/Source/GameLogic/Object/Update/AutoDepositUpdate.cpp,Common
 Code/GameEngine/Source/GameLogic/Object/Update/AutoPickUpUpdate.cpp,game+wb,new,,,BFME/Code/GameEngine/Source/GameLogic/Object/Update/AutoPickUpUpdate.cpp,BFME

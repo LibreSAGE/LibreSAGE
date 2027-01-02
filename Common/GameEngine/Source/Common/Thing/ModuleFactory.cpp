@@ -352,6 +352,42 @@
 #include "GameLogic/Object/Update/AIUpdate/HordeAIUpdate.h"
 #include "GameLogic/Object/Update/AIUpdate/HordeWorkerAIUpdate.h"
 #include "GameLogic/Object/Update/AIUpdate/SiegeAIUpdate.h"
+#include "GameLogic/Object/SpecialPower/CloudBreakSpecialPower.h"
+#include "GameLogic/Object/SpecialPower/CombineHordeSpecialPower.h"
+#include "GameLogic/Object/SpecialPower/DarknessSpecialPower.h"
+#include "GameLogic/Object/SpecialPower/DeflectSpecialPower.h"
+#include "GameLogic/Object/SpecialPower/DevastatelSpecialPower.h"
+#include "GameLogic/Object/SpecialPower/DominateEnemySpecialPower.h"
+#include "GameLogic/Object/SpecialPower/ElvenWoodSpecialPower.h"
+#include "GameLogic/Object/SpecialPower/FellBeastSwoopPower.h"
+#include "GameLogic/Object/SpecialPower/FreezingRainSpecialPower.h"
+#include "GameLogic/Object/SpecialPower/GiveUpgradeUpdate.h"
+#include "GameLogic/Object/SpecialPower/GloriousChargeUpdate.h"
+#include "GameLogic/Object/SpecialPower/GrabPassengerSpecialPower.h"
+#include "GameLogic/Object/SpecialPower/HeroModeSpecialAbilityUpdate.h"
+#include "GameLogic/Object/SpecialPower/LevelGrantSpecialPower.h"
+#include "GameLogic/Object/SpecialPower/ManTheWallsSpecialPower.h"
+#include "GameLogic/Object/SpecialPower/PlayerHealSpecialPower.h"
+#include "GameLogic/Object/SpecialPower/PlayerUpgradeSpecialPower.h"
+#include "GameLogic/Object/SpecialPower/ProductionSpeedBonus.h"
+#include "GameLogic/Object/SpecialPower/RepairSpecialPower.h"
+#include "GameLogic/Object/SpecialPower/RousingSpeechUpdate.h"
+#include "GameLogic/Object/SpecialPower/ScavengerSpecialPower.h"
+#include "GameLogic/Object/SpecialPower/SiegeDeployHordeSpecialPower.h"
+#include "GameLogic/Object/SpecialPower/SiegeDeploySpecialPower.h"
+#include "GameLogic/Object/SpecialPower/SpecialDisguiseUpdate.h"
+#include "GameLogic/Object/SpecialPower/SplitHordeSpecialPower.h"
+#include "GameLogic/Object/SpecialPower/StopSpecialPower.h"
+#include "GameLogic/Object/SpecialPower/TaintSpecialPower.h"
+#include "GameLogic/Object/SpecialPower/ToggleHiddenSpecialAbilityUpdate.h"
+#include "GameLogic/Object/SpecialPower/ToggleMountedSpecialAbilityUpdate.h"
+#include "GameLogic/Object/SpecialPower/WeaponChangeSpecialPowerModule.h"
+#include "GameLogic/Object/SpecialPower/WeaponFireSpecialAbilityUpdate.h"
+#include "GameLogic/Object/SpecialPower/WeaponSetSpecialAbilityUpdate.h"
+#include "GameLogic/Object/SpecialPower/WoundArrowUpdate.h"
+#include "GameLogic/Object/Update/ArrowStormUpdate.h"
+#include "GameLogic/Object/Update/ModelConditionSpecialAbilityUpdate.h"
+#include "GameLogic/Object/Update/WeaponModeSpecialPowerUpdate.h"
 #include "GameLogic/Object/Upgrade/GeometryUpgrade.h"
 #include "GameLogic/Object/Upgrade/AttributeModifierUpgrade.h"
 #include "GameLogic/Object/Upgrade/LevelUpUpgrade.h"
@@ -655,6 +691,43 @@ void ModuleFactory::init( void )
 	addModuleFor( BFME, HordeAIUpdate );
 	addModuleFor( BFME, HordeWorkerAIUpdate );
 	addModuleFor( BFME, SiegeAIUpdate );
+	addModuleFor( BFME, SpecialPowerModule );
+	addModuleFor( BFME, CloudBreakSpecialPower );
+	addModuleFor( BFME, CombineHordeSpecialPower );
+	addModuleFor( BFME, DarknessSpecialPower );
+	addModuleFor( BFME, DeflectSpecialPower );
+	addModuleFor( BFME, DevastateSpecialPower );
+	addModuleFor( BFME, DominateEnemySpecialPower );
+	addModuleFor( BFME, ElvenWoodSpecialPower );
+	addModuleFor( BFME, FellBeastSwoopPower );
+	addModuleFor( BFME, FreezingRainSpecialPower );
+	addModuleFor( BFME, GiveUpgradeUpdate );
+	addModuleFor( BFME, GloriousChargeUpdate );
+	addModuleFor( BFME, GrabPassengerSpecialPower );
+	addModuleFor( BFME, HeroModeSpecialAbilityUpdate );
+	addModuleFor( BFME, LevelGrantSpecialPower );
+	addModuleFor( BFME, ManTheWallsSpecialPower );
+	addModuleFor( BFME, PlayerHealSpecialPower );
+	addModuleFor( BFME, PlayerUpgradeSpecialPower );
+	addModuleFor( BFME, ProductionSpeedBonus );
+	addModuleFor( BFME, RepairSpecialPower );
+	addModuleFor( BFME, RousingSpeechUpdate );
+	addModuleFor( BFME, ScavengerSpecialPower );
+	addModuleFor( BFME, SiegeDeployHordeSpecialPower );
+	addModuleFor( BFME, SiegeDeploySpecialPower );
+	addModuleFor( BFME, SpecialDisguiseUpdate );
+	addModuleFor( BFME, SplitHordeSpecialPower );
+	addModuleFor( BFME, StopSpecialPower );
+	addModuleFor( BFME, TaintSpecialPower );
+	addModuleFor( BFME, ToggleHiddenSpecialAbilityUpdate );
+	addModuleFor( BFME, ToggleMountedSpecialAbilityUpdate );
+	addModuleFor( BFME, WeaponChangeSpecialPowerModule );
+	addModuleFor( BFME, WeaponFireSpecialAbilityUpdate );
+	addModuleFor( BFME, WeaponSetSpecialAbilityUpdate );
+	addModuleFor( BFME, WoundArrowUpdate );
+	addModuleFor( BFME, ArrowStormUpdate );
+	addModuleFor( BFME, ModelConditionSpecialAbilityUpdate );
+	addModuleFor( BFME, WeaponModeSpecialPowerUpdate );
 
 	// upgrade modules
 	addModule( CostModifierUpgrade );

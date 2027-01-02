@@ -113,6 +113,72 @@ target_sources(b_gameengine PRIVATE
     Source/GameLogic/Object/Die/HeroDie.h
     Source/GameLogic/Object/Die/RefundDie.cpp
     Source/GameLogic/Object/Die/RefundDie.h
+    Source/GameLogic/Object/SpecialPower/CloudBreakSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/CloudBreakSpecialPower.h
+    Source/GameLogic/Object/SpecialPower/CombineHordeSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/CombineHordeSpecialPower.h
+    Source/GameLogic/Object/SpecialPower/DarknessSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/DarknessSpecialPower.h
+    Source/GameLogic/Object/SpecialPower/DeflectSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/DeflectSpecialPower.h
+    Source/GameLogic/Object/SpecialPower/DevastatelSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/DevastatelSpecialPower.h
+    Source/GameLogic/Object/SpecialPower/DominateEnemySpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/DominateEnemySpecialPower.h
+    Source/GameLogic/Object/SpecialPower/ElvenWoodSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/ElvenWoodSpecialPower.h
+    Source/GameLogic/Object/SpecialPower/FellBeastSwoopPower.cpp
+    Source/GameLogic/Object/SpecialPower/FellBeastSwoopPower.h
+    Source/GameLogic/Object/SpecialPower/FreezingRainSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/FreezingRainSpecialPower.h
+    Source/GameLogic/Object/SpecialPower/GiveUpgradeUpdate.cpp
+    Source/GameLogic/Object/SpecialPower/GiveUpgradeUpdate.h
+    Source/GameLogic/Object/SpecialPower/GloriousChargeUpdate.cpp
+    Source/GameLogic/Object/SpecialPower/GloriousChargeUpdate.h
+    Source/GameLogic/Object/SpecialPower/GrabPassengerSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/GrabPassengerSpecialPower.h
+    Source/GameLogic/Object/SpecialPower/HeroModeSpecialAbilityUpdate.cpp
+    Source/GameLogic/Object/SpecialPower/HeroModeSpecialAbilityUpdate.h
+    Source/GameLogic/Object/SpecialPower/LevelGrantSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/LevelGrantSpecialPower.h
+    Source/GameLogic/Object/SpecialPower/ManTheWallsSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/ManTheWallsSpecialPower.h
+    Source/GameLogic/Object/SpecialPower/PlayerHealSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/PlayerHealSpecialPower.h
+    Source/GameLogic/Object/SpecialPower/PlayerUpgradeSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/PlayerUpgradeSpecialPower.h
+    Source/GameLogic/Object/SpecialPower/ProductionSpeedBonus.cpp
+    Source/GameLogic/Object/SpecialPower/ProductionSpeedBonus.h
+    Source/GameLogic/Object/SpecialPower/RepairSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/RepairSpecialPower.h
+    Source/GameLogic/Object/SpecialPower/RousingSpeechUpdate.cpp
+    Source/GameLogic/Object/SpecialPower/RousingSpeechUpdate.h
+    Source/GameLogic/Object/SpecialPower/ScavengerSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/ScavengerSpecialPower.h
+    Source/GameLogic/Object/SpecialPower/SiegeDeployHordeSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/SiegeDeployHordeSpecialPower.h
+    Source/GameLogic/Object/SpecialPower/SiegeDeploySpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/SiegeDeploySpecialPower.h
+    Source/GameLogic/Object/SpecialPower/SpecialDisguiseUpdate.cpp
+    Source/GameLogic/Object/SpecialPower/SpecialDisguiseUpdate.h
+    Source/GameLogic/Object/SpecialPower/SplitHordeSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/SplitHordeSpecialPower.h
+    Source/GameLogic/Object/SpecialPower/StopSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/StopSpecialPower.h
+    Source/GameLogic/Object/SpecialPower/TaintSpecialPower.cpp
+    Source/GameLogic/Object/SpecialPower/TaintSpecialPower.h
+    Source/GameLogic/Object/SpecialPower/ToggleHiddenSpecialAbilityUpdate.cpp
+    Source/GameLogic/Object/SpecialPower/ToggleHiddenSpecialAbilityUpdate.h
+    Source/GameLogic/Object/SpecialPower/ToggleMountedSpecialAbilityUpdate.cpp
+    Source/GameLogic/Object/SpecialPower/ToggleMountedSpecialAbilityUpdate.h
+    Source/GameLogic/Object/SpecialPower/WeaponChangeSpecialPowerModule.cpp
+    Source/GameLogic/Object/SpecialPower/WeaponChangeSpecialPowerModule.h
+    Source/GameLogic/Object/SpecialPower/WeaponFireSpecialAbilityUpdate.cpp
+    Source/GameLogic/Object/SpecialPower/WeaponFireSpecialAbilityUpdate.h
+    Source/GameLogic/Object/SpecialPower/WeaponSetSpecialAbilityUpdate.cpp
+    Source/GameLogic/Object/SpecialPower/WeaponSetSpecialAbilityUpdate.h
+    Source/GameLogic/Object/SpecialPower/WoundArrowUpdate.cpp
+    Source/GameLogic/Object/SpecialPower/WoundArrowUpdate.h
     Source/GameLogic/Object/Update/AIUpdate/AnimalAIUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate/AnimalAIUpdate.h
     Source/GameLogic/Object/Update/AIUpdate/FoundationAIUpdate.cpp
@@ -125,6 +191,8 @@ target_sources(b_gameengine PRIVATE
     Source/GameLogic/Object/Update/AIUpdate/HordeWorkerAIUpdate.h
     Source/GameLogic/Object/Update/AIUpdate/SiegeAIUpdate.cpp
     Source/GameLogic/Object/Update/AIUpdate/SiegeAIUpdate.h
+    Source/GameLogic/Object/Update/ArrowStormUpdate.cpp
+    Source/GameLogic/Object/Update/ArrowStormUpdate.h
     Source/GameLogic/Object/Update/AttributeModifierAuraUpdate.cpp
     Source/GameLogic/Object/Update/AttributeModifierAuraUpdate.h
     Source/GameLogic/Object/Update/AttributeModifierPoolUpdate.cpp
@@ -159,6 +227,8 @@ target_sources(b_gameengine PRIVATE
     Source/GameLogic/Object/Update/LargeGroupAudioUpdate.h
     Source/GameLogic/Object/Update/LargeGroupBonusUpdate.cpp
     Source/GameLogic/Object/Update/LargeGroupBonusUpdate.h
+    Source/GameLogic/Object/Update/ModelConditionSpecialAbilityUpdate.cpp
+    Source/GameLogic/Object/Update/ModelConditionSpecialAbilityUpdate.h
     Source/GameLogic/Object/Update/OneRingPenaltyUpdate.cpp
     Source/GameLogic/Object/Update/OneRingPenaltyUpdate.h
     Source/GameLogic/Object/Update/PartTheHeavensUpdate.cpp
@@ -175,6 +245,8 @@ target_sources(b_gameengine PRIVATE
     Source/GameLogic/Object/Update/TemporarilyDefectUpdate.h
     Source/GameLogic/Object/Update/WallUpgradeUpdate.cpp
     Source/GameLogic/Object/Update/WallUpgradeUpdate.h
+    Source/GameLogic/Object/Update/WeaponModeSpecialPowerUpdate.cpp
+    Source/GameLogic/Object/Update/WeaponModeSpecialPowerUpdate.h
     Source/GameLogic/Object/Upgrade/AttributeModifierUpgrade.cpp
     Source/GameLogic/Object/Upgrade/AttributeModifierUpgrade.h
     Source/GameLogic/Object/Upgrade/AudioLoopUpgrade.cpp

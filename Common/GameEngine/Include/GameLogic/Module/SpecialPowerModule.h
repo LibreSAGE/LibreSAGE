@@ -38,11 +38,30 @@
 #include "Common/Module.h"
 #include "Common/Science.h"
 #include "GameLogic/Module/BehaviorModule.h"
+#include <vector>
 
 // FORWARD REFERENCES /////////////////////////////////////////////////////////////////////////////
 class Object;
 class SpecialPowerTemplate;
+class FXList;
+class Waypoint;
 struct FieldParse;
+
+#ifdef DEFINE_MODIFIER_CATEGORY_NAMES
+// The Battle for Middle-earth. Kinds of attribute modifiers. The name of the array is guessed.
+static const char *TheModifierCategoryNames[] =
+{
+	"NONE",
+	"LEADERSHIP",
+	"FORMATION",
+	"SPELL",
+	"WEAPON",
+	"STRUCTURE",
+	"LEVEL",
+
+	NULL
+};
+#endif
 
 
 //-------------------------------------------------------------------------------------------------
@@ -91,6 +110,33 @@ public:
 	Bool							m_updateModuleStartsAttack;	///< update module determines when the special power actually starts! If true, update module is required.
 	Bool							m_startsPaused; ///< Paused on creation, someone else will have to unpause (like upgrade module, or script)
 	Bool							m_scriptedSpecialPowerOnly;
+
+	// The Battle for Middle-earth. @todo only read. The names are guessed
+	AudioEventRTS			m_initiateSoundGroup;	///< for a group of units
+	AudioEventRTS			m_initiateSound2;
+	AudioEventRTS			m_initiateSoundGroup2;
+	AsciiString				m_attributeModifier;	///< name of a ModifierList
+	Real							m_attributeModifierRange;
+	Bool							m_attributeModifierAffectsSelf;
+	std::vector<AsciiString>	m_attributeModifierAffects;	///< the types of object it names, see ObjectFilter.cpp
+	const FXList *		m_attributeModifierFX;
+	Bool							m_attributeModifierWeatherBased;
+	Int								m_antiCategory;				///< kind of modifiers it removes, an index into TheModifierCategoryNames
+	const FXList *		m_antiFX;
+	Bool							m_reEnableAntiCategory;
+	Bool							m_targetEnemy;
+	Bool							m_targetAllSides;
+	const FXList *		m_initiateFX;
+	const FXList *		m_triggerFX;
+	Int								m_setModelCondition;	///< or -1
+	Real							m_setModelConditionTime;	///< in seconds
+	Int								m_giveLevels;
+	Bool							m_disableDuringAnimDuration;
+	Bool							m_idleWhenStartingPower;
+	Bool							m_affectGood;
+	Bool							m_affectEvil;
+	Bool							m_affectAllies;
+	Bool							m_availableAtStart;
 };
 
 //-------------------------------------------------------------------------------------------------
@@ -99,7 +145,7 @@ class SpecialPowerModule : public BehaviorModule,
 													 public SpecialPowerModuleInterface
 {
 
-	MEMORY_POOL_GLUE_ABC( SpecialPowerModule )
+	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE( SpecialPowerModule, "SpecialPowerModule" )
 	MAKE_STANDARD_MODULE_MACRO_WITH_MODULE_DATA( SpecialPowerModule, SpecialPowerModuleData )
 
 public:

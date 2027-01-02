@@ -36,6 +36,8 @@
 #include "Common/Science.h"
 #include "Common/Module.h"
 #include "Common/GameType.h"
+#include "Common/AudioEventRTS.h"
+#include "GameLogic/Module/UpdateModule.h"
 
 //-------------------------------------------------------------------------------------------------
 class SpecialPowerUpdateInterface
@@ -53,6 +55,26 @@ public:
 	virtual Bool doesSpecialPowerHaveOverridableDestination() const = 0;	//Does it have it, even if it's not active?
 	virtual void setSpecialPowerOverridableDestination( const Coord3D *loc ) = 0;
 	virtual Bool isPowerCurrentlyInUse( const CommandButton *command = NULL ) const = 0;
+};
+
+//-------------------------------------------------------------------------------------------------
+/** The Battle for Middle-earth. The data of updates that are special power modules, too. The names
+	* of the members are guessed.
+	* @todo only read: SpecialPowerUpdateModule does not use it */
+//-------------------------------------------------------------------------------------------------
+class SpecialPowerUpdateModuleData : public UpdateModuleData
+{
+public:
+	const SpecialPowerTemplate *m_specialPowerTemplate;
+	AudioEventRTS m_initiateSound;
+	Bool m_startsPaused;
+	AudioEventRTS m_groupInitiateSound;	///< for a group of units
+	AudioEventRTS m_initiateSound2;
+	AudioEventRTS m_groupInitiateSound2;
+
+	SpecialPowerUpdateModuleData();
+
+	static void buildFieldParse( MultiIniFieldParse& p );
 };
 
 //-------------------------------------------------------------------------------------------------
