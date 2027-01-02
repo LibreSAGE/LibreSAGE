@@ -76,6 +76,7 @@ Further fixes:
 
 - `ParentFireBoneOnTurret` is read as a Yes/No. It was read as a text, which overwrote the values after it.
 - Generals has the memory pools that code from Zero Hour needs.
+- A map in `MapCache.ini` without a start or camera position gets the position 0. It was random, as the memory was not initialised.
 
 ## Platforms
 
